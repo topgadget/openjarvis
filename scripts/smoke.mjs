@@ -8,14 +8,19 @@ const PAGES = [
   ['/zh/builds/b3-vehicle', [200]],
   ['/zh/builds/b3-vehicle/s1-power-and-signals', [200]],
   ['/en/builds/b3-vehicle/s1-power-and-signals', [200]],
+  ['/zh/builds/b3-vehicle/s2-sensing', [200]],
   ['/zh/lesson/b3-01-limiting-current', [200]],
   ['/zh/lesson/b3-02-voltage-and-ground', [200]],
   ['/zh/lesson/b3-03-pwm-and-adc', [200]],
+  ['/zh/lesson/b3-04-ir-line-sensor', [200]],
+  ['/zh/lesson/b3-05-reading-noisy-sensors', [200]],
+  ['/zh/lesson/b3-06-power-and-wiring', [200]],
   ['/zh/glossary', [200]],
   ['/zh/labs', [200]],
   ['/zh/labs/pid-sandbox', [200]],
   ['/zh/disciplines', [200]],
   ['/assets/svg/electronics/current-loop.svg', [200]],
+  ['/assets/svg/sensing/noise-sources.svg', [200]],
 ];
 
 async function wait() {
@@ -88,11 +93,12 @@ const enOk = enStage.includes('Chinese master text') && enStage.includes('Build 
 if (enOk) console.log('✓ en 阶段页（英文导航 + 母版提示）');
 else { fail++; console.log('✗ en 阶段页缺少英文导航或母版提示'); }
 
-// 术语表：未产出的章节链接指向阶段大纲，而不是 404
+// 术语表：已产出章节指向正文，未产出的章节指向阶段大纲（不产生 404）
 const glossary = await (await fetch(BASE + '/zh/glossary')).text();
-const glossaryOk = glossary.includes('/zh/builds/b3-vehicle/s2-sensing#b3-05-reading-noisy-sensors');
-if (glossaryOk) console.log('✓ 术语表链接指向阶段大纲（未产出章节不产生 404）');
-else { fail++; console.log('✗ 术语表仍指向未产出的章节页'); }
+const glossaryProduced = glossary.includes('/zh/lesson/b3-05-reading-noisy-sensors');
+const glossaryPlanned = glossary.includes('/zh/builds/b3-vehicle/s4-closed-loop#b3-12-encoders-and-odometry');
+if (glossaryProduced && glossaryPlanned) console.log('✓ 术语表链接（已产出指向正文、未产出指向阶段大纲）');
+else { fail++; console.log(`✗ 术语表链接不正确（已产出 ${glossaryProduced} · 未产出 ${glossaryPlanned}）`); }
 
 // Shiki（raw HTML 通过 MDX）与 KaTeX
 const l3 = await (await fetch(BASE + '/zh/lesson/b3-03-pwm-and-adc')).text();
@@ -108,5 +114,23 @@ if (l2.includes('地回路') && l2.includes('参考点不成立')) console.log('
 else { fail++; console.log('✗ b3-02 正文或图示缺失'); }
 if (l3.includes('0.806 mV')) console.log('✓ b3-03 自测题库渲染（量化台阶）');
 else { fail++; console.log('✗ b3-03 自测题库未渲染'); }
+
+// s2 三章：公式、代码高亮、图示、自测、数字一致性、外链视频
+const l4 = await (await fetch(BASE + '/zh/lesson/b3-04-ir-line-sensor')).text();
+const l5 = await (await fetch(BASE + '/zh/lesson/b3-05-reading-noisy-sensors')).text();
+const l6 = await (await fetch(BASE + '/zh/lesson/b3-06-power-and-wiring')).text();
+const s2Checks = [
+  ['b3-04 公式（反射率随距离衰减）', l4.includes('class="katex"')],
+  ['b3-04 图示（对管电路 + 迟滞窗口 + 安装高度）', l4.includes('aria-label="红外对管：发射管与接收管的电路与几何关系，反射率决定输出电压"')],
+  ['b3-05 代码高亮（三种滤波）', /class="[^"]*shiki/.test(l5)],
+  ['b3-05 正文与图示数字一致（有效位数与延迟）', l5.includes('450 级') && l5.includes('4.5 ms')],
+  ['b3-06 自测题库渲染（接触电阻）', l6.includes('大头是接触电阻而不是线径')],
+  ['b3-06 正文与图示数字一致（引线电感与压降）', l6.includes('6.3 Ω') && l6.includes('104 台阶')],
+  ['外部视频只做跳转（引用而非转载）', l4.includes('5jh-5HGvC-I')],
+];
+for (const [name, ok] of s2Checks) {
+  if (!ok) fail++;
+  console.log(`${ok ? '✓' : '✗'} ${name}`);
+}
 
 process.exit(fail ? 1 : 0);

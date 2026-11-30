@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" role="img" aria-label="安装高度决定光斑大小；高度增大时黑白差变小，同一阈值含义改变">
+  <style>
+    .w { fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; }
+    .ray { fill: none; stroke: var(--c-signal); stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .spot { fill: none; stroke: var(--c-accent); stroke-width: 2; }
+    .black { fill: var(--c-ink); }
+    .lbl { font: 13px/1.35 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .accent { fill: var(--c-accent); }
+    .signal { fill: var(--c-signal); }
+    .danger { fill: var(--c-danger); }
+  </style>
+
+  <!-- 上：h = 3 mm，光斑小，完全落在黑线内 -->
+  <text class="lbl" x="40" y="30">A · h = 3 mm（光斑 Ø ≈ 5 mm）</text>
+  <rect x="120" y="42" width="70" height="22" rx="3" style="fill:none; stroke: var(--c-ink); stroke-width:2" />
+  <path class="ray" d="M140 64 L150 108" />
+  <path class="ray" d="M170 64 L160 108" />
+  <path class="spot" d="M120 108 h60" />
+  <path class="w" d="M40 108 H240" />
+  <rect x="112" y="108" width="76" height="8" class="black" />
+  <text class="lbl muted" x="252" y="102">黑线宽 12 mm，光斑全部在黑线内</text>
+  <text class="lbl accent" x="252" y="124">Vout ≈ 4.6 V · 距阈值余量 +2.1 V</text>
+
+  <!-- 下：h = 10 mm，光斑大，部分落在白面上 -->
+  <text class="lbl" x="40" y="176">B · h = 10 mm（光斑 Ø ≈ 16 mm）</text>
+  <rect x="120" y="188" width="70" height="22" rx="3" style="fill:none; stroke: var(--c-ink); stroke-width:2" />
+  <path class="ray" d="M135 210 L112 262" />
+  <path class="ray" d="M175 210 L198 262" />
+  <path class="spot" d="M112 262 h86" />
+  <path class="w" d="M40 262 H240" />
+  <rect x="112" y="262" width="60" height="8" class="black" />
+  <text class="lbl danger" x="252" y="256">光斑跨黑线边界 → 读数是"黑白平均"，不是"黑"</text>
+  <text class="lbl muted" x="252" y="278">Vout ≈ 2.8 V · 距阈值余量 0.3 V · 噪声即可翻转</text>
+
+  <path class="w" d="M40 320 H520" />
+  <text class="lbl" x="40" y="344">同一传感器在两个高度上的读数（黑线正中）</text>
+  <text class="lbl accent" x="40" y="366">h = 3 mm → 4.6 V（黑） / 0.5 V（白）：黑白差 4.1 V</text>
+  <text class="lbl danger" x="270" y="366">h = 10 mm → 2.8 V（黑） / 1.2 V（白）：黑白差 1.6 V，且随环境光变化</text>
+  <text class="lbl muted" x="40" y="390">结论：阈值是"高度 + 表面 + 环境光"的函数，换高度等于换传感器</text>
+</svg>

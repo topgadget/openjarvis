@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" role="img" aria-label="单点尖峰下，均值滤波把尖峰摊开，中值滤波几乎不受影响">
+  <style>
+    .w { fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; }
+    .axis { fill: none; stroke: var(--c-muted); stroke-width: 1.5; }
+    .s { fill: none; stroke: var(--c-signal); stroke-width: 2; }
+    .mean { fill: none; stroke: var(--c-warn); stroke-width: 2; stroke-dasharray: 6 4; }
+    .median { fill: none; stroke: var(--c-accent); stroke-width: 2; }
+    .spike { fill: var(--c-danger); }
+    .lbl { font: 13px/1.35 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .signal { fill: var(--c-signal); }
+    .accent { fill: var(--c-accent); }
+    .warn { fill: var(--c-warn); }
+    .danger { fill: var(--c-danger); }
+  </style>
+
+  <text class="lbl" x="40" y="28">窗口 5 个采样（1 kHz 采样，单位 ADC 台阶）</text>
+  <path class="axis" d="M40 300 H520" />
+  <path class="axis" d="M40 60 V300" />
+
+  <!-- samples -->
+  <g class="spike">
+    <circle cx="80" cy="176" r="5" style="fill: var(--c-signal)" />
+    <circle cx="140" cy="180" r="5" style="fill: var(--c-signal)" />
+    <circle cx="200" cy="70" r="6" style="fill: var(--c-danger)" />
+    <circle cx="260" cy="184" r="5" style="fill: var(--c-signal)" />
+    <circle cx="320" cy="178" r="5" style="fill: var(--c-signal)" />
+  </g>
+  <text class="lbl danger" x="176" y="52">尖峰 375（接触瞬间跳变）</text>
+
+  <path class="mean" d="M60 196 H340" />
+  <text class="lbl warn" x="348" y="201">均值 = 194（被尖峰抬高 20 台阶 ≈ 16 mV）</text>
+
+  <path class="median" d="M60 180 H340" />
+  <text class="lbl accent" x="348" y="185">中值 = 178（几乎不变）</text>
+
+  <text class="lbl muted" x="40" y="326">窗口内读数 178 / 180 / 375 / 184 / 176·真值约 178</text>
+  <text class="lbl" x="40" y="350">中值对单点尖峰免疫（需要排序，代价是 CPU）；均值把尖峰摊到整个窗口，尖峰越大摊得越久</text>
+</svg>

@@ -10,3 +10,19 @@ c008,自制图示：同一个高电平，20% 与 60% 占空比的平均量不同
 c009,自制图示：PWM 经 RC 滤波变成可测量的模拟量：平滑度与延迟是同一枚硬币的两面。,content/assets/svg/electronics/rc-filter-pwm.svg,CC BY 4.0,b3-03-pwm-and-adc,自制 svg,2026-11-30,active
 c010,ESP32 ADC 特性与限制（Espressif 官方文档）,https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/adc.html,引用（未转载原文）,b3-03-pwm-and-adc,外链+摘要,2026-11-30,active
 c011,RC 低通滤波与时间常数（All About Circuits）,https://www.allaboutcircuits.com/textbook/alternating-current/chpt-3/low-pass-filters/,引用（未转载原文）,b3-03-pwm-and-adc,外链+摘要,2026-11-30,active
+c012,"自制图示：单阈值在噪声下反复翻转；迟滞把""一个阈值""换成""两个阈值""，代价是滞后。",content/assets/svg/sensing/comparator-threshold.svg,CC BY 4.0,b3-04-ir-line-sensor,自制 svg,2026-11-30,active
+c013,自制图示：发射管与接收管：反射率决定接收侧电流，进而决定输出电压。黑与白的差别是 5% 与 85%。,content/assets/svg/sensing/ir-emitter-receiver.svg,CC BY 4.0,b3-04-ir-line-sensor,自制 svg,2026-11-30,active
+c014,自制图示：安装高度决定光斑大小。高度从 3 mm 到 10 mm，黑白差从 4.1 V 缩到 1.6 V——同一阈值含义改变。,content/assets/svg/sensing/mounting-height.svg,CC BY 4.0,b3-04-ir-line-sensor,自制 svg,2026-11-30,active
+c015,Optoreflector（Northwestern Mechatronics Wiki）,https://hades.mech.northwestern.edu/index.php/Optoreflector,引用（未转载原文）,b3-04-ir-line-sensor,外链+摘要,2026-11-30,active
+c016,Comparators with hysteresis（All About Circuits）,https://www.allaboutcircuits.com/textbook/designing-analog-chips/comparators/comparators,引用（未转载原文）,b3-04-ir-line-sensor,外链+摘要,2026-11-30,active
+c017,Pololu QTR-1A 反射式传感器（工作电流、最佳检测距离、输出接法）,https://www.pololu.com/product/2458,引用（未转载原文）,b3-04-ir-line-sensor,外链+摘要,2026-11-30,active
+c018,自制图示：同样平滑，两种延迟：移动平均 4.5 ms、一阶低通 10 ms。延迟进入控制环路后必须由采样周期补偿。,content/assets/svg/sensing/moving-average-vs-lowpass.svg,CC BY 4.0,b3-05-reading-noisy-sensors,自制 svg,2026-11-30,active
+c019,自制图示：噪声由多个来源叠加。量化是下限，电源纹波与接触电阻通常更大；12 bit 在 9 台阶噪声下实际只有约 8 bit。,content/assets/svg/sensing/noise-sources.svg,CC BY 4.0,b3-05-reading-noisy-sensors,自制 svg,2026-11-30,active
+c020,自制图示：单点尖峰下均值被摊开、中值几乎不变——中值滤波免疫的是「单个异常值」，不是整体噪声。,content/assets/svg/sensing/spike-median.svg,CC BY 4.0,b3-05-reading-noisy-sensors,自制 svg,2026-11-30,active
+c021,Processing Analog Sensor Data with Digital Filtering（Microchip 应用笔记，四种滤波算法的延迟与实现）,https://ww1.microchip.com/downloads/en/Appnotes/ProcessAnalogSensorDataDigitalFiltering-DS00004515.pdf,引用（未转载原文）,b3-05-reading-noisy-sensors,外链+摘要,2026-11-30,active
+c022,自制图示：同一个 0.1 µF，装在电源入口与装在器件引脚上，1 MHz 时看到的源阻抗差 40%·10 MHz 时线的电感是电容的 40 倍。,content/assets/svg/electronics/decoupling-placement.svg,CC BY 4.0,b3-06-power-and-wiring,自制 svg,2026-11-30,active
+c023,自制图示：电流预算要分平均与峰值·峰值决定电源和线径，平均值决定电池能撑多久。路径上的接触电阻通常比线径更大。,content/assets/svg/electronics/power-budget.svg,CC BY 4.0,b3-06-power-and-wiring,自制 svg,2026-11-30,active
+c024,自制图示：信号电流必须有返回路径。低频走整条地线，高频走信号正下方·遇到地分割缝时返回绕行，环路面积从 5.0 k 涨到 15.5 k mm²。,content/assets/svg/electronics/signal-return-path.svg,CC BY 4.0,b3-06-power-and-wiring,自制 svg,2026-11-30,active
+c025,Bypass and Decoupling Capacitor Placement Guidelines（Altium）,https://resources.altium.com/p/bypass-and-decoupling-capacitor-placement-guidelines,引用（未转载原文）,b3-06-power-and-wiring,外链+摘要,2026-11-30,active
+c026,AN5603 Power Supply Decoupling and Layout Considerations（Microchip 应用笔记，旁路电容位置与引线电感）,https://ww1.microchip.com/downloads/aemDocuments/documents/TCG/ApplicationNotes/ApplicationNotes/AN5603-Power-Supply-Decoupling-and-Layout-Considerations-DS00005603.pdf,引用（未转载原文）,b3-06-power-and-wiring,外链+摘要,2026-11-30,active
+c027,AN1325 Choosing and Using Bypass Capacitors（Renesas）,https://www.renesas.com/en/document/apn/an1325-choosing-and-using-bypass-capacitors,引用（未转载原文）,b3-06-power-and-wiring,外链+摘要,2026-11-30,active

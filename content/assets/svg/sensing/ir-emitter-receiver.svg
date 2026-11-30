@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" role="img" aria-label="红外对管：发射管与接收管的电路与几何关系，反射率决定输出电压">
+  <style>
+    .w { fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; }
+    .res { fill: none; stroke: var(--c-warn); stroke-width: 2; stroke-linecap: round; }
+    .gnd { fill: none; stroke: var(--c-ink); stroke-width: 2; }
+    .em { fill: none; stroke: var(--c-signal); stroke-width: 2; }
+    .rc { fill: none; stroke: var(--c-accent); stroke-width: 2; }
+    .ray { fill: none; stroke: var(--c-signal); stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .lbl { font: 13px/1.35 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .accent { fill: var(--c-accent); }
+    .signal { fill: var(--c-signal); }
+  </style>
+
+  <!-- 电路：VCC 5V 分支 -->
+  <path class="w" d="M40 40 H360" />
+  <text class="lbl" x="40" y="30">VCC 5 V</text>
+
+  <!-- 发射支路 -->
+  <path class="w" d="M110 40 V60" />
+  <path class="res" d="M110 60 l-12 10 l12 10 l-12 10 l12 10 l-12 10 l12 10 V130" />
+  <text class="lbl muted" x="126" y="86">220 Ω（b3-01）</text>
+  <path class="em" d="M110 130 V150" />
+  <path class="em" d="M98 150 l24 0 M98 150 l12 -18 l12 18" />
+  <path class="em" d="M110 150 V172" />
+  <text class="lbl signal" x="130" y="164">发射管 Vf ≈ 1.3 V</text>
+  <path class="w" d="M110 172 V200" />
+  <text class="lbl accent" x="130" y="196">I_LED ≈ 17 mA</text>
+
+  <!-- 接收支路 -->
+  <path class="w" d="M280 40 V60" />
+  <path class="res" d="M280 60 l-12 10 l12 10 l-12 10 l12 10 l-12 10 l12 10 V130" />
+  <text class="lbl muted" x="296" y="86">上拉 10 kΩ</text>
+  <circle cx="280" cy="140" r="4" style="fill: var(--c-ink)" />
+  <path class="rc" d="M280 130 V140" />
+  <text class="lbl accent" x="310" y="146">输出 → ADC</text>
+  <path class="rc" d="M280 140 V160" />
+  <path class="rc" d="M268 160 l24 0 M268 160 l12 18 l-12 18 l24 0" />
+  <path class="rc" d="M280 178 V200" />
+  <text class="lbl muted" x="300" y="188">光电三极管</text>
+
+  <path class="gnd" d="M100 200 H300" />
+  <path class="gnd" d="M108 208 h-8 M120 208 h-8 M132 208 h-8 M144 208 h-8 M156 208 h-8 M168 208 h-8 M180 208 h-8 M192 208 h-8 M204 208 h-8 M216 208 h-8 M228 208 h-8 M240 208 h-8 M252 208 h-8 M264 208 h-8 M276 208 h-8 M288 208 h-8 M300 208 h-8" />
+
+  <!-- 几何：安装高度与反射 -->
+  <text class="lbl" x="40" y="248">几何（决定反射率能否被接收管看到）</text>
+  <rect x="120" y="256" width="120" height="26" rx="3" style="fill:none; stroke: var(--c-ink); stroke-width:2" />
+  <text class="lbl muted" x="126" y="248">对管（发射/接收各倾斜 20°）</text>
+  <path class="ray" d="M145 282 L180 340" />
+  <path class="ray" d="M180 340 L215 282" />
+  <path class="w" d="M60 340 H460" />
+  <path class="em" d="M175 340 h-10 M185 340 h10" />
+  <path class="ray" d="M150 356 L210 356" />
+  <text class="lbl muted" x="218" y="361">光斑直径 ≈ 8 mm（h = 5 mm）</text>
+  <text class="lbl" x="60" y="361">h = 5 mm（最佳距离）</text>
+  <text class="lbl signal" x="380" y="361">黑线反射率 ~5%</text>
+  <text class="lbl accent" x="60" y="386">白面 85% → I_photo ≈ 450 µA → Vout ≈ 0.5 V；黑线 5% → ≈ 40 µA → Vout ≈ 4.6 V</text>
+</svg>

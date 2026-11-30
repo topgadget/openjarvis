@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 380" role="img" aria-label="单阈值比较器在噪声下反复翻转，迟滞窗口给出两个阈值">
+  <style>
+    .w { fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; }
+    .axis { fill: none; stroke: var(--c-muted); stroke-width: 1.5; }
+    .th { fill: none; stroke: var(--c-signal); stroke-width: 2; }
+    .hi { fill: none; stroke: var(--c-accent); stroke-width: 2; }
+    .lo { fill: none; stroke: var(--c-warn); stroke-width: 2; }
+    .noise { fill: none; stroke: var(--c-danger); stroke-width: 1.5; }
+    .lbl { font: 13px/1.35 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .accent { fill: var(--c-accent); }
+    .signal { fill: var(--c-signal); }
+    .warn { fill: var(--c-warn); }
+    .danger { fill: var(--c-danger); }
+  </style>
+
+  <!-- 左：单阈值 -->
+  <text class="lbl" x="40" y="30">单阈值（输入 = 传感器电压）</text>
+  <path class="axis" d="M40 160 H250" />
+  <path class="axis" d="M40 40 V160" />
+  <path class="th" d="M40 150 H120" />
+  <path class="th" d="M120 150 V60" />
+  <path class="th" d="M120 60 H250" />
+  <text class="lbl signal" x="112" y="30">阈值 2.5 V</text>
+  <path class="noise" d="M100 145 q6 -14 12 0 q6 14 12 0 q6 -14 12 0 q6 14 12 0 q6 -14 12 0 q6 14 12 0" />
+  <text class="lbl danger" x="126" y="140">噪声 ±0.3 V 反复跨越阈值</text>
+  <text class="lbl muted" x="40" y="184">输出在 0/1 之间抖动，抖了多少次取决于噪声，不取决于黑或白</text>
+
+  <!-- 右：迟滞 -->
+  <text class="lbl" x="300" y="30">迟滞（两个阈值，构成窗口）</text>
+  <path class="axis" d="M300 160 H520" />
+  <path class="axis" d="M300 40 V160" />
+  <path class="hi" d="M300 150 H370" />
+  <path class="hi" d="M370 150 V60" />
+  <path class="hi" d="M370 60 H520" />
+  <path class="lo" d="M300 60 H330" />
+  <path class="lo" d="M330 60 V150" />
+  <path class="lo" d="M330 150 H370" />
+  <text class="lbl accent" x="352" y="30">上升阈值 3.0 V</text>
+  <text class="lbl warn" x="316" y="176">下降阈值 2.0 V</text>
+  <path class="noise" d="M320 118 q6 -12 12 0 q6 12 12 0 q6 -12 12 0 q6 12 12 0" />
+  <text class="lbl danger" x="326" y="104">窗口内的噪声不再引起翻转</text>
+  <text class="lbl muted" x="300" y="200">代价：滞后 1.0 V，慢信号跨窗口需要时间（延迟进入控制环路）</text>
+
+  <path class="axis" d="M40 250 H520" />
+  <text class="lbl" x="40" y="242">时间轴（同一传感器信号，噪声叠加）</text>
+  <path class="noise" d="M60 264 q10 -8 20 0 q10 8 20 0 q10 -8 20 0 q10 8 20 0 q10 -14 20 0 q10 14 20 0 q10 -8 20 0 q10 8 20 0 q10 -12 20 0 q10 12 20 0 q10 -8 20 0 q10 8 20 0 q10 -10 20 0 q10 10 20 0 q10 -8 20 0 q10 8 20 0" />
+  <text class="lbl muted" x="40" y="316">黑线 4.6 V（高于 3.0 V）· 白面 0.5 V（低于 2.0 V）· 窗口 2.0–3.0 V 是"灰区"，落在这里的输出由历史决定</text>
+  <text class="lbl accent" x="40" y="340">迟滞解决的是"临界值附近抖动"，不解决"信噪比不足"——信噪比不足要先解决安装高度与环境光</text>
+</svg>

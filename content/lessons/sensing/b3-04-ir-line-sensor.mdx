@@ -1,0 +1,167 @@
+---
+id: b3-04-ir-line-sensor
+title:
+  zh: 红外对管——它测的是反射率，不是颜色
+  en: The IR Pair Measures Reflectance, Not Colour
+level: L1
+discipline: sensing
+build: b3-vehicle
+stage: s2-sensing
+prereqs: [b3-03-pwm-and-adc]
+media:
+  - name: ir-pair
+    type: svg
+    src: assets/svg/sensing/ir-emitter-receiver.svg
+    caption: 发射管与接收管：反射率决定接收侧电流，进而决定输出电压。黑与白的差别是 5% 与 85%。
+    source: 自制
+    license: CC BY 4.0
+  - name: hysteresis
+    type: svg
+    src: assets/svg/sensing/comparator-threshold.svg
+    caption: 单阈值在噪声下反复翻转；迟滞把"一个阈值"换成"两个阈值"，代价是滞后。
+    source: 自制
+    license: CC BY 4.0
+  - name: height
+    type: svg
+    src: assets/svg/sensing/mounting-height.svg
+    caption: 安装高度决定光斑大小。高度从 3 mm 到 10 mm，黑白差从 4.1 V 缩到 1.6 V——同一阈值含义改变。
+    source: 自制
+    license: CC BY 4.0
+  - name: video
+    type: video
+    src: https://www.youtube.com/watch?v=5jh-5HGvC-I
+    caption: 外部视频（只做跳转与摘要，不转载原文）——循迹小车的完整接线与标定过程，可对照本节的判断顺序。
+    source: 外链
+    license: 引用（未转载原文）
+quiz: quizzes/sensing/b3-04-ir-line-sensor.json
+hands_on:
+  materials:
+    - 1 个红外对管模块（TCRT5000 或 QTR-1A，模拟输出）
+    - ESP32 开发板
+    - 黑线（电工胶带或打印的黑白条）与白卡纸
+    - 直尺（控制安装高度 3 / 5 / 10 mm）
+    - 遮光罩（或不遮光，作为对照）
+  steps:
+    - 按发射管 17 mA 算限流电阻，5 V 供电、Vf 取 1.3 V，得到约 220 Ω。
+    - 在 5 mm 高度上分别读白面与黑线，各读 20 次，记录最小值、最大值、平均值。
+    - 把高度改成 3 mm 与 10 mm，重复同一测量，比较黑白差的变化。
+    - 加遮光罩（或用手遮挡环境光），再读一次，观察整体读数平移多少。
+    - 在两个读数之间选一个阈值做判定，然后让传感器停在"灰区"（黑线边缘），看输出是否抖动。
+  expected: 5 mm 时黑白差约 4 V，阈值容易选；10 mm 时黑白差缩到 1.6 V 且边缘读数不稳定。环境光让两条读数整体平移（通常 0.2–0.5 V），阈值必须重新选。停在边缘时输出反复翻转——这就是迟滞要解决的问题。
+pitfalls:
+  - 把传感器装在阴影侧或让机身反射光进入接收管：读数被机械结构主导，不是被地面主导。
+  - 阈值随温度漂移：光电三极管响应度约 0.3%/°C，白天的室内外温差足以改变判定。
+  - 只标定一次：环境光、表面材质（哑光纸与 glossy 打印纸反射率不同）都会改变含义，标定必须在实际使用条件下做。
+  - 把数字输出模块的指示灯当作"判定正确"：指示灯显示的是比较器状态，不是噪声次数；临界附近它会闪。
+citations:
+  - title: Pololu QTR-1A 反射式传感器（工作电流、最佳检测距离、输出接法）
+    url: https://www.pololu.com/product/2458
+    license: 引用（未转载原文）
+  - title: Comparators with hysteresis（All About Circuits）
+    url: https://www.allaboutcircuits.com/textbook/designing-analog-chips/comparators/comparators
+    license: 引用（未转载原文）
+  - title: Optoreflector（Northwestern Mechatronics Wiki）
+    url: https://hades.mech.northwestern.edu/index.php/Optoreflector
+    license: 引用（未转载原文）
+status: published
+updated: 2026-12-01
+---
+
+## 1. 一句话概念
+
+红外对管是"发射 + 接收"的一对，反射强弱的差异就是黑白差异；它测的是反射率，不是颜色。
+
+## 2. 为什么要学
+
+循迹小车的第一个判定就是"这条线在不在"。这个判定看起来简单，实际包含三个独立环节：发射功率、几何（高度与光斑）、接收侧的阈值。任何一项变了，同一个阈值就有不同含义。
+
+这一章也是第一次遇到"传感器不是理想开关"。后面所有传感环节（超声波、编码器、电流采样）都会遇到同一问题：读数与物理量之间隔着一层传递函数，而传递函数随条件变化。
+
+## 3. 核心概念
+
+**3.1 反射率，不是颜色**
+
+接收管看到的是"从发射管出发、被表面反射回来"的光。接收功率近似随距离平方衰减：
+
+$$P_{rx} \propto \frac{\rho}{r^2}$$
+
+其中 ρ 是表面反射率。白纸 ρ ≈ 0.85，黑线 ρ ≈ 0.05，两者差 17 倍——这就是信号来源。"黑色"本身不重要：哑光黑纸与亮面黑塑料的反射率可以差 3 倍，而它们看起来都是黑的。
+
+**3.2 接收侧给出电流，电流经过电阻变成电压**
+
+典型接法（QTR-1A）：10 kΩ 上拉到 VCC，光电三极管从输出节点到 GND。反射强 → 光电电流大 → 输出被拉低。
+
+| 表面 | 反射率 | 光电电流 | 输出电压 |
+|---|---|---|---|
+| 白面 | ~85% | ≈ 450 µA | 5 − 4.5 = 0.5 V |
+| 黑线 | ~5% | ≈ 40 µA | 5 − 0.4 = 4.6 V |
+
+注意方向：黑线读高电压。判定时反直觉，但只是"谁在上拉、谁在下拉"的结果。
+
+**3.3 数字输出与模拟输出，难在不同地方**
+
+数字输出（模块上的比较器 + 电位器）把"选阈值"这件事交给了硬件。它简单，但你把可调范围交给了硬件的固定阈值；信噪比不足时（光斑太大、环境光太强），任何阈值都不能救。
+
+模拟输出把阈值留在软件里，可以随条件重新选，代价是每个读数都需要一个判定规则、需要处理噪声（下一节）。判据：黑白差大于噪声 6 倍以上时，用模拟 + 软件阈值；差值小于 3 倍时，先修几何，不要调阈值。
+
+**3.4 迟滞窗口解决什么**
+
+单阈值在临界值附近会因噪声反复翻转。迟滞用两个阈值（上升 3.0 V、下降 2.0 V），窗口内的噪声不再引起翻转。代价是滞后：输入从 2.9 V 走到 3.1 V 才翻转，慢信号被"吃掉"。
+
+对循迹来说滞后通常是优点（机械本身就有延迟），对控制环路它是额外的延迟，必须由采样周期补偿（s4 阶段）。
+
+**3.5 环境光是叠加项**
+
+阳光与白炽灯含红外成分，它抬高接收侧电流，使两条读数整体平移。0.3 V 的平移在 4 V 的差值里可以忽略，在 1.6 V 的差值里就是 19%。所以安装高度先解决，环境光后解决；顺序颠倒会把一个几何问题当成阈值问题。
+
+## 4. 图示与交互
+
+<Figure name="ir-pair" />
+
+<Figure name="hysteresis" />
+
+<Figure name="height" />
+
+<Figure name="video" />
+
+## 5. 动手实验
+
+<HandsOn />
+
+代码里用 12 bit ADC（台阶 0.806 mV，来自 b3-03），读 20 次记录离散度：
+
+```cpp
+const int IR_PIN = 35;
+
+void setup() { Serial.begin(115200); }
+
+void loop() {
+  long sum = 0; int minv = 4096, maxv = 0;
+  for (int i = 0; i < 20; i++) {
+    int v = analogRead(IR_PIN);
+    sum += v; if (v < minv) minv = v; if (v > maxv) maxv = v;
+    delay(10);
+  }
+  Serial.printf("min=%d max=%d avg=%d  span=%d steps\n",
+                minv, maxv, sum / 20, maxv - minv);
+  delay(1000);
+}
+```
+
+判据：白面平均约 620 counts（0.5 V），黑线约 5700 counts（4.6 V），跨度（span）应当小于 300 counts。span 大于 1000 counts 说明问题不在传感器，在供电或参考点（b3-06）。
+
+## 6. 自测
+
+<Quiz />
+
+## 7. 常见坑与排错
+
+- **装在阴影侧**：判据是把车抬起、传感器对着白纸读，再对着黑纸读；如果两次读数接近，接收管看到的是机身而不是地面。
+- **机身反射污染**：接收管前方有亮面塑料或金属时，黑色读数会偏高。判据是黑线读数随底盘姿态变化。
+- **阈值随温度漂移**：连续读 10 分钟，观察两条读数的整体平移，而不是看单次判定。
+- **把"指示灯亮"当作判定正确**：指示灯是比较器输出，临界附近会闪；闪的次数就是噪声次数。
+- **换地面不重新标定**：哑光纸、亮面打印纸、木纹桌面的反射率不同，同一阈值含义不同。
+
+## 8. 来源与许可
+
+外部链接只做跳转与摘要，不转载原文；图示为自制，许可 CC BY 4.0。完整登记见 `docs/citations.csv`。

@@ -1,0 +1,192 @@
+---
+id: b3-06-power-and-wiring
+title:
+  zh: 供电与走线——读数可信的前提是电流有路可回
+  en: Power and Wiring — A Reading Is Only as Trustworthy as Its Return Path
+level: L1
+discipline: electronics
+build: b3-vehicle
+stage: s2-sensing
+prereqs: [b3-04-ir-line-sensor, b3-05-reading-noisy-sensors, b3-02-voltage-and-ground]
+media:
+  - name: power-budget
+    type: svg
+    src: assets/svg/electronics/power-budget.svg
+    caption: 电流预算要分平均与峰值·峰值决定电源和线径，平均值决定电池能撑多久。路径上的接触电阻通常比线径更大。
+    source: 自制
+    license: CC BY 4.0
+  - name: decoupling
+    type: svg
+    src: assets/svg/electronics/decoupling-placement.svg
+    caption: 同一个 0.1 µF，装在电源入口与装在器件引脚上，1 MHz 时看到的源阻抗差 40%·10 MHz 时线的电感是电容的 40 倍。
+    source: 自制
+    license: CC BY 4.0
+  - name: return-path
+    type: svg
+    src: assets/svg/electronics/signal-return-path.svg
+    caption: 信号电流必须有返回路径。低频走整条地线，高频走信号正下方·遇到地分割缝时返回绕行，环路面积从 5.0 k 涨到 15.5 k mm²。
+    source: 自制
+    license: CC BY 4.0
+  - name: video
+    type: video
+    src: https://www.youtube.com/watch?v=BcJ6UdDx1vg
+    caption: 外部视频（只做跳转与摘要，不转载原文）——旁路电容在真实器件上的作用与摆放位置，可对照本节的阻抗计算。
+    source: 外链
+    license: 引用（未转载原文）
+quiz: quizzes/electronics/b3-06-power-and-wiring.json
+hands_on:
+  materials:
+    - ESP32 开发板 + 红外对管（模拟输出，来自 b3-04）
+    - 1 个 0.1 µF 陶瓷电容、1 个 100 µF 电解电容
+    - 一段 10 cm 杜邦线（作为"长线"对照）
+    - 万用表（或第二块板的 ADC 做对照读数）
+    - 直流电机（TT 电机，制造一次真实的峰值电流）
+  steps:
+    - 把 0.1 µF 接在电源入口处，静止读 200 次，记录平均值、标准差、最坏值（span）。
+    - 把同一个电容移到传感器的电源引脚（1 cm 内），再读 200 次，用同一判据比较。
+    - 让电机运转一次并堵转，同时记录 ADC 读数——把"电机通电的瞬间"和"读数跳变"对齐到同一时间戳。
+    - 把传感器的地线从"就近接"改成"绕一段 20 cm 再接"，重新读数，比较 span 变化。
+    - 用万用表量出这段路径的电阻（电池到器件，来回两段），与 b3-05 的噪声分量对照，判断哪一项占主导。
+  expected: 电容移到器件引脚后 span 从约 10 台阶降到 6–7 台阶；电机堵转时读数出现几十至一百台阶的跳变，与路径电阻算出的 84 mV（104 台阶）量级一致；地线绕长后 span 上升但平均值不变——这是噪声变大，不是偏差。
+pitfalls:
+  - 用 USB 口供电同时驱动电机：峰值电流超过 USB 口的 500 mA，主控复位，程序看起来"随机重启"。
+  - 去耦电容放在电源端而不是器件引脚：低频有效，高频时被引线电感主导，加多大电容都没用。
+  - 把"能点亮 LED"当作"供电没问题"：点亮只需 10 mA 和 0.1 V 的余量，稳定读数需要几毫伏的余量，判据完全不同。
+  - 只算线径不算接触电阻：面包板触点和杜邦线插头通常比同长度的铜线电阻大一个数量级。
+  - 信号线跨过地分割缝：读数变差是返回路径问题，换传感器不能解决。
+citations:
+  - title: AN5603 Power Supply Decoupling and Layout Considerations（Microchip 应用笔记，旁路电容位置与引线电感）
+    url: https://ww1.microchip.com/downloads/aemDocuments/documents/TCG/ApplicationNotes/ApplicationNotes/AN5603-Power-Supply-Decoupling-and-Layout-Considerations-DS00005603.pdf
+    license: 引用（未转载原文）
+  - title: Bypass and Decoupling Capacitor Placement Guidelines（Altium）
+    url: https://resources.altium.com/p/bypass-and-decoupling-capacitor-placement-guidelines
+    license: 引用（未转载原文）
+  - title: AN1325 Choosing and Using Bypass Capacitors（Renesas）
+    url: https://www.renesas.com/en/document/apn/an1325-choosing-and-using-bypass-capacitors
+    license: 引用（未转载原文）
+status: published
+updated: 2026-12-01
+---
+
+## 1. 一句话概念
+
+传感器和主控必须共享同一个参考点，并且拿到足够的瞬时电流；线径、走线路径和去耦位置决定读数是否可信——"能点亮"和"能稳定读数"是两套完全不同的判据。
+
+## 2. 为什么要学
+
+s2 前两章讲的是一个假设：读数代表物理量。这个假设成立的前提是三条：
+
+1. 器件在这一刻拿到了它需要的电流（不是平均值，是峰值）；
+2. 它测量的"地"与你的 ADC 的"地"是同一个点（b3-02）；
+3. 这条电流有明确的路径回到它的起点。
+
+小车上多数排错失败都来自在这三条上打补丁：换传感器、加电容、调阈值，而真正变化的往往是路径。本章给出量化的判据，让"感觉不稳"变成可测量的几毫伏和几个台阶。
+
+## 3. 核心概念
+
+**3.1 电流预算分平均与峰值**
+
+| 器件 | 平均 | 峰值 | 峰值出现时机 |
+|---|---|---|---|
+| ESP32 | 40 mA | 240 mA | 射频开启、GPIO 同时翻转 |
+| 红外对管 ×2 | 34 mA | 34 mA | 常量（发射管持续导通） |
+| TT 电机（6 V） | 120 mA | 300 mA（堵转） | 启动、卡住、换向 |
+| 合计 | 194 mA | 574 mA | 三者叠加时 |
+
+平均值决定电池能撑多久，峰值决定电源和线径。USB 口通常给 500 mA：电机堵转与射频同时发生时会超过它，主控掉电复位——这不是软件 bug，是预算不足。
+
+**3.2 压降来自整条路径，不只来自线径**
+
+24 AWG 杜邦线约 0.084 Ω/m，10 cm 是 0.0084 Ω——小到可以忽略。真正的大头是接触电阻：面包板触点每个约 0.15 Ω，两个就是 0.30 Ω。整条回路（含来回两段）约 0.28 Ω：
+
+- 194 mA → 54 mV（67 台阶）
+- 300 mA 堵转 → 84 mV（104 台阶）
+
+104 台阶比 ADC 自身的 1 个台阶大 100 倍。所以 b3-05 的噪声表里"电源纹波 6 台阶"常常不是纹波，而是这条路径上的瞬时压降。判据：把 ADC 读数与电机电流的时间戳对齐，跳变与电流峰同步就是路径问题。
+
+**3.3 去耦电容的价值在位置，不在容量**
+
+电容的阻抗随频率下降，导线的阻抗随频率上升：
+
+| 项 | 1 MHz | 10 MHz |
+|---|---|---|
+| 10 cm 杜邦线（≈100 nH） | 0.63 Ω | 6.3 Ω |
+| 0.1 µF 陶瓷电容 | 1.59 Ω | 0.159 Ω |
+
+1 MHz 时两者同量级；10 MHz 时线的电感是电容的 40 倍。这时"100 µF 放在电源端"救不了 1 MHz 的开关瞬态——器件看到的源阻抗主要是 6.3 Ω 的线。100 µF 的角色是低频能量池（吸收慢变化、提供瞬态大电流），0.1 µF 的角色是本地高频电荷库，两者不是同一件事，不能互相替代。
+
+**3.4 电流会回到它的起点**
+
+信号电流从器件出发，必须有一条等量的电流回到电源。这条返回路径：
+
+- 低频·走电阻最小的路（整条地线）；
+- 高频·走电感最小的路（信号线正下方）。
+
+两者不是同一条路。当信号线跨过地分割缝时，高频返回被迫绕行，环路面积从约 5.0 k mm² 涨到约 15.5 k mm²，同样的开关电流，辐射与自耦合都约 ×3。这解释了"换传感器没用、把线挪开缝就好了"。
+
+**3.5 "能点亮"不等于"能稳定读数"**
+
+点亮 LED 需要：电流在额定范围内、压降有余量。稳定读数需要：参考点稳定、瞬时电流足够、返回路径可预测、噪声小于判定余量。前者的失败模式是"不亮或烧坏"，后者的失败模式是"看起来正常但数据不可信"——后者更贵，因为它会让后面所有阶段建立在错误数据上。
+
+## 4. 图示与交互
+
+<Figure name="power-budget" />
+
+<Figure name="decoupling" />
+
+<Figure name="return-path" />
+
+<Figure name="video" />
+
+## 5. 动手实验
+
+<HandsOn />
+
+直方图比平均值更能说明问题（平均值相同、分布不同）：
+
+```cpp
+const int ADC_PIN = 35;
+
+int hist[16];
+long sum = 0, sq = 0;
+int mn = 4096, mx = 0, n = 0;
+
+void report() {
+  double mean = (double)sum / n;
+  double sd = sqrt((double)sq / n - mean * mean);
+  Serial.printf("n=%d mean=%.1f sd=%.2f span=%d\n", n, mean, sd, mx - mn);
+  for (int i = 0; i < 16; i++) {
+    Serial.printf("%2d:%4d ", i, hist[i]);
+    for (int k = 0; k < hist[i] / 20; k++) Serial.print('#');
+    Serial.print('\n');
+  }
+}
+
+void loop() {
+  int v = analogRead(ADC_PIN);
+  hist[v % 16]++;
+  sum += v; sq += (long)v * v;
+  if (v < mn) mn = v; if (v > mx) mx = v;
+  n++;
+  if (n >= 200) { report(); n = 0; sum = 0; sq = 0; mn = 4096; mx = 0; }
+  delay(5);
+}
+```
+
+看三件事：平均值（有没有偏差）、标准差（噪声有多大）、分布形状（是宽而平的分布，还是有少数极端值——后者是尖峰，属于接触或返回路径，不是热噪声）。
+
+## 6. 自测
+
+<Quiz />
+
+## 7. 常见坑与排错
+
+- **USB 供电 + 电机**·判据是"复位发生在电流峰值时刻"。改用独立电池，或把电机电源与逻辑电源分开，只在一点共地。
+- **去耦位置错误**·判据是移动电容后 span 的变化。同一个电容、同一个读数条件，移动 9 cm 就应有可见改善；没有改善说明噪声来源不在这条路径上。
+- **忽略接触电阻**·判据是用万用表量整条路径（来回两段）的电阻，与线径计算比较。面包板 + 杜邦线的组合常比 1 m 铜线更差。
+- **返回路径不可预测**·判据是把信号线挪开地缝（同一块板、同一根线）再读一次。读数变好说明问题在返回路径。
+- **只算平均电流**·电池容量按平均值算，电源与线径按峰值算，两者混用会同时得到"续航够但会复位"的错误结论。
+
+## 8. 来源与许可
+
+外部链接只做跳转与摘要，不转载原文；图示为自制，许可 CC BY 4.0。完整登记见 `docs/citations.csv`。

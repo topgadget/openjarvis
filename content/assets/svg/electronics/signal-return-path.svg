@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="信号电流必须有返回路径；低频走整条地线，高频走信号正下方，遇到地分割缝时返回路径被迫绕行，形成环路">
+  <style>
+    .w { fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; }
+    .sig { fill: none; stroke: var(--c-signal); stroke-width: 2; stroke-linecap: round; }
+    .ret { fill: none; stroke: var(--c-accent); stroke-width: 2; stroke-linecap: round; }
+    .ret2 { fill: none; stroke: var(--c-danger); stroke-width: 2; stroke-dasharray: 7 5; }
+    .plane { fill: color-mix(in srgb, var(--c-accent) 14%, transparent); stroke: var(--c-muted); stroke-width: 1.5; }
+    .lbl { font: 13px/1.35 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .accent { fill: var(--c-accent); }
+    .danger { fill: var(--c-danger); }
+    .signal { fill: var(--c-signal); }
+  </style>
+
+  <text class="lbl" x="40" y="26">A · 完整地平面（返回路径在信号正下方）</text>
+  <path class="sig" d="M60 60 H300" />
+  <text class="lbl signal" x="60" y="52">信号去 →</text>
+  <path class="ret" d="M300 78 H60" />
+  <text class="lbl accent" x="120" y="94">← 返回（同一根线/同一平面，面积最小）</text>
+  <rect x="40" y="70" width="280" height="20" class="plane" />
+  <text class="lbl muted" x="330" y="72">接收端 ADC</text>
+  <text class="lbl accent" x="330" y="94">环路面积 280 × 18 = 5.0 k mm²</text>
+
+  <!-- B：地分割 -->
+  <text class="lbl" x="40" y="146">B · 信号线跨过地分割缝</text>
+  <path class="sig" d="M60 180 H300" />
+  <text class="lbl signal" x="60" y="172">信号去 →（同一根线，同样的电流）</text>
+  <rect x="40" y="190" width="110" height="20" class="plane" />
+  <rect x="170" y="190" width="150" height="20" class="plane" />
+  <text class="lbl danger" x="124" y="212">缝</text>
+  <path class="ret2" d="M300 200 H212 M128 200 H60" />
+  <path class="ret2" d="M212 200 q-42 40 -84 0" />
+  <text class="lbl danger" x="230" y="248">返回电流没有路可走，只能绕缝 → 环路面积从 5.0 k 涨到 15.5 k mm²</text>
+
+  <text class="lbl" x="40" y="286">同一个电流，两种面积</text>
+  <text class="lbl accent" x="40" y="308">DC·返回走整条地线（电阻最小）。1 MHz·返回走信号正下方（电感最小）。两者不是同一条路。</text>
+  <text class="lbl danger" x="40" y="330">面积 ×3 意味着同样的开关电流辐射与耦合都约 ×3——这就是"读数变差"的物理来源</text>
+  <text class="lbl muted" x="40" y="352">判据·把信号线挪开缝（同一块板、同一根线）再读一次；读数变好说明问题在返回路径，不在传感器</text>
+  <text class="lbl muted" x="40" y="374">单点共地（传感器地只从一处进主控地）让返回路径可预测；把星形接地画成环路是最常见的错误（b3-14）</text>
+  <text class="lbl" x="40" y="400">电流总是回到它的起点——问题不是"有没有地"，而是"它走哪条路回去"</text>
+</svg>

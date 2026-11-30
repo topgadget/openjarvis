@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 430" role="img" aria-label="电流预算：每个器件的平均与峰值电流，以及同一条路径上各段的电阻与压降">
+  <style>
+    .w { fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; }
+    .axis { fill: none; stroke: var(--c-muted); stroke-width: 1.5; }
+    .avg { fill: color-mix(in srgb, var(--c-accent) 20%, transparent); stroke: var(--c-accent); stroke-width: 1.5; }
+    .pk { fill: none; stroke: var(--c-danger); stroke-width: 1.5; }
+    .res { fill: none; stroke: var(--c-warn); stroke-width: 2; stroke-linecap: round; }
+    .lbl { font: 13px/1.35 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .accent { fill: var(--c-accent); }
+    .warn { fill: var(--c-warn); }
+    .danger { fill: var(--c-danger); }
+    .signal { fill: var(--c-signal); }
+  </style>
+
+  <text class="lbl" x="40" y="26">电流预算（18650 单芯 3.7 V。1 mA = 0.7 px）</text>
+  <text class="lbl muted" x="40" y="44">实心 = 平均值（选电池容量用）· 外框 = 峰值（选电源与线径用）</text>
+
+  <!-- ESP32 -->
+  <text class="lbl" x="40" y="76">ESP32</text>
+  <rect class="avg" x="140" y="64" width="28" height="16" />
+  <rect class="pk" x="140" y="64" width="168" height="16" />
+  <text class="lbl accent" x="176" y="76">40 mA</text>
+  <text class="lbl danger" x="316" y="76">峰值 240 mA（射频开启时）</text>
+
+  <!-- sensors -->
+  <text class="lbl" x="40" y="110">红外对管 ×2</text>
+  <rect class="avg" x="140" y="98" width="24" height="16" />
+  <rect class="pk" x="140" y="98" width="30" height="16" />
+  <text class="lbl accent" x="172" y="110">34 mA（17 mA × 2，b3-01）</text>
+
+  <!-- motor -->
+  <text class="lbl" x="40" y="144">TT 电机（6 V）</text>
+  <rect class="avg" x="140" y="132" width="84" height="16" />
+  <rect class="pk" x="140" y="132" width="210" height="16" />
+  <text class="lbl accent" x="232" y="144">平均 120 mA</text>
+  <text class="lbl danger" x="358" y="144">堵转 300 mA</text>
+
+  <!-- total -->
+  <text class="lbl" x="40" y="178">合计</text>
+  <rect class="avg" x="140" y="166" width="136" height="16" />
+  <rect class="pk" x="140" y="166" width="402" height="16" />
+  <text class="lbl accent" x="284" y="178">194 mA</text>
+  <text class="lbl danger" x="410" y="196">峰值 574 mA</text>
+
+  <text class="lbl muted" x="40" y="220">USB 口通常给 500 mA。峰值 574 mA 时电机堵转与射频同时发生，主控会掉电重启——这不是软件 bug，是预算不足。</text>
+
+  <!-- 路径电阻 -->
+  <text class="lbl" x="40" y="256">同一条回路里的电阻（从电池到电机，来回两段都算）</text>
+  <path class="w" d="M40 300 H520" />
+  <path class="res" d="M60 300 l-12 10 l12 10 l-12 10 l12 10 l-12 10 l12 10 H110" />
+  <path class="res" d="M130 300 l-12 10 l12 10 l-12 10 l12 10 l-12 10 l12 10 H180" />
+  <path class="res" d="M200 300 l-12 10 l12 10 l-12 10 l12 10 l-12 10 l12 10 H250" />
+  <path class="res" d="M270 300 l-12 10 l12 10 l-12 10 l12 10 l-12 10 l12 10 H320" />
+  <text class="lbl warn" x="40" y="340">电池内阻 0.12 Ω · 杜邦线 10 cm ×2 = 0.017 Ω · 面包板触点 0.15 Ω ×2 = 0.30 Ω</text>
+  <text class="lbl" x="40" y="362">合计 ≈ 0.28 Ω（接触电阻占大头，不是线径）</text>
+  <text class="lbl accent" x="40" y="384">194 mA → 54 mV（67 台阶）· 300 mA 堵转 → 84 mV（104 台阶）</text>
+  <text class="lbl danger" x="40" y="406">104 台阶是读数跳变的来源，比 ADC 自身的 1 个台阶大 100 倍——所以先修路径，再谈滤波（b3-05）</text>
+</svg>

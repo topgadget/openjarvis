@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="同一个 0.1 µF 去耦电容，放在电源入口与放在器件引脚上，等效的高频阻抗与环路面积完全不同">
+  <style>
+    .w { fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; }
+    .res { fill: none; stroke: var(--c-warn); stroke-width: 2; stroke-linecap: round; }
+    .cap { fill: none; stroke: var(--c-accent); stroke-width: 2; }
+    .gnd { fill: none; stroke: var(--c-ink); stroke-width: 2; }
+    .loop { fill: color-mix(in srgb, var(--c-danger) 12%, transparent); stroke: var(--c-danger); stroke-width: 1.5; }
+    .lbl { font: 13px/1.35 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .accent { fill: var(--c-accent); }
+    .warn { fill: var(--c-warn); }
+    .danger { fill: var(--c-danger); }
+    .signal { fill: var(--c-signal); }
+  </style>
+
+  <!-- A：电容在电源入口 -->
+  <text class="lbl" x="40" y="26">A · 电容在电源入口（"离电池近"）</text>
+  <path class="w" d="M60 60 H120" />
+  <text class="lbl muted" x="60" y="52">电池</text>
+  <path class="cap" d="M120 60 h30 M120 72 h30" />
+  <text class="lbl accent" x="158" y="70">0.1 µF</text>
+  <path class="w" d="M150 60 H320" />
+  <text class="lbl muted" x="200" y="52">10 cm 杜邦线 = 100 nH</text>
+  <rect x="150" y="46" width="170" height="16" class="loop" />
+  <path class="w" d="M320 60 V96" />
+  <rect x="320" y="80" width="60" height="32" style="fill:none; stroke:var(--c-ink); stroke-width:2" />
+  <text class="lbl" x="330" y="100">器件</text>
+  <path class="gnd" d="M120 108 H380" />
+  <path class="gnd" d="M128 116 h-8 M140 116 h-8 M152 116 h-8 M164 116 h-8 M176 116 h-8 M188 116 h-8 M200 116 h-8 M212 116 h-8 M224 116 h-8 M236 116 h-8 M248 116 h-8 M260 116 h-8 M272 116 h-8 M284 116 h-8 M296 116 h-8 M308 116 h-8 M320 116 h-8 M332 116 h-8 M344 116 h-8 M356 116 h-8 M368 116 h-8 M380 116 h-8" />
+  <text class="lbl danger" x="40" y="146">瞬时电流要穿过 100 nH 才能拿到电荷</text>
+
+  <!-- B：电容在器件引脚 -->
+  <text class="lbl" x="40" y="192">B · 电容在器件引脚（"离器件近"）</text>
+  <path class="w" d="M60 226 H320" />
+  <text class="lbl muted" x="60" y="218">电池 · 同一根 10 cm 线</text>
+  <path class="w" d="M320 226 V262" />
+  <rect x="320" y="246" width="60" height="32" style="fill:none; stroke:var(--c-ink); stroke-width:2" />
+  <text class="lbl" x="330" y="266">器件</text>
+  <path class="cap" d="M404 226 h30 M404 238 h30" />
+  <text class="lbl accent" x="442" y="236">0.1 µF</text>
+  <path class="w" d="M434 226 H404" />
+  <rect x="380" y="226" width="54" height="20" class="loop" />
+  <path class="gnd" d="M60 278 H434" />
+  <path class="gnd" d="M68 286 h-8 M80 286 h-8 M92 286 h-8 M104 286 h-8 M116 286 h-8 M128 286 h-8 M140 286 h-8 M152 286 h-8 M164 286 h-8 M176 286 h-8 M188 286 h-8 M200 286 h-8 M212 286 h-8 M224 286 h-8 M236 286 h-8 M248 286 h-8 M260 286 h-8 M272 286 h-8 M284 286 h-8 M296 286 h-8 M308 286 h-8 M320 286 h-8 M332 286 h-8 M344 286 h-8 M356 286 h-8 M368 286 h-8 M380 286 h-8 M392 286 h-8 M404 286 h-8 M416 286 h-8 M428 286 h-8" />
+  <text class="lbl accent" x="40" y="316">环路面积从 2720 mm² 缩到 1080 mm²（同一块板、同一个电容）</text>
+
+  <path class="axis" d="M40 344 H520" style="fill:none; stroke:var(--c-muted); stroke-width:1.5" />
+  <text class="lbl" x="40" y="366">器件在 1 MHz 开关时看到的源阻抗</text>
+  <text class="lbl warn" x="40" y="388">A（远）· 100 nH = 0.63 Ω + 电容 1.59 Ω = 2.2 Ω</text>
+  <text class="lbl accent" x="300" y="388">B（近）· 只有电容 1.59 Ω</text>
+  <text class="lbl danger" x="40" y="410">10 MHz 时线阻抗 6.3 Ω，是电容的 40 倍——此时加多大电容都没用，位置才是决定项</text>
+</svg>

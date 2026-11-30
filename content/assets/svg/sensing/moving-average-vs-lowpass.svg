@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" role="img" aria-label="移动平均与一阶低通的对比——两者平滑度相同但延迟不同">
+  <style>
+    .w { fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; }
+    .axis { fill: none; stroke: var(--c-muted); stroke-width: 1.5; }
+    .in { fill: none; stroke: var(--c-muted); stroke-width: 1.5; stroke-dasharray: 6 5; }
+    .ma { fill: none; stroke: var(--c-signal); stroke-width: 2; }
+    .lp { fill: none; stroke: var(--c-accent); stroke-width: 2; }
+    .lbl { font: 13px/1.35 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .signal { fill: var(--c-signal); }
+    .accent { fill: var(--c-accent); }
+    .danger { fill: var(--c-danger); }
+  </style>
+
+  <text class="lbl" x="40" y="28">输入（虚线）为 1 kHz 采样时的阶跃：传感器从白面跨到黑线</text>
+  <path class="axis" d="M40 60 H520" />
+  <path class="axis" d="M40 60 V340" />
+  <path class="in" d="M40 300 H150 V100 H520" />
+  <text class="lbl muted" x="52" y="292">输入（真值）</text>
+
+  <!-- 移动平均 N=10 -->
+  <path class="ma" d="M40 300 L50 298 L60 296 L70 294 L80 292 L90 290 L100 288 L110 286 L120 284 L130 282 L140 280 L150 252 L160 226 L170 200 L180 176 L190 152 L200 130 L210 118 L220 112 L230 108 L240 105 L250 103 L260 102 L280 101 L320 100 L520 100" />
+  <text class="lbl signal" x="60" y="80">移动平均 N = 10</text>
+  <text class="lbl signal" x="60" y="100">延迟 ≈ (N−1)/2 = 4.5 个采样 = 4.5 ms</text>
+
+  <!-- 一阶低通 alpha = 0.1 -->
+  <path class="lp" d="M40 300 L60 280 L80 262 L100 246 L120 232 L140 220 L160 210 L180 201 L200 193 L220 186 L240 180 L260 175 L280 171 L300 168 L320 165 L340 163 L360 161 L400 159 L440 158 L520 158" />
+  <text class="lbl accent" x="330" y="200">一阶低通 α = 0.1</text>
+  <text class="lbl accent" x="330" y="220">时间常数 ≈ 1/α = 10 个采样 = 10 ms</text>
+
+  <text class="lbl danger" x="40" y="366">同一时刻（t = 100 ms）比较·真值 100·移动平均 100（已跟上）·低通 142（还差 42 台阶）</text>
+  <text class="lbl muted" x="40" y="388">对 0.5 m/s 的小车·4.5 ms = 2.25 mm·10 ms = 5 mm·控制器看到的是「过去」，延迟进入环路必须由采样周期补偿（b3-11）</text>
+</svg>
