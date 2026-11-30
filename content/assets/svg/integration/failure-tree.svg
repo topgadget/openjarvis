@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 480" role="img" aria-label="「车不走」的失败树·六个分支各对应一条症状与一个章节：电源（限流下电压塌到 0）、参考点（读数整体平移 119 个台阶）、传感器（黑白差缩到 1.6 V）、执行器（PWM 有而电流为 0，或超过 574 mA）、控制器（62 ms 周期等幅振荡）、机械（编码器显示直线但实际每米偏 11°）">
+  <style>
+    .box { fill: none; stroke: var(--c-accent); stroke-width: 1.5; }
+    .root { fill: none; stroke: var(--c-ink); stroke-width: 2; }
+    .spine { fill: none; stroke: var(--c-muted); stroke-width: 1.5; }
+    .lbl { font: 13px/1.4 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .accent { fill: var(--c-accent); }
+    .signal { fill: var(--c-signal); }
+    .danger { fill: var(--c-danger); }
+    .note { font: 12px/1.5 ui-monospace, monospace; fill: var(--c-muted); }
+  </style>
+
+  <text class="lbl" x="40" y="38">症状只有一个（车不走）·判据是"哪个读数与哪个预测不符"</text>
+
+  <rect class="root" x="40" y="52" width="200" height="42" />
+  <text class="lbl" x="52" y="72">车不走</text>
+  <text class="lbl muted" x="52" y="88">从第一个分支开始，每次只改一个变量</text>
+
+  <line class="spine" x1="60" y1="94" x2="60" y2="418" />
+
+  <g>
+    <line class="spine" x1="60" y1="114" x2="100" y2="114" />
+    <text class="lbl accent" x="104" y="112">电源</text>
+    <text class="lbl danger" x="104" y="132">限流 100 mA 下电压塌到 0 → 短路；电压不塌且读数接近设定值 → 只是电流不够</text>
+  </g>
+  <g>
+    <line class="spine" x1="60" y1="168" x2="100" y2="168" />
+    <text class="lbl accent" x="104" y="166">参考点</text>
+    <text class="lbl danger" x="104" y="186">静止时读数整体平移 119 个台阶（96 mV）→ 那段地；噪声底本身只有 9 个台阶</text>
+  </g>
+  <g>
+    <line class="spine" x1="60" y1="222" x2="100" y2="222" />
+    <text class="lbl accent" x="104" y="220">传感器</text>
+    <text class="lbl danger" x="104" y="240">span 仍是 10 台阶（测量正常）但黑白差只剩 1.6 V（高度 10 mm）→ 几何问题，不是阈值问题</text>
+  </g>
+  <g>
+    <line class="spine" x1="60" y1="276" x2="100" y2="276" />
+    <text class="lbl accent" x="104" y="274">执行器</text>
+    <text class="lbl danger" x="104" y="294">输出有 PWM 而电流为 0（断路）或电流长期超过 574 mA（堵转）·关断时 300 V 尖峰</text>
+  </g>
+  <g>
+    <line class="spine" x1="60" y1="330" x2="100" y2="330" />
+    <text class="lbl accent" x="104" y="328">控制器</text>
+    <text class="lbl danger" x="104" y="348">输出在 62 ms 周期等幅振荡（Kp 320，临界约 338）·或 I 项累到 1327 PWM（无抗饱和）</text>
+  </g>
+  <g>
+    <line class="spine" x1="60" y1="384" x2="100" y2="384" />
+    <text class="lbl accent" x="104" y="382">机械</text>
+    <text class="lbl danger" x="104" y="402">编码器报告直线行驶，实际每米偏 11°（轮径差 2.3%）·打滑 6% 它永远看不见</text>
+  </g>
+
+  <text class="note" x="40" y="432">「偶发」对应物理层（冷焊、接触电阻）·判据是数值随触碰或温度变化；控制器不会随触碰变化</text>
+  <text class="note" x="40" y="454">每个分支写一个章节号·失败树的价值是它把症状重新送回判据，而不是送回"经验"</text>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 480" role="img" aria-label="排错的六层顺序·电源、参考点、传感器、执行器、控制器、机械；每层一条判据读数（电源 5.90 V 与 55 mA、参考点静止 span 10 台阶、传感器 4.1 V 对 7.3 mV、执行器固定 PWM 直连、控制器注入 5 mm 应为 900 PWM、机械手推车 1 m 编码器读数不变）">
+  <style>
+    .box { fill: none; stroke: var(--c-accent); stroke-width: 1.5; }
+    .lbl { font: 13px/1.4 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .accent { fill: var(--c-accent); }
+    .signal { fill: var(--c-signal); }
+    .note { font: 12px/1.5 ui-monospace, monospace; fill: var(--c-muted); }
+    .tick { fill: none; stroke: var(--c-muted); stroke-width: 1.2; }
+  </style>
+
+  <text class="lbl" x="40" y="38">排错不是猜·每一层都要有一条「这个读数说明这一层正常」的判据</text>
+
+  <g>
+    <rect class="box" x="40" y="56" width="480" height="46" />
+    <text class="lbl accent" x="52" y="76">① 电源</text>
+    <text class="lbl muted" x="52" y="96">限流 100 mA、负载端 5.90 V、电流 55 mA·判据是「与 BOM 一致」而不是「读数低」</text>
+  </g>
+  <g>
+    <rect class="box" x="40" y="108" width="480" height="46" />
+    <text class="lbl accent" x="52" y="128">② 参考点</text>
+    <text class="lbl muted" x="52" y="148">静止时 span ≤ 10 台阶（7.3 mV）且没有整体平移·平移 119 个台阶就是那段地的压降（b3-14）</text>
+  </g>
+  <g>
+    <rect class="box" x="40" y="160" width="480" height="46" />
+    <text class="lbl accent" x="52" y="180">③ 传感器</text>
+    <text class="lbl muted" x="52" y="200">5 mm 高度黑白差 4.1 V 对噪声 7.3 mV（判据 ≥ 6 倍）·高度 10 mm 时差值只剩 1.6 V</text>
+  </g>
+  <g>
+    <rect class="box" x="40" y="212" width="480" height="46" />
+    <text class="lbl accent" x="52" y="232">④ 执行器（先于控制器验证）</text>
+    <text class="lbl muted" x="52" y="252">固定 PWM 直连、绕过 PID·两轮转速差 &lt; 2%·用 100 ms 窗口的 48.5 计数，20 ms 窗口是 10.3%</text>
+  </g>
+  <g>
+    <rect class="box" x="40" y="264" width="480" height="46" />
+    <text class="lbl accent" x="52" y="284">⑤ 控制器</text>
+    <text class="lbl muted" x="52" y="304">注入已知误差 5 mm（8 mm 以内不饱和）·输出应为 700 + 40 × 5 = 900 PWM</text>
+  </g>
+  <g>
+    <rect class="box" x="40" y="316" width="480" height="46" />
+    <text class="lbl accent" x="52" y="336">⑥ 机械</text>
+    <text class="lbl muted" x="52" y="356">手推车走 1 m·编码器读数不变（打滑 6% 它看不见）·轮径差 &lt; 0.5 mm（65.0 对 66.5 → 11°/m）</text>
+  </g>
+
+  <text class="lbl" x="40" y="398">顺序按信号流·上游的异常会伪装成下游的异常；一次只改一个变量</text>
+  <text class="note" x="40" y="420">「偶发」几乎总是物理层·判据是数值随触碰或温度变化（冷焊、接触电阻），控制器不会随触碰变化</text>
+  <text class="note" x="40" y="442">判据的分辨率必须优于要判定的量·要判 2% 的转速差就不能用 10.3% 分辨率的 20 ms 窗口</text>
+  <text class="note" x="40" y="464">每条判据写成一个可测量的量（伏、台阶、转、毫米）·写不出来这一层就还没进入可验证状态</text>
+</svg>

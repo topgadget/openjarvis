@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 470" role="img" aria-label="BOM 的四类信息·标识（元件+封装+型号）、数量与单价、替代型号与它进入计算的量、来源与批次；替代型号不登记差异时复现失败：12 脉冲/转换成 30 脉冲/转让 0.665 mm/计数变成 0.266 mm/计数，10 kΩ 的 5% 容差让「读到 10 kΩ」的判据无法成立">
+  <style>
+    .box { fill: none; stroke: var(--c-accent); stroke-width: 1.5; }
+    .lbl { font: 13px/1.4 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .accent { fill: var(--c-accent); }
+    .signal { fill: var(--c-signal); }
+    .danger { fill: var(--c-danger); }
+    .note { font: 12px/1.5 ui-monospace, monospace; fill: var(--c-muted); }
+  </style>
+
+  <text class="lbl" x="40" y="38">BOM 不是采购单·它是一份"别人能照着复现"的契约</text>
+
+  <g>
+    <rect class="box" x="40" y="56" width="480" height="44" />
+    <text class="lbl accent" x="52" y="74">① 标识·元件 + 封装 + 型号</text>
+    <text class="lbl muted" x="52" y="92">只写"10 kΩ"不够·要写 0805、容差、极性方向；封装错了 b3-13 的环宽判据无从谈起</text>
+  </g>
+  <g>
+    <rect class="box" x="40" y="104" width="480" height="44" />
+    <text class="lbl accent" x="52" y="122">② 数量与单价·数量含损耗余量</text>
+    <text class="lbl muted" x="52" y="142">本例三档预算·120–180 / 350–500 / 1200–2000 元；差异不在价格，在于哪一层被显式化（板子、编码器）</text>
+  </g>
+  <g>
+    <rect class="box" x="40" y="152" width="480" height="44" />
+    <text class="lbl accent" x="52" y="170">③ 替代型号·登记的是"进入计算的量"</text>
+    <text class="lbl danger" x="52" y="190">12 脉冲/转 → 30 脉冲/转·0.665 mm/计数变 0.266 mm/计数，Kp = 40 PWM/mm 不再对应同一个物理量</text>
+  </g>
+  <g>
+    <rect class="box" x="40" y="200" width="480" height="44" />
+    <text class="lbl accent" x="52" y="218">③ 续·容差与阈值也是数据</text>
+    <text class="lbl danger" x="52" y="238">10 kΩ 的 5% 是 9.5–10.5 kΩ·上电前检查里"读到 10 kΩ"的判据因此无法成立（b3-15）</text>
+  </g>
+  <g>
+    <rect class="box" x="40" y="248" width="480" height="44" />
+    <text class="lbl accent" x="52" y="266">④ 来源与批次·渠道 + 日期 + 批次</text>
+    <text class="lbl muted" x="52" y="286">霍尔与光电元件的阈值随批次变；同一型号不同批次会让迟滞窗口（1 V）与实测差值不一致</text>
+  </g>
+
+  <text class="lbl" x="40" y="324">四类信息对应四种失败</text>
+  <text class="note" x="40" y="346">缺 ① → 装不上或读错；缺 ② → 数量与损耗对不上（焊坏 2 个就是 2 个）；缺 ③ → 参数与硬件不再对应；缺 ④ → 同一份文档在两个批次上给出两个结果</text>
+  <text class="note" x="40" y="368">登记的是"可测量的量"（脉冲数、容差、阈值），不是"名字"·名字会随供应商变，量不会</text>
+  <text class="note" x="40" y="390">许可与引用与 BOM 同级·外部图示与数据表要登记来源与许可（docs/citations.csv），否则文档不可转述</text>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 470" role="img" aria-label="二分定位·在串口打印控制器输入与输出作为切点；一个读数证明上游整段正常，另一个证明控制器本身正常；六层顺序法平均 3.5 次测试（7.0 分钟、最坏 12 分钟），二分平均 2.3 次（4.7 分钟、最坏 6 分钟），每次测试 2 分钟">
+  <style>
+    .box { fill: none; stroke: var(--c-accent); stroke-width: 1.5; }
+    .cut { fill: none; stroke: var(--c-danger); stroke-width: 2; stroke-dasharray: 6 4; }
+    .lbl { font: 13px/1.4 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .accent { fill: var(--c-accent); }
+    .signal { fill: var(--c-signal); }
+    .danger { fill: var(--c-danger); }
+    .note { font: 12px/1.5 ui-monospace, monospace; fill: var(--c-muted); }
+    .w { fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; }
+  </style>
+
+  <text class="lbl" x="40" y="38">切点不是"某一点正常"·它必须能证明整段正常</text>
+
+  <g>
+    <rect class="box" x="40" y="56" width="200" height="60" />
+    <text class="lbl accent" x="52" y="76">上游（3 层）</text>
+    <text class="lbl muted" x="52" y="96">电源 · 参考点 · 传感器</text>
+  </g>
+  <g>
+    <rect class="box" x="320" y="56" width="200" height="60" />
+    <text class="lbl accent" x="332" y="76">下游（3 层）</text>
+    <text class="lbl muted" x="332" y="96">执行器 · 控制器 · 机械</text>
+  </g>
+
+  <line class="cut" x1="280" y1="52" x2="280" y2="128" />
+  <text class="lbl danger" x="238" y="146">切点·串口打印两个数</text>
+  <text class="lbl signal" x="40" y="168">打印的 ADC 读数（黑线 178 台阶）→ 上游整段正常</text>
+  <text class="lbl signal" x="40" y="190">打印的输出值（注入 5 mm → 应为 900 PWM）→ 控制器本身正常</text>
+
+  <g>
+    <rect class="box" x="40" y="212" width="220" height="60" />
+    <text class="lbl" x="52" y="232">顺序法（逐层判据）</text>
+    <text class="lbl muted" x="52" y="252">平均 3.5 次 · 最坏 6 次</text>
+    <text class="lbl muted" x="52" y="270">7.0 分钟 · 最坏 12 分钟</text>
+  </g>
+  <g>
+    <rect class="box" x="300" y="212" width="220" height="60" />
+    <text class="lbl signal" x="312" y="232">二分法（每次判断减半）</text>
+    <text class="lbl muted" x="312" y="252">平均 2.3 次（log₂ 6 ≈ 2.6）· 最坏 3 次</text>
+    <text class="lbl muted" x="312" y="270">4.7 分钟 · 最坏 6 分钟</text>
+  </g>
+
+  <text class="lbl" x="40" y="316">每次测试 2 分钟（读判据 + 一次重跑）·二分的优势是次数，不是单次成本</text>
+  <text class="note" x="40" y="338">成本不等时按加权选切点·机械层要重跑整条链（3 分钟），把它放在最后一刀而不是第一刀</text>
+  <text class="note" x="40" y="360">判据必须覆盖整段·一个只能说明"这个点正常"的读数不能切断上下游；这就是最小可复现示例的作用</text>
+  <text class="note" x="40" y="382">脱机验证单模块·把控制器单独喂一个固定输入（5 mm），它应当给出 900 PWM——不需要整车在场</text>
+  <text class="note" x="40" y="404">延迟类问题只能靠时间戳看·滤波 10 ms 加控制周期 20 ms 在 0.5 m/s 上是 15 mm，读数里没有这一项</text>
+</svg>

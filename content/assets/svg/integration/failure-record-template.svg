@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 470" role="img" aria-label="失败记录模板·现象、复现条件、判据读数、结论（哪一层）、处置与重测；示例·停车距离 26 cm（标准 20 ± 3 cm），10 次散布 ±60 mm，判据读数显示量化 2.1% 与打滑 6% 都不能解释，结论是判定时刻的散布（迟滞窗口 1 V 在 1.6 V 差值里占 63%，安装高度 10 mm），处置是回到 5 mm 后散布降到 ±20 mm">
+  <style>
+    .box { fill: none; stroke: var(--c-accent); stroke-width: 1.5; }
+    .lbl { font: 13px/1.4 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .accent { fill: var(--c-accent); }
+    .signal { fill: var(--c-signal); }
+    .danger { fill: var(--c-danger); }
+    .note { font: 12px/1.5 ui-monospace, monospace; fill: var(--c-muted); }
+  </style>
+
+  <text class="lbl" x="40" y="38">五栏缺一不可·第三栏必须是读数，不是"看起来"</text>
+
+  <g>
+    <rect class="box" x="40" y="54" width="480" height="42" />
+    <text class="lbl accent" x="52" y="72">① 现象（与验收数字对照）</text>
+    <text class="lbl muted" x="52" y="90">停车距离 26 cm·标准是 20 ± 3 cm·不是"偶尔停不住"</text>
+  </g>
+  <g>
+    <rect class="box" x="40" y="102" width="480" height="42" />
+    <text class="lbl accent" x="52" y="120">② 复现条件（同一台、同一地面、10 次）</text>
+    <text class="lbl muted" x="52" y="140">0.5 m/s·同一轨道、同一电池（同一 SOC）、高度 10 mm·10 次记录散布</text>
+  </g>
+  <g>
+    <rect class="box" x="40" y="150" width="480" height="42" />
+    <text class="lbl accent" x="52" y="168">③ 判据读数（可测量的量 + 时间戳）</text>
+    <text class="lbl signal" x="52" y="186">延迟 130 ms（滤波 10 + 周期 20 + 判定与制动 100）→ 预测触发点 135 mm、停车 200 mm</text>
+  </g>
+  <g>
+    <rect class="box" x="40" y="198" width="480" height="42" />
+    <text class="lbl accent" x="52" y="216">④ 结论（哪一层）</text>
+    <text class="lbl danger" x="52" y="234">散布 60 mm（120 ms）·量化只有 2.1%、打滑只有 6%（12 mm）都解释不了 → 判定时刻的散布（传感器层）</text>
+  </g>
+  <g>
+    <rect class="box" x="40" y="246" width="480" height="42" />
+    <text class="lbl accent" x="52" y="264">⑤ 处置与重测（改一个变量）</text>
+    <text class="lbl signal" x="52" y="282">高度从 10 mm 改回 5 mm（差值 4.1 V，窗口占 24%）·重跑 10 次·散布降到 ±20 mm</text>
+  </g>
+
+  <text class="lbl" x="40" y="324">为什么这一栏是读数而不是描述</text>
+  <text class="note" x="40" y="346">同一个现象在三个层有三种判据·量化（台阶）、打滑（编码器对卷尺）、判定时刻（时间戳）——只有读数能区分</text>
+  <text class="note" x="40" y="368">延迟只存在于时间戳里·130 ms 在任何一个读数中都看不见；没有记录就没有这一层</text>
+  <text class="note" x="40" y="390">失败记录要能被第二个人重跑·写明次数与散布（10 次、±20 mm），不写"修好了"</text>
+  <text class="note" x="40" y="412">只写成功路径的文档不能复现·它描述的是你的条件，而失败记录描述的是这些条件的边界</text>
+</svg>

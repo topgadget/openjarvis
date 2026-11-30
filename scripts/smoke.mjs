@@ -30,6 +30,10 @@ const PAGES = [
   ['/zh/lesson/b3-13-schematic-to-pcb', [200]],
   ['/zh/lesson/b3-14-power-traces-and-gnd', [200]],
   ['/zh/lesson/b3-15-soldering-and-checks', [200]],
+  ['/zh/builds/b3-vehicle/s6-assemble-test', [200]],
+  ['/en/builds/b3-vehicle/s6-assemble-test', [200]],
+  ['/zh/lesson/b3-16-troubleshooting-checklist', [200]],
+  ['/zh/lesson/b3-17-project-docs-and-bom', [200]],
   ['/zh/glossary', [200]],
   ['/zh/labs', [200]],
   ['/zh/labs/pid-sandbox', [200]],
@@ -37,6 +41,7 @@ const PAGES = [
   ['/assets/svg/electronics/current-loop.svg', [200]],
   ['/assets/svg/sensing/noise-sources.svg', [200]],
   ['/assets/svg/manufacturing/good-vs-bad-joint.svg', [200]],
+  ['/assets/svg/integration/debug-layers.svg', [200]],
 ];
 
 async function wait() {
@@ -109,12 +114,12 @@ const enOk = enStage.includes('Chinese master text') && enStage.includes('Build 
 if (enOk) console.log('✓ en 阶段页（英文导航 + 母版提示）');
 else { fail++; console.log('✗ en 阶段页缺少英文导航或母版提示'); }
 
-// 术语表：已产出章节指向正文，未产出的章节指向阶段大纲（不产生 404）
+// 术语表：已产出章节指向正文（M1 章节全部产出后，不应再有指向阶段大纲的术语链接）
 const glossary = await (await fetch(BASE + '/zh/glossary')).text();
-const glossaryProduced = glossary.includes('/zh/lesson/b3-14-power-traces-and-gnd');
-const glossaryPlanned = glossary.includes('/zh/builds/b3-vehicle/s6-assemble-test#b3-16-troubleshooting-checklist');
-if (glossaryProduced && glossaryPlanned) console.log('✓ 术语表链接（已产出指向正文、未产出指向阶段大纲）');
-else { fail++; console.log(`✗ 术语表链接不正确（已产出 ${glossaryProduced} · 未产出 ${glossaryPlanned}）`); }
+const glossaryProduced = glossary.includes('/zh/lesson/b3-17-project-docs-and-bom');
+const glossaryAnchors = [...glossary.matchAll(/href="\/zh\/builds\/[^"]+#[^"]+"/g)].map((m) => m[1]);
+if (glossaryProduced && !glossaryAnchors.length) console.log('✓ 术语表链接（已产出章节全部指向正文 · 无死链）');
+else { fail++; console.log(`✗ 术语表链接不正确（已产出 ${glossaryProduced} · 仍指向大纲 ${glossaryAnchors.length} 条）`); }
 
 // Shiki（raw HTML 通过 MDX）与 KaTeX
 const l3 = await (await fetch(BASE + '/zh/lesson/b3-03-pwm-and-adc')).text();
@@ -211,6 +216,33 @@ const s5Checks = [
   ['s5 外链视频只做跳转（引用而非转载）', l13.includes('aVUqaB0IMh4') && l14.includes('D0X76Kbf8fQ') && l15.includes('UPf6p7A-ctU')],
 ];
 for (const [name, ok] of s5Checks) {
+  if (!ok) fail++;
+  console.log(`${ok ? '✓' : '✗'} ${name}`);
+}
+
+// s6 两章：图示、数字一致性（判据分辨率与耗时、失败记录五栏）、自测、外链视频
+const l16 = await (await fetch(BASE + '/zh/lesson/b3-16-troubleshooting-checklist')).text();
+const l17 = await (await fetch(BASE + '/zh/lesson/b3-17-project-docs-and-bom')).text();
+const s6StagePage = await (await fetch(BASE + '/zh/builds/b3-vehicle/s6-assemble-test')).text();
+const s6Checks = [
+  ['s6 大纲页两章都已可跳转正文', [...s6StagePage.matchAll(/<h3 id="([^"]+)"/g)].length >= 2 && s6StagePage.includes('/zh/lesson/b3-16-troubleshooting-checklist')],
+  ['b3-16 图示（六层判据）', l16.includes('aria-label="排错的六层顺序·电源、参考点、传感器、执行器、控制器、机械')],
+  ['b3-16 图示（切点必须证明整段正常）', l16.includes('aria-label="二分定位·在串口打印控制器输入与输出作为切点')],
+  ['b3-16 正文与图示数字一致（判据分辨率 2.1% 对 10.3%）', l16.includes('2.1%') && l16.includes('10.3%') && l16.includes('100 ms')],
+  ['b3-16 正文与图示数字一致（注入 5 mm → 900 PWM、黑线 178 台阶）', l16.includes('700 + 40 × 5 = 900 PWM') && l16.includes('178 台阶')],
+  ['b3-16 两种定位方法的耗时（3.5 次 7.0 分钟 / 2.3 次 4.7 分钟）', l16.includes('平均 3.5 次') && l16.includes('平均 2.3 次') && l16.includes('4.7 分钟')],
+  ['b3-16 代码高亮（串口打印两个数）', /class="[^"]*shiki/.test(l16)],
+  ['b3-16 自测题库渲染（偶发 = 物理层）', l16.includes('判据是数值随触碰或温度变化')],
+  ['b3-17 图示（BOM 的四类信息）', l17.includes('aria-label="BOM 的四类信息·标识（元件+封装+型号）')],
+  ['b3-17 公式（替代型号改变的量）', l17.includes('class="katex"') && l17.includes('0.266')],
+  ['b3-17 正文与图示数字一致（0.665 对 0.266 mm/计数、容差 9.5–10.5 kΩ）', l17.includes('0.665 mm') && l17.includes('9.5–10.5 kΩ')],
+  ['b3-17 可复现性五项的参数组（Kp 40 / Ki 200 / 20 ms / 10 ms / 100 ms）', l17.includes('Kp 40') && l17.includes('Ki 200')],
+  ['b3-17 失败记录五栏（26 cm、130 ms、135 mm、±20 mm）', l17.includes('26 cm') && l17.includes('130 ms') && l17.includes('135 mm') && l17.includes('±20 mm')],
+  ['b3-17 三档预算与验收数字（120–180 / 350–500 / 1200–2000 元 · 摆头 ≤ 2 · 20 ± 3 cm）', l17.includes('120–180 / 350–500 / 1200–2000 元') && l17.includes('摆头 ≤ 2') && l17.includes('20 ± 3 cm')],
+  ['s6 外链视频只做跳转（引用而非转载）', l16.includes('3vP0YEsBeE4') && l17.includes('7Y-uR43SL9I')],
+  ['s6 许可登记（自制图示 CC BY 4.0）', l16.includes('CC BY 4.0') && l17.includes('CC BY 4.0')],
+];
+for (const [name, ok] of s6Checks) {
   if (!ok) fail++;
   console.log(`${ok ? '✓' : '✗'} ${name}`);
 }
