@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { readGlossary } from '@/lib/content';
+import { locateLesson, readGlossary } from '@/lib/content';
 import { t, type Lang } from '@/lib/i18n';
 
 export default async function GlossaryPage({ params }: { params: Promise<{ lang: string }> }) {
@@ -20,11 +20,20 @@ export default async function GlossaryPage({ params }: { params: Promise<{ lang:
             <p className="text-sm mt-1">{term.short}</p>
             {term.lessons.length > 0 && (
               <p className="text-sm text-[var(--c-muted)] mt-1">
-                {term.lessons.map((id) => (
-                  <span key={id}>
-                    <Link href={`/${L}/lesson/${id}`}>{id}</Link>{' '}
-                  </span>
-                ))}
+                {term.lessons.map((id) => {
+                  const node = locateLesson(id);
+                  if (!node) {
+                    return <span key={id}>{id} </span>;
+                  }
+                  const href = node.status === 'produced'
+                    ? `/${L}/lesson/${id}`
+                    : `/${L}/builds/${node.build}/${node.stage}#${id}`;
+                  return (
+                    <span key={id}>
+                      <Link href={href}>{id}</Link>{' '}
+                    </span>
+                  );
+                })}
               </p>
             )}
           </div>

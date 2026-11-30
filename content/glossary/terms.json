@@ -11,7 +11,7 @@
     "zh": "电压",
     "en": "voltage",
     "short": "两点之间的电势差，单位伏特（V）。电路分析里真正起作用的是压降，不是绝对电位。",
-    "lessons": ["b3-01-limiting-current"]
+    "lessons": ["b3-01-limiting-current", "b3-02-voltage-and-ground"]
   },
   {
     "id": "forward-voltage",
@@ -25,20 +25,34 @@
     "zh": "功率耗散",
     "en": "power dissipation",
     "short": "元件把电能转成热能的速率，P = I × V。超过额定值会发热甚至失效。",
-    "lessons": ["b3-01-limiting-current"]
+    "lessons": ["b3-01-limiting-current", "b3-07-motors-and-torque"]
   },
   {
     "id": "decoupling",
     "zh": "去耦电容",
     "en": "decoupling capacitor",
-    "short": "放在电源与地之间的小电容，用来吸收瞬时电流需求，减小噪声。",
-    "lessons": ["b3-01-limiting-current"]
+    "short": "放在电源与地之间的小电容，用来吸收瞬时电流需求，减小噪声。位置靠近器件比靠近电源更重要。",
+    "lessons": ["b3-01-limiting-current", "b3-06-power-and-wiring", "b3-09-motor-driver-wiring"]
   },
   {
     "id": "logic-level",
     "zh": "逻辑电平",
     "en": "logic level",
     "short": "判定高/低的电压区间。3.3 V 与 5 V 系统混用是常见的读不稳原因。",
+    "lessons": ["b3-01-limiting-current", "b3-03-pwm-and-adc"]
+  },
+  {
+    "id": "ohms-law",
+    "zh": "欧姆定律",
+    "en": "Ohm's law",
+    "short": "I = V / R。含非线性元件时要先扣除它的压降，再算电阻上的电流。",
+    "lessons": ["b3-01-limiting-current"]
+  },
+  {
+    "id": "gpio-drive",
+    "zh": "GPIO 驱动能力",
+    "en": "GPIO drive current",
+    "short": "主控引脚能提供的电流有限（通常几十 mA），不能当作电源直接驱动负载。",
     "lessons": ["b3-01-limiting-current"]
   },
   {
@@ -46,41 +60,461 @@
     "zh": "模数转换",
     "en": "analog-to-digital converter (ADC)",
     "short": "把连续电压读成离散数字量。分辨率与参考电压决定最小可分辨变化。",
-    "lessons": []
+    "lessons": ["b3-03-pwm-and-adc"]
   },
   {
     "id": "pwm",
     "zh": "脉冲宽度调制",
     "en": "pulse-width modulation (PWM)",
     "short": "用占空比表示「平均量」，用来调亮度、调速，而不是直接输出模拟电压。",
-    "lessons": []
+    "lessons": ["b3-03-pwm-and-adc", "b3-09-motor-driver-wiring"]
   },
   {
-    "id": "h-bridge",
-    "zh": "H 桥",
-    "en": "H-bridge",
-    "short": "四个开关组成的电路，可以让电流正反两个方向流过负载，是电机正反转的基础。",
-    "lessons": []
+    "id": "duty-cycle",
+    "zh": "占空比",
+    "en": "duty cycle",
+    "short": "一个周期内高电平所占的比例，等于等效平均电压的比例。",
+    "lessons": ["b3-03-pwm-and-adc"]
   },
   {
-    "id": "flyback",
-    "zh": "续流",
-    "en": "flyback / freewheeling",
-    "short": "断开电感（电机、线圈）时，储能需要一条路径释放，否则会产生高压尖峰。",
-    "lessons": []
+    "id": "rc-filter",
+    "zh": "RC 滤波",
+    "en": "RC low-pass filter",
+    "short": "电阻加电容把 PWM 的脉冲变成可测量的平均电压；时间常数 R×C 决定平滑程度。",
+    "lessons": ["b3-03-pwm-and-adc", "b3-05-reading-noisy-sensors"]
   },
   {
-    "id": "closed-loop",
-    "zh": "闭环控制",
-    "en": "closed-loop control",
-    "short": "用测量值与目标的差值决定动作，而不是直接开一个固定输出。",
-    "lessons": []
+    "id": "voltage-divider",
+    "zh": "分压器",
+    "en": "voltage divider",
+    "short": "两个电阻串联取中间点电压。输出阻抗随分压比升高，接上负载读数就会变。",
+    "lessons": ["b3-02-voltage-and-ground", "b3-03-pwm-and-adc"]
   },
   {
     "id": "ground",
     "zh": "地",
     "en": "ground / reference",
     "short": "测量的参考点。共地不成立时，所有电压读数都失去意义。",
-    "lessons": ["b3-01-limiting-current"]
+    "lessons": ["b3-02-voltage-and-ground", "b3-14-power-traces-and-gnd"]
+  },
+  {
+    "id": "common-ground",
+    "zh": "共地",
+    "en": "common ground",
+    "short": "两个系统共享同一参考点。没有共地，信号电平无法被对方理解。",
+    "lessons": ["b3-02-voltage-and-ground", "b3-06-power-and-wiring"]
+  },
+  {
+    "id": "ground-loop",
+    "zh": "地回路",
+    "en": "ground loop",
+    "short": "两条不同的返回路径构成环路，感应电流让参考点本身漂移，表现为读数乱跳。",
+    "lessons": ["b3-02-voltage-and-ground", "b3-06-power-and-wiring"]
+  },
+  {
+    "id": "single-point-ground",
+    "zh": "单点接地",
+    "en": "single-point ground",
+    "short": "所有参考线汇于一点，避免环路。代价是走线更长，需与完整地平面权衡。",
+    "lessons": ["b3-02-voltage-and-ground", "b3-14-power-traces-and-gnd"]
+  },
+  {
+    "id": "source-impedance",
+    "zh": "电源内阻",
+    "en": "source impedance",
+    "short": "电源不是理想电压源；电流增大时内阻产生额外压降，同一节点读数会随负载变化。",
+    "lessons": ["b3-02-voltage-and-ground", "b3-06-power-and-wiring"]
+  },
+  {
+    "id": "sample-and-hold",
+    "zh": "采样与保持",
+    "en": "sample and hold",
+    "short": "ADC 在采样瞬间把输入锁存；输入变化快于采样时，读到的不是你以为的那个值。",
+    "lessons": ["b3-03-pwm-and-adc"]
+  },
+  {
+    "id": "quantization-error",
+    "zh": "量化误差",
+    "en": "quantization error",
+    "short": "分辨率决定的最小台阶。台阶以下的物理变化永远读不到。",
+    "lessons": ["b3-03-pwm-and-adc", "b3-12-encoders-and-odometry"]
+  },
+  {
+    "id": "ir-pair",
+    "zh": "红外对管",
+    "en": "IR emitter-receiver pair",
+    "short": "一个发射、一个接收，靠反射强弱区分黑白；它测的是反射率，不是颜色。",
+    "lessons": ["b3-04-ir-line-sensor"]
+  },
+  {
+    "id": "reflectance",
+    "zh": "反射率",
+    "en": "reflectance",
+    "short": "表面反射光的比例。黑白差异本质是反射率差异，与光照强度和安装高度有关。",
+    "lessons": ["b3-04-ir-line-sensor"]
+  },
+  {
+    "id": "comparator",
+    "zh": "比较器",
+    "en": "comparator",
+    "short": "把模拟量与阈值比较后输出高/低。阈值附近的微小噪声会让输出反复翻转。",
+    "lessons": ["b3-04-ir-line-sensor"]
+  },
+  {
+    "id": "hysteresis",
+    "zh": "迟滞",
+    "en": "hysteresis",
+    "short": "上升与下降用不同阈值，形成一个窗口，避免在临界值附近来回抖动。",
+    "lessons": ["b3-04-ir-line-sensor", "b3-05-reading-noisy-sensors"]
+  },
+  {
+    "id": "ambient-light",
+    "zh": "环境光干扰",
+    "en": "ambient light",
+    "short": "外部光源（尤其含红外成分的阳光与灯）会抬高接收侧读数，使同一阈值在不同环境下含义不同。",
+    "lessons": ["b3-04-ir-line-sensor"]
+  },
+  {
+    "id": "mounting-height",
+    "zh": "安装高度",
+    "en": "mounting height",
+    "short": "传感器与地面的距离决定光斑大小与信噪比；同一阈值在 3 mm 与 10 mm 高度上含义不同。",
+    "lessons": ["b3-04-ir-line-sensor"]
+  },
+  {
+    "id": "noise",
+    "zh": "噪声",
+    "en": "noise",
+    "short": "叠加在真实信号上的不确定分量，来源包括量化、电源纹波、接触电阻与机械振动。",
+    "lessons": ["b3-05-reading-noisy-sensors", "b3-06-power-and-wiring"]
+  },
+  {
+    "id": "moving-average",
+    "zh": "移动平均",
+    "en": "moving average",
+    "short": "取最近 N 个读数的均值，平滑与延迟同时增加；对单点尖峰没有免疫力。",
+    "lessons": ["b3-05-reading-noisy-sensors"]
+  },
+  {
+    "id": "low-pass-filter",
+    "zh": "低通滤波",
+    "en": "low-pass filter",
+    "short": "只让慢变化通过。滤波强度与响应速度是同一枚硬币的两面。",
+    "lessons": ["b3-05-reading-noisy-sensors"]
+  },
+  {
+    "id": "median-filter",
+    "zh": "中值滤波",
+    "en": "median filter",
+    "short": "取窗口内的中位数而非均值，对单点尖峰几乎完全免疫。",
+    "lessons": ["b3-05-reading-noisy-sensors"]
+  },
+  {
+    "id": "settling-time",
+    "zh": "建立时间",
+    "en": "settling time",
+    "short": "从输入变化到输出稳定在目标附近所需的时间；滤波器与控制器的延迟会叠加。",
+    "lessons": ["b3-05-reading-noisy-sensors", "b3-11-pid-from-first-principles"]
+  },
+  {
+    "id": "current-budget",
+    "zh": "电流预算",
+    "en": "current budget",
+    "short": "把每个器件的工作电流与峰值电流列成表，再核对电源与走线能否提供。",
+    "lessons": ["b3-06-power-and-wiring"]
+  },
+  {
+    "id": "wire-gauge",
+    "zh": "线径与载流量",
+    "en": "wire gauge and current capacity",
+    "short": "导线（或走线）能安全承载的电流由截面决定；杜邦线的载流量远小于粗导线。",
+    "lessons": ["b3-06-power-and-wiring", "b3-14-power-traces-and-gnd"]
+  },
+  {
+    "id": "return-path",
+    "zh": "返回路径",
+    "en": "return path",
+    "short": "电流必须回到起点。信号走多远，返回电流就走多远，路径本身构成噪声天线。",
+    "lessons": ["b3-06-power-and-wiring", "b3-13-schematic-to-pcb"]
+  },
+  {
+    "id": "inductance",
+    "zh": "电感",
+    "en": "inductance",
+    "short": "储能的元件，电流不能瞬间变化。电机就是电感，断电时储能必须找路释放。",
+    "lessons": ["b3-07-motors-and-torque", "b3-08-h-bridge-and-flyback"]
+  },
+  {
+    "id": "torque",
+    "zh": "扭矩",
+    "en": "torque",
+    "short": "使物体转动的能力，单位 N·m。轮子能否动取决于可用扭矩与阻力矩之比。",
+    "lessons": ["b3-07-motors-and-torque"]
+  },
+  {
+    "id": "gear-ratio",
+    "zh": "减速比",
+    "en": "gear ratio",
+    "short": "扭矩放大与转速降低的比例，同时把响应变慢、摩擦与自锁引入系统。",
+    "lessons": ["b3-07-motors-and-torque"]
+  },
+  {
+    "id": "stall-current",
+    "zh": "堵转电流",
+    "en": "stall current",
+    "short": "电机被卡住、反电动势为零时的电流，是发热与峰值电流的来源。",
+    "lessons": ["b3-07-motors-and-torque"]
+  },
+  {
+    "id": "motor-constant",
+    "zh": "电机常数（Kt / Ke）",
+    "en": "motor constants (Kt / Ke)",
+    "short": "扭矩与电流、反电动势与转速之间的比例系数；用它从空载转速与堵转电流反推工作点。",
+    "lessons": ["b3-07-motors-and-torque"]
+  },
+  {
+    "id": "gear-self-locking",
+    "zh": "齿轮自锁",
+    "en": "gear self-locking",
+    "short": "某些减速结构反向不可驱动，负载会「锁住」电机；这既是优点（保持位置）也是缺点（无法被动转动）。",
+    "lessons": ["b3-07-motors-and-torque"]
+  },
+  {
+    "id": "h-bridge",
+    "zh": "H 桥",
+    "en": "H-bridge",
+    "short": "四个开关组成的电路，可以让电流正反两个方向流过负载，是电机正反转的基础。",
+    "lessons": ["b3-08-h-bridge-and-flyback"]
+  },
+  {
+    "id": "flyback",
+    "zh": "续流",
+    "en": "flyback / freewheeling",
+    "short": "断开电感（电机、线圈）时，储能需要一条路径释放，否则会产生高压尖峰。",
+    "lessons": ["b3-08-h-bridge-and-flyback", "b3-09-motor-driver-wiring"]
+  },
+  {
+    "id": "freewheeling-diode",
+    "zh": "续流二极管",
+    "en": "freewheeling diode",
+    "short": "给电感储能提供释放路径的二极管。方向接反时不但无保护，还会短路电源。",
+    "lessons": ["b3-08-h-bridge-and-flyback", "b3-15-soldering-and-checks"]
+  },
+  {
+    "id": "shoot-through",
+    "zh": "直通",
+    "en": "shoot-through",
+    "short": "同一侧两个开关同时导通，直接短路电源，是 H 桥最常见的损坏方式。",
+    "lessons": ["b3-08-h-bridge-and-flyback"]
+  },
+  {
+    "id": "dead-time",
+    "zh": "死区时间",
+    "en": "dead time",
+    "short": "开关切换之间故意留出的空档，防止两个开关重叠导通。",
+    "lessons": ["b3-08-h-bridge-and-flyback"]
+  },
+  {
+    "id": "mosfet-ratings",
+    "zh": "MOS 管额定值",
+    "en": "MOSFET ratings (Vds, Id, Rds-on)",
+    "short": "耐压、允许电流与导通电阻三项决定发热与可靠性；只看其一常导致选型失败。",
+    "lessons": ["b3-08-h-bridge-and-flyback"]
+  },
+  {
+    "id": "gate-drive",
+    "zh": "栅极驱动",
+    "en": "gate drive",
+    "short": "MOS 管导通需要给栅极充电；驱动不足时管子处于半导通状态，发热严重。",
+    "lessons": ["b3-08-h-bridge-and-flyback"]
+  },
+  {
+    "id": "fuse",
+    "zh": "保险丝",
+    "en": "fuse",
+    "short": "过流保护元件。必须放在电池侧最靠近电源处，否则保护范围不包括最危险的走线。",
+    "lessons": ["b3-09-motor-driver-wiring"]
+  },
+  {
+    "id": "brake-vs-coast",
+    "zh": "刹车与滑行",
+    "en": "brake vs. coast",
+    "short": "停止时让电流继续流动（刹车）还是断开（滑行），对机械冲击与位置精度影响不同。",
+    "lessons": ["b3-09-motor-driver-wiring", "b3-12-encoders-and-odometry"]
+  },
+  {
+    "id": "control-loop",
+    "zh": "控制回路",
+    "en": "control loop",
+    "short": "测量 → 与目标比较 → 输出动作。控制器与被控对象是两部分，延迟来自两边。",
+    "lessons": ["b3-10-open-loop-vs-closed-loop"]
+  },
+  {
+    "id": "steady-state-error",
+    "zh": "稳态误差",
+    "en": "steady-state error",
+    "short": "系统稳定后仍存在的偏差。只有含累积项（I）的控制器能把它降到零。",
+    "lessons": ["b3-10-open-loop-vs-closed-loop", "b3-11-pid-from-first-principles"]
+  },
+  {
+    "id": "sampling-period",
+    "zh": "采样周期",
+    "en": "sampling period",
+    "short": "两次测量之间的间隔。控制器、滤波器与执行器必须使用同一个时间基准，否则系数含义不一致。",
+    "lessons": ["b3-10-open-loop-vs-closed-loop", "b3-11-pid-from-first-principles"]
+  },
+  {
+    "id": "actuator-saturation",
+    "zh": "执行器饱和",
+    "en": "actuator saturation",
+    "short": "输出已到物理上限（占空比 100%）时，控制器仍在计算，误差继续累积。",
+    "lessons": ["b3-10-open-loop-vs-closed-loop", "b3-11-pid-from-first-principles"]
+  },
+  {
+    "id": "integral-windup",
+    "zh": "积分饱和",
+    "en": "integral windup",
+    "short": "执行器饱和期间累积项持续增长，导致超调和长时间无法恢复；需要抗饱和处理。",
+    "lessons": ["b3-11-pid-from-first-principles"]
+  },
+  {
+    "id": "pid-tuning",
+    "zh": "PID 整定",
+    "en": "PID tuning",
+    "short": "按 P → I → D 的顺序确定三个系数，每一步都有可观察的现象作为判据。",
+    "lessons": ["b3-11-pid-from-first-principles"]
+  },
+  {
+    "id": "derivative-noise",
+    "zh": "D 项的噪声敏感",
+    "en": "derivative noise sensitivity",
+    "short": "D 项对噪声放大，噪声越大增益越高；先滤波再微分，或反过来都会改变结果。",
+    "lessons": ["b3-11-pid-from-first-principles", "b3-05-reading-noisy-sensors"]
+  },
+  {
+    "id": "closed-loop",
+    "zh": "闭环控制",
+    "en": "closed-loop control",
+    "short": "用测量值与目标的差值决定动作，而不是直接开一个固定输出。",
+    "lessons": ["b3-10-open-loop-vs-closed-loop", "b3-11-pid-from-first-principles"]
+  },
+  {
+    "id": "encoder",
+    "zh": "编码器",
+    "en": "encoder",
+    "short": "给出「转过多少」。增量式只知变化，绝对式知位置；两者都有最低可测速度。",
+    "lessons": ["b3-12-encoders-and-odometry"]
+  },
+  {
+    "id": "odometry",
+    "zh": "里程计",
+    "en": "odometry",
+    "short": "由轮子转动推算走过的距离。打滑造成的误差不可自我修正，必须靠外部测量校正。",
+    "lessons": ["b3-12-encoders-and-odometry"]
+  },
+  {
+    "id": "differential-drive",
+    "zh": "差速驱动",
+    "en": "differential drive",
+    "short": "两轮速度不同即产生转向。转向由两轮速度差决定，与轮距成正比关系。",
+    "lessons": ["b3-12-encoders-and-odometry"]
+  },
+  {
+    "id": "footprint",
+    "zh": "封装（footprint）",
+    "en": "footprint",
+    "short": "元件在板上的焊盘形状与尺寸。与实物不符时板子做出来无法焊接，是最常见的 PCB 错误。",
+    "lessons": ["b3-13-schematic-to-pcb"]
+  },
+  {
+    "id": "netlist",
+    "zh": "网表",
+    "en": "netlist",
+    "short": "原理图与 PCB 之间的连接契约；布线阶段的一切都必须与网表一致。",
+    "lessons": ["b3-13-schematic-to-pcb"]
+  },
+  {
+    "id": "drc",
+    "zh": "设计规则检查（DRC）",
+    "en": "design rule check (DRC)",
+    "short": "用制造限制（最小线宽、最小间距、最小孔径）检查布局；通过 DRC 不等于布得好。",
+    "lessons": ["b3-13-schematic-to-pcb"]
+  },
+  {
+    "id": "loop-area",
+    "zh": "回路面积",
+    "en": "loop area",
+    "short": "电流路径围成的面积。面积越大，既是噪声发射天线也是噪声接收天线。",
+    "lessons": ["b3-13-schematic-to-pcb", "b3-14-power-traces-and-gnd"]
+  },
+  {
+    "id": "trace-width",
+    "zh": "走线宽度",
+    "en": "trace width",
+    "short": "载流量由线宽与铜厚决定（1 oz 铜约 1 A/mm 量级），电源走线不能按信号线标准画。",
+    "lessons": ["b3-14-power-traces-and-gnd"]
+  },
+  {
+    "id": "ground-plane",
+    "zh": "地平面",
+    "en": "ground plane",
+    "short": "整层铜作为参考面，路径最短、面积最小。分割地会迫使信号跨缝，读数变差。",
+    "lessons": ["b3-14-power-traces-and-gnd"]
+  },
+  {
+    "id": "kelvin-connection",
+    "zh": "开尔文四线测量",
+    "en": "Kelvin (four-wire) measurement",
+    "short": "把「载流」与「测量」分开，消除接触电阻与走线压降的影响，测的是元件本身而非走线。",
+    "lessons": ["b3-14-power-traces-and-gnd"]
+  },
+  {
+    "id": "cold-joint",
+    "zh": "冷焊与虚焊",
+    "en": "cold joint / dry joint",
+    "short": "焊点未充分润湿，外观暗淡、接触电阻高，表现为「偶发」故障。",
+    "lessons": ["b3-15-soldering-and-checks", "b3-16-troubleshooting-checklist"]
+  },
+  {
+    "id": "pre-power-checklist",
+    "zh": "上电前检查",
+    "en": "pre-power checklist",
+    "short": "通电前逐项验证：短路/断路、极性、电源电压、测试点顺序（电源 → 参考 → 使能 → 输出）。",
+    "lessons": ["b3-15-soldering-and-checks"]
+  },
+  {
+    "id": "bisection",
+    "zh": "二分定位",
+    "en": "bisection",
+    "short": "把系统切成两半，看哪一半仍然失败，每次判断把范围减半。",
+    "lessons": ["b3-16-troubleshooting-checklist"]
+  },
+  {
+    "id": "minimal-case",
+    "zh": "最小可复现示例",
+    "en": "minimal reproducible case",
+    "short": "去掉一切非必要部分，只留下能复现失败的最小版本；这是排错与文档共同的基础。",
+    "lessons": ["b3-16-troubleshooting-checklist", "b3-17-project-docs-and-bom"]
+  },
+  {
+    "id": "bom",
+    "zh": "物料清单（BOM）",
+    "en": "bill of materials (BOM)",
+    "short": "元件、型号、数量、单价、替代型号与采购渠道。缺替代型号时复现会失败。",
+    "lessons": ["b3-17-project-docs-and-bom"]
+  },
+  {
+    "id": "reproducibility",
+    "zh": "可复现性",
+    "en": "reproducibility",
+    "short": "代码 + 参数 + 硬件版本三者一致，另一个人在同样的输入下得到同样的结果。",
+    "lessons": ["b3-17-project-docs-and-bom"]
+  },
+  {
+    "id": "citation-license",
+    "zh": "引用与许可登记",
+    "en": "citation and license registration",
+    "short": "外部资源只链接与摘要，不抓取；每条引用登记来源、许可与到期状态。",
+    "lessons": ["b3-17-project-docs-and-bom"]
   }
 ]

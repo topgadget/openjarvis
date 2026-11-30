@@ -29,7 +29,9 @@ export default async function BuildPage({ params }: { params: Promise<{ lang: st
               <span className="font-mono text-[var(--c-muted)]">
                 {String(i + 1).padStart(2, '0')}
               </span>
-              <strong>{pick(L, s.title)}</strong>
+              <strong>
+                <Link href={`/${L}/builds/${build.slug}/${s.slug}`}>{pick(L, s.title)}</Link>
+              </strong>
             </div>
             <p className="text-sm mt-1">
               <span className="font-medium">{t(L, 'deliverable')}</span>：{s.deliverable}
@@ -45,7 +47,9 @@ export default async function BuildPage({ params }: { params: Promise<{ lang: st
                     {lesson ? (
                       <Link href={`/${L}/lesson/${id}`}>{pick(L, lesson.title)}</Link>
                     ) : (
-                      <span className="text-[var(--c-muted)]">{id}（待产出）</span>
+                      <Link className="text-[var(--c-muted)]" href={`/${L}/builds/${build.slug}/${s.slug}#${id}`}>
+                        {id}（{t(L, 'planned')}）
+                      </Link>
                     )}
                   </li>
                 );

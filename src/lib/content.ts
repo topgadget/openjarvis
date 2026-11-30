@@ -41,6 +41,21 @@ export type Build = {
   body: string;
 };
 
+/** 阶段大纲（建造线的中间层：建造线 → 阶段 → 章节） */
+export type Stage = {
+  build: string;
+  slug: string;
+  title: { zh: string; en: string };
+  deliverable: string;
+  hours: number;
+  discipline: string;
+  lessons: string[];
+  figures: number;
+  /** 大纲正文（按 "### <lesson id>" 分块，每块含状态、要点、插图计划） */
+  body: string;
+  blocks: Record<string, string>;
+};
+
 export type QuizQuestion = {
   id: string;
   question: string;
@@ -104,6 +119,35 @@ export function listLessons(): Lesson[] {
   return out.sort((a, b) => a.id.localeCompare(b.id));
 }
 
+/** 大纲正文按 "### <lesson id>" 分块，锚点即章节 id（与 slugify(id) 相同） */
+function outlineBlocks(content: string): Record<string, string> {
+  const blocks: Record<string, string> = {};
+  for (const part of content.split(/\r?\n### /).slice(1)) {
+    const [heading, ...rest] = part.split(/\r?\n/);
+    blocks[heading.split('（')[0].trim()] = rest.join('\n').trim();
+  }
+  return blocks;
+}
+
+export function listStages(buildSlug: string): Stage[] {
+  const dir = path.join(CONTENT_DIR, 'stages', buildSlug);
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir)
+    .filter((f) => f.endsWith('.md'))
+    .map((f) => {
+      const { data, content } = parse(path.join(dir, f));
+      return { ...data, body: content, blocks: outlineBlocks(content) } as Stage;
+    })
+    .sort((a, b) => a.slug.localeCompare(b.slug));
+}
+
+export function readStage(buildSlug: string, slug: string): Stage | null {
+  const file = path.join(CONTENT_DIR, 'stages', buildSlug, `${slug}.md`);
+  if (!fs.existsSync(file)) return null;
+  const { data, content } = parse(file);
+  return { ...data, body: content, blocks: outlineBlocks(content) } as Stage;
+}
+
 export function readQuiz(quizPath: string | null): QuizQuestion[] {
   if (!quizPath) return [];
   const file = path.join(CONTENT_DIR, quizPath);
@@ -134,6 +178,43 @@ export const PLANNED_BUILDS = [
 export const LABS = [
   { slug: 'pid-sandbox', title: { zh: 'PID 调参沙盘', en: 'PID Sandbox' }, priority: 'P0' },
 ];
+
+/** 依赖图（content/graph/*.json）：章节 id → 所属建造线与阶段，用于链接与状态判断 */
+export type GraphNode = {
+  id: string;
+  build: string;
+  stage: string;
+  level: string;
+  discipline: string;
+  prereqs: string[];
+  status: 'produced' | 'planned';
+};
+
+export function graphNodes(): GraphNode[] {
+  const dir = path.join(CONTENT_DIR, 'graph');
+  if (!fs.existsSync(dir)) return [];
+  const out: GraphNode[] = [];
+  for (const f of fs.readdirSync(dir)) {
+    if (!f.endsWith('.json')) continue;
+    const data = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+    for (const n of data.nodes) {
+      out.push({
+        id: n.id,
+        build: data.build,
+        stage: n.stage,
+        level: n.level,
+        discipline: n.discipline,
+        prereqs: n.prereqs,
+        status: readLesson(n.id) ? 'produced' : 'planned',
+      });
+    }
+  }
+  return out;
+}
+
+export function locateLesson(id: string): GraphNode | null {
+  return graphNodes().find((n) => n.id === id) ?? null;
+}
 
 export function contentStats() {
   const lessons = listLessons();

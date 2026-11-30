@@ -1,0 +1,22 @@
+{
+  "build": "b3-vehicle",
+  "nodes": [
+    { "id": "b3-01-limiting-current", "stage": "s1-power-and-signals", "level": "L0", "discipline": "electronics", "prereqs": [] },
+    { "id": "b3-02-voltage-and-ground", "stage": "s1-power-and-signals", "level": "L0", "discipline": "electronics", "prereqs": ["b3-01-limiting-current"] },
+    { "id": "b3-03-pwm-and-adc", "stage": "s1-power-and-signals", "level": "L0", "discipline": "electronics", "prereqs": ["b3-01-limiting-current", "b3-02-voltage-and-ground"] },
+    { "id": "b3-04-ir-line-sensor", "stage": "s2-sensing", "level": "L1", "discipline": "sensing", "prereqs": ["b3-03-pwm-and-adc"] },
+    { "id": "b3-05-reading-noisy-sensors", "stage": "s2-sensing", "level": "L1", "discipline": "sensing", "prereqs": ["b3-04-ir-line-sensor", "b3-03-pwm-and-adc"] },
+    { "id": "b3-06-power-and-wiring", "stage": "s2-sensing", "level": "L1", "discipline": "electronics", "prereqs": ["b3-02-voltage-and-ground"] },
+    { "id": "b3-07-motors-and-torque", "stage": "s3-driving", "level": "L1", "discipline": "mechanical-design", "prereqs": ["b3-01-limiting-current", "b3-02-voltage-and-ground"] },
+    { "id": "b3-08-h-bridge-and-flyback", "stage": "s3-driving", "level": "L1", "discipline": "electronics", "prereqs": ["b3-07-motors-and-torque", "b3-01-limiting-current"] },
+    { "id": "b3-09-motor-driver-wiring", "stage": "s3-driving", "level": "L1", "discipline": "electrical-automation", "prereqs": ["b3-08-h-bridge-and-flyback", "b3-06-power-and-wiring"] },
+    { "id": "b3-10-open-loop-vs-closed-loop", "stage": "s4-closed-loop", "level": "L1", "discipline": "programming-control", "prereqs": ["b3-05-reading-noisy-sensors", "b3-09-motor-driver-wiring"] },
+    { "id": "b3-11-pid-from-first-principles", "stage": "s4-closed-loop", "level": "L1", "discipline": "programming-control", "prereqs": ["b3-10-open-loop-vs-closed-loop", "b3-03-pwm-and-adc"] },
+    { "id": "b3-12-encoders-and-odometry", "stage": "s4-closed-loop", "level": "L2", "discipline": "sensing", "prereqs": ["b3-11-pid-from-first-principles", "b3-05-reading-noisy-sensors"] },
+    { "id": "b3-13-schematic-to-pcb", "stage": "s5-make-board", "level": "L1", "discipline": "electronics", "prereqs": ["b3-06-power-and-wiring", "b3-09-motor-driver-wiring"] },
+    { "id": "b3-14-power-traces-and-gnd", "stage": "s5-make-board", "level": "L2", "discipline": "electronics", "prereqs": ["b3-13-schematic-to-pcb", "b3-02-voltage-and-ground"] },
+    { "id": "b3-15-soldering-and-checks", "stage": "s5-make-board", "level": "L1", "discipline": "manufacturing", "prereqs": ["b3-13-schematic-to-pcb"] },
+    { "id": "b3-16-troubleshooting-checklist", "stage": "s6-assemble-test", "level": "L1", "discipline": "integration", "prereqs": ["b3-11-pid-from-first-principles", "b3-12-encoders-and-odometry", "b3-14-power-traces-and-gnd", "b3-15-soldering-and-checks"] },
+    { "id": "b3-17-project-docs-and-bom", "stage": "s6-assemble-test", "level": "L1", "discipline": "integration", "prereqs": ["b3-16-troubleshooting-checklist"] }
+  ]
+}

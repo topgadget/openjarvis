@@ -33,6 +33,10 @@ export const UI: Record<Lang, Record<string, string>> = {
     caption: '图注',
     lang: '语言',
     pending_en: '正文是中文母版，英文对照在 M2 按章补齐（术语与标题已双语）',
+    outline: '章节大纲',
+    hours: '预计学时',
+    planned: '待产出',
+    produced: '已产出',
   },
   en: {
     site: 'RoboCamp',
@@ -64,6 +68,10 @@ export const UI: Record<Lang, Record<string, string>> = {
     caption: 'Caption',
     lang: 'Language',
     pending_en: 'This page is the Chinese master text; the English pair lands in M2 (titles and glossary are already bilingual)',
+    outline: 'Lesson outlines',
+    hours: 'Estimated hours',
+    planned: 'Planned',
+    produced: 'Produced',
   },
 };
 

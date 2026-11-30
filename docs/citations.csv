@@ -1,0 +1,5 @@
+id,title,url,license,used_in,type,registered_on,status
+c001,Ohm's law（Khan Academy）,https://www.khanacademy.org/science/electrical-engineering/ee-circuit-analysis/ee-fundamentals,CC BY-NC-SA 4.0,b3-01-limiting-current,外链+摘要,2026-12-01,active
+c002,LED forward voltage and current basics（All About Electronics）,https://www.allaboutcircuits.com/textbook/semiconductors/chapter-4/leds/,引用（未转载原文）,b3-01-limiting-current,外链+摘要,2026-12-01,active
+c003,自制图示：电源、电阻与 LED 的串联回路,内部（content/assets/svg/electronics/current-loop.svg）,CC BY 4.0,b3-01-limiting-current,自制 SVG,2026-12-01,active
+c004,自制图示：LED 伏安曲线,内部（content/assets/svg/electronics/led-iv-curve.svg）,CC BY 4.0,b3-01-limiting-current,自制 SVG,2026-12-01,active

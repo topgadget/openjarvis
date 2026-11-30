@@ -42,6 +42,7 @@ body { background: var(--c-paper); color: var(--c-ink); }
 /* 章节正文排版（7 段结构） */
 .prose { font-size: 15.5px; line-height: 1.75; }
 .prose h2 { font-size: 19px; margin: 28px 0 10px; font-weight: 650; }
+.prose h3 { font-size: 16px; margin: 22px 0 8px; font-weight: 650; font-family: var(--font-mono); }
 .prose p { margin: 12px 0; }
 .prose ul, .prose ol { margin: 12px 0 12px 20px; }
 .prose li { margin: 6px 0; }
@@ -55,5 +56,5 @@ body { background: var(--c-paper); color: var(--c-ink); }
 .line2 { stroke-width: 2; }
 
 /* TOC 锚点：跳转时目标标题可辨认 */
-.prose h2[id] { scroll-margin-top: 16px; }
-.prose h2:target { color: var(--c-accent); }
+.prose h2[id], .prose h3[id] { scroll-margin-top: 16px; }
+.prose h2:target, .prose h3:target { color: var(--c-accent); }

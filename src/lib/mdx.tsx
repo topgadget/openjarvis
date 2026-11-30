@@ -7,6 +7,15 @@ import Link from 'next/link';
 import { slugify, textOf } from '@/lib/slug';
 import { t, type Lang } from '@/lib/i18n';
 
+/** 大纲页（阶段页）组件映射：标题带 id，锚点即章节 id */
+export function makeOutlineComponents() {
+  return {
+    h2: ({ children }: any) => <h2 id={slugify(textOf(children))}>{children}</h2>,
+    h3: ({ children }: any) => <h3 id={slugify(textOf(children))}>{children}</h3>,
+    a: ({ href, children }: any) => <Link href={href}>{children}</Link>,
+  };
+}
+
 /**
  * MDX 组件映射（章节页用）。MDX 里可用的自定义标签：
  * <Callout type="tip|why|pitfall|warn"> … </Callout>

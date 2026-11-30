@@ -6,6 +6,8 @@ const PAGES = [
   ['/zh', [200]],
   ['/zh/builds', [200]],
   ['/zh/builds/b3-vehicle', [200]],
+  ['/zh/builds/b3-vehicle/s1-power-and-signals', [200]],
+  ['/en/builds/b3-vehicle/s1-power-and-signals', [200]],
   ['/zh/lesson/b3-01-limiting-current', [200]],
   ['/zh/glossary', [200]],
   ['/zh/labs', [200]],
@@ -62,5 +64,32 @@ if (anchors.length && !missing.length) {
   fail++;
   console.log(`✗ TOC 锚点不匹配：${missing.join(', ') || '无锚点'}`);
 }
+
+// 阶段大纲页：TOC 锚点与 h3 id 一致，且已产出章节可跳转到正文
+const stagePage = await (await fetch(BASE + '/zh/builds/b3-vehicle/s1-power-and-signals')).text();
+const stageAnchors = [...stagePage.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]);
+const stageIds = [...stagePage.matchAll(/<h3 id="([^"]+)"/g)].map((m) => m[1]);
+const stageMissing = stageAnchors.filter((a) => !stageIds.includes(a));
+if (stageAnchors.length && !stageMissing.length) {
+  console.log(`✓ 阶段大纲锚点 (${stageAnchors.length}) 全部对应 h3 id`);
+} else {
+  fail++;
+  console.log(`✗ 阶段大纲锚点不匹配：${stageMissing.join(', ') || '无锚点'}`);
+}
+const outlineLinksOk = stageIds.length >= 2 && stagePage.includes('/zh/lesson/b3-01-limiting-current');
+if (outlineLinksOk) console.log(`✓ 大纲页含 ${stageIds.length} 章、已产出章节可跳转正文`);
+else { fail++; console.log(`✗ 大纲页缺少章节链接（h3=${stageIds.length}）`); }
+
+// en 路由：导航与"中文母版"提示
+const enStage = await (await fetch(BASE + '/en/builds/b3-vehicle/s1-power-and-signals')).text();
+const enOk = enStage.includes('Chinese master text') && enStage.includes('Build tracks');
+if (enOk) console.log('✓ en 阶段页（英文导航 + 母版提示）');
+else { fail++; console.log('✗ en 阶段页缺少英文导航或母版提示'); }
+
+// 术语表：未产出的章节链接指向阶段大纲，而不是 404
+const glossary = await (await fetch(BASE + '/zh/glossary')).text();
+const glossaryOk = glossary.includes('/zh/builds/b3-vehicle/s2-sensing#b3-05-reading-noisy-sensors');
+if (glossaryOk) console.log('✓ 术语表链接指向阶段大纲（未产出章节不产生 404）');
+else { fail++; console.log('✗ 术语表仍指向未产出的章节页'); }
 
 process.exit(fail ? 1 : 0);

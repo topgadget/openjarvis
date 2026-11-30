@@ -109,7 +109,75 @@ for (const f of fs.existsSync(buildDir) ? fs.readdirSync(buildDir) : []) {
   }
 }
 
-// 3) 术语表（术语桥）
+// 3) 阶段文件（大纲层）：content/stages/<build>/<stage>.md
+const stageDir = path.join(CONTENT, 'stages');
+const plannedIds = new Set();
+const buildSlugs = new Set();
+for (const f of fs.existsSync(buildDir) ? fs.readdirSync(buildDir) : []) {
+  if (f.endsWith('.md')) buildSlugs.add(f.replace(/\.md$/, ''));
+}
+
+if (fs.existsSync(stageDir)) {
+  for (const build of fs.readdirSync(stageDir)) {
+    const d = path.join(stageDir, build);
+    if (!fs.statSync(d).isDirectory()) continue;
+    if (!buildSlugs.has(build)) err(d, `阶段目录对应的建造线不存在：${build}`);
+    for (const f of fs.readdirSync(d)) {
+      if (!f.endsWith('.md')) continue;
+      const file = path.join(d, f);
+      const rel = path.relative(process.cwd(), file);
+      const { data, content } = matter(fs.readFileSync(file, 'utf8'));
+
+      for (const field of ['build', 'slug', 'title', 'deliverable', 'hours', 'lessons', 'figures']) {
+        if (data[field] === undefined) err(rel, `缺少字段 ${field}`);
+      }
+      const slug = f.replace(/\.md$/, '');
+      if (data.slug !== slug) err(rel, `slug (${data.slug}) 与文件名 (${slug}) 不一致`);
+      if (!Array.isArray(data.lessons) || data.lessons.length < 2) err(rel, 'lessons 至少 2 章');
+      if (!Number.isFinite(data.hours) || data.hours <= 0) err(rel, 'hours 必须是正数');
+      if (!Number.isFinite(data.figures) || data.figures < 2) err(rel, 'figures 至少 2 张（插图计划）');
+
+      // 与建造线定义对齐
+      const buildData = fs.existsSync(path.join(buildDir, `${build}.md`))
+        ? matter(fs.readFileSync(path.join(buildDir, `${build}.md`), 'utf8')).data
+        : null;
+      const stageInBuild = (buildData?.stages ?? []).find((s) => s.slug === slug);
+      if (!stageInBuild) err(rel, `阶段 ${slug} 未出现在 content/builds/${build}.md`);
+      else {
+        if (String(stageInBuild.deliverable) !== String(data.deliverable)) {
+          warn.push(`${rel}: deliverable 与建造线定义不一致`);
+        }
+        const a = [...(stageInBuild.learn ?? [])].sort().join(',');
+        const b = [...(data.lessons ?? [])].sort().join(',');
+        if (a !== b) err(rel, `阶段 ${slug} 的 learn 与阶段文件 lessons 不一致`);
+      }
+
+      const blocks = {};
+      for (const part of content.split(/\r?\n### /).slice(1)) {
+        const [heading] = part.split(/\r?\n/);
+        blocks[heading.split('（')[0].trim()] = part;
+      }
+
+      for (const id of data.lessons ?? []) {
+        if (!lessonIds.has(id)) plannedIds.add(id);
+        // 大纲完整性：每个章节必须有 outline 块
+        const block = blocks[id];
+        if (!block) {
+          err(rel, `缺少章节大纲块：### ${id}`);
+          continue;
+        }
+        for (const marker of ['一句话概念', '自测焦点']) {
+          if (!block.includes(marker)) err(rel, `章节 ${id} 大纲缺少 ${marker}`);
+        }
+        for (const marker of ['插图', '常见坑']) {
+          if (!block.includes(marker)) warn.push(`${rel}: 章节 ${id} 大纲缺少 ${marker}`);
+        }
+      }
+    }
+  }
+}
+
+// 4) 术语表（术语桥）
 const glossaryFile = path.join(CONTENT, 'glossary', 'terms.json');
 if (fs.existsSync(glossaryFile)) {
   const terms = JSON.parse(fs.readFileSync(glossaryFile, 'utf8'));
@@ -118,7 +186,7 @@ if (fs.existsSync(glossaryFile)) {
       if (term[field] === undefined) err(glossaryFile, `术语 ${term.id} 缺字段 ${field}`);
     }
     for (const id of term.lessons ?? []) {
-      if (!lessonIds.has(id)) err(glossaryFile, `术语 ${term.id} 链接到不存在的章节 ${id}`);
+      if (!lessonIds.has(id) && !plannedIds.has(id)) err(glossaryFile, `术语 ${term.id} 链接到不存在的章节 ${id}`);
     }
   }
   if (terms.length < 60) warn.push(`术语表 ${terms.length} 条（M1 目标 60 条）`);
