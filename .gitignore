@@ -7,3 +7,4 @@ content/index.json
 .env
 .DS_Store
 .vercel
+tsconfig.tsbuildinfo

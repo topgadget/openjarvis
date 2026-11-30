@@ -11,6 +11,26 @@
   --c-signal: #2f5f8f;
   --c-warn: #b8740f;
   --c-danger: #a13b3b;
+  --code-ink: var(--shiki-light);
+}
+
+/* 深色模式两条路都要覆盖，否则两边不同步：
+   1) 系统偏好（Tailwind v4 的 dark: 变体默认只看这个）；
+   2) <html> 上的 .dark 手动开关——注意它只翻这里的 CSS 变量，Tailwind 的 dark: 类
+      仍跟系统偏好走；等 M4 有真正的切换 UI 时再把开关统一到同一条规则。
+   下面两处是同一组值，改色时要一起改。--code-ink 是同一开关下的代码前景色。 */
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --c-paper: #12161b;
+    --c-panel: #171c22;
+    --c-ink: #e9e7e2;
+    --c-muted: #98a1ad;
+    --c-accent: #6fbf8e;
+    --c-signal: #7fb3e0;
+    --c-warn: #e0a24a;
+    --c-danger: #e07a72;
+    --code-ink: var(--shiki-dark);
+  }
 }
 
 .dark {
@@ -22,6 +42,7 @@
   --c-signal: #7fb3e0;
   --c-warn: #e0a24a;
   --c-danger: #e07a72;
+  --code-ink: var(--shiki-dark);
 }
 
 @theme inline {
@@ -54,11 +75,10 @@ body { background: var(--c-paper); color: var(--c-ink); }
 .prose th, .prose td { border: 1px solid color-mix(in srgb, var(--c-ink) 18%, transparent); padding: 7px 10px; text-align: left; }
 .prose svg { max-width: 100%; height: auto; }
 
-/* Shiki 双主题代码块：颜色由 CSS 变量决定，深色模式覆盖 */
+/* Shiki 双主题代码块：颜色由 CSS 变量决定，深色模式覆盖（见上面的 --code-ink） */
 .prose pre.shiki { line-height: 1.6; }
 .prose pre code { background: none; padding: 0; }
-.shiki span { color: var(--shiki-light); }
-.dark .shiki span { color: var(--shiki-dark); }
+.shiki span { color: var(--code-ink); }
 
 /* KaTeX（remark-math + rehype-katex，output: html） */
 .prose .katex { font-size: 1.03em; }

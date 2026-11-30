@@ -1,11 +1,16 @@
 import { codeToHtml } from 'shiki';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
+import type { PluggableList } from 'unified';
 
-/** MDX 解析选项（章节页与阶段页共用） */
+/**
+ * MDX 解析选项（章节页、阶段页、项目页共用）。
+ * 插件列表要显式标成 PluggableList：写成普通数组时 TS 会把 [插件, 选项] 推成
+ * (插件 | 选项)[]，不满足 SerializeOptions 的 Pluggable（要求元组首位是插件）。
+ */
 export const MDX_OPTIONS = {
-  remarkPlugins: [remarkMath],
-  rehypePlugins: [[rehypeKatex, { throwOnError: false, output: 'html' }]],
+  remarkPlugins: [remarkMath] as PluggableList,
+  rehypePlugins: [[rehypeKatex, { throwOnError: false, output: 'html' }]] as PluggableList,
 };
 
 /**
@@ -32,7 +37,10 @@ export async function prepareContent(source: string): Promise<PreparedContent> {
     if (codeHtml.has(key)) continue;
     const html = await codeToHtml(m[2], {
       lang: m[1] || 'text',
-      theme: { light: 'light-plus', dark: 'dark-plus' },
+      // 双主题必须用 themes（复数）：写 theme 时 Shiki 当成单个 raw theme，
+      // 输出只有暗色前景色、没有 --shiki-light/--shiki-dark 变量，globals.css 的
+      // .shiki span 规则就永远不生效（这里曾经踩过）。
+      themes: { light: 'light-plus', dark: 'dark-plus' },
       defaultColor: false,
     });
     // Shiki 的内联主题样式在 MDX 里会被当 JSX 属性，这里只留 class，颜色由 CSS 变量决定

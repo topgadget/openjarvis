@@ -133,6 +133,22 @@ const l3 = await (await fetch(BASE + '/zh/lesson/b3-03-pwm-and-adc')).text();
 const shikiOk = /class="[^"]*shiki/.test(l3);
 if (shikiOk) console.log('✓ Shiki 代码块（raw HTML 通过 MDX）');
 else { fail++; console.log('✗ 代码块未高亮（Shiki 输出未通过 MDX）'); }
+
+// 双主题必须真的生效：写成 theme（单数）时 Shiki 只输出单主题前景色，
+// 没有 --shiki-light/--shiki-dark 变量，globals.css 的 .shiki span 规则永远不生效。
+// 这一条守的就是那个踩过的坑。
+const dualTheme = /--shiki-light/.test(l3) && /--shiki-dark/.test(l3);
+if (dualTheme) console.log('✓ Shiki 双主题变量（同一块代码两种配色）');
+else { fail++; console.log('✗ Shiki 输出的是单主题（缺 --shiki-light/--shiki-dark）'); }
+
+// 深色模式：Tailwind 的 dark: 看系统偏好，所以变量必须在同一个媒体查询里覆盖，
+// 否则边框翻深色而 --c-* 仍是浅色（两边不同步）。
+const cssMatch = l3.match(/href="(\/_next\/static\/css\/[^"]+\.css)"/);
+const cssHref = cssMatch ? cssMatch[1] : '';
+const css = cssHref ? await (await fetch(BASE + cssHref)).text() : '';
+const darkOk = /prefers-color-scheme:\s*dark/.test(css) && /--code-ink/.test(css);
+if (cssHref && darkOk) console.log('✓ 深色模式口径一致（系统偏好 + .dark 走同一组变量）');
+else { fail++; console.log(`✗ 深色模式不完整（CSS ${cssHref || '未取到'} · 媒体查询 ${/prefers-color-scheme:\s*dark/.test(css)} · --code-ink ${/--code-ink/.test(css)}）`); }
 if (l3.includes('class="katex"')) console.log('✓ KaTeX 公式（remark-math + rehype-katex）');
 else { fail++; console.log('✗ 公式未渲染（KaTeX 未生效）'); }
 if (l3.includes('aria-label="PWM 经 RC 滤波后变成可测量的模拟量，残留纹波"')) console.log('✓ 新图示内联渲染（RC 滤波）');
