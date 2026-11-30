@@ -1,0 +1,86 @@
+[
+  {
+    "id": "current",
+    "zh": "电流",
+    "en": "current",
+    "short": "单位时间内通过某截面的电荷量，单位安培（A）。",
+    "lessons": ["b3-01-limiting-current"]
+  },
+  {
+    "id": "voltage",
+    "zh": "电压",
+    "en": "voltage",
+    "short": "两点之间的电势差，单位伏特（V）。电路分析里真正起作用的是压降，不是绝对电位。",
+    "lessons": ["b3-01-limiting-current"]
+  },
+  {
+    "id": "forward-voltage",
+    "zh": "正向压降",
+    "en": "forward voltage (Vf)",
+    "short": "二极管或 LED 导通时两端的压降，计算电流时必须减去它。",
+    "lessons": ["b3-01-limiting-current"]
+  },
+  {
+    "id": "power-dissipation",
+    "zh": "功率耗散",
+    "en": "power dissipation",
+    "short": "元件把电能转成热能的速率，P = I × V。超过额定值会发热甚至失效。",
+    "lessons": ["b3-01-limiting-current"]
+  },
+  {
+    "id": "decoupling",
+    "zh": "去耦电容",
+    "en": "decoupling capacitor",
+    "short": "放在电源与地之间的小电容，用来吸收瞬时电流需求，减小噪声。",
+    "lessons": ["b3-01-limiting-current"]
+  },
+  {
+    "id": "logic-level",
+    "zh": "逻辑电平",
+    "en": "logic level",
+    "short": "判定高/低的电压区间。3.3 V 与 5 V 系统混用是常见的读不稳原因。",
+    "lessons": ["b3-01-limiting-current"]
+  },
+  {
+    "id": "adc",
+    "zh": "模数转换",
+    "en": "analog-to-digital converter (ADC)",
+    "short": "把连续电压读成离散数字量。分辨率与参考电压决定最小可分辨变化。",
+    "lessons": []
+  },
+  {
+    "id": "pwm",
+    "zh": "脉冲宽度调制",
+    "en": "pulse-width modulation (PWM)",
+    "short": "用占空比表示「平均量」，用来调亮度、调速，而不是直接输出模拟电压。",
+    "lessons": []
+  },
+  {
+    "id": "h-bridge",
+    "zh": "H 桥",
+    "en": "H-bridge",
+    "short": "四个开关组成的电路，可以让电流正反两个方向流过负载，是电机正反转的基础。",
+    "lessons": []
+  },
+  {
+    "id": "flyback",
+    "zh": "续流",
+    "en": "flyback / freewheeling",
+    "short": "断开电感（电机、线圈）时，储能需要一条路径释放，否则会产生高压尖峰。",
+    "lessons": []
+  },
+  {
+    "id": "closed-loop",
+    "zh": "闭环控制",
+    "en": "closed-loop control",
+    "short": "用测量值与目标的差值决定动作，而不是直接开一个固定输出。",
+    "lessons": []
+  },
+  {
+    "id": "ground",
+    "zh": "地",
+    "en": "ground / reference",
+    "short": "测量的参考点。共地不成立时，所有电压读数都失去意义。",
+    "lessons": ["b3-01-limiting-current"]
+  }
+]

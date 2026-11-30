@@ -1,0 +1,80 @@
+import { notFound } from 'next/navigation';
+import Link from 'next/link';
+import { compileMDX } from 'next-mdx-remote/rsc';
+import { readLesson, readQuiz } from '@/lib/content';
+import { makeMdxComponents } from '@/lib/mdx';
+import { LESSON_SECTIONS, slugify } from '@/lib/slug';
+import { Callout } from '@/components/Callout';
+import { Pill } from '@/components/Card';
+import { TOC } from '@/components/TOC';
+import { t, pick, type Lang } from '@/lib/i18n';
+
+export default async function LessonPage({ params }: { params: Promise<{ lang: string; slug: string }> }) {
+  const { lang, slug } = await params;
+  const L = lang as Lang;
+  const lesson = readLesson(slug);
+  if (!lesson) notFound();
+
+  const quiz = readQuiz(lesson.quiz);
+  const components = makeMdxComponents(lesson, quiz, L);
+  const { content } = await compileMDX({
+    source: lesson.body,
+    options: { parseFrontmatter: false },
+    components,
+  });
+
+  const sections = LESSON_SECTIONS;
+
+  return (
+    <>
+      <p className="text-sm text-[var(--c-muted)]">
+        <Link href={`/${L}/builds/${lesson.build ?? ''}`}>{lesson.build ?? t(L, 'disciplines')}</Link>
+        {lesson.stage ? ` / ${lesson.stage}` : ''}
+      </p>
+      <h1 className="text-2xl font-semibold mt-2 mb-1">{pick(L, lesson.title)}</h1>
+      <p className="text-sm text-[var(--c-muted)] mb-3">
+        <Pill>{lesson.level}</Pill>
+        <span className="ml-2">{lesson.discipline}</span>
+        <span className="ml-2">· {t(L, 'status')}: {lesson.status}</span>
+      </p>
+
+      {lesson.prereqs.length > 0 && (
+        <p className="text-sm mb-3">
+          <span className="font-medium">{t(L, 'prereqs')}</span>
+          {lesson.prereqs.map((p) => (
+            <span key={p}>
+              {' '}
+              <Link href={`/${L}/lesson/${p}`}>{p}</Link>
+            </span>
+          ))}
+        </p>
+      )}
+
+      <TOC items={sections.map((s) => ({ href: `#${slugify(s)}`, label: s }))} />
+
+      {L === 'en' && (
+        <Callout type="warn">
+          <p className="text-sm">{t(L, 'pending_en')}</p>
+        </Callout>
+      )}
+
+      <article className="prose">{content}</article>
+
+      {lesson.citations.length > 0 && (
+        <div className="mt-6 border-t pt-3 text-sm">
+          <p className="font-medium mb-1">{t(L, 'citations')}</p>
+          <ul>
+            {lesson.citations.map((c, i) => (
+              <li key={i}>
+                <a href={c.url} rel="noopener noreferrer" target="_blank">
+                  {c.title}
+                </a>{' '}
+                <span className="text-[var(--c-muted)]">({c.license})</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </>
+  );
+}

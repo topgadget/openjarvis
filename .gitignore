@@ -1,0 +1,9 @@
+node_modules/
+.next/
+out/
+dist/
+content/index.json
+*.log
+.env
+.DS_Store
+.vercel

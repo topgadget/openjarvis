@@ -1,0 +1,104 @@
+---
+id: b3-01-limiting-current
+title:
+  zh: 限流电阻与电流
+  en: Limiting Current
+level: L0
+discipline: electronics
+build: b3-vehicle
+stage: s1-power-and-signals
+prereqs: []
+media:
+  - name: current-loop
+    type: svg
+    src: assets/svg/electronics/current-loop.svg
+    caption: 电源、电阻与 LED 的串联回路。电流只有一条路径，电阻决定它的大小。
+    source: 自制
+    license: CC BY 4.0
+  - name: iv-curve
+    type: svg
+    src: assets/svg/electronics/led-iv-curve.svg
+    caption: LED 的伏安特性：电压过阈值后电流迅速上升，所以必须限流。
+    source: 自制
+    license: CC BY 4.0
+  - name: lab
+    type: lab
+    src: pid-sandbox
+    caption: 本节用不到 PID，但先感受一下"控制量与响应"的关系，为 s4 阶段做准备。
+lab: null
+quiz: quizzes/electronics/b3-01-limiting-current.json
+hands_on:
+  materials:
+    - ESP32 开发板
+    - 面包板
+    - 1 个 LED（红，Vf≈1.8–2.0 V）
+    - 220Ω 与 1kΩ 电阻各一
+    - 3.3 V 电源（ESP32 的 3V3 引脚）
+  steps:
+    - 把 LED 长脚（阳极）接到 3V3，短脚（阴极）经 220Ω 电阻回到 GND。
+    - 记下 LED 两端的电压与电阻两端的电压（用万用表或 ESP32 的 ADC 间接算）。
+    - 换 1kΩ 电阻，观察亮度变化，并重新计算电流。
+    - 用欧姆定律反算实际电流，与"目标 20 mA"对照。
+  expected: 220Ω 时约 6–7 mA（3.3 V 系统），LED 明亮；1kΩ 时约 1.3 mA，明显变暗。这说明亮度基本由电流决定，而不是电压。
+pitfalls:
+  - 把 LED 直接接电源：没有限流，瞬间电流过大，LED 衰减或烧掉，ESP32 的 GPIO 也可能受损。
+  - 用 5 V 电源驱动 3.3 V 板子的 GPIO：逻辑电平不匹配，读不到稳定高电平。
+  - 只看"电阻多大"不看"功率"：0805 封装的 1/8 W 电阻在 100 mA 时可能过热。
+  - 忘了 LED 有正向压降：算电流时把 Vf 当成 0，结果算大 2–3 倍。
+citations:
+  - title: Ohm's law（Khan Academy）
+    url: https://www.khanacademy.org/science/electrical-engineering/ee-circuit-analysis/ee-fundamentals
+    license: CC BY-NC-SA 4.0
+  - title: LED forward voltage and current basics（All About Electronics）
+    url: https://www.allaboutcircuits.com/textbook/semiconductors/chapter-4/leds/
+    license: 引用（未转载原文）
+status: published
+updated: 2026-12-01
+---
+
+## 1. 一句话概念
+
+电流由"电压差 ÷ 电阻"决定。LED 是一个"过了阈值就要很多电流"的器件，所以必须用电阻把它限制在几毫安到二十毫安之间。
+
+## 2. 为什么要学
+
+这条规则会出现在整台机器人的每一根线上：LED、传感器供电、主控 GPIO、电机驱动、稳压输出。不理解限流，你做的第一块板子就会烧；理解之后，你能估算任何一条支路的电流和功率，也知道该选多大线径、多大电阻、多大电源。
+
+## 3. 核心概念
+
+**欧姆定律**：`I = (V_source − V_load) / R`。对 LED 必须减去正向压降 Vf（红约 1.8–2.0 V，蓝/白约 3.0–3.3 V）。
+
+**功率**：`P = I × V`。电阻上消耗的功率是 `I²R`。常见贴片电阻 0805 约 1/8 W，直插碳膜电阻常见 1/4 W —— 超过就会发热变色。
+
+**LED 的伏安特性**：电压低于阈值时几乎无电流；超过阈值后电流随电压急剧上升。这就是"电压源直接驱动 LED"危险的原因：微小的电压变化带来巨大的电流变化。
+
+**为什么主控 GPIO 不能当电源用**：ESP32 的 GPIO 通常只能提供 40 mA 以内，且长时间灌电流会不稳定。点亮指示灯可以，驱动传感器模块不行。
+
+## 4. 图示与交互
+
+<Figure name="current-loop" />
+
+<Figure name="iv-curve" />
+
+计算口诀：**先减压降，再除电阻**。目标 20 mA、电源 5 V、Vf 2 V → `R = (5 − 2) / 0.02 = 150 Ω`。
+
+## 5. 动手实验
+
+<HandsOn />
+
+预期现象：220Ω 明显比 1kΩ 亮，但两者都远低于额定 20 mA。原因通常是 ESP32 供电是 3.3 V，而不是 5 V —— 电源电压决定可用压降。
+
+## 6. 自测
+
+<Quiz />
+
+## 7. 常见坑与排错
+
+- **LED 不亮**：先确认极性与接地点，再用电阻两端压降反算电流（有压降说明有电流）。
+- **LED 很亮然后变暗**：已经过流，器件衰减，换更大电阻。
+- **读数抖动**：面包板接触电阻 + 电源纹波，加 100 nF 去耦电容到 GND。
+- **算出的电流与实测不一致**：多半忘了 Vf，或者把电阻读数当成了实际值（万用表测电阻时不能带电）。
+
+## 8. 来源与许可
+
+见 frontmatter 的 `citations`。本页图示与实验为自制，许可 CC BY 4.0；外部链接只做跳转与摘要，不转载原文。

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 320" role="img" aria-label="电源、电阻与 LED 的串联回路">
+  <style>
+    .w { fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; }
+    .res { fill: none; stroke: var(--c-warn); stroke-width: 2; stroke-linecap: round; }
+    .led { fill: none; stroke: var(--c-accent); stroke-width: 2; stroke-linejoin: round; }
+    .flow { fill: none; stroke: var(--c-signal); stroke-width: 2; }
+    .lbl { font: 13px/1.3 ui-monospace, monospace; fill: var(--c-ink); }
+  </style>
+
+  <!-- loop wires -->
+  <path class="w" d="M60 60 H180" />
+  <path class="w" d="M260 60 H460" />
+  <path class="w" d="M460 60 V120" />
+  <path class="w" d="M460 150 V260" />
+  <path class="w" d="M460 260 H60" />
+  <path class="w" d="M60 260 V180" />
+  <path class="w" d="M60 60 V150" />
+
+  <!-- battery plates -->
+  <path class="w" d="M45 150 H75" />
+  <path class="w" d="M52 180 H68" />
+
+  <!-- resistor -->
+  <path class="res" d="M180 60 L192 45 L208 75 L224 45 L240 75 L252 60 L260 60" />
+
+  <!-- LED: triangle pointing down to the bar -->
+  <path class="led" d="M445 120 L475 120 L460 150 Z" />
+  <path class="led" d="M445 150 H475" />
+  <path class="led" d="M470 100 L486 86 M480 112 L496 98" />
+
+  <!-- current direction -->
+  <path class="flow" d="M120 60 h30 M142 54 l8 6 l-8 6" />
+
+  <text class="lbl" x="30" y="215">5 V 电源</text>
+  <text class="lbl" x="186" y="95">R = 220 Ω</text>
+  <text class="lbl" x="300" y="110">V_R = 3 V → 0.044 W</text>
+  <text class="lbl" x="370" y="200">Vf ≈ 2 V</text>
+  <text class="lbl" x="120" y="290">I = (5 − 2) / 220 ≈ 13.6 mA，回路中处处相等</text>
+</svg>

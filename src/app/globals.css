@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+/* 视觉规范见 docs/design-spec.md：6 色体系、无阴影、2px 线、可主题化 */
+:root {
+  --c-paper: #f7f6f2;
+  --c-panel: #ffffff;
+  --c-ink: #171c22;
+  --c-muted: #6b7280;
+  --c-accent: #2f6f4f;
+  --c-signal: #2f5f8f;
+  --c-warn: #b8740f;
+  --c-danger: #a13b3b;
+}
+
+.dark {
+  --c-paper: #12161b;
+  --c-panel: #171c22;
+  --c-ink: #e9e7e2;
+  --c-muted: #98a1ad;
+  --c-accent: #6fbf8e;
+  --c-signal: #7fb3e0;
+  --c-warn: #e0a24a;
+  --c-danger: #e07a72;
+}
+
+@theme inline {
+  --color-paper: var(--c-paper);
+  --color-panel: var(--c-panel);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-accent: var(--c-accent);
+  --color-signal: var(--c-signal);
+  --color-warn: var(--c-warn);
+  --color-danger: var(--c-danger);
+  --font-sans: ui-sans-serif, system-ui, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html { color-scheme: light dark; }
+body { background: var(--c-paper); color: var(--c-ink); }
+
+/* 章节正文排版（7 段结构） */
+.prose { font-size: 15.5px; line-height: 1.75; }
+.prose h2 { font-size: 19px; margin: 28px 0 10px; font-weight: 650; }
+.prose p { margin: 12px 0; }
+.prose ul, .prose ol { margin: 12px 0 12px 20px; }
+.prose li { margin: 6px 0; }
+.prose code { font-family: var(--font-mono); font-size: 13.5px; background: color-mix(in srgb, var(--c-ink) 8%, transparent); padding: 2px 5px; border-radius: 4px; }
+.prose pre { font-family: var(--font-mono); font-size: 13.5px; background: var(--c-panel); border: 1px solid color-mix(in srgb, var(--c-ink) 18%, transparent); padding: 12px; border-radius: 8px; overflow-x: auto; }
+.prose a { color: var(--c-signal); }
+.prose table { border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+.prose th, .prose td { border: 1px solid color-mix(in srgb, var(--c-ink) 18%, transparent); padding: 7px 10px; text-align: left; }
+.prose svg { max-width: 100%; height: auto; }
+
+.line2 { stroke-width: 2; }
+
+/* TOC 锚点：跳转时目标标题可辨认 */
+.prose h2[id] { scroll-margin-top: 16px; }
+.prose h2:target { color: var(--c-accent); }
