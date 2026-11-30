@@ -1,0 +1,104 @@
+---
+id: b3-01-limiting-current
+title:
+  zh: 限流电阻与电流
+  en: Limiting Current
+level: L0
+discipline: electronics
+build: b3-vehicle
+stage: s1-power-and-signals
+prereqs: []
+media:
+  - name: current-loop
+    type: svg
+    src: assets/svg/electronics/current-loop.svg
+    caption: Series loop of supply, resistor and LED. Current has one path only, and the resistor sets how large it is.
+    source: self-made
+    license: CC BY 4.0
+  - name: iv-curve
+    type: svg
+    src: assets/svg/electronics/led-iv-curve.svg
+    caption: The LED I–V curve — past the threshold current rises steeply, which is why it has to be limited.
+    source: self-made
+    license: CC BY 4.0
+  - name: lab
+    type: lab
+    src: pid-sandbox
+    caption: This chapter does not use PID, but it gives a first feel of "control quantity vs response", preparing for stage s4.
+lab: null
+quiz: en/quizzes/electronics/b3-01-limiting-current.json
+hands_on:
+  materials:
+    - ESP32 development board
+    - breadboard
+    - 1 LED (red, Vf ≈ 1.8–2.0 V)
+    - one 220 Ω and one 1 kΩ resistor
+    - 3.3 V supply (the ESP32's 3V3 pin)
+  steps:
+    - Connect the LED's long leg (anode) to 3V3, and the short leg (cathode) back to GND through the 220 Ω resistor.
+    - Record the voltage across the LED and across the resistor (with a multimeter, or indirectly through the ESP32's ADC).
+    - Swap in the 1 kΩ resistor, watch the brightness change, and calculate the current again.
+    - Back-calculate the actual current with Ohm's law and compare it with the "target 20 mA".
+  expected: At 220 Ω about 6–7 mA (on a 3.3 V system), the LED is bright; at 1 kΩ about 1.3 mA, clearly dimmer. Brightness is set mainly by current, not by voltage.
+pitfalls:
+  - Wiring the LED straight to the supply — no current limiting, so a surge degrades or burns the LED, and the ESP32's GPIO may be damaged too.
+  - Driving a 3.3 V board's GPIO from a 5 V supply — logic levels do not match, and no stable high level is read.
+  - Looking only at "how big the resistor is" and not at power — an 0805 1/8 W resistor can overheat at 100 mA.
+  - Forgetting that the LED has a forward drop — taking Vf as 0 when calculating current makes the result 2–3 times too large.
+citations:
+  - title: Ohm's law（Khan Academy）
+    url: https://www.khanacademy.org/science/electrical-engineering/ee-circuit-analysis/ee-fundamentals
+    license: CC BY-NC-SA 4.0
+  - title: LED forward voltage and current basics（All About Electronics）
+    url: https://www.allaboutcircuits.com/textbook/semiconductors/chapter-4/leds/
+    license: 引用（未转载原文）
+status: published
+updated: 2026-12-01
+---
+
+## 1. Concept in one sentence
+
+Current is set by "voltage difference ÷ resistance". An LED is a device that wants a lot of current once past its threshold, so a resistor has to hold it between a few milliamps and a few tens of milliamps.
+
+## 2. Why learn it
+
+This rule shows up on every wire in the whole robot — LED, sensor supply, controller GPIO, motor driver, regulator output. Without current limiting, the first board you build will burn. Once you understand it, you can estimate the current and the power of any branch, and you know how thick the wire, how large the resistor and how large the supply need to be.
+
+## 3. Core concepts
+
+**Ohm's law** — `I = (V_source − V_load) / R`. For an LED you must subtract the forward drop Vf (red about 1.8–2.0 V, blue/white about 3.0–3.3 V).
+
+**Power** — `P = I × V`. The power dissipated in the resistor is `I²R`. A common chip resistor in 0805 is about 1/8 W, through-hole carbon film resistors are commonly 1/4 W — past that they heat and discolor.
+
+**The LED's I–V curve** — below the threshold there is almost no current; past it, current rises steeply with voltage. That is why driving an LED straight from a voltage source is dangerous — a tiny voltage change brings a huge current change.
+
+**Why the controller's GPIO is not a supply** — an ESP32 GPIO can usually deliver no more than 40 mA, and long-term sourcing becomes unstable. Good enough for an indicator LED, not for a sensor module.
+
+## 4. Figures and interaction
+
+<Figure name="current-loop" />
+
+<Figure name="iv-curve" />
+
+Rule of thumb — **subtract the drop first, then divide by the resistance**. Target 20 mA, supply 5 V, Vf 2 V → `R = (5 − 2) / 0.02 = 150 Ω`.
+
+## 5. Hands-on
+
+<HandsOn />
+
+Expected result — 220 Ω is clearly brighter than 1 kΩ, but both are far below the rated 20 mA. The usual reason is that the ESP32 is powered at 3.3 V, not 5 V — the supply voltage sets the available drop.
+
+## 6. Self-check
+
+<Quiz />
+
+## 7. Common pitfalls and debugging
+
+- **LED does not light** — first check polarity and the ground connection, then back-calculate the current from the drop across the resistor (a drop means current is flowing).
+- **LED is very bright, then dims** — it is already over-current and the device is degraded; use a larger resistor.
+- **Reading jitters** — breadboard contact resistance plus supply ripple; add a 100 nF decoupling capacitor to GND.
+- **Calculated current does not match the reading** — usually Vf was forgotten, or the resistor's nominal value was taken as the actual one (resistance cannot be measured with power applied).
+
+## 8. Sources and licenses
+
+See `citations` in the frontmatter. The figures and the experiment on this page are self-made under CC BY 4.0; external links are jumps and summaries only, the original text is not reproduced.

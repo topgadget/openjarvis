@@ -1,0 +1,156 @@
+---
+id: b3-02-voltage-and-ground
+title:
+  zh: 电压是两点之差，地是你选定的参考点
+  en: Voltage Is a Difference, Ground Is a Choice
+level: L0
+discipline: electronics
+build: b3-vehicle
+stage: s1-power-and-signals
+prereqs: [b3-01-limiting-current]
+media:
+  - name: reference
+    type: svg
+    src: assets/svg/electronics/reference-point.svg
+    caption: The same middle point reads +3.3 V against the bottom rail and −1.7 V against the top rail. The number alone has no meaning; the difference does.
+    source: self-made
+    license: CC BY 4.0
+  - name: ground-loop
+    type: svg
+    src: assets/svg/electronics/ground-loop.svg
+    caption: Two boards each have a "ground"; joined by a wire they are two points, not one. Ground current inside the loop makes the reference point itself drift.
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/electronics/b3-02-voltage-and-ground.json
+hands_on:
+  materials:
+    - ESP32 development board
+    - 10 kΩ potentiometer
+    - 2 × 1 kΩ resistors (a fixed divider, as the control)
+    - multimeter (or the ADC of a second board)
+    - a separately battery-powered driver board (or any second board)
+  steps:
+    - Divide 5 V with two 1 kΩ resistors and record the mid-point voltage (it should be 2.5 V).
+    - Put the multimeter's black lead on the ESP32's GND and the red lead on the mid-point, and record the reading.
+    - Move the black lead to the battery board's GND (only the signal wire connects the two boards, no common ground) and read again.
+    - Add a GND wire joining the two boards, read again, and compare with the previous two readings.
+    - While the ground wire is in place, bridge the same pair of nodes with a second wire (creating a loop) and watch how the reading changes.
+  expected: Step 2 reads 2.5 V; step 3 has no fixed value (the meter jumps around or shows a meaningless value close to 0), because the reference point does not hold. Step 4 recovers 2.5 V. Step 5 shows a drift of ±0.2–0.3 V — two points of the same network are being treated as different potentials.
+pitfalls:
+  - Treating "ground" as an absolute potential — the two boards' grounds can differ by tens to hundreds of mV, and the meaning of a reading changes with it.
+  - A jumper wire creating a ground loop — the signal already returns by some path, so adding a ground wire adds one more loop.
+  - Treating USB ground and battery ground as the same point — while charging they are tied through the supply's internals, and they disconnect when power is off, so the test condition is completely different.
+  - Ignoring the source's internal resistance — the same node reads differently unloaded and loaded; that is not noise, it is a voltage drop.
+citations:
+  - title: Ground, common ground and ground loops（All About Circuits）
+    url: https://www.allaboutcircuits.com/textbook/direct-current/chpt-23/practical-considerations-ground/
+    license: 引用（未转载原文）
+  - title: 自制图示：参考点与读数（本章节图示 reference）
+    url: assets/svg/electronics/reference-point.svg
+    license: CC BY 4.0
+  - title: 自制图示：地回路与读数漂移（本章节图示 ground-loop）
+    url: assets/svg/electronics/ground-loop.svg
+    license: CC BY 4.0
+status: published
+updated: 2026-12-01
+---
+
+## 1. Concept in one sentence
+
+Voltage is always a difference between two points — `V_AB = V_A − V_B`. "Ground" is only the B point you chose — when the reference point does not hold, every reading loses its meaning.
+
+## 2. Why learn it
+
+In the first chapter you calculated current using "supply 5 V, LED 2 V". That assumed one thing — both 5 V and 2 V are measured against the same point. Across the whole robot this assumption breaks at any moment — one board for the controller, one for the motor driver, a third for the battery, each with "its own ground".
+
+The first debugging situations on the car — a sensor reading jumping around, the ADC running away as soon as the motor starts — are usually not broken parts but a changed reference point. This chapter decides whether you can tell "the signal changed" apart from "the reference point changed".
+
+## 3. Core concepts
+
+**3.1 Voltage is a difference, not a state**
+
+A node's "voltage" cannot be stated on its own. Saying "2 V at the LED end" needs a follow-up sentence — relative to whom? Relative to the battery's negative terminal it is 2 V; relative to the controller's GND it may be 1.8 V — the difference between the two is the drop along that piece of wire.
+
+**3.2 The reference point must physically exist, not just be drawn on the page**
+
+The GND symbol on a schematic means "this is agreed to be 0 V". The condition for that agreement is a return path from the measurement point to the reference point, and a drop along that path that can be ignored.
+
+Conditions to check (all of them must hold):
+
+1. A physical return path exists (wire, ground plane);
+2. current × path resistance on that path ≪ the quantity you want to resolve;
+3. no other branch connects two points of the same network into a loop.
+
+**3.3 The condition for a common ground**
+
+Two systems must share a ground to exchange a signal — otherwise the receiver cannot decide how high "high" is. A common ground is the minimum requirement, not a safety guarantee. After sharing ground you still look at where the return path runs — as far as the signal goes, the return current goes.
+
+**3.4 Single-point ground versus star ground**
+
+Single-point ground — every reference line meets at one physical point, so no current path forms a loop. The price is long traces and high impedance.
+
+Star ground — each system runs its own reference line to the same point. It is more controllable than "a full ground plane", but one mistake (closing the star into a loop) turns the advantage into a disadvantage.
+
+At the breadboard stage a single tie point (one terminal) is better than "ground wires everywhere"; on the board (stage s5) use the ground plane.
+
+**3.5 Source internal resistance changes the reading on "the same node"**
+
+Unloaded the battery terminal is 5.0 V; with the driver attached it is 4.8 V. Those 0.2 V are not noise, they are the drop across internal resistance and wire resistance:
+
+$$V_{out} = V_{source} - I \cdot (R_{int} + R_{wire})$$
+
+Using stage s2's current budget (about 200 mA peak, 0.5 Ω wire resistance), 200 mV is normal.
+
+## 4. Figures and interaction
+
+<Figure name="reference" />
+
+<Figure name="ground-loop" />
+
+Reference point against reading (same network, different reference):
+
+| Measurement | Reference point | Reading | Note |
+|---|---|---|---|
+| Divider mid-point | battery negative | +3.3 V | reference point A |
+| Divider mid-point | top rail | −1.7 V | reference point B, the same physical point |
+| Divider mid-point | the other board's GND (no common ground) | no fixed value | reference point does not hold, the reading has no meaning |
+| Divider mid-point | point B of the same network after common grounding | +3.3 V (drift ±0.3 V) | reference point holds, but the loop makes B ≠ A |
+
+## 5. Hands-on
+
+<HandsOn />
+
+Step 3 is this chapter's core phenomenon — the reading is not "close to 2.5 V", it has no determined value at all. Read it once with the ESP32 and see how the same ADC channel behaves under the two wirings:
+
+```cpp
+const int ADC_PIN = 34;      // only the signal wire connects the two boards, no common ground
+
+void setup() {
+  Serial.begin(115200);
+}
+
+void loop() {
+  int raw = analogRead(ADC_PIN);        // 12-bit, 0..4096
+  float v = raw * 3.3f / 4096.0f;       // step 0.806 mV
+  Serial.printf("raw=%d  V=%.3f\n", raw, v);
+  delay(50);
+}
+```
+
+Without a common ground `raw` jumps around between 0 and 4096; after adding the ground wire it settles. Same code, same pin, different result — the only difference is the reference point.
+
+## 6. Self-check
+
+<Quiz />
+
+## 7. Common pitfalls and debugging
+
+- **Treating "ground" as an absolute potential** — ask "relative to whom" first. The debugging order is to fix the reference point, then measure the drop, then look at the reading.
+- **Ground loop** — an occasional slow drift, a reading that jumps when the motor starts and stops, usually corresponds to this layer. The test is to pull the extra jumper out; if the drift disappears, it was the loop.
+- **Treating USB ground and battery ground as one point** — the test is to measure the resistance between the two "grounds" with power off; close to 0 Ω means the same network.
+- **Looking only at the unloaded reading** — re-measure under load. 200 mA × 0.5 Ω = 100 mV is a design quantity, not a fault.
+- **Signal wire crossing a ground split** (you meet this at the board stage, see b3-14) — the return path is forced to detour, and the loop area grows.
+
+## 8. Sources and licenses
+
+External links are jumps and summaries only, the original text is not reproduced; the figures are self-made under CC BY 4.0. The full registry is in `docs/citations.csv`.

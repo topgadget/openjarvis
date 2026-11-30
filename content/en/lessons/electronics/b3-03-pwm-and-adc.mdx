@@ -1,0 +1,165 @@
+---
+id: b3-03-pwm-and-adc
+title:
+  zh: 占空比与采样：主控只能读离散量
+  en: Duty Cycle and Sampling — The Controller Only Reads Discrete Values
+level: L0
+discipline: electronics
+build: b3-vehicle
+stage: s1-power-and-signals
+prereqs: [b3-02-voltage-and-ground]
+media:
+  - name: duty
+    type: svg
+    src: assets/svg/electronics/duty-cycle-average.svg
+    caption: The same high level at 20% and 60% duty gives different averages. The average only holds on a time scale far larger than the ripple.
+    source: self-made
+    license: CC BY 4.0
+  - name: filter
+    type: svg
+    src: assets/svg/electronics/rc-filter-pwm.svg
+    caption: PWM through an RC filter becomes a measurable analog quantity — smoothness and delay are two sides of the same coin.
+    source: self-made
+    license: CC BY 4.0
+lab: null
+quiz: en/quizzes/electronics/b3-03-pwm-and-adc.json
+hands_on:
+  materials:
+    - ESP32 development board
+    - 10 kΩ resistor
+    - 1 µF and 10 µF capacitors (one each)
+    - 10 kΩ potentiometer (as the control signal source)
+    - multimeter (or the ADC of a second board)
+  steps:
+    - GPIO25 outputs 1 kHz PWM at 60% duty; after a 10 kΩ + 10 µF low pass it goes to the ADC pin (GPIO34).
+    - Read 200 times in a row, printing each reading and the running mean, and see which steps the histogram falls on.
+    - Swap the capacitor for 1 µF (τ drops from 100 ms to 10 ms) and read 200 times again — the spread grows, which means the ripple enters the ADC.
+    - Divide 3.3 V with two 100 kΩ resistors and read the ADC directly; then switch to two 1 kΩ resistors and read again, comparing the two.
+    - Leave the ADC pin floating (signal wire disconnected) and read once, recording the drift range — that is the joint result of the reference point and the input current.
+  expected: At 10 µF the reading settles near 1.98 V (about 2460 steps); at 1 µF it swings within ±20–30 steps. The 100 kΩ divider reads a few tens of mV lower than the 1 kΩ divider — difference = input current × source impedance. Floating, the reading has no determined value (back to the conclusion of b3-02).
+pitfalls:
+  - ADC reference not the same as the supply — the code converts with 3.3 V while the actual reference is 3.0 V or the internal reference, so every voltage reading is offset proportionally.
+  - Treating an ADC reading as an absolute voltage — the step, the reference and the input current all change what it means.
+  - Using PWM as an analog output without filtering — a multimeter reads the average, an oscilloscope sees the square wave, and those are not the same signal.
+  - Divider resistors too large (>100 kΩ) — source impedance is high, the reading moves with the load, and noise rises with impedance.
+  - Input over range — past the reference voltage the reading saturates and the pin may be damaged.
+citations:
+  - title: ESP32 ADC 特性与限制（Espressif 官方文档）
+    url: https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/adc.html
+    license: 引用（未转载原文）
+  - title: RC 低通滤波与时间常数（All About Circuits）
+    url: https://www.allaboutcircuits.com/textbook/alternating-current/chpt-3/low-pass-filters/
+    license: 引用（未转载原文）
+  - title: 自制图示：占空比与平均量（本章节图示 duty）
+    url: assets/svg/electronics/duty-cycle-average.svg
+    license: CC BY 4.0
+  - title: 自制图示：PWM 经 RC 滤波（本章节图示 filter）
+    url: assets/svg/electronics/rc-filter-pwm.svg
+    license: CC BY 4.0
+status: published
+updated: 2026-12-01
+---
+
+## 1. Concept in one sentence
+
+The controller only has switches and steps — on the output side duty cycle expresses the "average quantity", on the input side resolution and sample count buy readability. Physical change below one step can never be read.
+
+## 2. Why learn it
+
+Stage s1's deliverable is "reading a potentiometer's value steadily". That looks simple but gets stuck in three places — the reference point (b3-02), the size of one step, and the source impedance. Every later stage builds on this ability — the IR pair reads voltage steps, the encoder reads pulse counts, PID works on "is the error larger than one step".
+
+Once you can tell these boundaries apart, debugging stops misjudging — when a reading jumps you have to say whether it is noise, quantisation, or a moved reference point.
+
+## 3. Core concepts
+
+**3.1 Duty cycle is the average quantity (on a slow enough object)**
+
+High level $V_H$, duty cycle $D$:
+
+$$V_{avg} = D \cdot V_H$$
+
+The average holds when the object's response time is far longer than the PWM period — an LED's thermal inertia and a motor's mechanical inertia integrate over a few periods. When the response is faster than the period (the eye sees flicker, the ADC samples at one instant), "average" does not hold.
+
+**3.2 Resolution is a hard ceiling**
+
+$$\Delta V = \frac{V_{ref}}{2^n}, \qquad \text{quantisation error} = \pm \frac{\Delta V}{2}$$
+
+12 bit / 3.3 V → 0.806 mV; 10 bit / 3.3 V → 3.22 mV. To read a 0.5 mV physical change, raise the word width or oversample and average — the second trades sample count for resolution, and the price is delay.
+
+**3.3 The reference voltage must share its source with the signal**
+
+In code `raw * 3.3 / 4096` assumes the reference is 3.3 V. When the ESP32's ADC uses the internal reference, the actual step depends on the supply; a 5% change of the reference shifts every voltage reading by 5%. That is not an error, it is the calibration baseline that changed.
+
+**3.4 Sample and hold — the value you read may not be the value you think**
+
+The ADC latches the input at the sampling instant. If the input changes faster than the sampling, or the source impedance is high (the sample capacitor needs charging), what you read is a mid-charge value. The test — read the same signal twice, once immediately and once 10 ms later; if the two differ, source impedance or settling time is insufficient.
+
+**3.5 PWM is not an analog output**
+
+To get a measurable analog quantity you need an RC low pass:
+
+$$\tau = RC, \qquad V_{ripple} \approx 2D(1-D) V_H \frac{T}{\tau}$$
+
+$\tau$ decides two things — smoothness, and response delay. A larger capacitor makes the reading smoother, but that reading reflects the state over the past $\tau$, and inside the stage s4 control loop this becomes phase delay directly.
+
+## 4. Figures and interaction
+
+<Figure name="duty" />
+
+<Figure name="filter" />
+
+The three time scales side by side (PWM 1 kHz, T = 1 ms):
+
+| Time scale | What you see | Meaning |
+|---|---|---|
+| inside a period (1 ms) | square wave 0 / 3.3 V | the instantaneous value, not the average |
+| $\tau$ = 10 ms | average + 158 mV ripple | ripple = 196 ADC steps |
+| $\tau$ = 100 ms (10 µF) | average + 16 mV ripple | ripple = 20 steps, delay 100 ms |
+
+## 5. Hands-on
+
+<HandsOn />
+
+The key phenomenon in step 2 is that the reading is not "1.98 V" but a distribution over a set of steps. Observe the distribution with this code:
+
+```cpp
+const int ADC_PIN = 34;      // ADC1, 12-bit, 3.3 V reference
+const int PWM_PIN = 25;
+const int STEPS = 200;
+
+void setup() {
+  Serial.begin(115200);
+  ledcAttach(PWM_PIN, 1000, 10);   // 1 kHz, 10-bit
+  ledcWrite(PWM_PIN, 614);         // 614 / 1024 ≈ 60%
+}
+
+void loop() {
+  long sum = 0;
+  for (int i = 0; i < STEPS; i++) {
+    int raw = analogRead(ADC_PIN);
+    sum += raw;
+    Serial.printf("%d %.3f\n", raw, raw * 3.3f / 4096.0f);
+    delay(20);                     // one point every 20 ms, 4 s total ≈ 40 τ
+  }
+  Serial.printf("mean raw=%.1f  V=%.3f  (expected 2460 / 1.980 V)\n",
+                (double)sum / STEPS, (double)sum / STEPS * 3.3 / 4096.0);
+}
+```
+
+Swap in the 1 µF capacitor and run again — the mean does not change (the average still holds), but the spread widens from a few steps to tens of steps (the ripple enters the ADC). Those are the concrete numbers behind "smoothness buys delay, delay buys stability".
+
+## 6. Self-check
+
+<Quiz />
+
+## 7. Common pitfalls and debugging
+
+- **Treating an ADC reading as an absolute voltage** — confirm the reference voltage first, then convert. When reference and supply disagree, every number in this chapter has to be recalculated.
+- **A jumping reading with no known source** — rule things out in order — reference point (b3-02) → source impedance (size of the divider resistors) → quantisation step → filter time constant. Each layer has its own test.
+- **High-impedance divider** — a 100 kΩ divider has an output impedance of 50 kΩ; an input current of 1 µA causes a 50 mV offset (about 60 steps). Switch to 1 kΩ and the offset disappears — that is itself the test.
+- **PWM wired to the ADC as an analog output** — the reading lands on some instantaneous value, not the average. For an average add RC; for an instantaneous value do not use PWM.
+- **Over range** — a 5 V signal into an ADC referenced at 3.3 V saturates the reading and may damage the pin. Calculate the divider ratio first, then wire it.
+
+## 8. Sources and licenses
+
+External links are jumps and summaries only, the original text is not reproduced; the figures are self-made under CC BY 4.0. The full registry is in `docs/citations.csv`.

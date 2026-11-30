@@ -1,0 +1,62 @@
+{
+  "lesson": "b3-01-limiting-current",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Supply 5 V, LED forward drop 2 V, target current 20 mA — what resistor is needed?",
+      "options": ["100 Ω", "150 Ω", "220 Ω", "250 Ω"],
+      "answer": 1,
+      "explain": "R = (5 − 2) / 0.02 = 150 Ω. The usual choice is 220 Ω, giving about 13.6 mA — bright enough and safer."
+    },
+    {
+      "id": "q2",
+      "question": "Why can't an LED be connected straight across an ideal voltage source?",
+      "options": [
+        "The LED needs AC",
+        "The LED's I–V curve is extremely steep past the threshold, so a small voltage change causes a large current change",
+        "The source's internal resistance is too high",
+        "The LED's drop is 0"
+      ],
+      "answer": 1,
+      "explain": "Past the forward drop, current rises steeply with voltage; with no series resistor the current is set by the source's internal resistance and by the device itself, so over-current happens easily."
+    },
+    {
+      "id": "q3",
+      "question": "A 220 Ω, 1/8 W chip resistor carrying 20 mA — how much power does it dissipate?",
+      "options": ["0.044 W", "0.088 W", "0.2 W", "0.44 W"],
+      "answer": 1,
+      "explain": "P = I²R = 0.02² × 220 = 0.088 W, already close to the 1/8 W (0.125 W) limit, so it heats up during long operation."
+    },
+    {
+      "id": "q4",
+      "question": "An ESP32 powered at 3.3 V drives a red LED (Vf 2 V) through 220 Ω — what is the actual current?",
+      "options": ["20 mA", "15 mA", "6 mA", "0.6 mA"],
+      "answer": 2,
+      "explain": "I = (3.3 − 2) / 220 ≈ 6 mA. Getting close to 20 mA would need about 65 Ω, or a 5 V supply."
+    },
+    {
+      "id": "q5",
+      "question": "A reading on the breadboard jitters continuously — what is the most likely cause?",
+      "options": [
+        "A variable name in the code is wrong",
+        "Breadboard contact resistance and supply ripple, with no decoupling capacitor",
+        "The LED is wired backwards",
+        "A resistor colour band was read wrong"
+      ],
+      "answer": 1,
+      "explain": "Changing contact resistance and supply ripple are the breadboard's most common noise sources. Adding 100 nF to GND near the measurement point usually improves it immediately."
+    },
+    {
+      "id": "q6",
+      "question": "When an LED does not light, what is the fastest way to decide whether current is flowing?",
+      "options": [
+        "Swap in a new LED",
+        "Measure the voltage difference across the resistor and back-calculate the current with Ohm's law",
+        "Raise the supply voltage",
+        "Connect the LED straight to the supply and try"
+      ],
+      "answer": 1,
+      "explain": "A drop across the resistor means current is flowing through it (I = V_R / R). This locates the problem better than swapping components."
+    }
+  ]
+}

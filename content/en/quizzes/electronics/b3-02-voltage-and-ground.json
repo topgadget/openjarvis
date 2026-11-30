@@ -1,0 +1,78 @@
+{
+  "lesson": "b3-02-voltage-and-ground",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Two 1 kΩ resistors divide a 5 V supply; the mid-point reads +2.5 V against the bottom rail. What does it read against the top rail?",
+      "options": ["+2.5 V", "+3.3 V", "−2.5 V", "0 V"],
+      "answer": 2,
+      "explain": "Same physical point — switch the reference to the top rail (5 V) and the reading is 2.5 − 5 = −2.5 V. The number is a difference, not a property of the point.",
+      "focus": "measurement zero"
+    },
+    {
+      "id": "q2",
+      "question": "Only a signal wire connects two boards, with no common ground. What happens to the ADC reading?",
+      "options": [
+        "It stays stable near 2.5 V",
+        "It reads a fixed value close to 0",
+        "There is no determined value; the reading jumps around within the range",
+        "It reads a negative value"
+      ],
+      "answer": 2,
+      "explain": "When the reference point does not hold, the ADC measures 「pin relative to its own GND」, while the potential at the signal end is set by leakage current and antenna coupling, so it has no stable meaning. Adding one ground wire makes the reading stable immediately.",
+      "focus": "a floating measurement has no meaning"
+    },
+    {
+      "id": "q3",
+      "question": "When two systems exchange a signal, what is the minimum role of a common ground?",
+      "options": [
+        "To reduce noise",
+        "To let the receiver decide how high 「high」 is",
+        "To guarantee safety",
+        "To reduce the loop area"
+      ],
+      "answer": 1,
+      "explain": "The receiver needs a reference point to decide high versus low; without a common ground there is no shared reference. Common ground is the minimum requirement — noise and safety are two other layers.",
+      "focus": "the condition for common grounding"
+    },
+    {
+      "id": "q4",
+      "question": "What is the most direct way to decide whether two 「grounds」 are the same network?",
+      "options": [
+        "Look at whether both have a GND symbol on the schematic",
+        "Measure the resistance between the two points with power off",
+        "Measure the voltage between the two points",
+        "Look at the wire colour"
+      ],
+      "answer": 1,
+      "explain": "With power off and no current, measure resistance — close to 0 Ω means the same network. Measuring voltage while powered only shows the present drop and cannot separate 「a drop on the same network」 from 「different networks」.",
+      "focus": "debugging order"
+    },
+    {
+      "id": "q5",
+      "question": "A supply reads 5.0 V unloaded and 4.8 V with the driver board attached (200 mA peak). If internal resistance plus wire resistance totals about 1 Ω, where does the 0.2 V come from?",
+      "options": [
+        "Sensor noise",
+        "The drop of current across internal resistance and wire resistance",
+        "The LED's forward drop",
+        "The ADC's quantisation error"
+      ],
+      "answer": 1,
+      "explain": "0.2 A × 1 Ω = 0.2 V. This is a design quantity, not a fault — you must re-measure under load, and an unloaded reading cannot be the test.",
+      "focus": "source internal resistance and drop change with current"
+    },
+    {
+      "id": "q6",
+      "question": "A breadboard reading shows a slow drift that jumps when the motor starts and stops. Pulling out one extra jumper wire makes the drift disappear. What does that show?",
+      "options": [
+        "That jumper has a bad contact",
+        "Two return paths form a ground loop, and the reference point itself is drifting",
+        "The motor creates magnetic interference with the ADC",
+        "The software lacks filtering"
+      ],
+      "answer": 1,
+      "explain": "The signal already returns by one path, so adding a ground wire closes a loop; ground current in the loop makes the two ends' 「grounds」 stop being the same point. The test is that the symptom disappears after removing the extra path.",
+      "focus": "ground loop"
+    }
+  ]
+}

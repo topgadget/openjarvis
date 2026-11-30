@@ -1,0 +1,86 @@
+{
+  "lesson": "b3-03-pwm-and-adc",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "A 12 bit ADC with a 3.3 V reference — what is the smallest voltage change it can resolve?",
+      "options": ["3.22 mV", "0.806 mV", "1.0 mV", "0.1 mV"],
+      "answer": 1,
+      "explain": "One step = 3.3 / 4096 ≈ 0.806 mV. Physical change below one step can never be read — that is not noise, it is resolution.",
+      "focus": "ADC resolution"
+    },
+    {
+      "id": "q2",
+      "question": "Reading the same sensor signal with a 10 bit ADC — what does the step become?",
+      "options": ["0.806 mV", "3.22 mV", "8.06 mV", "0.322 mV"],
+      "answer": 1,
+      "explain": "3.3 / 1024 ≈ 3.22 mV, about 4 times larger than the 12 bit step. To keep 0.8 mV of resolution, either raise the word width or oversample and average (the second trades sample count for resolution).",
+      "focus": "trading sample count for resolution"
+    },
+    {
+      "id": "q3",
+      "question": "Why are dimming an LED with PWM and speeding a motor with PWM equivalent?",
+      "options": [
+        "Both use the same duty cycle number",
+        "The controlled object's response time is far longer than the PWM period, so it feels the average quantity",
+        "PWM outputs an analog voltage",
+        "The higher the PWM frequency, the more power"
+      ],
+      "answer": 1,
+      "explain": "PWM itself is only on/off. The average holds when the controlled object (thermal inertia, mechanical inertia) integrates over a few period scales. When the response is faster than the period (LED flicker to the eye, the ADC's sampling instant), the \"average\" does not hold.",
+      "focus": "duty cycle and the equivalent average"
+    },
+    {
+      "id": "q4",
+      "question": "What is needed to turn PWM into a measurable analog quantity?",
+      "options": [
+        "Raise the duty cycle",
+        "Add an RC low pass, and measure on a time scale far larger than the filter's time constant",
+        "Switch to a 16 bit ADC",
+        "Lower the PWM frequency to 1 Hz"
+      ],
+      "answer": 1,
+      "explain": "PWM is a square wave, not an analog quantity. The RC filter integrates the pulses into an average voltage, and the price is residual ripple and delay — τ = RC sets smoothness and also response speed.",
+      "focus": "PWM to analog quantity"
+    },
+    {
+      "id": "q5",
+      "question": "A high-impedance divider (two 100 kΩ) wired straight to the ADC reads lower than the theoretical value. What is the main cause?",
+      "options": [
+        "ADC quantisation error",
+        "The divider's output impedance is high, so the sampling current and the sample capacitor pull the node down at the sampling instant",
+        "Resistor tolerance",
+        "PWM ripple"
+      ],
+      "answer": 1,
+      "explain": "A divider's output impedance equals the parallel value of the two resistors. Source impedance interacts with the ADC's input current and sample capacitor, so the reading moves with the load. Lower the divider resistors (or add a buffer or capacitor at the measurement point) and read again — the difference is input current × source impedance.",
+      "focus": "divider and ADC input"
+    },
+    {
+      "id": "q6",
+      "question": "A 5 V signal connected straight to an ESP32 ADC pin — what happens?",
+      "options": [
+        "The reading is correct, only accuracy drops",
+        "The reading tops out at full scale (and the pin may be damaged), because it exceeds the ADC reference and its rating",
+        "The reading is 0",
+        "It automatically steps down to 3.3 V"
+      ],
+      "answer": 1,
+      "explain": "The ADC only knows its reference voltage, and past range the reading saturates; the ESP32's ADC pin rating is about 3.3 V (some variants higher, not guaranteed), and long-term over-voltage damages it. Divide into the reference range first, and confirm the ADC reference matches the supply.",
+      "focus": "ADC reference and input range"
+    },
+    {
+      "id": "q7",
+      "question": "The filter capacitor grows from 1 µF to 10 µF (R = 10 kΩ), so the reading is smoother but the delay goes from 10 ms to 100 ms. What does that mean inside a closed loop?",
+      "options": [
+        "Only the display is smoother, no effect on control",
+        "The controller sees the state as it was 100 ms ago; the delay enters the loop and can cause oscillation",
+        "Quantisation error grows",
+        "The sampling frequency drops automatically"
+      ],
+      "answer": 1,
+      "explain": "Filtering and response speed are two sides of the same coin. Smoothness buys delay, and once delay enters the control loop it must be compensated by the sampling period and the PID parameters (see b3-05 and b3-11).",
+      "focus": "the trade-off between filtering and delay"
+    }
+  ]
+}
