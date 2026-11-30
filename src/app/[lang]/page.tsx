@@ -17,7 +17,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
       <div className="flex flex-wrap gap-2 mb-6 text-sm">
         {Object.entries(stats).map(([k, v]) => (
           <span key={k} className="px-2 py-1 border rounded-[8px]">
-            {k === 'builds' ? t(L, 'builds') : k}: <strong>{v}</strong>
+            {t(L, k)}·<strong>{v}</strong>
           </span>
         ))}
       </div>
@@ -40,7 +40,10 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
         ))}
       </div>
 
-      <div className="mt-6 flex gap-3 text-sm">
+      <div className="mt-6 flex flex-wrap gap-3 text-sm">
+        <Link href={`/${L}/graph`}>{t(L, 'graph')}</Link>
+        <Link href={`/${L}/projects`}>{t(L, 'projects')}</Link>
+        <Link href={`/${L}/search`}>{t(L, 'search')}</Link>
         <Link href={`/${L}/labs`}>{t(L, 'labs')}</Link>
         <Link href={`/${L}/glossary`}>{t(L, 'glossary')}</Link>
         <Link href={`/${L}/disciplines`}>{t(L, 'disciplines')}</Link>

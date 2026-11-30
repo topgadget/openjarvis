@@ -66,6 +66,35 @@ export type QuizQuestion = {
 
 export type Term = { id: string; zh: string; en: string; short: string; lessons: string[] };
 
+/** 项目页（T1.8）：BOM、装配步骤、验收标准、常见失败都是结构化数据，页面由数据渲染 */
+export type BomRow = {
+  item: string;
+  spec: string;
+  qty: number;
+  unit_price: number;
+  alt: string;
+  source: string;
+};
+
+export type Project = {
+  slug: string;
+  title: { zh: string; en: string };
+  build: string;
+  tier: string;
+  budget: Record<string, string>;
+  tiers: { key: string; range: string; includes: string; difference: string }[];
+  bom: BomRow[];
+  bom_total: number;
+  assembly: { step: string; check: string }[];
+  acceptance: { item: string; number: string; method: string; repeats: string }[];
+  common_failures: { layer: string; symptom: string; criterion: string; chapter: string }[];
+  chapters: string[];
+  citations: { title: string; url: string; license: string }[];
+  status: string;
+  updated: string;
+  body: string;
+};
+
 function parse(file: string): { data: Record<string, any>; content: string } {
   return matter(fs.readFileSync(file, 'utf8'));
 }
@@ -162,6 +191,35 @@ export function readGlossary(): Term[] {
   return JSON.parse(fs.readFileSync(file, 'utf8'));
 }
 
+function asProject(data: Record<string, any>, body: string): Project {
+  // gray-matter 把 2026-12-01 解析成 Date，页面渲染前要归一成字符串
+  return { ...data, updated: String(data.updated), body } as Project;
+}
+
+export function listProjects(): Project[] {
+  const dir = path.join(CONTENT_DIR, 'projects');
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir)
+    .filter((f) => f.endsWith('.md'))
+    .map((f) => {
+      const { data, content } = parse(path.join(dir, f));
+      return asProject(data, content);
+    })
+    .sort((a, b) => a.slug.localeCompare(b.slug));
+}
+
+export function readProject(slug: string): Project | null {
+  const file = path.join(CONTENT_DIR, 'projects', `${slug}.md`);
+  if (!fs.existsSync(file)) return null;
+  const { data, content } = parse(file);
+  return asProject(data, content);
+}
+
+/** BOM 合计由行计算（不手工维护），校验脚本比对声明值与计算值 */
+export function bomTotal(rows: BomRow[]): number {
+  return Math.round(rows.reduce((s, r) => s + r.qty * r.unit_price, 0) * 100) / 100;
+}
+
 /** 8 条建造线（M1 先做 B3，其余在 M2 按顺序产出） */
 export const PLANNED_BUILDS = [
   { slug: 'b1-board-lights', title: { zh: '会亮的板子', en: 'The Board That Lights Up' } },
@@ -216,11 +274,31 @@ export function locateLesson(id: string): GraphNode | null {
   return graphNodes().find((n) => n.id === id) ?? null;
 }
 
+/** 依赖深度（1 = 无前置）·用于「最短可学顺序」；防御环，遇到环按 1 计 */
+export function graphDepth(input: GraphNode[] = graphNodes()): { node: GraphNode; depth: number }[] {
+  const nodes = input;
+  const byId = new Map(nodes.map((n) => [n.id, n]));
+  const memo = new Map<string, number>();
+  const depth = (id: string, seen: Set<string>): number => {
+    if (memo.has(id)) return memo.get(id)!;
+    if (seen.has(id)) return 1;
+    seen.add(id);
+    const n = byId.get(id);
+    const d = 1 + Math.max(0, ...(n?.prereqs ?? []).map((p) => depth(p, seen)));
+    memo.set(id, d);
+    return d;
+  };
+  return nodes.map((n) => ({ node: n, depth: depth(n.id, new Set()) }));
+}
+
 export function contentStats() {
   const lessons = listLessons();
+  const builds = listBuilds();
   return {
-    builds: listBuilds().length,
+    builds: builds.length,
+    projects: listProjects().length,
     lessons: lessons.length,
+    stages: builds.reduce((n, b) => n + listStages(b.slug).length, 0),
     terms: readGlossary().length,
     labs: LABS.length,
     media: lessons.reduce((n, l) => n + (l.media?.length ?? 0), 0),

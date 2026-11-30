@@ -5,8 +5,11 @@ import type { Lang } from '@/lib/i18n';
 const NAV = [
   ['builds', 'builds'],
   ['disciplines', 'disciplines'],
+  ['graph', 'graph'],
   ['labs', 'labs'],
   ['glossary', 'glossary'],
+  ['projects', 'projects'],
+  ['search', 'search'],
 ] as const;
 
 export function PageShell({ lang, children }: { lang: Lang; children: React.ReactNode }) {

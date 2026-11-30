@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// T1.9 引用与许可登记表：从章节 frontmatter（citations + media）生成 docs/citations.csv。
+// T1.9 引用与许可登记表：从章节与项目页 frontmatter（citations + media）生成 docs/citations.csv。
 // 单源原则：登记表由内容生成，不手工维护；已有行按 URL 复用 id 与登记日期。
 import fs from 'node:fs';
 import path from 'node:path';
@@ -60,6 +60,19 @@ for (const discipline of fs.existsSync(lessonDir) ? fs.readdirSync(lessonDir) : 
       const isExternal = /^https?:\/\//.test(url);
       add(url, c.title, url, c.license, lesson, isExternal ? '外链+摘要' : `自制 ${path.extname(url).slice(1) || '内容'}`);
     }
+  }
+}
+
+// 项目页（T1.8）的引用同样进入登记表——单源原则适用于项目页
+const projectDir = path.join(CONTENT, 'projects');
+for (const f of fs.existsSync(projectDir) ? fs.readdirSync(projectDir) : []) {
+  if (!f.endsWith('.md')) continue;
+  const { data } = matterPkg(fs.readFileSync(path.join(projectDir, f), 'utf8'));
+  const project = data.slug ?? f.replace(/\.md$/, '');
+  for (const c of data.citations ?? []) {
+    const url = /^https?:\/\//.test(c.url) ? c.url : `content/${c.url.replace(/^content\//, '')}`;
+    const isExternal = /^https?:\/\//.test(url);
+    add(url, c.title, url, c.license, project, isExternal ? '外链+摘要' : `自制 ${path.extname(url).slice(1) || '内容'}`);
   }
 }
 

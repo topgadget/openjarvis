@@ -38,6 +38,13 @@ const PAGES = [
   ['/zh/labs', [200]],
   ['/zh/labs/pid-sandbox', [200]],
   ['/zh/disciplines', [200]],
+  ['/zh/projects', [200]],
+  ['/zh/projects/b3-line-follower', [200]],
+  ['/en/projects/b3-line-follower', [200]],
+  ['/zh/graph', [200]],
+  ['/en/graph', [200]],
+  ['/zh/search', [200]],
+  ['/zh/search?q=%E5%88%A4%E6%8D%AE', [200]],
   ['/assets/svg/electronics/current-loop.svg', [200]],
   ['/assets/svg/sensing/noise-sources.svg', [200]],
   ['/assets/svg/manufacturing/good-vs-bad-joint.svg', [200]],
@@ -245,6 +252,79 @@ const s6Checks = [
 for (const [name, ok] of s6Checks) {
   if (!ok) fail++;
   console.log(`${ok ? '✓' : '✗'} ${name}`);
+}
+
+// T1.8 项目页：BOM / 装配 / 验收 / 常见失败由结构化数据渲染，且数字与阶段固定数字同源
+const projectList = await (await fetch(BASE + '/zh/projects')).text();
+const projectPage = await (await fetch(BASE + '/zh/projects/b3-line-follower')).text();
+const enProjectPage = await (await fetch(BASE + '/en/projects/b3-line-follower')).text();
+const projectChecks = [
+  ['项目页列表（合计由行计算）', projectList.includes('416.3') && projectPage.includes('416.3')],
+  ['BOM 四类信息齐全（标识 / 数量与单价 / 替代登记的量 / 来源与批次）', projectPage.includes('来源与批次') && projectPage.includes('替代型号（登记的量）') && projectPage.includes('声明值') && projectPage.includes('与行计算一致')],
+  ['三档预算与声明档一致（tier_2 · 350-500 元 · 合计落在区间内）', projectPage.includes('350-500 元') && projectPage.includes('120-180 元') && projectPage.includes('1200-2000 元')],
+  ['装配步骤每条都带判据（读数而不是形容词）', projectPage.includes('上电前六步') && projectPage.includes('手推车走 1 m 编码器读数不变')],
+  ['验收标准含数字 + 测量方法 + 次数', projectPage.includes('20 ± 3 cm') && projectPage.includes('10 m 上 ≤ 2%') && projectPage.includes('测量方法')],
+  ['常见失败按六层展开（每层一条症状 + 一条判据）', projectPage.includes('参考点') && projectPage.includes('执行器') && projectPage.includes('文档')],
+  ['失败项链接到已产出章节', projectPage.includes('/zh/lesson/b3-16-troubleshooting-checklist') && projectPage.includes('/zh/lesson/b3-17-project-docs-and-bom')],
+  ['en 项目页（英文表头 + 同一组数字）', enProjectPage.includes('Bill of materials') && enProjectPage.includes('416.3')],
+];
+for (const [name, ok] of projectChecks) {
+  if (!ok) fail++;
+  console.log(`${ok ? '✓' : '✗'} ${name}`);
+}
+
+// 项目页与阶段文件的固定数字必须逐条一致（同一组数字出现在两个页面）
+const sharedNumbers = [
+  '5.90 V', '55 mA', '100 mA', '10 台阶', '7.3 mV', '119 个台阶', '4.1 V', '1.6 V',
+  '2.1%', '100 ms', '0.665 mm', '0.266 mm', '9.5–10.5 kΩ', '20 ± 3 cm', '±20 mm',
+  'Kp 40', 'Ki 200', '700 + 40 × 5 = 900 PWM', '63%', '0.125 mm', '0.15 mm', '574 mA', '259 mA',
+];
+const stageCorpus = (await Promise.all(
+  ['s1-power-and-signals', 's2-sensing', 's3-driving', 's4-closed-loop', 's5-make-board', 's6-assemble-test'].map(
+    (s) => fetch(BASE + '/zh/builds/b3-vehicle/' + s).then((r) => r.text())
+  )
+)).join(' ');
+const corpus = stageCorpus + ' ' + [
+  lesson, l2, l3, l4, l5, l6, l7, l8, l9, l10, l11, l12, l13, l14, l15, l16, l17,
+].join(' ');
+const sharedMissing = sharedNumbers.filter((n) => !projectPage.includes(n) || !corpus.includes(n));
+if (!sharedMissing.length) console.log(`✓ 项目页与六个阶段文件 + 17 章正文的数字一致（${sharedNumbers.length} 条逐条比对）`);
+else { fail++; console.log(`✗ 项目页与阶段数字不一致：${sharedMissing.join(' · ')}`); }
+
+// T1.10 知识图谱页（由 graph/*.json 生成）与全文搜索
+const graphPage = await (await fetch(BASE + '/zh/graph')).text();
+const graphNodes = [...new Set([...graphPage.matchAll(/b3-\d\d[a-z0-9-]+/g)].map((m) => m[0]))];
+const orderTable = /最短可学顺序[\s\S]*?<tbody>([\s\S]*?)<\/tbody>/.exec(graphPage);
+const depthRows = orderTable ? [...orderTable[1].matchAll(/<tr>[\s\S]*?<td>(\d+)<\/td>[\s\S]*?<td>[\s\S]*?>(b3-\d\d)/g)].map((m) => ({ depth: Number(m[1]), id: m[2] })) : [];
+if (graphNodes.length >= 17 && depthRows.length >= 17 && depthRows[0].depth === 1) {
+  console.log(`✓ 知识图谱页（${graphNodes.length} 节点 · 最短可学顺序 ${depthRows.length} 行 · 深度 1 = ${depthRows[0].id}）`);
+} else {
+  fail++;
+  console.log(`✗ 知识图谱页不完整（节点 ${graphNodes.length} · 顺序表 ${depthRows.length} 行）`);
+}
+if (graphNodes.length && depthRows.length) {
+  const maxDepth = Math.max(...depthRows.map((r) => r.depth));
+  console.log(`  深度分布 1→${maxDepth}·末章 ${depthRows.filter((r) => r.depth === maxDepth).map((r) => r.id).join(', ')}`);
+}
+
+const searchHitsOf = async (q) => {
+  const html = await (await fetch(BASE + '/zh/search?q=' + encodeURIComponent(q))).text();
+  const m = /结果[\s\S]{0,20}?<strong>(\d+)<\/strong>/.exec(html);
+  return { count: m ? Number(m[1]) : -1, html };
+};
+const qJudge = await searchHitsOf('判据');
+const qAnd = await searchHitsOf('判据 轮径差');
+if (qJudge.count > 0 && qJudge.html.includes('/zh/projects/b3-line-follower')) {
+  console.log(`✓ 全文搜索「判据」命中 ${qJudge.count} 条（含项目页）`);
+} else {
+  fail++;
+  console.log(`✗ 全文搜索不可用（命中 ${qJudge.count}）`);
+}
+if (qAnd.count > 0 && qAnd.count < qJudge.count) {
+  console.log(`✓ AND 查询（判据 + 轮径差）收窄到 ${qAnd.count} 条`);
+} else {
+  fail++;
+  console.log(`✗ AND 查询未收窄（${qAnd.count} 对 ${qJudge.count}）`);
 }
 
 process.exit(fail ? 1 : 0);

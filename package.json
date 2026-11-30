@@ -10,7 +10,8 @@
     "validate": "node scripts/validate.mjs",
     "index": "node scripts/build-index.mjs",
     "citations": "node scripts/sync-citations.mjs",
-    "smoke": "node scripts/smoke.mjs"
+    "smoke": "node scripts/smoke.mjs",
+    "velocity": "node scripts/velocity.mjs"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",

@@ -206,7 +206,85 @@ if (fs.existsSync(stageDir)) {
   }
 }
 
-// 4) 术语表（术语桥）
+// 4) 项目页（T1.8）：BOM / 装配 / 验收 / 常见失败都是结构化数据，页面由数据渲染
+const projectDir = path.join(CONTENT, 'projects');
+let projectCount = 0;
+for (const f of fs.existsSync(projectDir) ? fs.readdirSync(projectDir) : []) {
+  if (!f.endsWith('.md')) continue;
+  const file = path.join(projectDir, f);
+  const rel = path.relative(process.cwd(), file);
+  const { data, content } = matter(fs.readFileSync(file, 'utf8'));
+  projectCount++;
+
+  for (const field of ['slug', 'title', 'build', 'tier', 'budget', 'tiers', 'bom', 'bom_total', 'assembly', 'acceptance', 'common_failures', 'chapters', 'citations', 'status', 'updated']) {
+    if (data[field] === undefined) err(rel, `缺少字段 ${field}`);
+  }
+  const slug = f.replace(/\.md$/, '');
+  if (data.slug !== slug) err(rel, `slug (${data.slug}) 与文件名 (${slug}) 不一致`);
+  if (!STATUS.includes(data.status)) err(rel, `status 非法：${data.status}`);
+
+  // BOM·行计算优先于声明值（单源）
+  const rows = data.bom ?? [];
+  if (rows.length < 8) err(rel, 'BOM 至少 8 行');
+  let total = 0;
+  for (const row of rows) {
+    for (const field of ['item', 'spec', 'qty', 'unit_price', 'alt', 'source']) {
+      if (row[field] === undefined) err(rel, `BOM 行「${row.item ?? '?'}」缺字段 ${field}`);
+    }
+    if (!(row.qty > 0)) err(rel, `BOM 行「${row.item}」数量必须是正数`);
+    if (!(row.unit_price > 0)) err(rel, `BOM 行「${row.item}」单价必须是正数`);
+    total += row.qty * row.unit_price;
+  }
+  total = Math.round(total * 100) / 100;
+  if (total !== data.bom_total) err(rel, `BOM 合计 ${total} 与声明值 ${data.bom_total} 不一致`);
+
+  // 声明的档必须是 budget 里的一项，且合计落在该档区间内
+  const range = String(data.budget?.[data.tier] ?? '');
+  const bounds = range.match(/(\d+)\s*[-–]\s*(\d+)/);
+  if (!data.budget?.[data.tier]) err(rel, `tier (${data.tier}) 不在 budget 里`);
+  else if (!bounds) err(rel, `budget.${data.tier} 必须写成区间（例如 350-500 元）`);
+  else if (total < Number(bounds[1]) || total > Number(bounds[2])) {
+    err(rel, `BOM 合计 ${total} 元不在声明档 ${data.tier} 的区间 ${bounds[1]}–${bounds[2]} 内`);
+  }
+  for (const tier of data.tiers ?? []) {
+    for (const field of ['key', 'range', 'includes', 'difference']) {
+      if (tier[field] === undefined) err(rel, `档位 ${tier.key ?? '?'} 缺字段 ${field}`);
+    }
+    if (!data.budget?.[tier.key]) err(rel, `档位 ${tier.key} 与 budget 不一致`);
+  }
+
+  for (const step of data.assembly ?? []) {
+    if (!step.step) err(rel, '装配步骤缺 step');
+    if (!step.check) err(rel, `装配步骤「${step.step}」缺判据（check）`);
+  }
+  for (const a of data.acceptance ?? []) {
+    for (const field of ['item', 'number', 'method', 'repeats']) {
+      if (a[field] === undefined) err(rel, `验收项「${a.item ?? '?'}」缺字段 ${field}`);
+    }
+    if (!/\d/.test(String(a.number))) err(rel, `验收项「${a.item}」的数字必须是可测量的量`);
+  }
+  for (const fail of data.common_failures ?? []) {
+    for (const field of ['layer', 'symptom', 'criterion', 'chapter']) {
+      if (fail[field] === undefined) err(rel, `失败项「${fail.layer ?? '?'}」缺字段 ${field}`);
+    }
+    if (!lessonIds.has(fail.chapter) && !plannedIds.has(fail.chapter)) {
+      err(rel, `失败项 ${fail.layer} 指向不存在的章节 ${fail.chapter}`);
+    }
+    if (!/\d/.test(String(fail.criterion))) err(rel, `失败项 ${fail.layer} 的判据必须是读数`);
+  }
+  for (const id of data.chapters ?? []) {
+    if (!lessonIds.has(id)) err(rel, `项目页章节 ${id} 未产出`);
+  }
+  if (!data.citations?.length) err(rel, 'citations 不能为空');
+  for (const c of data.citations ?? []) {
+    const url = /^https?:\/\//.test(c.url) ? c.url : `content/${String(c.url).replace(/^content\//, '')}`;
+    citationKeys.push({ rel, url });
+  }
+  // 项目页正文里的数字必须与阶段文件的固定数字一致（由冒烟测试逐条比对）
+  if (!content.includes('判据')) err(rel, '项目页正文必须给出判据');
+}
+
+// 5) 术语表（术语桥）
 const glossaryFile = path.join(CONTENT, 'glossary', 'terms.json');
 if (fs.existsSync(glossaryFile)) {
   const terms = JSON.parse(fs.readFileSync(glossaryFile, 'utf8'));
@@ -221,7 +299,7 @@ if (fs.existsSync(glossaryFile)) {
   if (terms.length < 60) warn.push(`术语表 ${terms.length} 条（M1 目标 60 条）`);
 }
 
-// 5) 引用与许可登记表（由 scripts/sync-citations.mjs 生成）
+// 6) 引用与许可登记表（由 scripts/sync-citations.mjs 生成）
 const regFile = path.join(process.cwd(), 'docs', 'citations.csv');
 if (!fs.existsSync(regFile)) {
   err('docs/citations.csv', '登记表不存在（运行 npm run citations）');
@@ -234,7 +312,7 @@ if (!fs.existsSync(regFile)) {
   }
 }
 
-console.log(`校验 ${lessonIds.size} 章 · 警告 ${warn.length} · 错误 ${errors.length}`);
+console.log(`校验 ${lessonIds.size} 章 · ${projectCount} 项目页 · 警告 ${warn.length} · 错误 ${errors.length}`);
 for (const e of errors) console.log(`  ✗ ${e}`);
 for (const w of warn) console.log(`  ! ${w}`);
 process.exit(errors.length ? 1 : 0);
