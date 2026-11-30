@@ -25,12 +25,18 @@ const PAGES = [
   ['/zh/lesson/b3-10-open-loop-vs-closed-loop', [200]],
   ['/zh/lesson/b3-11-pid-from-first-principles', [200]],
   ['/zh/lesson/b3-12-encoders-and-odometry', [200]],
+  ['/zh/builds/b3-vehicle/s5-make-board', [200]],
+  ['/en/builds/b3-vehicle/s5-make-board', [200]],
+  ['/zh/lesson/b3-13-schematic-to-pcb', [200]],
+  ['/zh/lesson/b3-14-power-traces-and-gnd', [200]],
+  ['/zh/lesson/b3-15-soldering-and-checks', [200]],
   ['/zh/glossary', [200]],
   ['/zh/labs', [200]],
   ['/zh/labs/pid-sandbox', [200]],
   ['/zh/disciplines', [200]],
   ['/assets/svg/electronics/current-loop.svg', [200]],
   ['/assets/svg/sensing/noise-sources.svg', [200]],
+  ['/assets/svg/manufacturing/good-vs-bad-joint.svg', [200]],
 ];
 
 async function wait() {
@@ -105,8 +111,8 @@ else { fail++; console.log('✗ en 阶段页缺少英文导航或母版提示');
 
 // 术语表：已产出章节指向正文，未产出的章节指向阶段大纲（不产生 404）
 const glossary = await (await fetch(BASE + '/zh/glossary')).text();
-const glossaryProduced = glossary.includes('/zh/lesson/b3-12-encoders-and-odometry');
-const glossaryPlanned = glossary.includes('/zh/builds/b3-vehicle/s5-make-board#b3-13-schematic-to-pcb');
+const glossaryProduced = glossary.includes('/zh/lesson/b3-14-power-traces-and-gnd');
+const glossaryPlanned = glossary.includes('/zh/builds/b3-vehicle/s6-assemble-test#b3-16-troubleshooting-checklist');
 if (glossaryProduced && glossaryPlanned) console.log('✓ 术语表链接（已产出指向正文、未产出指向阶段大纲）');
 else { fail++; console.log(`✗ 术语表链接不正确（已产出 ${glossaryProduced} · 未产出 ${glossaryPlanned}）`); }
 
@@ -180,6 +186,31 @@ const s4Checks = [
   ['s4 外链视频只做跳转（引用而非转载）', l10.includes('r-V_XSPOIsw') && l11.includes('wkfEZmsQqiA') && l12.includes('o1Oev-B7ScM')],
 ];
 for (const [name, ok] of s4Checks) {
+  if (!ok) fail++;
+  console.log(`${ok ? '✓' : '✗'} ${name}`);
+}
+
+// s5 三章：图示、数字一致性（两本账与制造下限）、自测、外链视频
+const l13 = await (await fetch(BASE + '/zh/lesson/b3-13-schematic-to-pcb')).text();
+const l14 = await (await fetch(BASE + '/zh/lesson/b3-14-power-traces-and-gnd')).text();
+const l15 = await (await fetch(BASE + '/zh/lesson/b3-15-soldering-and-checks')).text();
+const s5Checks = [
+  ['b3-13 图示（同一个网络的两层表达）', l13.includes('aria-label="同一个网络 GND：原理图里是一个点，板子上是一段 100 mm 的铜，0.3 mm 线宽时 0.16 Ω、0.6 A 时 96 mV"')],
+  ['b3-13 图示（封装与实物不匹配时 DRC 永远通过）', l13.includes('封装与实物不匹配：DRC 永远通过')],
+  ['b3-13 正文与图示数字一致（96 mV / 119 个台阶 / 0.125 mm 对 0.15 mm）', l13.includes('96 mV = 119 个 ADC 台阶') && l13.includes('0.125 mm') && l13.includes('0.15 mm')],
+  ['b3-13 回路面积（800 mm² 对 200 mm² → 噪声 4 倍）', l13.includes('800 mm²') && l13.includes('200 mm²') && l13.includes('36 个台阶')],
+  ['b3-13 自测题库渲染（DRC 只检查你告诉它的规则）', l13.includes('DRC 检查的是你写进规则表的东西')],
+  ['b3-14 图示（载流量与压降是同一块铜的两本账）', l14.includes('aria-label="IPC-2221 外层 k=0.048')],
+  ['b3-14 正文与图示数字一致（119 个台阶 / 9 个台阶 / 1.0 mm / 574 mA）', l14.includes('119 个 ADC 台阶') && l14.includes('6.9 mV ≈ 9 个台阶') && l14.includes('1.0 mm（本项目的选择）') && l14.includes('574 mA')],
+  ['b3-14 四线测量（1 nA → 走线贡献 0.16 nV）', l14.includes('0.16 nV') && l14.includes('1200 个台阶')],
+  ['b3-14 自测题库渲染（地是回路的一段）', l14.includes('电流回到起点时走的那段铜')],
+  ['b3-15 图示（润湿而不是焊料量）', l15.includes('aria-label="三种焊点剖面·好焊点是凹面润湿（润湿角小于 45°）')],
+  ['b3-15 正文与图示数字一致（183 °C / 217 °C / 平面焊盘停在 150 °C）', l15.includes('183 °C') && l15.includes('217 °C') && l15.includes('150 °C')],
+  ['b3-15 上电前检查（限流 100 mA 与静态 55 mA、负载端 5.90 V）', l15.includes('100 mA') && l15.includes('55 mA') && l15.includes('5.90 V')],
+  ['b3-15 自测题库渲染（判据是「与 BOM 一致」）', l15.includes('与 BOM 一致')],
+  ['s5 外链视频只做跳转（引用而非转载）', l13.includes('aVUqaB0IMh4') && l14.includes('D0X76Kbf8fQ') && l15.includes('UPf6p7A-ctU')],
+];
+for (const [name, ok] of s5Checks) {
   if (!ok) fail++;
   console.log(`${ok ? '✓' : '✗'} ${name}`);
 }

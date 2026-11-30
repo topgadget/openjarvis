@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" role="img" aria-label="上电前检查顺序·文档与实物一致、未通电测电阻、限流 100 mA 首次上电、在负载端测电源轨、参考与使能、最后才测信号；判据是读数与 BOM 一致，而不是读数高">
+  <style>
+    .w { fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; }
+    .box { fill: none; stroke: var(--c-accent); stroke-width: 1.5; }
+    .lbl { font: 13px/1.4 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .accent { fill: var(--c-accent); }
+    .signal { fill: var(--c-signal); }
+    .note { font: 12px/1.5 ui-monospace, monospace; fill: var(--c-muted); }
+  </style>
+
+  <text class="lbl" x="40" y="40">顺序不能颠倒·每一步的判据都必须在通电之前成立</text>
+
+  <g>
+    <rect class="box" x="40" y="58" width="480" height="46" />
+    <text class="lbl accent" x="52" y="78">① 文档与实物一致</text>
+    <text class="lbl muted" x="52" y="98">封装、1 号引脚、极性元件、boot 设置·不一致先解决来源，不进入下一步</text>
+  </g>
+  <g>
+    <rect class="box" x="40" y="110" width="480" height="46" />
+    <text class="lbl accent" x="52" y="130">② 未通电测电阻（电源对地）</text>
+    <text class="lbl muted" x="52" y="150">判据是「与 BOM 一致」·超量程 = 无短路；读到 10 kΩ 是 BOM 里的下拉电阻，不是故障</text>
+  </g>
+  <g>
+    <rect class="box" x="40" y="162" width="480" height="46" />
+    <text class="lbl accent" x="52" y="182">③ 限流首次上电（100 mA）</text>
+    <text class="lbl muted" x="52" y="202">电压接近 0 → 短路；电压接近设定值 → 只是电流不够。静态功耗 55 mA，留 45 mA 余量看故障</text>
+  </g>
+  <g>
+    <rect class="box" x="40" y="214" width="480" height="46" />
+    <text class="lbl accent" x="52" y="234">④ 在负载端测电源轨</text>
+    <text class="lbl muted" x="52" y="254">稳压器 6.00 V，负载端 5.90 V·差 96 mV（119 个 ADC 台阶）只在电机跑起来时出现——只能从负载端看到</text>
+  </g>
+  <g>
+    <rect class="box" x="40" y="266" width="480" height="46" />
+    <text class="lbl accent" x="52" y="286">⑤ 参考与使能</text>
+    <text class="lbl muted" x="52" y="306">ADC 参考、复位、使能脚、逻辑电平·这四项决定后面所有读数能不能信（s2）</text>
+  </g>
+  <g>
+    <rect class="box" x="40" y="318" width="480" height="46" />
+    <text class="lbl accent" x="52" y="338">⑥ 最后才测信号</text>
+    <text class="lbl muted" x="52" y="358">按信号流测·输出端读数异常时，回到上一级而不是重测同一级</text>
+  </g>
+
+  <text class="lbl" x="40" y="392">为什么先电源再信号·电源轨上的 96 mV 会让传感读数整体平移 119 个台阶；此时「信号异常」其实是「参考点异常」</text>
+  <text class="note" x="40" y="414">每步记录读数与时间戳·没有记录，第 6 步的结论无法与第 4 步的观测分开</text>
+  <text class="note" x="40" y="434">限流值是这套流程的核心·它在上电之前就把「故障长什么样」定义好（s1 的同一原则）</text>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 430" role="img" aria-label="三种焊点剖面·好焊点是凹面润湿（润湿角小于 45°），冷焊是凸起的圆球且表面发暗，焊料不足是只有一个小脖子；好焊点电阻毫欧级且稳定，冷焊几十欧姆且数值会随触碰变化">
+  <style>
+    .pad { fill: var(--c-muted); }
+    .lead { fill: none; stroke: var(--c-ink); stroke-width: 3; stroke-linecap: round; }
+    .good { fill: none; stroke: var(--c-signal); stroke-width: 2.5; stroke-linejoin: round; }
+    .cold { fill: none; stroke: var(--c-danger); stroke-width: 2.5; stroke-linejoin: round; }
+    .lack { fill: none; stroke: var(--c-warn); stroke-width: 2.5; stroke-linejoin: round; }
+    .lbl { font: 13px/1.4 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .signal { fill: var(--c-signal); }
+    .danger { fill: var(--c-danger); }
+    .warn { fill: var(--c-warn); }
+    .note { font: 12px/1.5 ui-monospace, monospace; fill: var(--c-muted); }
+  </style>
+
+  <text class="lbl" x="40" y="40">判据是"润湿"，不是"有多少焊料"</text>
+
+  <!-- 好焊点 -->
+  <rect class="pad" x="40" y="96" width="120" height="10" />
+  <path class="lead" d="M100 96 V52" />
+  <path class="good" d="M60 96 Q80 92 100 92 Q120 92 140 96" />
+  <text class="lbl signal" x="40" y="126">① 好焊点·凹面、光泽、润湿角 &lt; 45°</text>
+
+  <!-- 冷焊 -->
+  <rect class="pad" x="210" y="96" width="120" height="10" />
+  <path class="lead" d="M270 96 V52" />
+  <path class="cold" d="M218 96 Q232 60 270 60 Q308 60 322 96" />
+  <text class="lbl danger" x="210" y="126">② 冷焊·凸面、发暗、颗粒状</text>
+
+  <!-- 焊料不足 -->
+  <rect class="pad" x="390" y="96" width="120" height="10" />
+  <path class="lead" d="M450 96 V52" />
+  <path class="lack" d="M440 96 Q446 88 452 86 Q458 88 464 96" />
+  <text class="lbl warn" x="390" y="126">③ 焊料不足·只有一个脖子</text>
+
+  <text class="lbl" x="40" y="168">为什么万用表量不出冷焊</text>
+  <text class="lbl muted" x="40" y="190">好焊点·几毫欧（表分辨不出来，读数 0.2 Ω 以内）</text>
+  <text class="lbl muted" x="40" y="212">冷焊·几十欧姆——静态量一次能过；它的特征是数值会随触碰变化</text>
+  <text class="lbl" x="40" y="234">可靠判据·目视（凹面）+ 轻摇（机械）+ 加热复现，而不是单点电阻</text>
+
+  <text class="lbl" x="40" y="266">热是焊料流向的地方</text>
+  <text class="lbl muted" x="40" y="288">锡铅 63/37 熔点 183 °C；无铅 SAC305 约 217 °C。烙铁 350 °C 不等于焊点有 350 °C</text>
+  <text class="lbl muted" x="40" y="310">直插焊盘 2–3 s 就能到熔点；接在地平面上的焊盘被大面积铜抽热，常停在 150 °C 附近——这就是"看起来在焊、实际是冷焊"的原因</text>
+  <text class="lbl muted" x="40" y="332">贴片焊盘超过 5 s 会翘盘（FR-4 的 Tg 约 130 °C，焊盘靠粘附力保持）</text>
+
+  <text class="lbl" x="40" y="364">顺序·先低后高、先贴片后直插</text>
+  <text class="lbl muted" x="40" y="386">贴片先焊是为了让板子平放时直插元件不会压住已焊好的焊点；高的元件最后焊是为了翻板时不被磕碰</text>
+  <text class="note" x="40" y="410">返修判据·同一个焊点第二次加热时必须重新润湿；如果第二次不润湿，问题是温度不够，而不是焊料不够</text>
+</svg>

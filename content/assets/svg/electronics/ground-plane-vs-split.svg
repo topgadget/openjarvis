@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 430" role="img" aria-label="同一根信号线的回路：完整地平面时回路面积小、地压降 6.9 mV；地分割后电流必须绕行，回路面积变大、同一电流在细地线上产生 96 mV（119 个 ADC 台阶）">
+  <style>
+    .w { fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; }
+    .plane { fill: var(--c-muted); opacity: 0.35; }
+    .ret { fill: none; stroke: var(--c-signal); stroke-width: 2; stroke-dasharray: 6 4; }
+    .detour { fill: none; stroke: var(--c-danger); stroke-width: 2; stroke-dasharray: 6 4; }
+    .gap { fill: none; stroke: var(--c-ink); stroke-width: 2; }
+    .lbl { font: 13px/1.4 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .signal { fill: var(--c-signal); }
+    .danger { fill: var(--c-danger); }
+    .note { font: 12px/1.5 ui-monospace, monospace; fill: var(--c-muted); }
+  </style>
+
+  <!-- 上：完整地平面 -->
+  <text class="lbl" x="40" y="40">① 完整地平面 · 低频走电阻最短，高频走面积最小（正下方）</text>
+  <rect class="plane" x="40" y="86" width="480" height="26" />
+  <path class="w" d="M60 60 H500" />
+  <path class="ret" d="M60 100 H500" />
+  <text class="lbl signal" x="200" y="128">电流出去 · 回来时就在正下方</text>
+
+  <!-- 下：地分割 -->
+  <text class="lbl" x="40" y="176">② 地分割 · 信号线跨过分割缝，回路必须绕行</text>
+  <rect class="plane" x="40" y="212" width="200" height="26" />
+  <rect class="plane" x="272" y="212" width="248" height="26" />
+  <path class="gap" d="M240 196 V252" />
+  <text class="lbl danger" x="196" y="278">分割缝（2.5 mm 间隙）</text>
+  <path class="w" d="M60 186 H500" />
+  <path class="detour" d="M60 226 H240 V290 H320 V226 H500" />
+  <text class="lbl danger" x="120" y="312">低频电流只能绕远路 → 回路面积从 200 mm² 变成 800 mm²</text>
+
+  <text class="lbl" x="40" y="346">同一 600 mA 电机电流，两段地的压降</text>
+  <text class="lbl danger" x="40" y="368">细地线（0.3 mm / 100 mm = 0.160 Ω）→ 96 mV = 119 个 ADC 台阶</text>
+  <text class="lbl signal" x="40" y="390">完整地平面（有效宽度 5 mm / 120 mm = 11.5 mΩ）→ 6.9 mV = 9 个台阶 = s2 的噪声底</text>
+  <text class="note" x="40" y="412">判据·电机一启动传感读数就整体平移，就是这段地的压降；把它从传感回路里挪走，平移消失</text>
+</svg>

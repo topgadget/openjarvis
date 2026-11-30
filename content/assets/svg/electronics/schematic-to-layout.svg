@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="同一个网络 GND：原理图里是一个点，板子上是一段 100 mm 的铜，0.3 mm 线宽时 0.16 Ω、0.6 A 时 96 mV">
+  <style>
+    .w { fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; }
+    .sym { fill: none; stroke: var(--c-muted); stroke-width: 1.5; }
+    .net { fill: none; stroke: var(--c-accent); stroke-width: 2.5; stroke-linecap: round; }
+    .thin { fill: none; stroke: var(--c-danger); stroke-width: 1; stroke-linecap: round; }
+    .pad { fill: var(--c-muted); stroke: var(--c-ink); stroke-width: 1.2; }
+    .lbl { font: 13px/1.35 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .accent { fill: var(--c-accent); }
+    .danger { fill: var(--c-danger); }
+  </style>
+
+  <!-- 左：原理图 -->
+  <text class="lbl" x="40" y="42">原理图 · 只表达连接关系</text>
+  <path class="sym" d="M60 90 h20 M80 90 l6 -12 l6 12 l6 -12 l6 12 h14" />
+  <text class="lbl muted" x="112" y="86">R10k</text>
+  <path class="w" d="M40 90 H60 M126 90 H200" />
+  <path class="sym" d="M200 74 V106 M216 74 V106" />
+  <text class="lbl muted" x="228" y="94">C1</text>
+  <path class="w" d="M216 90 H270" />
+  <path class="sym" d="M270 78 l10 12 l-10 12 z" />
+  <text class="lbl muted" x="286" y="94">D1</text>
+  <path class="w" d="M280 90 H340" />
+  <text class="lbl accent" x="40" y="130">GND：在原理图里是同一个点，电阻为 0</text>
+  <path class="sym" d="M120 150 h-6 M120 150 h-6 M120 150 h-6" />
+  <path class="w" d="M120 138 V150" />
+
+  <!-- 右：板子 -->
+  <text class="lbl" x="40" y="200">板子 · 同一网络的物理实现</text>
+  <rect x="40" y="214" width="480" height="150" style="fill:none; stroke: var(--c-muted); stroke-width:1.2" />
+  <circle class="pad" cx="90" cy="250" r="6" />
+  <circle class="pad" cx="210" cy="250" r="6" />
+  <circle class="pad" cx="330" cy="250" r="6" />
+  <circle class="pad" cx="450" cy="250" r="6" />
+  <path class="net" d="M90 250 H210" />
+  <path class="thin" d="M210 250 H330" />
+  <path class="net" d="M330 250 H450" />
+  <text class="lbl accent" x="110" y="238">0.5 mm（0.72 A）</text>
+  <text class="lbl danger" x="244" y="238">0.3 mm（内层 0.50 A）· 这一段过不了 574 mA</text>
+  <text class="lbl" x="90" y="288">传感器地 → 驱动地（电机电流 600 mA 走这段）</text>
+  <text class="lbl danger" x="90" y="310">0.3 mm / 100 mm = 0.16 Ω → 96 mV = 119 个 ADC 台阶</text>
+  <text class="lbl muted" x="90" y="332">原理图上这两点之间是 0 Ω；板子上不是。完整地平面时同一段是 11.5 mΩ = 6.9 mV ≈ 9 个台阶（s2 的噪声底）</text>
+  <text class="lbl muted" x="40" y="392">原理图不会告诉你的三件事·线宽（额定电流）、参考点是否连续（回路）、封装是否存在（物理尺寸）</text>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 430" role="img" aria-label="IPC-2221 外层 k=0.048、1 oz 铜、温升 10 °C 时的载流量对照·0.3 mm（常见默认线宽）是 1.00 A，内层只有 0.50 A；电机路径的峰值需求是 574 mA（s3）——判据不是能不能连上，是能不能带住这个电流">
+  <style>
+    .axis { fill: none; stroke: var(--c-muted); stroke-width: 1.5; }
+    .bar { fill: var(--c-signal); }
+    .barwarn { fill: var(--c-warn); }
+    .req { fill: none; stroke: var(--c-danger); stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .lbl { font: 13px/1.4 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .danger { fill: var(--c-danger); }
+    .signal { fill: var(--c-signal); }
+    .note { font: 12px/1.5 ui-monospace, monospace; fill: var(--c-muted); }
+  </style>
+
+  <text class="lbl" x="40" y="40">载流量（IPC-2221 · k = 0.048 外层 · 1 oz = 35 µm · 温升 10 °C）</text>
+  <path class="axis" d="M100 60 V330" />
+  <path class="axis" d="M100 330 H520" />
+
+  <rect class="barwarn" x="100" y="68" width="111" height="16" />
+  <text class="lbl" x="42" y="80">0.2 mm</text>
+  <text class="lbl" x="216" y="80">0.74 A（内层 0.37 A）</text>
+
+  <rect class="barwarn" x="100" y="110" width="150" height="16" />
+  <text class="lbl" x="42" y="122">0.3 mm（常见默认值）</text>
+  <text class="lbl" x="255" y="122">1.00 A（内层 0.50 A）</text>
+
+  <rect class="bar" x="100" y="152" width="218" height="16" />
+  <text class="lbl" x="42" y="164">0.5 mm</text>
+  <text class="lbl signal" x="323" y="164">1.45 A（内层 0.72 A）</text>
+
+  <rect class="bar" x="100" y="194" width="359" height="16" />
+  <text class="lbl" x="42" y="206">1.0 mm（本项目的选择）</text>
+  <text class="lbl signal" x="464" y="206">2.39 A</text>
+
+  <path class="req" d="M186 60 V330" />
+  <text class="lbl danger" x="193" y="300">需求 574 mA（s3 峰值）·0.2 mm 只差一点、0.3 mm 是"刚好"、1.0 mm 是 20% 裕度规则后的答案</text>
+  <text class="note" x="100" y="348">同一个数字的两种说法·温升是"能不能带住"，电阻压降是"带住时发生什么"；DRC 只检查间距，不检查载流量</text>
+
+  <text class="lbl" x="40" y="380">100 mm 走线的电阻与压降（电流 0.6 A）</text>
+  <text class="lbl muted" x="40" y="402">0.3 mm·1.60 Ω/m → 0.160 Ω → 96 mV → 57 mW（这 96 mV 在 ADC 上是 119 个台阶）</text>
+  <text class="lbl muted" x="40" y="422">1.0 mm·0.48 Ω/m → 0.048 Ω → 29 mV → 17 mW</text>
+</svg>

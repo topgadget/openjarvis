@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 430" role="img" aria-label="回路面积决定耦合·同一个传感网络，走线方式不同得到 800 mm² 与 200 mm² 两个回路，面积乘 4 噪声也乘 4（s2 的 9 个台阶变成 36 个台阶）">
+  <style>
+    .w { fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; }
+    .area1 { fill: var(--c-danger); opacity: 0.14; }
+    .area2 { fill: var(--c-signal); opacity: 0.16; }
+    .ret1 { fill: none; stroke: var(--c-danger); stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .ret2 { fill: none; stroke: var(--c-signal); stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .lbl { font: 13px/1.4 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .danger { fill: var(--c-danger); }
+    .signal { fill: var(--c-signal); }
+    .note { font: 12px/1.5 ui-monospace, monospace; fill: var(--c-muted); }
+  </style>
+
+  <text class="lbl" x="40" y="40">同一个网络，两种走法</text>
+
+  <!-- 大回路 -->
+  <rect class="area1" x="60" y="60" width="200" height="100" />
+  <path class="w" d="M60 60 H260" />
+  <path class="ret1" d="M60 160 H260" />
+  <path class="w" d="M60 60 V160" />
+  <text class="lbl danger" x="272" y="104">40 mm × 20 mm = 800 mm²</text>
+  <text class="lbl muted" x="272" y="126">去程与回程相距 20 mm，中间那块面积就是天线</text>
+
+  <!-- 小回路 -->
+  <rect class="area2" x="60" y="210" width="200" height="40" />
+  <path class="w" d="M60 210 H260" />
+  <path class="ret2" d="M60 250 H260" />
+  <path class="w" d="M60 210 V250" />
+  <text class="lbl signal" x="272" y="230">10 mm × 20 mm = 200 mm²</text>
+  <text class="lbl muted" x="272" y="252">回程贴在去程正下方（地平面），面积小 4 倍</text>
+
+  <text class="lbl" x="40" y="300">耦合电压与回路面积成正比</text>
+  <text class="lbl danger" x="40" y="322">面积 4 倍 → 噪声 4 倍·s2 实测 9 个台阶（RMS 6.6）→ 36 个台阶</text>
+  <text class="lbl muted" x="40" y="344">判据·把传感线挪近地平面，噪声下降；把电机线挪近传感线，噪声不下降但形状变（脉冲而不是噪声）</text>
+
+  <text class="lbl" x="40" y="374">去耦电容的作用是把高频回路缩小到本地</text>
+  <text class="lbl muted" x="40" y="396">0.1 µF 在 1 MHz 时约 1.59 Ω（s2）——电容不是"滤波"，是给高频电流一条短路径，回路从整板缩到电容与芯片之间那几毫米</text>
+  <text class="note" x="40" y="418">原理图上电容画在旁边即可；板子上电容必须紧贴引脚，否则这条"短路径"不存在</text>
+</svg>

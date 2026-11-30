@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="封装与实物不匹配：DRC 永远通过，因为封装内部自洽；错的是封装与真实零件的关系——引脚跨距、环宽 0.125 mm 低于 0.15 mm 的制造下限、0805 焊盘放 1206 元件">
+  <style>
+    .w { fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; }
+    .pad { fill: none; stroke: var(--c-ink); stroke-width: 1.2; }
+    .padfill { fill: var(--c-muted); }
+    .lead { fill: none; stroke: var(--c-signal); stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .bad { fill: none; stroke: var(--c-danger); stroke-width: 1.5; }
+    .lbl { font: 13px/1.35 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .signal { fill: var(--c-signal); }
+    .danger { fill: var(--c-danger); }
+  </style>
+
+  <!-- 1. 引脚跨距 -->
+  <text class="lbl" x="40" y="42">① 引脚跨距：封装假设 0.1 in 网格，实物是 2.54 mm 的近似</text>
+  <g>
+    <circle class="pad padfill" cx="60" cy="72" r="7" />
+    <circle class="pad padfill" cx="100" cy="72" r="7" />
+    <path class="lead" d="M60 60 V40 M100 60 V40" />
+    <text class="lbl signal" x="120" y="68">封装焊盘中心距 10.0 mm（手工弯过的电阻）</text>
+  </g>
+
+  <!-- 2. 环宽 -->
+  <text class="lbl" x="40" y="132">② 环宽：制造下限 0.15 mm</text>
+  <circle class="pad padfill" cx="120" cy="180" r="30" />
+  <circle class="bad" cx="120" cy="180" r="17.5" />
+  <text class="lbl" x="160" y="172">焊盘直径 0.6 mm，钻孔 0.35 mm</text>
+  <text class="lbl danger" x="160" y="194">环宽 = (0.6 − 0.35) / 2 = 0.125 mm → 低于 IPC Class 2 的 0.15 mm 下限，DRC 通过、厂里拒收</text>
+  <text class="lbl muted" x="160" y="216">蚀刻偏差会把环吃掉一半；环断了焊点就没有电气路径</text>
+
+  <!-- 3. SMD 尺寸 -->
+  <text class="lbl" x="40" y="262">③ SMD 封装：0805 焊盘 + 1206 元件</text>
+  <rect class="pad padfill" x="60" y="284" width="26" height="18" />
+  <rect class="pad padfill" x="120" y="284" width="26" height="18" />
+  <rect class="bad" x="72" y="280" width="44" height="26" />
+  <text class="lbl signal" x="160" y="292">焊盘间距 34 mil（0805）</text>
+  <text class="lbl danger" x="160" y="314">元件本体 1206（1.2 mm × 0.6 mm）·两端只搭在焊盘边缘</text>
+  <text class="lbl muted" x="40" y="346">这类错误在 3D 视图里才看得见，2D 布局里两者都"正确"</text>
+
+  <text class="lbl" x="40" y="386">判据·封装必须来自实物测量或制造商库，不能凭"看起来差不多"</text>
+  <text class="lbl muted" x="40" y="408">上电前发现封装错误的唯一办法是量实物·卡尺 + 一个未焊的板子</text>
+</svg>
