@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 430" role="img" aria-label="阶跃响应标注·起始误差 30 mm：只有 P 停在 17.5 mm（稳态误差），加 I 后越过 0 达 5.3 mm（超调）并在 560 ms 建立到 ±3 mm">
+  <style>
+    .axis { fill: none; stroke: var(--c-muted); stroke-width: 1.5; }
+    .band { fill: none; stroke: var(--c-muted); stroke-width: 1.2; stroke-dasharray: 5 4; }
+    .ponly { fill: none; stroke: var(--c-warn); stroke-width: 2; stroke-linecap: round; }
+    .pi { fill: none; stroke: var(--c-danger); stroke-width: 2; stroke-linecap: round; }
+    .tick { fill: none; stroke: var(--c-ink); stroke-width: 1.2; }
+    .lbl { font: 12px/1.4 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .warn { fill: var(--c-warn); }
+    .danger { fill: var(--c-danger); }
+    .note { font: 12px/1.5 ui-monospace, monospace; fill: var(--c-muted); }
+  </style>
+
+  <!-- 横轴 0–1200 ms，纵轴误差 −6 … 32 mm -->
+  <path class="axis" d="M60 78 V360" />
+  <path class="axis" d="M60 360 H500" />
+  <path class="band" d="M60 300 H500" />
+  <path class="band" d="M60 282 H500" />
+  <path class="band" d="M60 318 H500" />
+  <text class="lbl muted" x="504" y="304">目标（e = 0）</text>
+  <text class="lbl muted" x="62" y="70">误差（mm），起始 30 mm（线偏移）· ±3 mm 建立带</text>
+
+  <!-- 只有 P -->
+  <polyline class="ponly" points="60.0,125.8 74.4,149.1 88.8,171.0 103.2,183.9 117.6,189.9 132.0,192.7 146.4,193.9 160.8,194.5 175.2,194.8 189.6,194.9 204.0,195.0 218.4,195.0 232.8,195.0 247.2,195.0 261.6,195.0 276.0,195.0 290.4,195.0 304.8,195.0 319.2,195.0 333.6,195.0 348.0,195.0 362.4,195.0 376.8,195.0 391.2,195.0 405.6,195.0 420.0,195.0 434.4,195.0 448.8,195.0 463.2,195.0 477.6,195.0" />
+  <text class="lbl warn" x="250" y="186">只有 P·停在 17.5 mm（稳态误差）</text>
+
+  <!-- P + I（无抗饱和）：超调 5.3 mm，560 ms 进入 ±3 mm -->
+  <polyline class="pi" points="60.0,125.8 74.4,149.1 88.8,172.3 103.2,195.6 117.6,218.8 132.0,242.1 146.4,265.4 160.8,288.6 175.2,311.3 189.6,325.8 204.0,331.2 218.4,330.9 232.8,327.5 247.2,322.6 261.6,317.5 276.0,312.8 290.4,308.8 304.8,305.6 319.2,303.3 333.6,301.6 348.0,300.5 362.4,299.8 376.8,299.5 391.2,299.4 405.6,299.3 420.0,299.4 434.4,299.5 448.8,299.6 463.2,299.7 477.6,299.8 492.0,299.9" />
+
+  <!-- 标注 -->
+  <path class="tick" d="M204 331 h-40" />
+  <text class="lbl danger" x="60" y="352">超调 5.3 mm</text>
+  <path class="tick" d="M348 300 V340" />
+  <text class="lbl danger" x="316" y="356">建立 560 ms（±3 mm）</text>
+  <path class="tick" d="M470 195 h30" />
+  <text class="lbl warn" x="380" y="212">方向固定·平均不掉</text>
+
+  <text class="lbl" x="60" y="382">三段读法·上升段看 P（时间常数 1/(Kp·k) = 83 ms）；越界段看 I（积分把 700 PWM 挣出来，但已经攒过头）；留下的一段是结构性的，不是噪声。</text>
+  <text class="note" x="60" y="400">超调与建立时间不是"调得好不好"的问题，是执行器在 0.3 s 里饱和 30 个采样的直接后果（见 integral-windup.svg）。</text>
+  <text class="note" x="60" y="418">同一曲线若把 I 关掉，5.3 mm 的超调消失，17.5 mm 的偏差回来·这是 P 和 I 的取舍，不是精度问题。</text>
+</svg>

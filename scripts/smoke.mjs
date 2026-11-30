@@ -20,6 +20,11 @@ const PAGES = [
   ['/zh/lesson/b3-07-motors-and-torque', [200]],
   ['/zh/lesson/b3-08-h-bridge-and-flyback', [200]],
   ['/zh/lesson/b3-09-motor-driver-wiring', [200]],
+  ['/zh/builds/b3-vehicle/s4-closed-loop', [200]],
+  ['/en/builds/b3-vehicle/s4-closed-loop', [200]],
+  ['/zh/lesson/b3-10-open-loop-vs-closed-loop', [200]],
+  ['/zh/lesson/b3-11-pid-from-first-principles', [200]],
+  ['/zh/lesson/b3-12-encoders-and-odometry', [200]],
   ['/zh/glossary', [200]],
   ['/zh/labs', [200]],
   ['/zh/labs/pid-sandbox', [200]],
@@ -100,8 +105,8 @@ else { fail++; console.log('✗ en 阶段页缺少英文导航或母版提示');
 
 // 术语表：已产出章节指向正文，未产出的章节指向阶段大纲（不产生 404）
 const glossary = await (await fetch(BASE + '/zh/glossary')).text();
-const glossaryProduced = glossary.includes('/zh/lesson/b3-05-reading-noisy-sensors');
-const glossaryPlanned = glossary.includes('/zh/builds/b3-vehicle/s4-closed-loop#b3-12-encoders-and-odometry');
+const glossaryProduced = glossary.includes('/zh/lesson/b3-12-encoders-and-odometry');
+const glossaryPlanned = glossary.includes('/zh/builds/b3-vehicle/s5-make-board#b3-13-schematic-to-pcb');
 if (glossaryProduced && glossaryPlanned) console.log('✓ 术语表链接（已产出指向正文、未产出指向阶段大纲）');
 else { fail++; console.log(`✗ 术语表链接不正确（已产出 ${glossaryProduced} · 未产出 ${glossaryPlanned}）`); }
 
@@ -154,6 +159,27 @@ const s3Checks = [
   ['s3 外链视频只做跳转（引用而非转载）', l7.includes('pxtRlKs0pAg') && l8.includes('6HUs4ERsVkE') && l9.includes('JPPTRj0KWbg')],
 ];
 for (const [name, ok] of s3Checks) {
+  if (!ok) fail++;
+  console.log(`${ok ? '✓' : '✗'} ${name}`);
+}
+
+// s4 三章：图示、数字一致性（延迟账与结果集）、自测、外链视频
+const l10 = await (await fetch(BASE + '/zh/lesson/b3-10-open-loop-vs-closed-loop')).text();
+const l11 = await (await fetch(BASE + '/zh/lesson/b3-11-pid-from-first-principles')).text();
+const l12 = await (await fetch(BASE + '/zh/lesson/b3-12-encoders-and-odometry')).text();
+const s4Checks = [
+  ['b3-10 图示（延迟把同一个增益变成不稳定）', l10.includes('aria-label="同一个被控对象、同一个 15.5 ms 延迟')],
+  ['b3-10 正文与图示数字一致（15.5 ms / 62 ms / 17.5 mm）', l10.includes('15.5 ms') && l10.includes('62 ms') && l10.includes('17.5 mm')],
+  ['b3-10 自测题库渲染（临界增益判据）', l10.includes('338 PWM/mm')],
+  ['b3-11 正文与图示数字一致（1327 PWM / 5.3 mm / 560 ms）', l11.includes('1327 PWM') && l11.includes('5.3 mm') && l11.includes('560 ms')],
+  ['b3-11 D 项与噪声（同一个 Kd 差 9 倍）', l11.includes('1170 PWM') && l11.includes('130 PWM')],
+  ['b3-11 自测题库渲染（抗饱和在求和之后）', l11.includes('在三个项求和之后判断是否顶到限幅')],
+  ['b3-12 图示（量化台阶与窗口长度）', l12.includes('aria-label="编码器量化·工作点 606 rpm')],
+  ['b3-12 正文与图示数字一致（0.665 mm/计数、10.3%、11°）', l12.includes('0.665 mm') && l12.includes('10.3%') && l12.includes('11°')],
+  ['b3-12 自测题库渲染（编码器无法发现打滑）', l12.includes('编码器无法发现打滑')],
+  ['s4 外链视频只做跳转（引用而非转载）', l10.includes('r-V_XSPOIsw') && l11.includes('wkfEZmsQqiA') && l12.includes('o1Oev-B7ScM')],
+];
+for (const [name, ok] of s4Checks) {
   if (!ok) fail++;
   console.log(`${ok ? '✓' : '✗'} ${name}`);
 }

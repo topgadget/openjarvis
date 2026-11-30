@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 440" role="img" aria-label="里程计的误差·左轮 65.0 mm、右轮 66.5 mm，周长差 2.3%，走 1 米差 23 mm，轴距 120 mm 时航向偏差约 11°；打滑时编码器读到的是轮子转过的量，不是车走过的量">
+  <style>
+    .axis { fill: none; stroke: var(--c-muted); stroke-width: 1.5; }
+    .wheel { fill: none; stroke: var(--c-ink); stroke-width: 1.5; }
+    .wheel2 { fill: none; stroke: var(--c-warn); stroke-width: 1.5; }
+    .path1 { fill: none; stroke: var(--c-signal); stroke-width: 2; stroke-linecap: round; }
+    .path2 { fill: none; stroke: var(--c-warn); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 6 4; }
+    .bar { fill: var(--c-ink); }
+    .lbl { font: 12px/1.4 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .signal { fill: var(--c-signal); }
+    .warn { fill: var(--c-warn); }
+    .note { font: 12px/1.5 ui-monospace, monospace; fill: var(--c-muted); }
+  </style>
+
+  <!-- 上·俯视：两个轮子与轴距 -->
+  <text class="lbl" x="40" y="26">俯视·走 1 m 之后</text>
+  <rect class="wheel" x="40" y="44" width="90" height="16" />
+  <text class="lbl" x="136" y="58">左轮 65.0 mm（周长 204.2 mm）</text>
+  <rect class="wheel2" x="40" y="120" width="92" height="16" />
+  <text class="lbl warn" x="138" y="134">右轮 66.5 mm（周长 208.8 mm）</text>
+  <path class="axis" d="M60 60 V120" />
+  <text class="lbl muted" x="66" y="92">轴距 120 mm</text>
+
+  <path class="path1" d="M160 52 H420" />
+  <path class="path2" d="M160 128 L420 136" />
+  <text class="lbl signal" x="300" y="46">左轮·走 1000 mm</text>
+  <text class="lbl warn" x="300" y="152">右轮·走 1023 mm（差 2.3%）</text>
+
+  <!-- 中·航向 -->
+  <path class="axis" d="M40 176 V240" />
+  <path class="path1" d="M40 200 H300" />
+  <path class="path2" d="M40 200 L300 256" />
+  <text class="lbl" x="300" y="196">航向偏差 ≈ 11°（atan(23 / 120)）</text>
+  <text class="lbl muted" x="300" y="214">每走 1 m 累积一次，方向固定</text>
+
+  <!-- 下·打滑 -->
+  <text class="lbl" x="40" y="284">打滑·编码器看不见</text>
+  <rect class="bar" x="40" y="296" width="300" height="14" />
+  <text class="lbl" x="346" y="302">编码器推算 1000 mm（4.9 个轮转 = 31.3 个电机转）</text>
+  <rect class="bar" x="40" y="318" width="282" height="14" />
+  <text class="lbl muted" x="330" y="324">卷尺实测 940 mm（打滑率 6%）</text>
+
+  <text class="note" x="40" y="348">里程计是开环·它只执行「我转过多少」，不修正「我实际走了多少」。误差来源是三个：轮径差、打滑、地面杂物。</text>
+  <text class="note" x="40" y="366">修复办法只能是外部测量·黑线本身（b3-04）、落地编码器、或视觉。编码器自己永远无法发现自己打滑。</text>
+  <text class="note" x="40" y="384">把计数当绝对位置是另一个坑·计数是增量，方向由 A/B 相位判定；上电时的原点必须另外建立。</text>
+</svg>

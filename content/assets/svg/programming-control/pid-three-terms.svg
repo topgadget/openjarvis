@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" role="img" aria-label="PID 三项对应三种时间视角——P 看现在的误差、I 看过去累计的误差、D 看接下来往哪个方向走；三项相加后必须装进 0..1023 的执行器余量">
+  <style>
+    .box { fill: none; stroke: var(--c-ink); stroke-width: 1.5; }
+    .axis { fill: none; stroke: var(--c-muted); stroke-width: 1.2; }
+    .w { fill: none; stroke: var(--c-ink); stroke-width: 1.5; stroke-linecap: round; }
+    .curve { fill: none; stroke: var(--c-accent); stroke-width: 2; stroke-linecap: round; }
+    .area { fill: var(--c-accent); opacity: 0.18; }
+    .lbl { font: 12px/1.4 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .accent { fill: var(--c-accent); }
+    .warn { fill: var(--c-warn); }
+    .note { font: 12px/1.5 ui-monospace, monospace; fill: var(--c-muted); }
+  </style>
+
+  <text class="lbl" x="40" y="26">u = Kp·e + Ki·∫e dt + Kd·de/dt　（三项共用同一个 0..1023 的输出）</text>
+
+  <!-- P：现在 -->
+  <rect class="box" x="40" y="44" width="140" height="120" />
+  <text class="lbl" x="52" y="64">P·现在</text>
+  <path class="axis" d="M52 140 H170" />
+  <polyline class="curve" points="52,100 70,104 88,110 106,116 124,122 142,126 160,130" />
+  <path class="w" d="M124 140 V122" />
+  <text class="lbl accent" x="128" y="120">e = 30 mm</text>
+  <text class="note" x="52" y="160">Kp·e = 40 × 30 = 1200 PWM</text>
+
+  <!-- I：过去 -->
+  <rect class="box" x="190" y="44" width="140" height="120" />
+  <text class="lbl" x="202" y="64">I·过去</text>
+  <path class="axis" d="M202 140 H320" />
+  <path class="area" d="M202 140 L202 108 L220 106 L238 104 L256 102 L274 100 L292 98 L310 96 L310 140 Z" />
+  <polyline class="curve" points="202,108 220,106 238,104 256,102 274,100 292,98 310,96" />
+  <text class="lbl accent" x="214" y="124">面积 = 累计</text>
+  <text class="note" x="202" y="160">每采样 +60 PWM（≈ 6% 满量程）</text>
+
+  <!-- D：趋势 -->
+  <rect class="box" x="340" y="44" width="140" height="120" />
+  <text class="lbl" x="352" y="64">D·趋势</text>
+  <path class="axis" d="M352 140 H470" />
+  <polyline class="curve" points="352,124 370,118 388,112 406,106 424,100 442,94 460,88" />
+  <path class="w" d="M352 124 L460 88" stroke-dasharray="4 3" />
+  <text class="lbl accent" x="374" y="130">斜率 = 即将往哪走</text>
+  <text class="note" x="352" y="160">Kd·Δe/Δt = 1.3 × 9 / 0.01</text>
+
+  <!-- 共用输出 -->
+  <path class="w" d="M110 164 V200" />
+  <path class="w" d="M260 164 V200" />
+  <path class="w" d="M410 164 V200" />
+  <path class="w" d="M110 200 H410" />
+  <path class="w" d="M260 200 V224" />
+  <rect class="box" x="180" y="224" width="160" height="40" />
+  <text class="lbl" x="196" y="248">求和 → 限幅 0..1023</text>
+
+  <text class="lbl warn" x="40" y="292">三个数字必须一起看·P 项 1200 PWM 已经超上限；I 项每采样 +60；D 项对 9 个台阶的噪声给 1170。</text>
+  <text class="note" x="40" y="312">归一化是前提·三项必须用同一个误差单位、同一个时间基准（10 ms）。用未归一化的误差直接乘系数，Kd 会随采样周期爆炸。</text>
+  <text class="note" x="40" y="330">整定顺序不能颠倒·先 P（拿到稳定性和时间常数 83 ms）→ 再 I（消 17.5 mm 的稳态误差，同时处理饱和）→ 最后 D（压振荡，必须先滤波）。</text>
+  <text class="note" x="40" y="348">副作用对照·P 过大 → 62 ms 等幅振荡；I 消除稳态误差但会饱和；D 抑制振荡但放大噪声。</text>
+</svg>

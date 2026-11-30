@@ -1,0 +1,148 @@
+---
+id: b3-12-encoders-and-odometry
+title:
+  zh: 编码器与里程计·转过多少不等于走过多少
+  en: Encoders and Odometry — Counts Are Not Distance
+level: L2
+discipline: sensing
+build: b3-vehicle
+stage: s4-closed-loop
+prereqs: [b3-11-pid-from-first-principles, b3-05-reading-noisy-sensors]
+media:
+  - name: quantization
+    type: svg
+    src: assets/svg/sensing/encoder-quantization.svg
+    caption: 工作点 606 rpm 时 20 ms 窗口只有 9.7 个计数，±1 个计数就是 10.3%；窗口加长误差降到 2.1%，代价是延迟。
+    source: 自制
+    license: CC BY 4.0
+  - name: odometry
+    type: svg
+    src: assets/svg/sensing/odometry-error.svg
+    caption: 左轮 65.0 mm、右轮 66.5 mm·周长差 2.3%，走 1 m 差 23 mm，轴距 120 mm 时航向偏差约 11°。
+    source: 自制
+    license: CC BY 4.0
+  - name: drive
+    type: svg
+    src: assets/svg/sensing/differential-drive.svg
+    caption: 差速模型·ω = (v右 − v左) / L；里程计必须按弧线积分，不能只取「同一个距离」。
+    source: 自制
+    license: CC BY 4.0
+  - name: video
+    type: video
+    src: https://www.youtube.com/watch?v=o1Oev-B7ScM
+    caption: 外部视频（只做跳转与摘要，不转载原文）——正交编码器如何解码，以及为什么方向由 A/B 相位决定。
+    source: 外链
+    license: 引用（未转载原文）
+  - name: lab
+    type: lab
+    src: pid-sandbox
+    caption: 把沙盘的测量换成"每 20 ms 才更新一次"，就能看到量化台阶怎样进入环路。
+lab: null
+quiz: quizzes/sensing/b3-12-encoders-and-odometry.json
+hands_on:
+  materials:
+    - 循线小车（同一套电池、同一负载）
+    - 霍尔编码器电机（12 脉冲/电机转）+ 4× 正交解码
+    - 卷尺 5 m + 胶带标记地面
+    - 秒表（或手机慢动作 120 fps）
+  steps:
+    - 走 1 m 直线（两轮 PWM 相同），跑 10 次·每次都记录编码器推算的距离与卷尺实测的距离，算打滑率。
+    - 把两轮换成直径不同的轮（65.0 mm 与 66.5 mm），同样走 1 m·记录终点偏移与航向偏差，与 11°/每米 的预测比较。
+    - 分别用 20 ms 和 100 ms 的计数窗口各跑 10 次·比较速度的相对误差（10.3% 对 2.1%），并记录窗口本身带来的延迟。
+    - 在 ISR 里加一段重活（例如打印或格式化），重跑·数丢脉冲的次数；丢 1 个脉冲在 20 ms 窗口里是 10%。
+    - 用手推动车（电机不转）走 1 m·编码器读数不变·这一步直接证明"编码器看不见打滑"。
+  expected: 10 次的距离散布里，打滑率是稳定的（本例约 6%），不会被平均掉；两轮直径差造成的航向偏差方向固定（每米约 11°）。20 ms 窗口的量化误差在 606 rpm 时约 10.3%，100 ms 窗口降到 2.1%，但延迟增加 80 ms。
+pitfalls:
+  - 把编码器计数当绝对位置·判据·计数是增量，方向靠 A/B 相位；上电原点必须另外建立（对不上时先查相位而不是查数值）。
+  - 在中断里做重活丢脉冲·判据·数丢脉冲个数。20 ms 窗口丢 1 个就是 10%。把 ISR 只做计数，格式化放到主循环。
+  - 把量化误差当噪声·判据·噪声上下对称且平均后变小；量化误差是台阶，窗口越短越明显，与平均无关。
+  - 用编码器推算的距离当实测距离·判据·用卷尺对照。编码器测的是轮子转过的量，打滑时两者分叉，编码器无法发现自己打滑。
+  - 窗口长度只按"精度"选择·判据·窗口长度直接进入延迟账（本例 20 ms），同一个 Kp 会因为延迟变长而更接近临界（b3-10）。
+citations:
+  - title: Rotary Encoder（Northwestern, Nuts & Volts 教程——增量式与绝对式、量化与最低可测速度）
+    url: https://www.eecs.northwestern.edu/~mitchell/Projects/ECEFS/Rotary_Encoder.htm
+    license: 引用（未转载原文）
+  - title: Quadrature decoding in software（Northwestern——A/B 相位判方向的实现）
+    url: https://www.eecs.northwestern.edu/~mitchell/Projects/ECEFS/Quadrature_decoding_in_software.htm
+    license: 引用（未转载原文）
+  - title: Using the LS7366R SPI Quadrature Counter（Northwestern——硬件计数器与中断丢脉冲的对照）
+    url: https://www.eecs.northwestern.edu/~mitchell/Projects/ECEFS/Using_the_LS7366R_SPI_Quadrature_Counter.htm
+    license: 引用（未转载原文）
+status: published
+updated: 2026-12-01
+---
+
+## 1. 一句话概念
+
+编码器给出「转过多少」，里程计给出「走过多少」，两者之间隔着传动比、量化台阶和打滑·里程计是开环，它不修正实际结果，所以误差只能靠外部测量收敛。
+
+## 2. 为什么要学
+
+s4 前两章解决的是「控制器怎么算」。这一章解决「控制器读什么」。速度闭环的测量来源就是编码器，而它的两个特性直接决定环路能不能稳定·量化台阶决定最小可测速度，窗口长度决定延迟。这两项都会回到 b3-10 的那个判据（Kp·k·L ≈ π/2）。
+
+这一章也是整条线里第一个"测量与真相分叉"的地方·编码器说走了 1000 mm，卷尺说走了 940 mm。两者都对，只是测的不是同一件事。
+
+## 3. 核心概念
+
+**3.1 两种编码器与两种读数**
+
+- 增量式·只给"转过多少"，方向由 A/B 相位判定；上电原点必须另外建立（找线、碰限位）。
+- 绝对式·给"现在在哪"，断电后位置仍在；代价是多线的格雷码盘与更高的成本。
+- 霍尔·齿数决定分辨率（本例 12 脉冲/电机转），不怕脏；光栅·分辨率更高但怕灰尘和油污。
+
+**3.2 从计数到距离：三个乘数**
+
+12 脉冲/电机转 × 4× 正交解码 = 48 计数/转；传动 6.4× → 307.2 计数/轮转（76.8 脉冲/轮转）；轮径 65 mm（半径 32.5 mm，周长 204.2 mm）→ 1 脉冲 = 2.66 mm，1 计数 = 0.665 mm。
+
+**3.3 量化与最低可测速度**
+
+工作点 606 rpm（s3）→ 485 计数/s。20 ms 窗口里是 9.7 个计数·读数只能落在整数上，±1 个计数 = 10.3%。
+
+- 最低可测速度·1 个计数 / 20 ms = 50 计数/s = 电机 62.5 rpm（车轮约 9.8 rpm）。低于这个速度读数是 0。
+- 窗口 100 ms·同一个速度得到 48.5 个计数，相对误差 2.1%。代价是窗口本身进入延迟账·20 ms 时 10.3% 的误差对应 Kp 的裕度约 8 倍，窗口加长会把裕度吃掉一部分。
+
+这就是"精度与延迟是同一笔账"·窗口长度不是可选参数，它是 L 的一部分。
+
+**3.4 Z 计数与中断**
+
+丢脉冲只有一个来源·ISR 里做了重活（打印、格式化、浮点）。判据是数丢脉冲的个数·在 20 ms 窗口里丢 1 个就是 10%。硬件计数器（LS7366R 一类）解决的是同一件事·把计数从软件移到硬件，ISR 只做搬运。
+
+**3.5 里程计与打滑**
+
+左右轮直径 65.0 / 66.5 mm → 周长差 2.3% → 每走 1 m 差 23 mm；轴距 120 mm → 航向偏差 atan(23/120) ≈ 11°。这个偏差方向固定、每米累积一次，不会平均掉。
+
+打滑·编码器测的是轮子转过的量。用手推车走 1 m，编码器读数不变。所以里程计的三条误差来源（轮径差、打滑、地面杂物）里只有第一条可以从几何算出来，后两条必须靠外部测量·黑线、落地编码器、或视觉。
+
+**3.6 差速模型**
+
+ω = (v右 − v左) / L。本例左 322 mm/s、右 250 mm/s → ω = 0.6 rad/s（34°/s），转弯半径 R = v平均/ω ≈ 477 mm。
+
+里程计要按弧线积分·航向 += ω·dt，位置 += v平均·dt。纯差速（两轮反向）时 v平均 = 0·位置不前进，只有航向变。能不能转起来由牵引力决定（s3·μN = 0.98 N/轮）。
+
+## 4. 图示与交互
+
+<Figure name="quantization" />
+
+<Figure name="odometry" />
+
+<Figure name="drive" />
+
+<Figure name="lab" />
+
+<Figure name="video" />
+
+## 5. 动手实验
+
+<HandsOn />
+
+## 6. 自测
+
+<Quiz />
+
+## 7. 常见坑与排错
+
+见 frontmatter 的 `pitfalls`·三条最要紧·计数是增量而不是位置；窗口长度是延迟的一部分；编码器无法发现自己打滑。
+
+## 8. 来源与许可
+
+外部链接只做跳转与摘要，不转载原文；图示为自制，许可 CC BY 4.0。完整登记见 `docs/citations.csv`。

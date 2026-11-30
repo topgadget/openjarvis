@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 410" role="img" aria-label="开环与闭环的方块图：闭环多一条把误差送回求和点的反馈路径，这条路径上的延迟是 15.5 ms">
+  <style>
+    .box { fill: none; stroke: var(--c-ink); stroke-width: 1.5; }
+    .w { fill: none; stroke: var(--c-ink); stroke-width: 1.5; stroke-linecap: round; }
+    .fb { fill: none; stroke: var(--c-accent); stroke-width: 1.5; stroke-linecap: round; }
+    .sum { fill: none; stroke: var(--c-ink); stroke-width: 1.5; }
+    .lbl { font: 12px/1.35 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .accent { fill: var(--c-accent); }
+    .warn { fill: var(--c-warn); }
+    .note { font: 12px/1.5 ui-monospace, monospace; fill: var(--c-muted); }
+  </style>
+
+  <!-- 上：开环，没有东西回头 -->
+  <text class="lbl" x="40" y="26">开环：输出永远不回到输入</text>
+  <rect class="box" x="40" y="40" width="72" height="34" />
+  <text class="lbl" x="52" y="62">目标</text>
+  <path class="w" d="M112 57 H150" />
+  <rect class="box" x="150" y="40" width="86" height="34" />
+  <text class="lbl" x="160" y="62">前馈表</text>
+  <path class="w" d="M236 57 H274" />
+  <rect class="box" x="274" y="40" width="80" height="34" />
+  <text class="lbl" x="286" y="62">PWM 700</text>
+  <path class="w" d="M354 57 H392" />
+  <rect class="box" x="392" y="40" width="70" height="34" />
+  <text class="lbl" x="406" y="62">小车</text>
+  <path class="w" d="M462 57 H520" />
+  <text class="lbl muted" x="470" y="46">实际位置</text>
+  <text class="note" x="40" y="100">扰动（车架偏右 700 PWM、打滑、电池压降）留在输出里：没有任何东西把它读回来。</text>
+
+  <!-- 下：闭环，误差被送回求和点 -->
+  <text class="lbl" x="40" y="150">闭环：控制器只看见误差 e = 目标 − 实际</text>
+  <rect class="box" x="40" y="164" width="72" height="34" />
+  <text class="lbl" x="52" y="186">目标</text>
+  <path class="w" d="M112 181 H142" />
+  <circle class="sum" cx="152" cy="181" r="10" />
+  <text class="lbl" x="146" y="167">−</text>
+  <text class="lbl accent" x="164" y="170">e</text>
+  <path class="w" d="M162 181 H200" />
+  <rect class="box" x="200" y="164" width="86" height="34" />
+  <text class="lbl" x="210" y="186">Kp·e</text>
+  <path class="w" d="M286 181 H324" />
+  <rect class="box" x="324" y="164" width="80" height="34" />
+  <text class="lbl" x="336" y="186">PWM 700</text>
+  <path class="w" d="M404 181 H442" />
+  <rect class="box" x="442" y="164" width="70" height="34" />
+  <text class="lbl" x="456" y="186">小车</text>
+  <path class="w" d="M512 181 H540" />
+  <text class="lbl muted" x="500" y="167">实际</text>
+
+  <!-- 反馈路径：延迟发生在这里 -->
+  <path class="fb" d="M526 181 V300 H152 V191" />
+  <text class="lbl accent" x="250" y="292">反馈路径延迟 = 4.5（滤波）+ 1.0（传感/ADC）+ 10.0（控制周期）= 15.5 ms</text>
+  <text class="note" x="40" y="330">这条路径上每多 1 ms，同一个 Kp 就更接近不稳定：判据 Kp·k·L ≈ π/2，此处临界 Kp ≈ 338 PWM/mm（见 delay-instability.svg）。</text>
+  <text class="note" x="40" y="352">开环不会振荡，也不会自我修正；闭环会自我修正，代价是它必须为延迟付出稳定性的代价。</text>
+</svg>

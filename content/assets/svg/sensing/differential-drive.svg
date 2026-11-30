@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" role="img" aria-label="双轮差速模型·轴距 120 mm，角速度 = (v右 − v左) / 轴距；左 322 mm/s、右 250 mm/s 时转角速度 0.6 rad/s（34°/s），转弯半径约 477 mm">
+  <style>
+    .axis { fill: none; stroke: var(--c-muted); stroke-width: 1.5; }
+    .body { fill: none; stroke: var(--c-ink); stroke-width: 1.5; }
+    .wheel { fill: none; stroke: var(--c-ink); stroke-width: 1.5; }
+    .wheel2 { fill: none; stroke: var(--c-warn); stroke-width: 1.5; }
+    .arc { fill: none; stroke: var(--c-signal); stroke-width: 2; stroke-linecap: round; }
+    .rad { fill: none; stroke: var(--c-muted); stroke-width: 1.2; stroke-dasharray: 5 4; }
+    .lbl { font: 12px/1.4 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .signal { fill: var(--c-signal); }
+    .warn { fill: var(--c-warn); }
+    .note { font: 12px/1.5 ui-monospace, monospace; fill: var(--c-muted); }
+  </style>
+
+  <text class="lbl" x="40" y="26">俯视·ω = (v右 − v左) / L</text>
+
+  <!-- 车体与两轮 -->
+  <rect class="body" x="150" y="60" width="90" height="60" />
+  <rect class="wheel" x="150" y="52" width="26" height="14" />
+  <rect class="wheel2" x="214" y="114" width="26" height="14" />
+  <path class="axis" d="M163 66 V114" />
+  <text class="lbl muted" x="170" y="92">L = 120 mm</text>
+  <text class="lbl signal" x="248" y="62">v左 = 322 mm/s</text>
+  <text class="lbl warn" x="248" y="124">v右 = 250 mm/s</text>
+
+  <!-- 弧线与圆心 -->
+  <path class="arc" d="M150 160 A 477 477 0 0 0 380 240" />
+  <path class="rad" d="M163 87 L40 300" />
+  <text class="lbl" x="60" y="262">圆心</text>
+  <text class="lbl" x="300" y="188">R ≈ 477 mm</text>
+  <text class="lbl" x="300" y="206">ω = 72 / 120 = 0.6 rad/s ≈ 34°/s</text>
+
+  <!-- 里程计必须按弧线积分 -->
+  <text class="lbl" x="40" y="330">里程计的写法·航向 += ω·dt；位置 += v平均·dt·两个轮子的计数必须各自积分，不能只取「同一个距离」。</text>
+  <text class="note" x="40" y="348">纯差速（两轮反向）时 ω = (v右 − v左) / L 仍然成立，但 v平均 = 0，位置不前进——只有航向变。</text>
+  <text class="note" x="40" y="366">能不能转起来由牵引力决定·μN = 0.4 × 2.45 = 0.98 N/轮（s3），质量 0.5 kg。要求转角速度时先检查这个上限。</text>
+  <text class="note" x="40" y="384">打滑时 ω 是「两轮转速差」而不是「实际转角」·里程计算出的航向和车的实际航向会分叉，分叉只能靠外部测量收敛。</text>
+</svg>

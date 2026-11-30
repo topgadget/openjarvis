@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 440" role="img" aria-label="编码器量化·工作点 606 rpm 时 20 ms 窗口只有 9.7 个计数，±1 个计数就是 10.3%；窗口加长到 100 ms 得到 48.5 个计数，误差降到 2.1%，代价是延迟">
+  <style>
+    .axis { fill: none; stroke: var(--c-muted); stroke-width: 1.5; }
+    .true { fill: none; stroke: var(--c-muted); stroke-width: 1.2; stroke-dasharray: 5 4; }
+    .steps { fill: none; stroke: var(--c-accent); stroke-width: 2; stroke-linejoin: round; }
+    .bar { fill: none; stroke: var(--c-ink); stroke-width: 1.2; }
+    .barfill { fill: var(--c-warn); }
+    .barfill2 { fill: var(--c-signal); }
+    .lbl { font: 12px/1.4 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .accent { fill: var(--c-accent); }
+    .signal { fill: var(--c-signal); }
+    .warn { fill: var(--c-warn); }
+    .note { font: 12px/1.5 ui-monospace, monospace; fill: var(--c-muted); }
+  </style>
+
+  <!-- 上半：6 个 20 ms 窗口的计数台阶 -->
+  <path class="axis" d="M40 60 V170" />
+  <path class="true" d="M40 71.2 H420" />
+  <text class="lbl muted" x="424" y="76">真值 9.7 计数</text>
+  <text class="lbl muted" x="42" y="52">每个 20 ms 窗口的计数（4× 正交解码）</text>
+
+  <polyline class="steps" points="40,70 100,70 100,78 160,78 160,70 220,70 280,70 280,78 340,78 340,70 420,70" />
+  <text class="lbl accent" x="150" y="120">读数只能落在整数计数上·±1 个计数 = 10.3%</text>
+
+  <!-- 下半：同一台电机在三个速度 / 三种窗口长度 -->
+  <text class="lbl" x="40" y="200">每个窗口的计数（分辨率 = ±1 计数）</text>
+  <rect class="barfill" x="40" y="212" width="6" height="14" />
+  <text class="lbl warn" x="52" y="224">电机 62.5 rpm（最低可测）·1 计数·±100%</text>
+  <rect class="barfill" x="40" y="234" width="58" height="14" />
+  <text class="lbl warn" x="104" y="246">电机 606 rpm（s3 工作点）·20 ms 窗口 9.7 计数·±10.3%</text>
+  <rect class="barfill2" x="40" y="256" width="291" height="14" />
+  <text class="lbl signal" x="40" y="284">同一速度、窗口 100 ms·48.5 计数·±2.1%</text>
+
+  <text class="lbl" x="40" y="312">每个计数 = 0.665 mm（12 脉冲/电机转 × 4× × 6.4 传动 = 307.2 计数/轮转；轮周长 204.2 mm）</text>
+  <text class="note" x="40" y="330">窗口变长就是把延迟变长·20 ms 窗口本身已进入 15.5 ms 的延迟账（s2 的滤波 4.5 ms + 控制周期 10 ms + 传感 1 ms）。分辨率和延迟是同一笔账的两面。</text>
+  <text class="note" x="40" y="348">最低可测速度由窗口长度决定·1 个计数 / 20 ms = 50 计数/s = 电机 62.5 rpm（车轮约 9.8 rpm）。低于这个速度，读数是 0。</text>
+  <text class="note" x="40" y="366">Z 计数与中断·在 ISR 里做重活会丢脉冲；丢一个脉冲在 20 ms 窗口里就是 10%，在 100 ms 窗口里是 2%。</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 440" role="img" aria-label="执行器饱和与积分饱和·同一次 30 mm 误差：无抗饱和时控制器需要 1327 PWM（130% 满量程），饱和 30 个采样，超调 5.3 mm、560 ms 建立；条件积分后积分峰值 718 PWM（71%），超调 0.5 mm、320 ms 建立">
+  <style>
+    .axis { fill: none; stroke: var(--c-muted); stroke-width: 1.5; }
+    .zero { fill: none; stroke: var(--c-muted); stroke-width: 1.2; stroke-dasharray: 5 4; }
+    .noaw { fill: none; stroke: var(--c-danger); stroke-width: 2; stroke-linecap: round; }
+    .aw { fill: none; stroke: var(--c-signal); stroke-width: 2; stroke-linecap: round; }
+    .bar { fill: none; stroke: var(--c-ink); stroke-width: 1.2; }
+    .barfill { fill: var(--c-warn); }
+    .barfill2 { fill: var(--c-signal); }
+    .lbl { font: 12px/1.4 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .signal { fill: var(--c-signal); }
+    .warn { fill: var(--c-warn); }
+    .danger { fill: var(--c-danger); }
+    .note { font: 12px/1.5 ui-monospace, monospace; fill: var(--c-muted); }
+  </style>
+
+  <!-- 上半：误差曲线，0–1200 ms -->
+  <path class="axis" d="M60 60 V330" />
+  <path class="zero" d="M60 270 H500" />
+  <text class="lbl muted" x="62" y="52">误差（mm），起始 30 mm</text>
+  <text class="lbl muted" x="504" y="274">e = 0</text>
+
+  <polyline class="noaw" points="60.0,122.2 74.4,145.5 88.8,168.7 103.2,192.0 117.6,215.2 132.0,238.5 146.4,261.8 160.8,285.0 175.2,307.7 189.6,322.2 204.0,327.6 218.4,327.3 232.8,323.9 247.2,319.0 261.6,313.9 276.0,309.2 290.4,305.2 304.8,302.0 319.2,299.7 333.6,298.0 348.0,296.9 362.4,296.2 376.8,295.9 391.2,295.8 405.6,295.7 420.0,295.8 434.4,295.9 448.8,296.0 463.2,296.1 477.6,296.2 492.0,296.3" />
+  <text class="lbl danger" x="240" y="140">无抗饱和·超调 5.3 mm · 560 ms 建立</text>
+
+  <polyline class="aw" points="60.0,122.2 74.4,145.5 88.8,168.3 103.2,190.1 117.6,212.4 132.0,233.8 146.4,252.3 160.8,267.3 175.2,278.8 189.6,287.1 204.0,292.7 218.4,296.2 232.8,298.1 247.2,299.1 261.6,299.3 276.0,299.1 290.4,298.7 304.8,298.2 319.2,297.8 333.6,297.4 348.0,297.1 362.4,296.8 376.8,296.6 391.2,296.5 405.6,296.4 420.0,296.4 434.4,296.3 448.8,296.3 463.2,296.3 477.6,296.3 492.0,296.4" />
+  <text class="lbl signal" x="330" y="286">条件积分（抗饱和）· 超调 0.5 mm · 320 ms</text>
+
+  <!-- 下半：I 项峰值（同一个 30 mm 误差能挣出多少 PWM） -->
+  <text class="lbl" x="60" y="360">I 项峰值（PWM，满量程 1023）</text>
+  <path class="bar" d="M60 372 h300" />
+  <text class="lbl muted" x="366" y="376">满量程 1023</text>
+  <rect class="barfill" x="60" y="384" width="389" height="14" />
+  <text class="lbl danger" x="60" y="412">无抗饱和·1327 PWM（130%）·饱和 30 个采样 = 0.3 s</text>
+  <rect class="barfill2" x="60" y="418" width="210" height="14" />
+  <text class="lbl signal" x="280" y="430">条件积分·718 PWM（71%）·只饱和 6 个采样</text>
+
+  <text class="note" x="60" y="345">同一次误差，唯一的区别是「输出顶到上限时还让不让积分继续累加」。每采样 +60 PWM ≈ 6% 满量程，30 个采样就是 1800 PWM 的累积。</text>
+</svg>

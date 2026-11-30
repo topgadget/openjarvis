@@ -1,0 +1,170 @@
+---
+id: b3-11-pid-from-first-principles
+title:
+  zh: PID 从第一性原理·三项对应三种时间视角
+  en: PID from First Principles — Three Terms, Three Time Views
+level: L1
+discipline: programming-control
+build: b3-vehicle
+stage: s4-closed-loop
+prereqs: [b3-10-open-loop-vs-closed-loop, b3-03-pwm-and-adc]
+media:
+  - name: terms
+    type: svg
+    src: assets/svg/programming-control/pid-three-terms.svg
+    caption: P 看现在的误差、I 看过去累计的面积、D 看斜率；三项加起来必须装进同一个 0..1023。
+    source: 自制
+    license: CC BY 4.0
+  - name: step
+    type: svg
+    src: assets/svg/programming-control/step-response-annotated.svg
+    caption: 同一次 30 mm 误差·只有 P 停在 17.5 mm，加 I 后超调 5.3 mm、560 ms 建立到 ±3 mm。
+    source: 自制
+    license: CC BY 4.0
+  - name: windup
+    type: svg
+    src: assets/svg/programming-control/integral-windup.svg
+    caption: 唯一的区别是「顶到上限时还让不让积分继续累加」·1327 PWM（130%）对 718 PWM（71%）。
+    source: 自制
+    license: CC BY 4.0
+  - name: noise
+    type: svg
+    src: assets/svg/programming-control/noise-vs-derivative.svg
+    caption: 同一个 Kd，噪声 9 个台阶给 1170 PWM，滤波后 1 个台阶给 130 PWM。
+    source: 自制
+    license: CC BY 4.0
+  - name: video
+    type: video
+    src: https://www.youtube.com/watch?v=wkfEZmsQqiA
+    caption: 外部视频（只做跳转与摘要，不转载原文）——PID 三项的直观解释，与本章的"时间视角"对照阅读。
+    source: 外链
+    license: 引用（未转载原文）
+  - name: lab
+    type: lab
+    src: pid-sandbox
+    caption: 沙盘里完成一次可复现的整定·先 P 到临界附近，再放 I，最后加滤波微分。
+lab: null
+quiz: quizzes/programming-control/b3-11-pid-from-first-principles.json
+hands_on:
+  materials:
+    - 循线小车（同一套电池、同一负载、控制周期 10 ms）
+    - PID 沙盘（浏览器即可，无需硬件）
+    - 3 m 黑线 + 卷尺
+    - 记录表·每次跑记超调、稳态误差、建立时间、是否顶到限幅
+  steps:
+    - 沙盘里把 Ki、Kd 归零，只看 P·把 Kp 从 1.0 拉到临界附近，记录"等幅"时的那个值，然后取约 1/8 作为工作值（对应实车 Kp = 40 PWM/mm）。
+    - 加 I·在实车上用 Ki = 200，跑 10 次，记录超调（约 5.3 mm）与建立时间（约 560 ms），并统计有多少个采样顶到 1023（本例 30 个）。
+    - 打开条件积分（饱和时不累加），同样跑 10 次·超调降到约 0.5 mm、建立时间约 320 ms、饱和采样从 30 降到 6。
+    - 加 D·把 Kd 从 0 慢慢加，观察输出抖动随 Δt 的变化·把采样周期从 10 ms 改成 5 ms，同一个噪声的贡献翻倍（1170 PWM 时已顶到限幅）。
+    - 给微分加滤波（中值窗 5 或一阶滤波），重跑·噪声降到约 1 个台阶，D 项的贡献变成 130 PWM。
+    - 最后写出"参数—现象"对照表·每个参数只对应一个可观察现象，不写"调好了"。
+  expected: 三项的副作用可以分别复现·P 的稳态误差 17.5 mm（平均不掉）、I 的超调与饱和时长、D 的抖动随采样周期变化。条件积分前后是同一组被控对象，只有"饱和时是否继续积分"这一个变量。
+pitfalls:
+  - 用未归一化的误差直接乘系数·判据·把 ADC 台阶、mm、比例值混在同一个公式里，Kd 会随采样周期和分辨率变化而"神秘变大"。先固定误差单位和时间基准。
+  - 采样周期不一致·判据·控制周期 10 ms、滤波延迟 4.5 ms、传感器 1 ms 是三段不同的时间；把滤波后的值当实时值，微分项算的是"三个周期前的差"。
+  - 顶到限幅后积分继续累加·判据·统计饱和采样的个数（本例 30 个）。没有抗饱和时，误差回到 0 后积分仍留着，超调必然出现。
+  - 整定顺序颠倒·判据·先加 D 会让噪声被除以 Δt 放大；先加 I 会让 P 的振荡被积分掩盖。顺序是 P → I → D，且 D 必须配滤波。
+  - 把"求和后限幅"和"逐项限幅"搞混·判据·抗饱和的位置在求和之后。逐项限幅会让 I 项在 P 项很大时继续累加，等于没有抗饱和。
+citations:
+  - title: PID Control（Åström & Murray, Feedback Control Systems, Ch.11——基本控制律、执行器饱和与实现）
+    url: https://fbswiki.org/wiki/index.php/PID_Control
+    license: 引用（未转载原文）
+  - title: Feedback Control Systems, Chapter 11 PDF（同一章的可下载版本）
+    url: https://cds.caltech.edu/~murray/books/AM08/pdf/fbs-pid_24Jul2020.pdf
+    license: 引用（未转载原文）
+  - title: Improving the Beginner's PID（Brett Beauregard——采样时间、积分饱和、微分滤波）
+    url: http://brettbeauregard.com/blog/2011/04/improving-the-beginners-pid-introduction
+    license: 引用（未转载原文）
+status: published
+updated: 2026-12-01
+---
+
+## 1. 一句话概念
+
+PID 不是三种"算法"，是三种时间视角·P 看现在的误差、I 看过去累计的面积、D 看斜率。三项共用同一个 0..1023 的输出，所以每一项的副作用都可以从"它能不能装进这个余量"推出来。
+
+## 2. 为什么要学
+
+b3-10 留下的问题是：只有 P 时车停在 17.5 mm，这个偏差平均不掉。要消掉它只有两条路·写前馈，或者让历史误差挣出这个常值（这就是 I）。而 I 和 D 各自带来一个新的副作用·I 在执行器顶到上限时继续累加；D 把噪声除以 Δt 后交出去。
+
+这一章的目的是把"参数调好了"这种说法换成"参数—现象对照表"·每个参数只对应一个可观察、可复现的现象。这也是后面 b3-12 用编码器做速度闭环时所需的全部前提。
+
+## 3. 核心概念
+
+**3.1 三项的输入、输出与副作用**
+
+| 项 | 时间视角 | 本例的数值 | 副作用 |
+|---|---|---|---|
+| P | 现在的误差 | Kp·e = 40 × 30 mm = 1200 PWM | 过大进入临界（Kp ≈ 338 PWM/mm，周期 62 ms）；有 17.5 mm 稳态误差 |
+| I | 过去的累计 | 每采样 +60 PWM（Ki = 200，dt = 10 ms，≈ 6% 满量程） | 顶到上限时继续累加 → 超调 |
+| D | 趋势（斜率） | 噪声 9 台阶 → 1.3 × 9 / 0.01 = 1170 PWM | 放大噪声；必须配滤波微分 |
+
+三项的和必须装进 0..1023。装不进去时，环路从"按比例修正"变成"按最大能力修正"·这是整章所有现象的来源。
+
+**3.2 整定顺序与判据**
+
+顺序是 P → I → D，顺序本身是判据的一部分：
+
+1. **先 P**·把 Kp 拉到出现等幅振荡的那个值（本例 ≈ 320–338 PWM/mm），取约 1/8 作为工作值（40），此时时间常数 1/(Kp·k) = 83 ms。这一步确定的是稳定性边界，不是精度。
+2. **再 I**·目的只有一个·消掉 17.5 mm 的稳态误差。Ki 的大小用"每采样挣多少 PWM"来理解，而不是用抽象的"积分增益"。本例每采样 60 PWM，从 30 mm 误差到满量程需要约 17 个采样。
+3. **最后 D**·只有在噪声已经被压到约 1 个台阶之后才加。判据是把采样周期改变一次，看现象是否随之变化。
+
+**3.3 抗积分饱和**
+
+同一次 30 mm 误差、同一组参数（Kp = 40、Ki = 200），两组对照：
+
+| | I 项峰值 | 超调 | 建立时间（±3 mm） | 饱和采样 |
+|---|---|---|---|---|
+| 无抗饱和 | 1327 PWM（130% 满量程） | 5.3 mm | 560 ms | 30 个（0.3 s） |
+| 条件积分（饱和时不累加） | 718 PWM（71%） | 0.5 mm | 320 ms | 6 个 |
+
+条件积分的实现只有一行·求和后判断是否顶到限幅，顶到了就不累加。位置必须在求和之后·逐项限幅等于没有抗饱和，因为 P 项大时 I 项仍在累加。
+
+**3.4 D 项与噪声**
+
+D 项读的是"相邻两个采样的差"。s2 测到的噪声约 9 个 ADC 台阶（RMS 6.6），除以 10 ms 就是 900 台阶/s。同一个 Kd = 1.3，输出 1170 PWM，超过满量程；滤波后约 1 个台阶，输出 130 PWM。
+
+采样周期减半（10 ms → 5 ms），同一个噪声的贡献翻倍。所以 D 必须配滤波微分·先降噪，再谈增益。
+
+**3.5 离散实现的采样一致性**
+
+三个约定，写进代码之前先固定下来：
+
+- 误差单位·用 mm（不是 ADC 台阶），系数与单位绑定后 Kd 才有物理意义；
+- 时间基准·控制周期 10 ms，但测量值本身来自 1 ms（传感/ADC）+ 4.5 ms（N=10 平均）之后；
+- 积分与微分的形式·积分是每采样累加 `e * dt`，微分是相邻差除以 `dt`；两者对采样周期的敏感度完全不同。
+
+## 4. 图示与交互
+
+<Figure name="terms" />
+
+<Figure name="step" />
+
+<Figure name="windup" />
+
+<Figure name="noise" />
+
+<Figure name="lab" />
+
+<Figure name="video" />
+
+## 5. 动手实验
+
+<HandsOn />
+
+## 6. 自测
+
+<Quiz />
+
+## 7. 常见坑与排错
+
+- **误差没归一化**·判据·同一个公式里混用台阶、mm、比例值；把分辨率从 12 bit 改成 10 bit，Kd 的表现立刻变化，说明系数吸收了单位而不是物理量。
+- **把滤波后的值当实时值**·判据·微分项算的是三个采样之前的差（4.5 ms 的滤波延迟 + 10 ms 的控制周期）。用未滤波的值算 D，抖动变大；用滤波的值算 D，D 变钝·两者都要报告延迟。
+- **顶到限幅后积分继续累加**·判据·数饱和采样的个数。本例 30 个采样（0.3 s）足以让积分峰值到 130% 满量程。
+- **整定顺序颠倒**·判据·先加 D 时噪声被除以 Δt；先加 I 时 P 的振荡被积分掩盖，看起来"更稳"，实际是响应变慢。
+- **逐项限幅冒充抗饱和**·判据·抗饱和必须在求和之后判断。分别限幅时 I 项仍在增长。
+- **把建立时间当精度**·判据·分别报告超调、稳态误差、建立时间三个数；只报一个"调好了"无法复现。
+
+## 8. 来源与许可
+
+外部链接只做跳转与摘要，不转载原文；图示为自制，许可 CC BY 4.0。完整登记见 `docs/citations.csv`。
