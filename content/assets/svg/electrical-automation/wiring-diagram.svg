@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 430" role="img" aria-label="完整接线图：电池、保险丝、驱动板、电机与逻辑电源分开，单点共地，并标注每段的电流与压降">
+  <style>
+    .w { fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; }
+    .sig { fill: none; stroke: var(--c-signal); stroke-width: 1.5; stroke-linecap: round; }
+    .pwr { fill: none; stroke: var(--c-warn); stroke-width: 2; stroke-linecap: round; }
+    .gnd { fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; }
+    .fuse { fill: none; stroke: var(--c-danger); stroke-width: 2; stroke-linecap: round; }
+    .box { fill: none; stroke: var(--c-ink); stroke-width: 2; }
+    .lbl { font: 13px/1.35 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .accent { fill: var(--c-accent); }
+    .danger { fill: var(--c-danger); }
+    .signal { fill: var(--c-signal); }
+    .warn { fill: var(--c-warn); }
+  </style>
+
+  <!-- 电池 -->
+  <rect class="box" x="40" y="60" width="80" height="48" />
+  <text class="lbl" x="52" y="88">电池 3.7 V</text>
+  <text class="lbl muted" x="44" y="122">内阻 ≈ 0.12 Ω</text>
+
+  <!-- 保险丝 -->
+  <path class="pwr" d="M120 76 H170" />
+  <path class="fuse" d="M170 76 q10 -12 20 0 q10 12 20 0" />
+  <text class="lbl danger" x="196" y="66">保险丝 1 A 快断</text>
+  <path class="pwr" d="M210 76 H300" />
+  <text class="lbl warn" x="238" y="92">24 AWG · 10 cm = 0.0084 Ω</text>
+
+  <!-- 驱动板 -->
+  <rect class="box" x="300" y="56" width="120" height="96" />
+  <text class="lbl" x="322" y="82">TB6612</text>
+  <text class="lbl accent" x="322" y="102">Rds(on) 0.1 Ω</text>
+  <text class="lbl accent" x="322" y="120">300 mA → 30 mV · 90 mW</text>
+  <text class="lbl muted" x="322" y="140">（L298N 同位置约 1.4 V · 0.42 W）</text>
+
+  <!-- 电机 -->
+  <path class="pwr" d="M420 90 H500" />
+  <circle class="box" cx="520" cy="90" r="20" />
+  <text class="lbl" x="512" y="94">M</text>
+  <text class="lbl warn" x="432" y="82">120 mA 平均 / 300 mA 堵转</text>
+
+  <!-- 逻辑电源与信号 -->
+  <rect class="box" x="40" y="210" width="120" height="60" />
+  <text class="lbl" x="52" y="236">ESP32（40 mA）</text>
+  <text class="lbl muted" x="52" y="254">峰值 240 mA（射频）</text>
+  <path class="sig" d="M160 230 H300" />
+  <text class="lbl signal" x="196" y="224">PWM（只传逻辑，不传功率）</text>
+
+  <!-- 单点共地 -->
+  <path class="gnd" d="M80 270 V310 H420 V310" />
+  <path class="gnd" d="M360 152 V310" />
+  <circle cx="360" cy="310" r="4" style="fill: var(--c-ink)" />
+  <text class="lbl" x="330" y="332">单点共地（逻辑地与功率地在一点汇合）</text>
+  <text class="lbl muted" x="40" y="356">分开供电、单点汇合·若两处各接一次，地线成为环路（b3-02、b3-06）</text>
+
+  <text class="lbl" x="40" y="386">这张图表达的是"每段电流走哪里、在哪里损耗"，不是"能不能连通"</text>
+  <text class="lbl muted" x="40" y="410">电流·电池 574 mA 峰值（含射频）· 电机 300 mA · 逻辑 40 mA。压降·路径 84 mV、驱动 30 mV、保险丝与触点约 50 mV</text>
+</svg>

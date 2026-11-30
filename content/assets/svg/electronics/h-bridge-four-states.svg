@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" role="img" aria-label="H 桥的四个状态：哪两个开关导通、电流往哪个方向走、哪种组合会短路电源">
+  <style>
+    .w { fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; }
+    .sw { fill: none; stroke: var(--c-muted); stroke-width: 2; stroke-linecap: round; }
+    .on { fill: none; stroke: var(--c-accent); stroke-width: 2.5; stroke-linecap: round; }
+    .cur { fill: none; stroke: var(--c-signal); stroke-width: 2; stroke-dasharray: 6 4; }
+    .bad { fill: none; stroke: var(--c-danger); stroke-width: 2.5; stroke-linecap: round; }
+    .motor { fill: none; stroke: var(--c-ink); stroke-width: 2; }
+    .lbl { font: 13px/1.35 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .accent { fill: var(--c-accent); }
+    .signal { fill: var(--c-signal); }
+    .danger { fill: var(--c-danger); }
+  </style>
+
+  <!-- H 桥 -->
+  <path class="w" d="M40 60 H520" />
+  <text class="lbl" x="40" y="52">VCC 6 V</text>
+  <path class="w" d="M40 240 H520" />
+  <text class="lbl" x="40" y="256">GND</text>
+
+  <path class="w" d="M140 60 V96" />
+  <path class="on" d="M140 96 L152 116" />
+  <path class="w" d="M140 116 V150" />
+  <text class="lbl accent" x="160" y="112">Q1 上管</text>
+
+  <path class="w" d="M420 60 V96" />
+  <path class="sw" d="M420 96 L432 116" />
+  <path class="w" d="M420 116 V150" />
+  <text class="lbl muted" x="440" y="112">Q2 上管（断）</text>
+
+  <path class="w" d="M140 200 V240" />
+  <path class="sw" d="M140 200 L152 220" />
+  <text class="lbl muted" x="160" y="216">Q3 下管（断）</text>
+
+  <path class="w" d="M420 200 V240" />
+  <path class="on" d="M420 200 L432 220" />
+  <text class="lbl accent" x="440" y="216">Q4 下管</text>
+
+  <circle class="motor" cx="280" cy="180" r="30" />
+  <text class="lbl" x="266" y="184">M</text>
+  <path class="w" d="M140 180 H250" />
+  <path class="w" d="M310 180 H420" />
+  <path class="cur" d="M150 180 H240" />
+  <text class="lbl signal" x="176" y="172">电流方向 = 判定方向</text>
+
+  <!-- 四状态 -->
+  <path class="w" d="M40 292 H520" />
+  <text class="lbl" x="40" y="316">正转 · Q1 + Q4 · 电流从左到右（本图）</text>
+  <text class="lbl" x="40" y="338">反转 · Q2 + Q3 · 电流从右到左</text>
+  <text class="lbl signal" x="40" y="360">刹车 · 两个下管（或两个上管）· 电流在电机内部环流，机械上"顶住"</text>
+  <text class="lbl danger" x="40" y="382">危险 · 同一桥臂一上一下同时导通（Q1+Q3 或 Q2+Q4）· 直接短路电源</text>
+</svg>

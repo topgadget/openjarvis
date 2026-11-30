@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 380" role="img" aria-label="续流二极管的方向判定：方向必须与电感电流想要的方向一致；接反等于没有路径">
+  <style>
+    .w { fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; }
+    .ind { fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; }
+    .ok { fill: none; stroke: var(--c-accent); stroke-width: 2.5; stroke-linecap: round; }
+    .bad { fill: none; stroke: var(--c-danger); stroke-width: 2.5; stroke-linecap: round; }
+    .cur { fill: none; stroke: var(--c-signal); stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .lbl { font: 13px/1.35 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .accent { fill: var(--c-accent); }
+    .danger { fill: var(--c-danger); }
+    .signal { fill: var(--c-signal); }
+  </style>
+
+  <text class="lbl" x="40" y="28">判定方法·先画出电感电流想继续走的方向，再看二极管是否允许它</text>
+
+  <!-- A 正确 -->
+  <text class="lbl accent" x="40" y="60">A · 方向一致（有路径）</text>
+  <path class="w" d="M60 80 H200" />
+  <path class="ind" d="M200 80 q12 0 12 12 q-12 0 -12 12 q12 0 12 12 q-12 0 -12 12" />
+  <text class="lbl muted" x="224" y="102">电机</text>
+  <path class="w" d="M248 80 H380 V200 H60 V80" />
+  <path class="ok" d="M150 200 L170 186 M170 214 L170 186" />
+  <path class="cur" d="M60 80 H200" />
+  <text class="lbl signal" x="70" y="72">电流想要的方向 →</text>
+  <text class="lbl accent" x="196" y="212">二极管允许 → 钳位约 0.7 V</text>
+
+  <!-- B 接反 -->
+  <text class="lbl danger" x="40" y="248">B · 方向相反（没有路径）</text>
+  <path class="w" d="M60 268 H200" />
+  <path class="ind" d="M200 268 q12 0 12 12 q-12 0 -12 12 q12 0 12 12 q-12 0 -12 12" />
+  <text class="lbl muted" x="224" y="290">同一个电机</text>
+  <path class="w" d="M248 268 H380 V330 H60 V268" />
+  <path class="bad" d="M150 330 L130 316 M130 344 L130 316" />
+  <text class="lbl danger" x="196" y="344">二极管阻断 → 电压升到 300 V（1 µs 中断时）</text>
+
+  <text class="lbl muted" x="300" y="60">两种常见接法</text>
+  <text class="lbl muted" x="300" y="80">1·跨接电机两端（双向钳位）</text>
+  <text class="lbl muted" x="300" y="100">2·每个电机端到地（低侧捕获），H 桥换向时两个方向都要有</text>
+  <text class="lbl muted" x="300" y="120">3·MOS 体二极管通常已提供 2，但耐压与恢复不如外置二极管</text>
+
+  <text class="lbl" x="40" y="368">判据·把电源换成限流的稳压源（例如 100 mA），用示波器看关断瞬间的电压；有路径时看到 0.7 V 台阶，没有路径时看到几百伏尖峰</text>
+</svg>

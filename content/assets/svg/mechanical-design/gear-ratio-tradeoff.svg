@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" role="img" aria-label="减速比改变扭矩、转速与折算惯量三个量，三者不能同时改善">
+  <style>
+    .axis { fill: none; stroke: var(--c-muted); stroke-width: 1.5; }
+    .t { fill: color-mix(in srgb, var(--c-accent) 18%, transparent); stroke: var(--c-accent); stroke-width: 1.5; }
+    .s { fill: color-mix(in srgb, var(--c-signal) 18%, transparent); stroke: var(--c-signal); stroke-width: 1.5; }
+    .f { fill: color-mix(in srgb, var(--c-warn) 18%, transparent); stroke: var(--c-warn); stroke-width: 1.5; }
+    .lim { fill: none; stroke: var(--c-danger); stroke-width: 1.5; stroke-dasharray: 6 5; }
+    .lbl { font: 13px/1.35 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .accent { fill: var(--c-accent); }
+    .signal { fill: var(--c-signal); }
+    .warn { fill: var(--c-warn); }
+    .danger { fill: var(--c-danger); }
+  </style>
+
+  <text class="lbl" x="40" y="28">TT 电机（输出轴口径）22 mN·m / 784 rpm · 齿轮效率取 0.9（单级）· 轮径 65 mm（r = 32.5 mm）</text>
+
+  <!-- G = 1 -->
+  <text class="lbl" x="40" y="66">G = 1（不减速）</text>
+  <rect class="t" x="150" y="56" width="74" height="14" />
+  <text class="lbl accent" x="230" y="67">扭矩 22 mN·m</text>
+  <rect class="s" x="360" y="56" width="160" height="14" />
+  <text class="lbl signal" x="366" y="75">784 rpm</text>
+
+  <!-- G = 3 -->
+  <text class="lbl" x="40" y="118">G = 3</text>
+  <rect class="t" x="150" y="108" width="222" height="14" />
+  <text class="lbl accent" x="378" y="119">59 mN·m（×3 × 0.9）</text>
+  <rect class="s" x="360" y="108" width="53" height="14" />
+  <text class="lbl signal" x="418" y="119">261 rpm</text>
+
+  <!-- G = 5 -->
+  <text class="lbl" x="40" y="170">G = 5</text>
+  <rect class="t" x="150" y="160" width="370" height="14" />
+  <text class="lbl accent" x="400" y="171">99 mN·m（×5 × 0.9）</text>
+  <rect class="s" x="360" y="160" width="32" height="14" />
+  <text class="lbl signal" x="230" y="171">157 rpm</text>
+
+  <!-- 轮上推力 -->
+  <path class="axis" d="M40 214 H520" />
+  <text class="lbl" x="40" y="238">轮与地面的推力 F = T / r（每轮）</text>
+  <rect class="f" x="60" y="250" width="68" height="14" />
+  <text class="lbl warn" x="136" y="261">G=1 · 0.68 N</text>
+  <rect class="f" x="60" y="272" width="183" height="14" />
+  <text class="lbl warn" x="251" y="283">G=3 · 1.83 N</text>
+  <rect class="f" x="60" y="294" width="305" height="14" />
+  <text class="lbl warn" x="373" y="305">G=5 · 3.05 N</text>
+
+  <path class="lim" d="M98 246 H520" />
+  <text class="lbl danger" x="104" y="242">附着力上限 μN ≈ 0.98 N（橡胶轮 0.4 × 每轮 2.45 N）</text>
+  <text class="lbl danger" x="40" y="330">超过上限的部分不会变成加速度，变成打滑·打滑不可由编码器发现（见 s4）</text>
+  <text class="lbl muted" x="40" y="352">齿轮把扭矩放大 G 倍（× 效率），把转速除以 G；折算到电机轴的惯量除以 G²，所以加速更快——但顶速和爬坡能力由曲线决定，不由齿轮决定</text>
+  <text class="lbl muted" x="40" y="374">塑料齿轮自锁与摩擦随 G 增加：G=5 时摩擦损耗可能吃掉 30% 以上，负载线抬高、工作点下移</text>
+</svg>

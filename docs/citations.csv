@@ -24,5 +24,21 @@ c022,自制图示：同一个 0.1 µF，装在电源入口与装在器件引脚�
 c023,自制图示：电流预算要分平均与峰值·峰值决定电源和线径，平均值决定电池能撑多久。路径上的接触电阻通常比线径更大。,content/assets/svg/electronics/power-budget.svg,CC BY 4.0,b3-06-power-and-wiring,自制 svg,2026-11-30,active
 c024,自制图示：信号电流必须有返回路径。低频走整条地线，高频走信号正下方·遇到地分割缝时返回绕行，环路面积从 5.0 k 涨到 15.5 k mm²。,content/assets/svg/electronics/signal-return-path.svg,CC BY 4.0,b3-06-power-and-wiring,自制 svg,2026-11-30,active
 c025,Bypass and Decoupling Capacitor Placement Guidelines（Altium）,https://resources.altium.com/p/bypass-and-decoupling-capacitor-placement-guidelines,引用（未转载原文）,b3-06-power-and-wiring,外链+摘要,2026-11-30,active
-c026,AN5603 Power Supply Decoupling and Layout Considerations（Microchip 应用笔记，旁路电容位置与引线电感）,https://ww1.microchip.com/downloads/aemDocuments/documents/TCG/ApplicationNotes/ApplicationNotes/AN5603-Power-Supply-Decoupling-and-Layout-Considerations-DS00005603.pdf,引用（未转载原文）,b3-06-power-and-wiring,外链+摘要,2026-11-30,active
 c027,AN1325 Choosing and Using Bypass Capacitors（Renesas）,https://www.renesas.com/en/document/apn/an1325-choosing-and-using-bypass-capacitors,引用（未转载原文）,b3-06-power-and-wiring,外链+摘要,2026-11-30,active
+c028,自制图示：同一个电机配不同减速比——扭矩放大几倍，转速与响应时间就变慢几倍。,content/assets/svg/mechanical-design/gear-ratio-tradeoff.svg,CC BY 4.0,b3-07-motors-and-torque,自制 svg,2026-11-30,active
+c029,自制图示：电机能给的（曲线）与负载要的（直线），交点就是工作点。两个端点必须在同一根轴上取值。,content/assets/svg/mechanical-design/torque-speed-curve.svg,CC BY 4.0,b3-07-motors-and-torque,自制 svg,2026-11-30,active
+c030,自制图示：扭矩→地面推力→加速度。推力超过附着力上限时，轮子打滑，多余的扭矩变成滑动而不是加速度。,content/assets/svg/mechanical-design/wheel-force.svg,CC BY 4.0,b3-07-motors-and-torque,自制 svg,2026-11-30,active
+c031,Brushed DC Motor Theory（Northwestern Mechatronics Wiki，Kt/Ke 关系与转速—扭矩曲线）,https://hades.mech.northwestern.edu/index.php/Brushed_DC_Motor_Theory,引用（未转载原文）,b3-07-motors-and-torque,外链+摘要,2026-11-30,active
+c032,Choosing a Motor and Gearing Combination（Northwestern Mechatronics Wiki，工作点与减速比选择）,https://hades.mech.northwestern.edu/index.php/Choosing_a_Motor_and_Gearing_Combination,引用（未转载原文）,b3-07-motors-and-torque,外链+摘要,2026-11-30,active
+c033,自制图示：45 µJ 的储存能量不会消失，只会换形式——没有路径时它落在最脆弱的地方。,content/assets/svg/electronics/flyback-path.svg,CC BY 4.0,b3-08-h-bridge-and-flyback,自制 svg,2026-11-30,active
+c034,自制图示：续流二极管的方向判定——先画电流想继续走的方向，再看二极管是否允许。,content/assets/svg/electronics/freewheeling-diode.svg,CC BY 4.0,b3-08-h-bridge-and-flyback,自制 svg,2026-11-30,active
+c035,自制图示：四个开关的四种组合——正转、反转、刹车、以及会短路电源的那一种。,content/assets/svg/electronics/h-bridge-four-states.svg,CC BY 4.0,b3-08-h-bridge-and-flyback,自制 svg,2026-11-30,active
+c036,自制图示：同一桥臂的上下管重叠导通的那几百纳秒，就是 300 A 的理论短路电流。,content/assets/svg/electronics/shoot-through.svg,CC BY 4.0,b3-08-h-bridge-and-flyback,自制 svg,2026-11-30,active
+c037,H-Bridge DC Motor Control with Complementary PWM — Shoot-Through and Dead Time（All About Circuits）,https://www.allaboutcircuits.com/technical-articles/h-bridge-dc-motor-control-complementary-pulse-width-modulation-pwm-shoot-through-dead-time-pwm,引用（未转载原文）,b3-08-h-bridge-and-flyback,外链+摘要,2026-11-30,active
+c038,How does an H-Bridge work?（CircuitBread EE FAQ，四种状态与电流方向）,https://www.circuitbread.com/ee-faq/how-does-an-h-bridge-work,引用（未转载原文）,b3-08-h-bridge-and-flyback,外链+摘要,2026-11-30,active
+c039,H-Bridge Secrets — The Basics（Modular Circuits，桥臂驱动与自举）,https://www.modularcircuits.com/blog/articles/h-bridge-secrets/h-bridges-the-basics,引用（未转载原文）,b3-08-h-bridge-and-flyback,外链+摘要,2026-11-30,active
+c040,自制图示：保险丝必须在所有分支之前；两个电容分处两个频段，不能互相替代。,content/assets/svg/electrical-automation/fuse-and-coupling.svg,CC BY 4.0,b3-09-motor-driver-wiring,自制 svg,2026-11-30,active
+c041,自制图示：完整接线图·电池、保险丝、驱动板、电机与逻辑电源分开，单点共地，每段标注电流与压降。,content/assets/svg/electrical-automation/wiring-diagram.svg,CC BY 4.0,b3-09-motor-driver-wiring,自制 svg,2026-11-30,active
+c042,Driving a high current DC Motor using an H-bridge（Northwestern Mechatronics Wiki，功率侧与逻辑侧分开的实际接线）,https://hades.mech.northwestern.edu/index.php/Driving_a_high_current_DC_Motor_using_an_H-bridge,引用（未转载原文）,b3-09-motor-driver-wiring,外链+摘要,2026-11-30,active
+c026,AN5603 Power Supply Decoupling and Layout Considerations（Microchip 应用笔记，旁路电容位置）,https://ww1.microchip.com/downloads/aemDocuments/documents/TCG/ApplicationNotes/ApplicationNotes/AN5603-Power-Supply-Decoupling-and-Layout-Considerations-DS00005603.pdf,引用（未转载原文）,b3-09-motor-driver-wiring,外链+摘要,2026-11-30,active
+c043,Fuse Fundamentals / Fuseology（Littelfuse 技术文档，额定电流与 25 °C 下 75% 降额）,https://www.littelfuse.com/assetdocs/littelfuse-fuseology?assetguid=c81c1a21-b903-44b6-b46d-180c48f7c3c5,引用（未转载原文）,b3-09-motor-driver-wiring,外链+摘要,2026-11-30,active

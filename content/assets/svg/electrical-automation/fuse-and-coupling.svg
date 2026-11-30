@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" role="img" aria-label="保险丝位置与两处去耦的分工：保险丝必须在所有分支之前；100 µF 管低频能量，0.1 µF 管高频电荷">
+  <style>
+    .w { fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; }
+    .fuse { fill: none; stroke: var(--c-danger); stroke-width: 2.5; stroke-linecap: round; }
+    .cap { fill: none; stroke: var(--c-accent); stroke-width: 2; }
+    .gnd { fill: none; stroke: var(--c-ink); stroke-width: 2; }
+    .bad { fill: none; stroke: var(--c-muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .lbl { font: 13px/1.35 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .accent { fill: var(--c-accent); }
+    .danger { fill: var(--c-danger); }
+    .signal { fill: var(--c-signal); }
+    .warn { fill: var(--c-warn); }
+  </style>
+
+  <text class="lbl" x="40" y="28">A · 保险丝必须在所有分支之前（最靠近电源）</text>
+
+  <rect x="40" y="46" width="70" height="40" style="fill:none; stroke:var(--c-ink); stroke-width:2" />
+  <text class="lbl" x="48" y="72">电池</text>
+  <path class="fuse" d="M110 66 q10 -12 20 0 q10 12 20 0" />
+  <text class="lbl danger" x="152" y="56">1 A 快断（峰值预算 574 mA）</text>
+  <path class="w" d="M170 66 H240" />
+  <path class="w" d="M240 66 V110 H360" />
+  <text class="lbl warn" x="246" y="98">功率支路 · 300 mA（电机）</text>
+  <path class="w" d="M240 66 V30 H420" />
+  <text class="lbl muted" x="300" y="26">逻辑支路 · 40 mA</text>
+
+  <path class="bad" d="M300 66 q10 -10 20 0 q10 10 20 0" />
+  <text class="lbl danger" x="366" y="56">把保险丝只放在电机支路上</text>
+  <text class="lbl danger" x="40" y="136">电机卡住时这一支路会烧保险丝，但逻辑支路不受保护；电池端短路时没有器件限制电流</text>
+
+  <!-- B 两处去耦 -->
+  <path class="w" d="M40 180 H520" />
+  <text class="lbl" x="40" y="172">B · 两个电容不是同一件事</text>
+  <path class="cap" d="M110 180 h30 M110 192 h30" />
+  <text class="lbl accent" x="146" y="186">100 µF（入口）</text>
+  <path class="w" d="M140 180 H360" />
+  <path class="cap" d="M390 180 h30 M390 192 h30" />
+  <text class="lbl accent" x="426" y="186">0.1 µF（器件）</text>
+  <rect x="330" y="170" width="60" height="24" style="fill:none; stroke:var(--c-ink); stroke-width:2" />
+  <text class="lbl" x="336" y="188">驱动 IC</text>
+  <path class="gnd" d="M40 220 H420" />
+
+  <text class="lbl accent" x="40" y="250">100 µF · 自谐振约 20 kHz · 在 1 MHz 时它已经是电感（ESL 约 8 nH）+ ESR 0.1 Ω</text>
+  <text class="lbl danger" x="40" y="272">所以 1 MHz 的瞬态只能靠本地 0.1 µF（1.59 Ω）——而且这 1.59 Ω 里不含走线电感</text>
+  <text class="lbl muted" x="40" y="294">100 µF 的作用是补"慢"的能量（电机启动、堵转的几十毫秒），0.1 µF 的作用是补"快"的电荷（开关沿）</text>
+
+  <text class="lbl muted" x="40" y="316">判据·只放 100 µF 时，用示波器看开关节点的毛刺幅度；把 0.1 µF 移到引脚后毛刺应明显下降</text>
+  <text class="lbl muted" x="40" y="338">保险丝判据·下限按平均除以 0.75（259 mA），上限按最弱导体（24 AWG 约 0.7 A）；电机线额定 ≥ 1 A 时取 1 A，否则取 0.5 A 快断</text>
+  <text class="lbl" x="40" y="360">跑 5 分钟的记录·模块温升与电压跌落；TB6612 约 90 mW（30 mV × 300 mA），L298N 约 0.42 W（1.4 V × 300 mA）——5 倍差别，这就是"低速发烫"的来源</text>
+</svg>

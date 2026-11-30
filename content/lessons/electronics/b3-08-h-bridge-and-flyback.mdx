@@ -1,0 +1,161 @@
+---
+id: b3-08-h-bridge-and-flyback
+title:
+  zh: H 桥与续流——电感断电时必须有路可走
+  en: The H-Bridge and Flyback — An Inductor Must Have Somewhere to Go
+level: L1
+discipline: electronics
+build: b3-vehicle
+stage: s3-driving
+prereqs: [b3-07-motors-and-torque, b3-01-limiting-current]
+media:
+  - name: states
+    type: svg
+    src: assets/svg/electronics/h-bridge-four-states.svg
+    caption: 四个开关的四种组合——正转、反转、刹车、以及会短路电源的那一种。
+    source: 自制
+    license: CC BY 4.0
+  - name: flyback
+    type: svg
+    src: assets/svg/electronics/flyback-path.svg
+    caption: 45 µJ 的储存能量不会消失，只会换形式——没有路径时它落在最脆弱的地方。
+    source: 自制
+    license: CC BY 4.0
+  - name: shoot
+    type: svg
+    src: assets/svg/electronics/shoot-through.svg
+    caption: 同一桥臂的上下管重叠导通的那几百纳秒，就是 300 A 的理论短路电流。
+    source: 自制
+    license: CC BY 4.0
+  - name: diode
+    type: svg
+    src: assets/svg/electronics/freewheeling-diode.svg
+    caption: 续流二极管的方向判定——先画电流想继续走的方向，再看二极管是否允许。
+    source: 自制
+    license: CC BY 4.0
+  - name: video
+    type: video
+    src: https://www.youtube.com/watch?v=6HUs4ERsVkE
+    caption: 外部视频（只做跳转与摘要，不转载原文）——H 桥工作原理、续流二极管与模块选型的完整讲解，可对照本节的四种状态。
+    source: 外链
+    license: 引用（未转载原文）
+quiz: quizzes/electronics/b3-08-h-bridge-and-flyback.json
+hands_on:
+  materials:
+    - TT 电机 + H 桥模块（TB6612 或带外置续流二极管的 MOS 桥）
+    - 示波器（或逻辑分析仪 + 高压探头的替代方案：串电阻取样）
+    - 稳压源（限流 100 mA，用来把尖峰限制在可测范围）
+    - 1N4007 二极管 1 只（对照"有路径 / 没有路径"）
+  steps:
+    - 用限流稳压源（100 mA）驱动电机，跑稳后突然断开。用示波器抓关断瞬间的电压幅值。
+    - 不接续流二极管，记录尖峰；把 1N4007 跨接电机两端，再抓一次，比较两次幅值。
+    - 把二极管方向接反，重复——这一步会还原"45 µJ 找最脆弱的地方"的过程（用限流源保证安全）。
+    - 在同一个桥臂上让上下管同时导通 1 µs（用限流源），观察电流波形与器件温升——这就是直通的实测形态。
+    - 跑 5 分钟，记录模块表面温度：低速时发烫的位置在续流路径上，换向瞬间发烫的位置在桥臂上。
+  expected: 无路径时看到几十至几百伏的尖峰（1 µs 中断理论值 300 V）；接对方向后尖峰被钳位到约 0.7 V 加回路压降；方向接反时尖峰回来。单管导通时电流是电机的 300 mA，同桥臂双管导通时电流是电源短路——两种发烫的波形形状完全不同。
+pitfalls:
+  - 死区没设：换向瞬间上下管重叠导通，电源被短路。判据是电流波形出现窄而高的脉冲。
+  - 续流二极管方向接反：电路"看起来正常"，直到某次关断时能量无处可去，打穿 MOS 或 MCU 引脚。
+  - 忘记栅极需要驱动电流：把 MOS 当开关直接连 GPIO，栅极电容充电慢，开关处于半导通的线性区，发热在器件本身而不是电机。
+  - 只用软件"死区"：控制周期里的两次相邻写入之间没有硬件保护，米勒平台和关断延迟会吃掉你留的时间。
+  - 把低速发烫归罪于直通：低速时发烫通常在续流路径（体二极管 + 绕组电阻）上；直通的发烫集中在换向瞬间。
+citations:
+  - title: Driving a high current DC Motor using an H-bridge（Northwestern Mechatronics Wiki，死区时间与续流路径）
+    url: https://hades.mech.northwestern.edu/index.php/Driving_a_high_current_DC_Motor_using_an_H-bridge
+    license: 引用（未转载原文）
+  - title: How does an H-Bridge work?（CircuitBread EE FAQ，四种状态与电流方向）
+    url: https://www.circuitbread.com/ee-faq/how-does-an-h-bridge-work
+    license: 引用（未转载原文）
+  - title: H-Bridge DC Motor Control with Complementary PWM — Shoot-Through and Dead Time（All About Circuits）
+    url: https://www.allaboutcircuits.com/technical-articles/h-bridge-dc-motor-control-complementary-pulse-width-modulation-pwm-shoot-through-dead-time-pwm
+    license: 引用（未转载原文）
+  - title: H-Bridge Secrets — The Basics（Modular Circuits，桥臂驱动与自举）
+    url: https://www.modularcircuits.com/blog/articles/h-bridge-secrets/h-bridges-the-basics
+    license: 引用（未转载原文）
+status: published
+updated: 2026-12-01
+---
+
+## 1. 一句话概念
+
+H 桥用四个开关决定电流方向；电感断电时必须有续流路径，否则储存的能量会在最脆弱的地方击穿。
+
+## 2. 为什么要学
+
+这是全项目第一次处理储能器件。前几章的电容储能是微焦耳级、并且总是由电源缓慢补给；电机的电感储能虽然只有 45 µJ，但它必须在纳秒到微秒内找路出去——没有路时，它把 300 mA 的电流硬塞进任何还剩下的东西里（空气、MOS 的栅极、MCU 的引脚）。
+
+同时，四个开关不是四个独立按钮。它们的组合里有三种合法状态和一种短路状态，而短路往往不是设计出来的，是时间差造成的。
+
+## 3. 核心概念
+
+**3.1 四种状态**
+
+| 状态 | 导通的管 | 结果 |
+|---|---|---|
+| 正转 | Q1 + Q4（对角） | 电流从左到右 |
+| 反转 | Q2 + Q3（另一对角） | 电流从右到左 |
+| 刹车 | 两个下管（或两个上管） | 电机端子被短路，电流在电机内部环流，机械上"顶住" |
+| 危险 | 同一桥臂一上一下（Q1 + Q3 或 Q2 + Q4） | 直接短路电源 |
+
+判据很简单·对角是控制，同臂是短路。所有 H 桥驱动芯片做的事，本质上就是保证任何时刻不出现第四行。
+
+**3.2 断电瞬间：电感不接受电流突变**
+
+电枢绕组 L ≈ 1 mH，断电前 I = 300 mA（堵转），储存能量 ½LI² = 45 µJ。V = L · di/dt：300 mA 若在 1 µs 内中断，电压就是 300 V。这 45 µJ 不会消失，只会换形式——它落在第一个还留在那里的东西上。
+
+有续流路径时，尖峰被钳位在约 0.7 V 加回路压降，衰减时间 τ = L / R = 1 mH / 20 Ω = 50 µs，能量在绕组电阻和二极管里消耗完。二极管"吸收"的不是能量，是给电流一条继续走的路——方向接反等于没有路。
+
+两种常见接法·跨接电机两端（双向钳位）；或每个电机端到电源轨（低侧捕获，H 桥换向时两个方向都要有）。MOS 的体二极管通常已提供第二条路，但响应和耐压不如外置二极管——低速发烫与这有关。
+
+**3.3 直通与死区**
+
+理论值·6 V / 20 mΩ（MOS 的 Rds(on)）= 300 A。实际受电源限制，但器件额定通常只有 300 mA——所以直通的代价不是"立刻爆炸"，而是每次换向都把额定电流几十倍的脉冲灌进桥臂。
+
+产生重叠的三个来源·栅极米勒平台、关断延迟、驱动不对称。死区就是"两个管都断开的那一段时间"，典型 100 ns – 1 µs（TB6612 内置约 1 µs，IR2109 这类驱动器加约 540 ns）。软件在控制周期里排开的两次写入之间没有硬件保护——控制周期 20 ms 里的两个相邻沿，靠的是芯片内部那 1 µs。
+
+**3.4 器件选型的四个数字**
+
+选 MOS 或驱动芯片只需要四个数字，全部可以从本章的电流推出来：
+
+- Vds ≥ 电源电压 + 尖峰余量（6 V 系统通常取 ≥ 30 V）；
+- Id ≥ 堵转电流 300 mA（不是平均电流 120 mA）；
+- Rds(on) 决定发热·0.1 Ω × (0.3 A)² = 90 mW；
+- 栅极电荷 Qg 决定驱动电流——GPIO 直连时开关时间以微秒计，这段时间里 MOS 工作在发热最大的线性区。
+
+L298N 与 TB6612 的区别就是第三个数字·L298N 内部达林顿结构固定压降约 1.4 V（0.42 W），TB6612 是 MOS，压降 30 mV（90 mW）——约 5 倍差别。按 θJA ≈ 70 K/W，L298N 温升约 30 K，TB6612 约 6 K。这就是"低速时 L298N 发烫"的完整算式。
+
+**3.5 刹车态的一个物理后果**
+
+刹车把电机端子短路，相当于给负载线加一条"电磁制动"项。在工作点它约提供 2.7 mN·m——只有摩擦（5 mN·m）的一半，所以电刹车不能把车停在坡上。机械上"顶住"的感觉来自这里，但它不是抱闸。
+
+## 4. 图示与交互
+
+<Figure name="states" />
+
+<Figure name="flyback" />
+
+<Figure name="shoot" />
+
+<Figure name="diode" />
+
+<Figure name="video" />
+
+## 5. 动手实验
+
+<HandsOn />
+
+## 6. 自测
+
+<Quiz />
+
+## 7. 常见坑与排错
+
+- **同臂双管导通**·判据·电流波形出现窄而高的脉冲（换向瞬间），或模块某一点持续发烫。查死区时间，而不是查软件时序。
+- **续流方向接反**·判据·用限流稳压源（100 mA）跑，示波器看关断瞬间。有路径看到 0.7 V 台阶，没有路径看到几百伏尖峰。
+- **栅极没有驱动**·判据·把开关频率降到 1 kHz 再试——如果低速正常、高速失控，问题在栅极充电时间。
+- **只用软件死区**·判据·把相邻两个沿的间隔拉到 10 µs（远大于硬件死区），脉冲消失说明重叠来自硬件延迟。
+- **把低速发烫当直通**·判据·发烫位置。低速发烫在续流路径上；直通的发烫在换向瞬间。发烫时间和波形对不上，结论就不该是直通。
+
+## 8. 来源与许可
+
+外部链接只做跳转与摘要，不转载原文；图示为自制，许可 CC BY 4.0。完整登记见 `docs/citations.csv`。

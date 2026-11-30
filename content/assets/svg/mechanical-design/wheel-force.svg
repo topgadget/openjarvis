@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" role="img" aria-label="扭矩经轮与地面的接触点变成推力；推力受附着力上限约束，超过上限的部分变成打滑">
+  <style>
+    .w { fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; }
+    .wheel { fill: none; stroke: var(--c-ink); stroke-width: 2; }
+    .tq { fill: none; stroke: var(--c-accent); stroke-width: 2; }
+    .f { fill: none; stroke: var(--c-warn); stroke-width: 2; stroke-linecap: round; }
+    .slip { fill: none; stroke: var(--c-danger); stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .lbl { font: 13px/1.35 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .accent { fill: var(--c-accent); }
+    .warn { fill: var(--c-warn); }
+    .danger { fill: var(--c-danger); }
+    .signal { fill: var(--c-signal); }
+  </style>
+
+  <text class="lbl" x="40" y="28">F = T / r（接触点上的推力，每轮）</text>
+
+  <circle class="wheel" cx="120" cy="150" r="46" />
+  <path class="tq" d="M120 150 m-30 -12 a34 34 0 1 1 44 12" />
+  <text class="lbl accent" x="150" y="120">T = 59 mN·m（G = 3）</text>
+  <path class="f" d="M120 196 H250" />
+  <text class="lbl warn" x="258" y="201">F = 0.059 / 0.0325 = 1.83 N</text>
+  <path class="w" d="M40 196 H420" />
+  <text class="lbl muted" x="330" y="188">接触点 = 唯一的受力点</text>
+
+  <!-- 上限 -->
+  <path class="slip" d="M40 250 H520" />
+  <text class="lbl danger" x="40" y="244">附着力上限 μN = 0.4 × 2.45 N = 0.98 N（每轮）</text>
+  <text class="lbl danger" x="40" y="270">1.83 N 里只有 0.98 N 能真正传给地面，其余 0.85 N 变成打滑</text>
+
+  <text class="lbl" x="40" y="304">两条上限取小的那个</text>
+  <text class="lbl accent" x="40" y="326">电机给的·1.83 N（每轮）· 地面给的·0.98 N（每轮）→ 实际 0.98 N</text>
+  <text class="lbl muted" x="40" y="348">a = 0.98 × 2 / 0.5 kg = 3.9 m/s²（若按 1.83 N 算会得到 7.3 m/s²，这是常见的高估）</text>
+  <text class="lbl muted" x="40" y="370">10% 坡度·每轮 0.245 N → 需要 7.96 mN·m（> 摩擦 5 mN·m）·在 0.98 N 附着力上限内，但已是堵转扭矩的 36%</text>
+</svg>

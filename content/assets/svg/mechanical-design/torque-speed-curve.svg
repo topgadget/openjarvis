@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="直流电机的转速—扭矩曲线与负载线，交点就是工作点；两个端点必须用同一口径（同一根轴）">
+  <style>
+    .axis { fill: none; stroke: var(--c-muted); stroke-width: 1.5; }
+    .curve { fill: none; stroke: var(--c-signal); stroke-width: 2; }
+    .load { fill: none; stroke: var(--c-warn); stroke-width: 2; stroke-dasharray: 6 5; }
+    .pt { fill: var(--c-accent); }
+    .lbl { font: 13px/1.35 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .accent { fill: var(--c-accent); }
+    .signal { fill: var(--c-signal); }
+    .warn { fill: var(--c-warn); }
+    .danger { fill: var(--c-danger); }
+  </style>
+
+  <text class="lbl" x="40" y="28">TT 电机（6 V）· 曲线是电机能给的，直线是负载要用的</text>
+  <text class="lbl muted" x="40" y="46">口径：齿轮箱输出轴（也就是装轮子的那根轴）</text>
+
+  <path class="axis" d="M60 340 H520" />
+  <path class="axis" d="M60 60 V340" />
+  <text class="lbl muted" x="60" y="362">转速（rpm）· 0 → 784</text>
+
+  <!-- 电机曲线：22 mN·m（0 rpm）→ 0（784 rpm） -->
+  <path class="curve" d="M60 80 L520 320" />
+  <text class="lbl signal" x="70" y="72">堵转扭矩 22 mN·m（0 rpm，300 mA）</text>
+  <text class="lbl signal" x="452" y="342">空载 784 rpm（扭矩 0）</text>
+
+  <!-- 负载线 -->
+  <path class="load" d="M60 265 H520" />
+  <text class="lbl warn" x="300" y="258">负载线 = 摩擦 + 滚动阻力 ≈ 5 mN·m（与转速无关）</text>
+
+  <!-- 交点 -->
+  <circle class="pt" cx="415" cy="265" r="5" />
+  <text class="lbl accent" x="300" y="286">工作点 ≈ 606 rpm（不是 784，更不是 5000）</text>
+
+  <text class="lbl" x="40" y="386">曲线下方才是可用区。挂上 5 mN·m 的负载后，转速从 784 掉到 606。</text>
+  <text class="lbl danger" x="40" y="408">数据表常把 5000 rpm（齿轮箱之前的本体）与 22 mN·m（输出轴）画在同一条线上——两个端点不同源，差约 6.4 倍</text>
+</svg>

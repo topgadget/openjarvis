@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" role="img" aria-label="电机是电感：断电瞬间储存的能量必须有续流路径；没有路径时产生高压尖峰，有二极管时钳位在低压">
+  <style>
+    .w { fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; }
+    .ind { fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; }
+    .diode { fill: none; stroke: var(--c-accent); stroke-width: 2; stroke-linecap: round; }
+    .spike { fill: none; stroke: var(--c-danger); stroke-width: 2; stroke-linecap: round; }
+    .gnd { fill: none; stroke: var(--c-ink); stroke-width: 2; }
+    .lbl { font: 13px/1.35 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .accent { fill: var(--c-accent); }
+    .danger { fill: var(--c-danger); }
+    .signal { fill: var(--c-signal); }
+  </style>
+
+  <text class="lbl" x="40" y="28">L ≈ 1 mH（电枢绕组）· 断电前 I = 300 mA（堵转）· 储存能量 ½LI² = 45 µJ</text>
+
+  <!-- 电路 -->
+  <path class="w" d="M60 60 H200" />
+  <text class="lbl muted" x="60" y="52">VCC 6 V</text>
+  <path class="spike" d="M200 60 L216 40" />
+  <text class="lbl danger" x="228" y="44">开关断开</text>
+  <path class="w" d="M200 60 V100" />
+  <path class="ind" d="M200 100 q12 0 12 12 q-12 0 -12 12 q12 0 12 12 q-12 0 -12 12" />
+  <text class="lbl" x="222" y="120">电机（电感）</text>
+  <path class="gnd" d="M200 148 V180" />
+  <path class="gnd" d="M120 180 H280" />
+  <path class="gnd" d="M128 188 h-8 M140 188 h-8 M152 188 h-8 M164 188 h-8 M176 188 h-8 M188 188 h-8 M200 188 h-8 M212 188 h-8 M224 188 h-8 M236 188 h-8 M248 188 h-8 M260 188 h-8 M272 188 h-8" />
+
+  <!-- 无路径 -->
+  <text class="lbl danger" x="340" y="90">没有续流路径时</text>
+  <text class="lbl danger" x="340" y="112">V = L · di/dt</text>
+  <text class="lbl danger" x="340" y="134">300 mA 若在 1 µs 内中断 → 300 V</text>
+  <text class="lbl muted" x="340" y="156">能量不会消失，只会改变形式·45 µJ 落在最脆弱的地方（MOS 栅极、MCU 引脚）</text>
+
+  <!-- 有路径 -->
+  <path class="diode" d="M60 230 H460" />
+  <path class="diode" d="M150 230 V270" />
+  <path class="diode" d="M138 270 l24 0 M138 270 l12 -18 l-12 18" />
+  <path class="diode" d="M150 270 V310" />
+  <path class="diode" d="M150 310 H380 V230" />
+  <text class="lbl accent" x="200" y="290">续流二极管（方向必须允许电流继续）</text>
+  <text class="lbl accent" x="40" y="246">A · 有路径·尖峰被钳位到约 0.7 V + 回路压降</text>
+  <text class="lbl accent" x="40" y="344">衰减时间 τ = L / R = 1 mH / 20 Ω = 50 µs（能量在绕组与二极管里消耗）</text>
+  <text class="lbl muted" x="40" y="366">二极管"吸收"的不是能量，是给电流一条继续走的路。方向接反 = 没有路径</text>
+  <text class="lbl muted" x="40" y="388">MOSFET 的体二极管通常已提供这条路径，但它的响应与耐压不如外置二极管——低速发烫与此有关</text>
+</svg>

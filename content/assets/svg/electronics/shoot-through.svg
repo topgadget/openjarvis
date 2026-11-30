@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 380" role="img" aria-label="同一桥臂上下管同时导通（直通）等于把电源短路；死区时间就是防止两个管在换向瞬间重叠导通">
+  <style>
+    .w { fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; }
+    .on { fill: none; stroke: var(--c-danger); stroke-width: 2.5; stroke-linecap: round; }
+    .sw { fill: none; stroke: var(--c-muted); stroke-width: 2; stroke-linecap: round; }
+    .cur { fill: none; stroke: var(--c-danger); stroke-width: 2; stroke-dasharray: 6 4; }
+    .lbl { font: 13px/1.35 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .danger { fill: var(--c-danger); }
+    .accent { fill: var(--c-accent); }
+    .warn { fill: var(--c-warn); }
+  </style>
+
+  <text class="lbl" x="40" y="28">单看一个桥臂：上管与下管不能同时导通</text>
+
+  <path class="w" d="M120 50 V90" />
+  <path class="on" d="M120 90 L134 112" />
+  <text class="lbl danger" x="146" y="108">上管导通</text>
+  <path class="w" d="M120 112 V170" />
+  <path class="on" d="M120 170 L134 192" />
+  <text class="lbl danger" x="146" y="188">下管也导通</text>
+  <path class="w" d="M120 192 V250" />
+
+  <path class="w" d="M40 50 H240" />
+  <text class="lbl" x="40" y="42">VCC 6 V</text>
+  <path class="w" d="M40 250 H240" />
+  <text class="lbl" x="40" y="266">GND</text>
+  <path class="cur" d="M40 50 H120 M120 250 H40" />
+  <text class="lbl danger" x="40" y="292">6 V / 20 mΩ = 300 A（理论值）·实际受电源限制，但器件额定只有 300 mA</text>
+
+  <!-- 死区 -->
+  <path class="w" d="M300 90 H520" />
+  <path class="sw" d="M340 90 L354 112" />
+  <path class="w" d="M340 112 V170" />
+  <path class="sw" d="M340 170 L354 192" />
+  <path class="warn" d="M340 112 V170" />
+  <text class="lbl warn" x="366" y="150">死区·两个管都断开的一段时间</text>
+  <text class="lbl muted" x="300" y="196">典型 100 ns – 1 µs（TB6612 内置约 1 µs）</text>
+  <text class="lbl muted" x="300" y="218">换向瞬间两管会重叠导通：栅极米勒平台、关断延迟、驱动不对称都会造成重叠</text>
+
+  <text class="lbl danger" x="40" y="322">直通的判据·模块发烫且电流波形出现窄而高的脉冲；单管导通时电流是电机的 300 mA，直通时是电源短路</text>
+  <text class="lbl muted" x="40" y="344">低速时发烫通常不是直通，是续流路径上的损耗（体二极管 + 绕组电阻）；直通发烫发生在换向瞬间</text>
+  <text class="lbl muted" x="40" y="366">软件"死区"不能代替硬件死区·控制周期 20 ms 里的两次相邻写入之间没有硬件保护</text>
+</svg>

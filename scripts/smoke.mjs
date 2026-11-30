@@ -9,12 +9,17 @@ const PAGES = [
   ['/zh/builds/b3-vehicle/s1-power-and-signals', [200]],
   ['/en/builds/b3-vehicle/s1-power-and-signals', [200]],
   ['/zh/builds/b3-vehicle/s2-sensing', [200]],
+  ['/zh/builds/b3-vehicle/s3-driving', [200]],
+  ['/en/builds/b3-vehicle/s3-driving', [200]],
   ['/zh/lesson/b3-01-limiting-current', [200]],
   ['/zh/lesson/b3-02-voltage-and-ground', [200]],
   ['/zh/lesson/b3-03-pwm-and-adc', [200]],
   ['/zh/lesson/b3-04-ir-line-sensor', [200]],
   ['/zh/lesson/b3-05-reading-noisy-sensors', [200]],
   ['/zh/lesson/b3-06-power-and-wiring', [200]],
+  ['/zh/lesson/b3-07-motors-and-torque', [200]],
+  ['/zh/lesson/b3-08-h-bridge-and-flyback', [200]],
+  ['/zh/lesson/b3-09-motor-driver-wiring', [200]],
   ['/zh/glossary', [200]],
   ['/zh/labs', [200]],
   ['/zh/labs/pid-sandbox', [200]],
@@ -129,6 +134,26 @@ const s2Checks = [
   ['外部视频只做跳转（引用而非转载）', l4.includes('5jh-5HGvC-I')],
 ];
 for (const [name, ok] of s2Checks) {
+  if (!ok) fail++;
+  console.log(`${ok ? '✓' : '✗'} ${name}`);
+}
+
+// s3 三章：图示、数字一致性（口径与保险丝）、自测、外链视频
+const l7 = await (await fetch(BASE + '/zh/lesson/b3-07-motors-and-torque')).text();
+const l8 = await (await fetch(BASE + '/zh/lesson/b3-08-h-bridge-and-flyback')).text();
+const l9 = await (await fetch(BASE + '/zh/lesson/b3-09-motor-driver-wiring')).text();
+const s3Checks = [
+  ['b3-07 图示（曲线与负载线，同一口径）', l7.includes('aria-label="直流电机的转速—扭矩曲线与负载线，交点就是工作点；两个端点必须用同一口径（同一根轴）"')],
+  ['b3-07 正文与图示数字一致（输出轴口径）', l7.includes('606 rpm') && l7.includes('784 rpm') && !l7.includes('5000 rpm（输出轴）')],
+  ['b3-07 自测题库渲染（附着力上限）', l7.includes('3.9 m/s²')],
+  ['b3-08 图示（四状态与危险组合）', l8.includes('aria-label="H 桥的四个状态：哪两个开关导通、电流往哪个方向走、哪种组合会短路电源"')],
+  ['b3-08 正文与图示数字一致（45 µJ 与 300 V、钳位 0.7 V）', l8.includes('45 µJ') && l8.includes('300 V') && l8.includes('0.7 V')],
+  ['b3-08 自测题库渲染（L298N 与 TB6612 发热差）', l8.includes('90 mW') && l8.includes('0.42 W')],
+  ['b3-09 图示（保险丝在所有分支之前）', l9.includes('aria-label="保险丝位置与两处去耦的分工：保险丝必须在所有分支之前；100 µF 管低频能量，0.1 µF 管高频电荷"')],
+  ['b3-09 正文与图示数字一致（保险丝 259 mA 下限与 574 mA 峰值）', l9.includes('259 mA') && l9.includes('574 mA')],
+  ['s3 外链视频只做跳转（引用而非转载）', l7.includes('pxtRlKs0pAg') && l8.includes('6HUs4ERsVkE') && l9.includes('JPPTRj0KWbg')],
+];
+for (const [name, ok] of s3Checks) {
   if (!ok) fail++;
   console.log(`${ok ? '✓' : '✗'} ${name}`);
 }
