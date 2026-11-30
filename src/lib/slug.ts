@@ -26,3 +26,18 @@ export function slugify(text: string): string {
     .replace(/\s+/g, '-')
     .replace(/[^a-z0-9\u4e00-\u9fff-]/g, '');
 }
+
+/**
+ * TOC 的条目来自正文自己的 ## 标题，不来自固定清单：
+ * 中文母版与英文对照页的标题不同（8 段的顺序相同、措辞不同），
+ * 固定清单只能保证一种语言的锚点，标题取自正文才能保证两边都能跳。
+ */
+export function bodyHeadings(body: string): { text: string; href: string }[] {
+  return body
+    .split(/\r?\n/)
+    .filter((l) => l.startsWith('## '))
+    .map((l) => {
+      const text = l.slice(3).trim();
+      return { text, href: slugify(text) };
+    });
+}

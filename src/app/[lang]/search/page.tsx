@@ -14,8 +14,8 @@ export default async function SearchPage({
   const { q = '' } = await searchParams;
   const L = lang as Lang;
   const query = String(q).trim();
-  const hits = runSearch(query);
-  const counts = searchCounts();
+  const hits = runSearch(query, L);
+  const counts = searchCounts(L);
 
   return (
     <>

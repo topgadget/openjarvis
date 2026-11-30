@@ -1,8 +1,20 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
+import type { Lang } from './i18n';
 
 const CONTENT_DIR = path.join(process.cwd(), 'content');
+
+/**
+ * 语言与文件布局（T2.6）：中文母版是单源，英文是"成对补齐"的镜像文件。
+ *   content/lessons/<discipline>/<id>.mdx            母版
+ *   content/en/lessons/<discipline>/<id>.mdx         英文对照（同一 id、同一字段）
+ *   content/quizzes/<discipline>/<id>.json           母版题库
+ *   content/en/quizzes/<discipline>/<id>.json        英文题库（同题数、同答案下标）
+ * 镜像不存在时回落到母版（页面显示"待补齐"提示），所以 en 页不会坏。
+ * paired 字段表示这一页用的是真正的对照文件，不是母版的回落。
+ */
+export type LangCode = Lang;
 
 export type Media = {
   name: string;
@@ -29,6 +41,8 @@ export type Lesson = {
   status: string;
   updated: string;
   body: string;
+  /** true = 这一页用的是真正的语言对照文件（T2.6）；false = 回落到中文母版 */
+  paired?: boolean;
 };
 
 export type Build = {
@@ -118,9 +132,8 @@ export function readBuild(slug: string): Build | null {
   return { ...data, body: content } as Build;
 }
 
-/** 章节按 id 定位，跨学科目录扫描 */
-export function readLesson(id: string): Lesson | null {
-  const dir = path.join(CONTENT_DIR, 'lessons');
+/** 章节按 id 定位，跨学科目录扫描；lang='en' 时优先英文对照，缺失则回落母版 */
+function readLessonIn(dir: string, id: string): Lesson | null {
   if (!fs.existsSync(dir)) return null;
   for (const discipline of fs.readdirSync(dir)) {
     const file = path.join(dir, discipline, `${id}.mdx`);
@@ -132,7 +145,16 @@ export function readLesson(id: string): Lesson | null {
   return null;
 }
 
-export function listLessons(): Lesson[] {
+export function readLesson(id: string, lang: LangCode = 'zh'): Lesson | null {
+  if (lang === 'en') {
+    const pair = readLessonIn(path.join(CONTENT_DIR, 'en', 'lessons'), id);
+    if (pair) return { ...pair, paired: true };
+  }
+  const master = readLessonIn(path.join(CONTENT_DIR, 'lessons'), id);
+  return master ? { ...master, paired: false } : null;
+}
+
+export function listLessons(lang: LangCode = 'zh'): Lesson[] {
   const dir = path.join(CONTENT_DIR, 'lessons');
   if (!fs.existsSync(dir)) return [];
   const out: Lesson[] = [];
@@ -142,7 +164,16 @@ export function listLessons(): Lesson[] {
     for (const f of fs.readdirSync(d)) {
       if (!f.endsWith('.mdx')) continue;
       const { data, content } = parse(path.join(d, f));
-      out.push({ ...data, body: content } as Lesson);
+      const master = { ...data, body: content, paired: false } as Lesson;
+      if (lang === 'en') {
+        const pairFile = path.join(CONTENT_DIR, 'en', 'lessons', discipline, f);
+        if (fs.existsSync(pairFile)) {
+          const p = parse(pairFile);
+          out.push({ ...p.data, body: p.content, paired: true } as Lesson);
+          continue;
+        }
+      }
+      out.push(master);
     }
   }
   return out.sort((a, b) => a.id.localeCompare(b.id));

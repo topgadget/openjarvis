@@ -64,6 +64,7 @@ export const UI: Record<Lang, Record<string, string>> = {
     search_hint: '输入关键词（例如 判据、噪声底、迟滞窗口）',
     results: '结果',
     no_results: '没有匹配·试试「判据」「噪声底」或「轮径差」',
+    pair_note: '这一页是中文母版，英文对照按同一字段核对（数字、题数、图示、许可）',
   },
   en: {
     site: 'RoboCamp',
@@ -126,6 +127,7 @@ export const UI: Record<Lang, Record<string, string>> = {
     search_hint: 'Type a keyword (e.g. criterion, noise floor, hysteresis window)',
     results: 'Results',
     no_results: 'No match · try "criterion", "noise floor" or "wheel diameter difference"',
+    pair_note: 'English pair of the Chinese master · numbers, question count, figures and licenses are checked field by field against it',
   },
 };
 

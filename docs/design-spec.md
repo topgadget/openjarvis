@@ -55,3 +55,20 @@ content/assets/{svg,video,audio,3d}/<discipline>/
 ```
 - 所有 slug 小写 kebab-case，且与 frontmatter `id` 一致。
 - 章节 id 前缀用建造线编号（如 `b3-01-...`），便于排序与检索。
+
+## 7. 语言对照页（T2.6）
+
+```
+content/lessons/<discipline>/<lesson-id>.mdx        中文母版（单源）
+content/en/lessons/<discipline>/<lesson-id>.mdx     英文对照（同一 id、同一目录）
+content/quizzes/<discipline>/<lesson-id>.json        母版题库
+content/en/quizzes/<discipline>/<lesson-id>.json     英文题库（镜像）
+```
+
+- **必须逐字一致**：`id`、`level`、`discipline`、`build`、`stage`、`prereqs`、`status`、`title`（双语对象，英文页显示 `title.en`）、media 的 `name`/`src`/`license`、citations 的 URL/标题/许可（登记表按 URL 去重，对照页不另开行）。
+- **可以翻译**：正文、图注、pitfalls、hands_on、题库文本。可翻译字段必须**条数一一对应**，且每条的**数字多重集相同**——判据里的数字是内容的骨架，翻译不允许走样。
+- 8 段结构的**编号与顺序固定**（`## 1.`–`## 8.`），措辞按语言不同；TOC 由正文自己的 `##` 标题生成，所以两种语言的锚点都能跳。
+- 题库镜像：同题数、同题目 id、同答案下标、每题同一组数字。
+- 未补齐的对照页 = warning（与"引用未产出的章节"同一口径）；已补齐但字段或数字对不上 = error。缺页时英文页回落到母版并显示"待补齐"提示，不会白屏。
+- `updated` 不能早于母版（否则译文可能来自母版改动之前的版本）。
+

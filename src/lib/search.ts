@@ -5,15 +5,19 @@ import {
   listStages,
   readGlossary,
   type Build,
+  type LangCode,
   type Lesson,
   type Project,
   type Term,
 } from './content';
+import { pick } from './i18n';
 
 /**
  * 全文搜索索引（T1.10）：由内容扫描生成，不另建索引文件。
  * 口径·每个可搜索单元（章节、建造线、阶段、项目页、术语）都是一条文档；
  * 搜索是「每个词都必须出现」的与查询，标题命中权重高于正文命中。
+ * 语言（T2.6）·文档取当前语言的版本——章节用英文对照页，没有对照页时回落到中文母版，
+ * 所以 en 搜索不会因缺页漏内容，而 zh 搜索的命中数不受对照页影响（可复现）。
  */
 export type SearchDoc = {
   type: 'lesson' | 'build' | 'stage' | 'project' | 'term';
@@ -36,23 +40,23 @@ function docFrom(kind: SearchDoc['type'], id: string, title: string, path: strin
   return { type: kind, id, title, path, text: stringsOf(value).join(' ') };
 }
 
-export function searchDocs(): SearchDoc[] {
+export function searchDocs(lang: LangCode = 'zh'): SearchDoc[] {
   const docs: SearchDoc[] = [];
 
-  for (const l of listLessons()) {
-    docs.push(docFrom('lesson', l.id, l.title.zh, `/lesson/${l.id}`, [l.body, l.pitfalls, l.hands_on, l.media, l.citations]));
+  for (const l of listLessons(lang)) {
+    docs.push(docFrom('lesson', l.id, pick(lang, l.title), `/lesson/${l.id}`, [l.body, l.pitfalls, l.hands_on, l.media, l.citations]));
   }
   for (const b of listBuilds()) {
-    docs.push(docFrom('build', b.slug, b.title.zh, `/builds/${b.slug}`, [b.body, b.target, b.why, b.stages]));
+    docs.push(docFrom('build', b.slug, pick(lang, b.title), `/builds/${b.slug}`, [b.body, b.target, b.why, b.stages]));
     for (const s of listStages(b.slug)) {
-      docs.push(docFrom('stage', `${b.slug}/${s.slug}`, s.title.zh, `/builds/${b.slug}/${s.slug}`, [s.body, s.deliverable]));
+      docs.push(docFrom('stage', `${b.slug}/${s.slug}`, pick(lang, s.title), `/builds/${b.slug}/${s.slug}`, [s.body, s.deliverable]));
     }
   }
   for (const p of listProjects()) {
-    docs.push(docFrom('project', p.slug, p.title.zh, `/projects/${p.slug}`, [p.body, p.bom, p.assembly, p.acceptance, p.common_failures]));
+    docs.push(docFrom('project', p.slug, pick(lang, p.title), `/projects/${p.slug}`, [p.body, p.bom, p.assembly, p.acceptance, p.common_failures]));
   }
   for (const term of readGlossary()) {
-    docs.push(docFrom('term', term.id, term.zh, `/glossary#${term.id}`, [term.zh, term.en, term.short, term.lessons]));
+    docs.push(docFrom('term', term.id, lang === 'en' ? term.en : term.zh, `/glossary#${term.id}`, [term.zh, term.en, term.short, term.lessons]));
   }
 
   return docs;
@@ -77,12 +81,12 @@ function snippet(doc: SearchDoc, token: string): string {
   return `${start > 0 ? '…' : ''}${doc.text.slice(start, end)}${end < doc.text.length ? '…' : ''}`;
 }
 
-export function runSearch(query: string, limit = 25): SearchHit[] {
+export function runSearch(query: string, lang: LangCode = 'zh', limit = 25): SearchHit[] {
   const tokens = query.toLowerCase().split(/\s+/).filter(Boolean);
   if (!tokens.length) return [];
 
   const hits: SearchHit[] = [];
-  for (const doc of searchDocs()) {
+  for (const doc of searchDocs(lang)) {
     const title = doc.title.toLowerCase();
     const body = doc.text.toLowerCase();
     let score = 0;
@@ -111,8 +115,8 @@ export function searchPath(lang: string, doc: SearchDoc): string {
 
 export type SearchableCounts = Record<SearchDoc['type'], number>;
 
-export function searchCounts(): SearchableCounts {
+export function searchCounts(lang: LangCode = 'zh'): SearchableCounts {
   const counts: SearchableCounts = { lesson: 0, build: 0, stage: 0, project: 0, term: 0 };
-  for (const doc of searchDocs()) counts[doc.type]++;
+  for (const doc of searchDocs(lang)) counts[doc.type]++;
   return counts;
 }

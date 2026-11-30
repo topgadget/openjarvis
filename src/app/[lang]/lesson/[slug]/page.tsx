@@ -4,7 +4,7 @@ import { compileMDX } from 'next-mdx-remote/rsc';
 import { readLesson, readQuiz } from '@/lib/content';
 import { prepareContent, MDX_OPTIONS } from '@/lib/render';
 import { makeMdxComponents } from '@/lib/mdx';
-import { LESSON_SECTIONS, slugify } from '@/lib/slug';
+import { bodyHeadings } from '@/lib/slug';
 import { Callout } from '@/components/Callout';
 import { Pill } from '@/components/Card';
 import { TOC } from '@/components/TOC';
@@ -13,7 +13,7 @@ import { t, pick, type Lang } from '@/lib/i18n';
 export default async function LessonPage({ params }: { params: Promise<{ lang: string; slug: string }> }) {
   const { lang, slug } = await params;
   const L = lang as Lang;
-  const lesson = readLesson(slug);
+  const lesson = readLesson(slug, L);
   if (!lesson) notFound();
 
   const quiz = readQuiz(lesson.quiz);
@@ -25,7 +25,7 @@ export default async function LessonPage({ params }: { params: Promise<{ lang: s
     components,
   });
 
-  const sections = LESSON_SECTIONS;
+  const headings = bodyHeadings(lesson.body);
 
   return (
     <>
@@ -52,12 +52,16 @@ export default async function LessonPage({ params }: { params: Promise<{ lang: s
         </p>
       )}
 
-      <TOC items={sections.map((s) => ({ href: `#${slugify(s)}`, label: s }))} />
+      <TOC items={headings.map((h) => ({ href: `#${h.href}`, label: h.text }))} />
 
       {L === 'en' && (
-        <Callout type="warn">
-          <p className="text-sm">{t(L, 'pending_en')}</p>
-        </Callout>
+        lesson.paired ? (
+          <p className="text-sm text-[var(--c-muted)] mb-3">{t(L, 'pair_note')}</p>
+        ) : (
+          <Callout type="warn">
+            <p className="text-sm">{t(L, 'pending_en')}</p>
+          </Callout>
+        )
       )}
 
       <article className="prose">{content}</article>

@@ -299,7 +299,124 @@ if (fs.existsSync(glossaryFile)) {
   if (terms.length < 60) warn.push(`术语表 ${terms.length} 条（M1 目标 60 条）`);
 }
 
-// 6) 引用与许可登记表（由 scripts/sync-citations.mjs 生成）
+// 6) 英文对照页（T2.6）：中文母版是单源，成对文件必须与母版同字段、同数字
+// 口径·未补齐的对照页 = warning（与"引用未产出的章节"同一口径）；已补齐但字段或数字
+// 对不上 = error。数字是这套内容的主线索（图示、正文、题库必须复述同一组数），
+// 翻译最容易走样的就是数字，所以数字按多重集逐条比对，而不是"意思差不多"。
+function numberTokens(value, skip = ['updated']) {
+  const out = [];
+  const push = (s) => out.push(...(String(s).match(/\d+(?:\.\d+)?/g) ?? []));
+  if (typeof value === 'string') push(value);
+  else if (Array.isArray(value)) for (const v of value) numberTokens(v, skip);
+  else if (value && typeof value === 'object') {
+    for (const [k, v] of Object.entries(value)) {
+      if (skip.includes(k)) continue;
+      numberTokens(v, skip);
+    }
+  }
+  return out.sort();
+}
+
+const enLessonDir = path.join(CONTENT, 'en', 'lessons');
+const pairs = { produced: 0, missing: 0 };
+for (const discipline of fs.existsSync(lessonDir) ? fs.readdirSync(lessonDir) : []) {
+  const d = path.join(lessonDir, discipline);
+  if (!fs.statSync(d).isDirectory()) continue;
+  for (const f of fs.readdirSync(d)) {
+    if (!f.endsWith('.mdx')) continue;
+    const masterRaw = fs.readFileSync(path.join(d, f), 'utf8');
+    const master = matter(masterRaw);
+    const masterRel = `content/lessons/${discipline}/${f}`;
+    const enFile = path.join(enLessonDir, discipline, f);
+    if (!fs.existsSync(enFile)) { pairs.missing++; warn.push(`${masterRel}: 英文对照未补齐（T2.6）`); continue; }
+    pairs.produced++;
+    const en = matter(fs.readFileSync(enFile, 'utf8'));
+    const rel = `content/en/lessons/${discipline}/${f}`;
+
+    // 结构字段逐字一致：这些是路由与单源的依据（id、依赖、阶段、状态）
+    for (const field of ['id', 'level', 'discipline', 'build', 'stage', 'prereqs', 'status', 'title']) {
+      if (JSON.stringify(en.data[field]) !== JSON.stringify(master.data[field])) err(rel, `字段 ${field} 与母版不一致`);
+    }
+
+    // 可翻译字段（pitfalls / hands_on / media.caption）：措辞可以不同，但条数必须一一对应，
+    // 每条的数字必须相同。判据里的数字是这套内容的骨架，翻译时不允许走样。
+    const mp = master.data.pitfalls ?? [];
+    const ep = en.data.pitfalls ?? [];
+    if (ep.length !== mp.length) err(rel, `pitfalls 条数与母版不一致（${ep.length} 对 ${mp.length}）`);
+    for (let i = 0; i < Math.min(ep.length, mp.length); i++) {
+      if (JSON.stringify(numberTokens(ep[i])) !== JSON.stringify(numberTokens(mp[i]))) {
+        err(rel, `pitfalls[${i}] 的数字与母版不一致（${numberTokens(mp[i]).join(' ')} 对 ${numberTokens(ep[i]).join(' ')}）`);
+      }
+    }
+    const mh = master.data.hands_on ?? {};
+    const eh = en.data.hands_on ?? {};
+    if ((eh.materials ?? []).length !== (mh.materials ?? []).length) err(rel, 'hands_on.materials 条数与母版不一致');
+    if ((eh.steps ?? []).length !== (mh.steps ?? []).length) err(rel, 'hands_on.steps 条数与母版不一致');
+    if (JSON.stringify(numberTokens(eh.expected ?? '')) !== JSON.stringify(numberTokens(mh.expected ?? ''))) {
+      err(rel, `hands_on.expected 的数字与母版不一致（${numberTokens(mh.expected ?? '').join(' ')} 对 ${numberTokens(eh.expected ?? '').join(' ')}）`);
+    }
+
+    // updated：对照页不能比母版更早（否则译文可能来自母版改动之前的版本）
+    const norm = (v) => (v instanceof Date ? v.toISOString().slice(0, 10) : String(v));
+    if (norm(en.data.updated) < norm(master.data.updated)) {
+      err(rel, `updated（${norm(en.data.updated)}）不能早于母版（${norm(master.data.updated)}）`);
+    }
+
+    // media：图是同一张（src 必须相同），图注可以翻译
+    const mm = master.data.media ?? [];
+    const em = en.data.media ?? [];
+    if (em.length !== mm.length) err(rel, `media 数量与母版不一致（${em.length} 对 ${mm.length}）`);
+    for (let i = 0; i < Math.min(em.length, mm.length); i++) {
+      if (em[i].name !== mm[i].name) err(rel, `media[${i}].name 与母版不一致（图示按 name 查找，翻译时不能改名）`);
+      if (em[i].src !== mm[i].src) err(rel, `media[${i}].src 必须与母版相同（同一张图）`);
+      if (em[i].license !== mm[i].license) err(rel, `media[${i}].license 与母版不一致`);
+    }
+
+    // citations：同一批来源，标题与许可逐字一致（登记表按 URL 去重，对照页不另开一行）
+    const mc = (master.data.citations ?? []).map((c) => `${c.url}|${c.title}|${c.license}`).sort();
+    const ec = (en.data.citations ?? []).map((c) => `${c.url}|${c.title}|${c.license}`).sort();
+    if (JSON.stringify(mc) !== JSON.stringify(ec)) err(rel, 'citations 必须与母版逐条一致（同一 URL / 标题 / 许可）');
+
+    // quiz 必须指向英文镜像题库
+    const quizName = f.replace(/\.mdx$/, '.json');
+    if (en.data.quiz !== `en/quizzes/${discipline}/${quizName}`) err(rel, `quiz 必须指向英文镜像题库 en/quizzes/${discipline}/${quizName}`);
+
+    // 8 段结构：英文措辞不同，但编号与顺序必须一致
+    const heads = (en.content.match(/^## .+$/gm) ?? []);
+    if (heads.length !== 8) err(rel, `必须有 8 段标题（当前 ${heads.length}）`);
+    heads.forEach((h, i) => { if (!h.startsWith(`## ${i + 1}.`)) err(rel, `第 ${i + 1} 段标题编号不对：${h}`); });
+
+    // 图示引用（Figure name）必须与母版同一组
+    const fig = (s) => [...s.matchAll(/<Figure name="([^"]+)"/g)].map((m) => m[1]).sort();
+    if (JSON.stringify(fig(masterRaw)) !== JSON.stringify(fig(en.content))) err(rel, 'Figure 引用与母版不一致');
+
+    // 数字逐条比对（母版正文 + 字段 ↔ 对照页正文 + 字段）
+    const mNums = numberTokens(master.data).concat(numberTokens(master.content));
+    const eNums = numberTokens(en.data).concat(numberTokens(en.content));
+    const miss = mNums.filter((n) => !eNums.includes(n));
+    const extra = eNums.filter((n) => !mNums.includes(n));
+    if (miss.length || extra.length) err(rel, `数字与母版不一致（缺 ${miss.join(' ')} · 多 ${extra.join(' ')}）`);
+
+    // 题库：同题数、同 id、同答案下标、同一组数字
+    const enQuizFile = path.join(CONTENT, 'en', 'quizzes', discipline, quizName);
+    if (!fs.existsSync(enQuizFile)) { err(rel, `英文题库不存在：content/en/quizzes/${discipline}/${quizName}`); continue; }
+    const enQuiz = JSON.parse(fs.readFileSync(enQuizFile, 'utf8'));
+    const zhQuiz = JSON.parse(fs.readFileSync(path.join(CONTENT, master.data.quiz), 'utf8'));
+    if (enQuiz.lesson !== master.data.id) err(rel, '英文题库的 lesson 字段必须等于章节 id');
+    if (enQuiz.questions.length !== zhQuiz.questions.length) err(rel, `题数与母版不一致（${enQuiz.questions.length} 对 ${zhQuiz.questions.length}）`);
+    enQuiz.questions.forEach((q, i) => {
+      const z = zhQuiz.questions[i];
+      if (q.id !== z.id) err(rel, `题目 ${i + 1} 的 id 与母版不一致（${q.id} 对 ${z.id}）`);
+      if (q.answer !== z.answer) err(rel, `题目 ${q.id} 的答案下标与母版不一致（${q.answer} 对 ${z.answer}）`);
+      if (q.options.length !== z.options.length) err(rel, `题目 ${q.id} 的选项数与母版不一致`);
+      const qn = numberTokens([q.question, q.options, q.explain]).sort();
+      const zn = numberTokens([z.question, z.options, z.explain]).sort();
+      if (JSON.stringify(qn) !== JSON.stringify(zn)) err(rel, `题目 ${q.id} 的数字与母版不一致（${zn.join(' ')} 对 ${qn.join(' ')}）`);
+    });
+  }
+}
+
+// 7) 引用与许可登记表（由 scripts/sync-citations.mjs 生成）
 const regFile = path.join(process.cwd(), 'docs', 'citations.csv');
 if (!fs.existsSync(regFile)) {
   err('docs/citations.csv', '登记表不存在（运行 npm run citations）');
@@ -312,7 +429,7 @@ if (!fs.existsSync(regFile)) {
   }
 }
 
-console.log(`校验 ${lessonIds.size} 章 · ${projectCount} 项目页 · 警告 ${warn.length} · 错误 ${errors.length}`);
+console.log(`校验 ${lessonIds.size} 章（英文对照 ${pairs.produced}/${lessonIds.size}）· ${projectCount} 项目页 · 警告 ${warn.length} · 错误 ${errors.length}`);
 for (const e of errors) console.log(`  ✗ ${e}`);
 for (const w of warn) console.log(`  ! ${w}`);
 process.exit(errors.length ? 1 : 0);

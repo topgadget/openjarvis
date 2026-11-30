@@ -1,5 +1,8 @@
 #!/usr/bin/env node
 // 冒烟测试：确认关键页面可渲染（M0 验收用）。
+import fs from 'node:fs';
+import path from 'node:path';
+import matter from 'gray-matter';
 const BASE = process.env.BASE ?? 'http://localhost:3000';
 const PAGES = [
   ['/', [302, 307]],
@@ -341,6 +344,66 @@ if (qAnd.count > 0 && qAnd.count < qJudge.count) {
 } else {
   fail++;
   console.log(`✗ AND 查询未收窄（${qAnd.count} 对 ${qJudge.count}）`);
+}
+
+// T2.6 英文对照页：只断言已补齐的对照页（缺页是 warning，与校验口径一致）。
+// 这里守的是"渲染侧"：页面确实用了对照文件（不是母版回落）、标题是英文、
+// 数字与题数在页面上仍然对得上——校验脚本比的是文件，冒烟比的是渲染结果。
+const CONTENT = path.join(process.cwd(), 'content');
+const EN_DIR = path.join(CONTENT, 'en', 'lessons');
+const nums = (s) => (String(s).match(/\d+(?:\.\d+)?/g) ?? []);
+const pairProblems = [];
+let pairCount = 0;
+for (const discipline of fs.existsSync(path.join(CONTENT, 'lessons')) ? fs.readdirSync(path.join(CONTENT, 'lessons')) : []) {
+  const d = path.join(CONTENT, 'lessons', discipline);
+  if (!fs.statSync(d).isDirectory()) continue;
+  for (const f of fs.readdirSync(d)) {
+    if (!f.endsWith('.mdx')) continue;
+    const enFile = path.join(EN_DIR, discipline, f);
+    if (!fs.existsSync(enFile)) continue;   // 缺页 = warning（口径同 validate）
+    const id = f.replace(/\.mdx$/, '');
+    pairCount++;
+    const html = await (await fetch(BASE + `/en/lesson/${id}`)).text();
+    const masterRaw = fs.readFileSync(path.join(d, f), 'utf8');
+    const enRaw = fs.readFileSync(enFile, 'utf8');
+    const mBody = matter(masterRaw).content;
+    const zhQuiz = JSON.parse(fs.readFileSync(path.join(CONTENT, 'quizzes', discipline, `${id}.json`), 'utf8'));
+    const enQuiz = JSON.parse(fs.readFileSync(path.join(CONTENT, 'en', 'quizzes', discipline, `${id}.json`), 'utf8'));
+
+    if (!html.includes('English pair of the Chinese master')) pairProblems.push(`${id}: 页面用的是母版回落，不是对照页`);
+    const h2 = [...html.matchAll(/<h2 id="([^"]+)"/g)].map((m) => m[1]);
+    if (h2.length !== 8) pairProblems.push(`${id}: 英文页 8 段标题只有 ${h2.length} 个`);
+    if (h2.some((a) => /[\u4e00-\u9fff]/.test(a))) pairProblems.push(`${id}: 标题仍是中文（对照页未生效）`);
+
+    // 母版正文与题库里的每个数字都要在英文页上出现（翻译不能把判据改掉）
+    const quizNums = zhQuiz.questions.flatMap((q) => nums([q.question, q.options, q.explain].join(' ')));
+    const masterNums = [...new Set(nums(mBody).concat(quizNums))];
+    const missingNums = masterNums.filter((n) => !html.includes(n));
+    if (missingNums.length) pairProblems.push(`${id}: 英文页缺数字 ${missingNums.join(' ')}`);
+
+    if (enQuiz.questions.length !== zhQuiz.questions.length) {
+      pairProblems.push(`${id}: 英文题库题数 ${enQuiz.questions.length} 对 ${zhQuiz.questions.length}`);
+    }
+    if (!html.includes(enQuiz.questions[0].question)) pairProblems.push(`${id}: 英文题库未渲染`);
+
+    // 图示：同一张图（aria-label 来自英文图注），且图名与母版同一组
+    const fig = (s) => [...s.matchAll(/<Figure name="([^"]+)"/g)].map((m) => m[1]).sort();
+    if (JSON.stringify(fig(masterRaw)) !== JSON.stringify(fig(enRaw))) pairProblems.push(`${id}: Figure 引用与母版不一致`);
+  }
+}
+if (pairCount) {
+  if (!pairProblems.length) console.log(`✓ 英文对照页渲染（${pairCount} 页 · 8 段英文标题 · 数字与题数逐条一致）`);
+  else { fail += pairProblems.length; pairProblems.forEach((p) => console.log(`✗ ${p}`)); }
+}
+
+// en 搜索取英文对照页（英文独有词必须能命中英文页）
+const enSearchHtml = await (await fetch(BASE + '/en/search?q=' + encodeURIComponent('criterion'))).text();
+const enHits = [...enSearchHtml.matchAll(/href="\/en\/(lesson|builds|projects|glossary)[^"]*"/g)].map((m) => m[1]);
+if (pairCount && enHits.length) {
+  console.log(`✓ en 搜索命中英文对照页（${enHits.length} 条 · 词 criterion）`);
+} else if (pairCount) {
+  fail++;
+  console.log('✗ en 搜索未命中英文词（对照页未进入索引）');
 }
 
 process.exit(fail ? 1 : 0);

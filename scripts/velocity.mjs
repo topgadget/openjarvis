@@ -6,7 +6,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 import matter from 'gray-matter';
 
-const PREFIXES = ['M0', 'M1'];
+const PREFIXES = ['M0', 'M1', 'M2'];
 const OUT = path.join(process.cwd(), 'docs', 'velocity-report.md');
 
 function git(args) {
@@ -28,6 +28,8 @@ const log = git(['log', '--pretty=format:%H|%aI|%s', '--date-order'])
 const CATS = {
   lesson: { match: (f) => f.startsWith('content/lessons/'), label: '章节正文' },
   quiz: { match: (f) => f.startsWith('content/quizzes/'), label: '题库' },
+  enLesson: { match: (f) => f.startsWith('content/en/lessons/'), label: '英文对照（章节）' },
+  enQuiz: { match: (f) => f.startsWith('content/en/quizzes/'), label: '英文题库' },
   svg: { match: (f) => f.startsWith('content/assets/svg/'), label: '图示' },
   glossary: { match: (f) => f.startsWith('content/glossary/'), label: '术语表' },
   stage: { match: (f) => f.startsWith('content/stages/'), label: '阶段大纲' },
@@ -133,14 +135,15 @@ L.push('- 这些是**执行侧**的墙钟（本工作流的实际节奏），不
 L.push('');
 L.push('## 2. 批次与墙钟');
 L.push('');
-L.push('| 批次 | 提交 | 墙钟 | 新增文件 | 内容返工 | 章节 | 图示 | 题库字符 | 正文字符 |');
-L.push('|---|---|---|---|---|---|---|---|---|');
+L.push('| 批次 | 提交 | 墙钟 | 新增文件 | 内容返工 | 章节 | 图示 | 英文对照 | 题库字符 | 正文字符 |');
+L.push('|---|---|---|---|---|---|---|---|---|---|');
 for (const b of batches) {
   const files = git(['show', '--name-only', '--pretty=format:', b.hash]).split(/\r?\n/).filter(Boolean);
   const nChapters = files.filter((f) => f.startsWith('content/lessons/')).length;
   const nSvg = files.filter((f) => f.startsWith('content/assets/svg/')).length;
+  const nPairs = files.filter((f) => f.startsWith('content/en/')).length;
   L.push(
-    `| ${b.subject.slice(0, 34)}… | \`${b.hash.slice(0, 7)}\` | ${b.minutes ?? '—'} min | ${b.addedFiles} | ${b.modifiedContent} | ${nChapters} | ${nSvg} | ${b.added.quiz ?? 0} | ${b.added.lesson ?? 0} |`
+    `| ${b.subject.slice(0, 34)}… | \`${b.hash.slice(0, 7)}\` | ${b.minutes ?? '—'} min | ${b.addedFiles} | ${b.modifiedContent} | ${nChapters} | ${nSvg} | ${nPairs} | ${b.added.quiz ?? 0} | ${b.added.lesson ?? 0} |`
   );
 }
 L.push('');
@@ -149,6 +152,12 @@ const contentMinutes = contentBatches.reduce((n, b) => n + (b.minutes ?? 0), 0);
 const reworkFiles = batches.reduce((n, b) => n + b.modifiedContent, 0);
 L.push(`**墙钟合计 ${spanMinutes} 分钟**（${m1[0].subject.slice(0, 24)}… → ${m1[m1.length - 1].subject.slice(0, 24)}…）· 其中产出正文的 7 个批次 ${contentMinutes} 分钟。`);
 L.push(`**可观察的返工**：${reworkFiles} 个内容文件在同一批次内被"再次修改"，对应当批次新增的 ${addedContentFiles} 个内容文件 → 返工率 ${Math.round((100 * reworkFiles) / addedContentFiles)}%。分布：${contentBatches.map((b) => `${b.subject.slice(0, 6)} ${b.modifiedContent}`).join(' · ')}（产出正文的批次）；索引与框架批次为 ${batches.filter((b) => (b.added.lesson ?? 0) === 0).reduce((n, b) => n + b.modifiedContent, 0)} 个。`);
+const m2 = batches.filter((b) => b.subject.startsWith('M2'));
+if (m2.length) {
+  const m2Minutes = m2.reduce((n, b) => n + (b.minutes ?? 0), 0);
+  const pairsNow = currentFiles.enLesson ?? 0;
+  L.push(`**M2 英文对照批次**：${m2.length} 批 / ${m2Minutes} min（同一口径的墙钟）· 产出 ${pairsNow} 对章节对照 + ${currentFiles.enQuiz ?? 0} 个镜像题库 → 每对 ${pairsNow ? (m2Minutes / pairsNow).toFixed(1) : '—'} min。对照页不重新设计内容，只把同一组数字与题数换一种语言写，所以这个数不能与"单章"混算。`);
+}
 L.push('');
 L.push('## 3. 单章产出结构（当前文件逐章统计）');
 L.push('');
