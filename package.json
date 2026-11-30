@@ -5,18 +5,23 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/build-index.mjs && next build",
+    "build": "node scripts/build-index.mjs && node scripts/sync-citations.mjs && next build",
     "start": "next start",
     "validate": "node scripts/validate.mjs",
     "index": "node scripts/build-index.mjs",
+    "citations": "node scripts/sync-citations.mjs",
     "smoke": "node scripts/smoke.mjs"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",
+    "katex": "^0.19.1",
     "next": "^15.5.4",
     "next-mdx-remote": "^5.0.0",
     "react": "^19.1.1",
-    "react-dom": "^19.1.1"
+    "react-dom": "^19.1.1",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0",
+    "shiki": "^4.6.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.11",

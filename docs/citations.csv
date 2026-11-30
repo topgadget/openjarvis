@@ -1,5 +1,12 @@
 id,title,url,license,used_in,type,registered_on,status
-c001,Ohm's law（Khan Academy）,https://www.khanacademy.org/science/electrical-engineering/ee-circuit-analysis/ee-fundamentals,CC BY-NC-SA 4.0,b3-01-limiting-current,外链+摘要,2026-12-01,active
-c002,LED forward voltage and current basics（All About Electronics）,https://www.allaboutcircuits.com/textbook/semiconductors/chapter-4/leds/,引用（未转载原文）,b3-01-limiting-current,外链+摘要,2026-12-01,active
-c003,自制图示：电源、电阻与 LED 的串联回路,内部（content/assets/svg/electronics/current-loop.svg）,CC BY 4.0,b3-01-limiting-current,自制 SVG,2026-12-01,active
-c004,自制图示：LED 伏安曲线,内部（content/assets/svg/electronics/led-iv-curve.svg）,CC BY 4.0,b3-01-limiting-current,自制 SVG,2026-12-01,active
+c001,自制图示：电源、电阻与 LED 的串联回路。电流只有一条路径，电阻决定它的大小。,content/assets/svg/electronics/current-loop.svg,CC BY 4.0,b3-01-limiting-current,自制 svg,2026-11-30,active
+c002,自制图示：LED 的伏安特性：电压过阈值后电流迅速上升，所以必须限流。,content/assets/svg/electronics/led-iv-curve.svg,CC BY 4.0,b3-01-limiting-current,自制 svg,2026-11-30,active
+c003,LED forward voltage and current basics（All About Electronics）,https://www.allaboutcircuits.com/textbook/semiconductors/chapter-4/leds/,引用（未转载原文）,b3-01-limiting-current,外链+摘要,2026-11-30,active
+c004,Ohm's law（Khan Academy）,https://www.khanacademy.org/science/electrical-engineering/ee-circuit-analysis/ee-fundamentals,CC BY-NC-SA 4.0,b3-01-limiting-current,外链+摘要,2026-11-30,active
+c005,"自制图示：两块板各有一个""地""，用导线连起来时，它们是两个点，不是一点。环路里的地电流让参考点本身漂移。",content/assets/svg/electronics/ground-loop.svg,CC BY 4.0,b3-02-voltage-and-ground,自制 svg,2026-11-30,active
+c006,自制图示：同一个中间点，相对底轨读 +3.3 V，相对顶轨读 −1.7 V。数值本身没有意义，差才有意义。,content/assets/svg/electronics/reference-point.svg,CC BY 4.0,b3-02-voltage-and-ground,自制 svg,2026-11-30,active
+c007,"Ground, common ground and ground loops（All About Circuits）",https://www.allaboutcircuits.com/textbook/direct-current/chpt-23/practical-considerations-ground/,引用（未转载原文）,b3-02-voltage-and-ground,外链+摘要,2026-11-30,active
+c008,自制图示：同一个高电平，20% 与 60% 占空比的平均量不同。平均只在远大于纹波的时间尺度上成立。,content/assets/svg/electronics/duty-cycle-average.svg,CC BY 4.0,b3-03-pwm-and-adc,自制 svg,2026-11-30,active
+c009,自制图示：PWM 经 RC 滤波变成可测量的模拟量：平滑度与延迟是同一枚硬币的两面。,content/assets/svg/electronics/rc-filter-pwm.svg,CC BY 4.0,b3-03-pwm-and-adc,自制 svg,2026-11-30,active
+c010,ESP32 ADC 特性与限制（Espressif 官方文档）,https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/adc.html,引用（未转载原文）,b3-03-pwm-and-adc,外链+摘要,2026-11-30,active
+c011,RC 低通滤波与时间常数（All About Circuits）,https://www.allaboutcircuits.com/textbook/alternating-current/chpt-3/low-pass-filters/,引用（未转载原文）,b3-03-pwm-and-adc,外链+摘要,2026-11-30,active

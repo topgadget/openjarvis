@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "katex/dist/katex.min.css";
 
 /* 视觉规范见 docs/design-spec.md：6 色体系、无阴影、2px 线、可主题化 */
 :root {
@@ -52,6 +53,16 @@ body { background: var(--c-paper); color: var(--c-ink); }
 .prose table { border-collapse: collapse; margin: 14px 0; font-size: 14px; }
 .prose th, .prose td { border: 1px solid color-mix(in srgb, var(--c-ink) 18%, transparent); padding: 7px 10px; text-align: left; }
 .prose svg { max-width: 100%; height: auto; }
+
+/* Shiki 双主题代码块：颜色由 CSS 变量决定，深色模式覆盖 */
+.prose pre.shiki { line-height: 1.6; }
+.prose pre code { background: none; padding: 0; }
+.shiki span { color: var(--shiki-light); }
+.dark .shiki span { color: var(--shiki-dark); }
+
+/* KaTeX（remark-math + rehype-katex，output: html） */
+.prose .katex { font-size: 1.03em; }
+.prose .katex-display { margin: 14px 0; overflow-x: auto; }
 
 .line2 { stroke-width: 2; }
 

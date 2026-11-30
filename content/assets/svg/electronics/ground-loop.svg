@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 340" role="img" aria-label="两块板共用信号线与地线构成环路，地电流让参考点漂移">
+  <style>
+    .w { fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; }
+    .box { fill: none; stroke: var(--c-muted); stroke-width: 2; }
+    .loop { fill: none; stroke: var(--c-danger); stroke-width: 2; }
+    .sig { fill: none; stroke: var(--c-signal); stroke-width: 2; }
+    .lbl { font: 13px/1.3 ui-monospace, monospace; fill: var(--c-ink); }
+    .danger { fill: var(--c-danger); }
+    .muted { fill: var(--c-muted); }
+  </style>
+
+  <!-- two boards -->
+  <rect class="box" x="40" y="60" width="160" height="180" rx="8" />
+  <rect class="box" x="320" y="60" width="160" height="180" rx="8" />
+  <text class="lbl" x="62" y="46">USB 供电的 MCU（参考点 A）</text>
+  <text class="lbl" x="330" y="46">电池供电的驱动板（参考点 B）</text>
+
+  <!-- signal wire -->
+  <path class="sig" d="M200 110 H320" />
+  <text class="lbl" x="232" y="104">信号线</text>
+
+  <!-- ground wire -->
+  <path class="w" d="M200 200 H320" />
+  <text class="lbl" x="232" y="222">地线（被当作同一根）</text>
+
+  <!-- circulating ground current inside the loop -->
+  <path class="loop" d="M240 124 L280 124" />
+  <path class="loop" d="M272 118 l8 6 l-8 6" />
+  <path class="loop" d="M280 186 L240 186" />
+  <path class="loop" d="M248 180 l-8 6 l8 6" />
+
+  <!-- node potentials -->
+  <circle class="danger" cx="200" cy="200" r="4" />
+  <circle class="danger" cx="320" cy="200" r="4" />
+  <text class="lbl danger" x="150" y="262">A = 0.00 V</text>
+  <text class="lbl danger" x="330" y="262">B = 0.20 V</text>
+
+  <text class="lbl muted" x="62" y="290">环路面积 1.2 × 10⁻² m²，地电流 20 mA</text>
+  <text class="lbl muted" x="62" y="312">判定：同一个网络被当成两个不同电势点 → 读数漂移 ±0.3 V</text>
+</svg>

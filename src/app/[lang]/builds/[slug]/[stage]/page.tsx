@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { compileMDX } from 'next-mdx-remote/rsc';
 import { readBuild, readLesson, readStage } from '@/lib/content';
 import { makeOutlineComponents } from '@/lib/mdx';
+import { MDX_OPTIONS, prepareContent } from '@/lib/render';
 import { Pill } from '@/components/Card';
 import { TOC } from '@/components/TOC';
 import { Callout } from '@/components/Callout';
@@ -15,11 +16,11 @@ export default async function StagePage({ params }: { params: Promise<{ lang: st
   const s = readStage(slug, stage);
   if (!build || !s) notFound();
 
-  const components = makeOutlineComponents();
+  const options = { parseFrontmatter: false, mdxOptions: MDX_OPTIONS };
   const { content: intro } = await compileMDX({
     source: s.body.split(/^### /m)[0],
-    options: { parseFrontmatter: false },
-    components,
+    options,
+    components: makeOutlineComponents(),
   });
 
   const index = build.stages.findIndex((x) => x.slug === s.slug);
@@ -29,10 +30,11 @@ export default async function StagePage({ params }: { params: Promise<{ lang: st
   for (const id of s.lessons) {
     const block = s.blocks[id];
     if (!block) continue;
+    const { source, codeHtml } = await prepareContent(block.replace(/^- 状态：.*$/m, ''));
     const { content } = await compileMDX({
-      source: block.replace(/^- 状态：.*$/m, ''),
-      options: { parseFrontmatter: false },
-      components,
+      source,
+      options,
+      components: makeOutlineComponents(codeHtml),
     });
     blocks.push({ id, content, lesson: readLesson(id) });
   }

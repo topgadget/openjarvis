@@ -13,6 +13,8 @@ export const LESSON_SECTIONS = [
 export function textOf(node: any): string {
   if (typeof node === 'string' || typeof node === 'number') return String(node);
   if (Array.isArray(node)) return node.map(textOf).join('');
+  // MDX 组件的 children 可能是元素（如 pre 里的 code）
+  if (node && typeof node === 'object' && node.props?.children !== undefined) return textOf(node.props.children);
   return '';
 }
 

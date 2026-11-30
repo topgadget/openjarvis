@@ -26,6 +26,26 @@ function matter(raw) {
   return matterPkg(raw);
 }
 
+function csvFields(line) {
+  const out = [];
+  let cur = '';
+  let quoted = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (quoted) {
+      if (ch === '"' && line[i + 1] === '"') { cur += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else cur += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { out.push(cur); cur = ''; }
+    else cur += ch;
+  }
+  out.push(cur);
+  return out;
+}
+
+const citationKeys = [];
+
 // 1) lessons
 const lessonIds = new Set();
 const lessonDir = path.join(CONTENT, 'lessons');
@@ -86,6 +106,15 @@ for (const discipline of fs.existsSync(lessonDir) ? fs.readdirSync(lessonDir) : 
     }
     if (!data.pitfalls?.length) err(rel, 'pitfalls 不能为空');
     if (!data.citations?.length) err(rel, 'citations 不能为空（含"自制 + 许可"）');
+
+    for (const c of data.citations ?? []) {
+      const url = /^https?:\/\//.test(c.url) ? c.url : `content/${String(c.url).replace(/^content\//, '')}`;
+      citationKeys.push({ rel, url });
+    }
+    for (const m of data.media ?? []) {
+      if (m.type === 'video' || m.type === 'lab') continue;
+      citationKeys.push({ rel, url: `content/${m.src}` });
+    }
   }
 }
 
@@ -190,6 +219,19 @@ if (fs.existsSync(glossaryFile)) {
     }
   }
   if (terms.length < 60) warn.push(`术语表 ${terms.length} 条（M1 目标 60 条）`);
+}
+
+// 5) 引用与许可登记表（由 scripts/sync-citations.mjs 生成）
+const regFile = path.join(process.cwd(), 'docs', 'citations.csv');
+if (!fs.existsSync(regFile)) {
+  err('docs/citations.csv', '登记表不存在（运行 npm run citations）');
+} else {
+  const registered = new Set(
+    fs.readFileSync(regFile, 'utf8').split(/\r?\n/).slice(1).filter(Boolean).map((line) => csvFields(line)[2])
+  );
+  for (const { rel, url } of citationKeys) {
+    if (!registered.has(url)) warn.push(`${rel}: 未登记到 docs/citations.csv（${url}）`);
+  }
 }
 
 console.log(`校验 ${lessonIds.size} 章 · 警告 ${warn.length} · 错误 ${errors.length}`);

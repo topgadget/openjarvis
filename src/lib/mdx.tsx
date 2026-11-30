@@ -5,13 +5,19 @@ import { Quiz } from '@/components/Quiz';
 import { HandsOn } from '@/components/HandsOn';
 import Link from 'next/link';
 import { slugify, textOf } from '@/lib/slug';
+import { codeKey } from '@/lib/render';
 import { t, type Lang } from '@/lib/i18n';
 
 /** 大纲页（阶段页）组件映射：标题带 id，锚点即章节 id */
-export function makeOutlineComponents() {
+export function makeOutlineComponents(codeHtml: Map<string, string> = new Map()) {
   return {
     h2: ({ children }: any) => <h2 id={slugify(textOf(children))}>{children}</h2>,
     h3: ({ children }: any) => <h3 id={slugify(textOf(children))}>{children}</h3>,
+    pre: ({ children }: any) => {
+      const html = codeHtml.get(codeKey(textOf(children)));
+      if (!html) return <pre className="code-block">{children}</pre>;
+      return <div className="code-block" dangerouslySetInnerHTML={{ __html: html }} />;
+    },
     a: ({ href, children }: any) => <Link href={href}>{children}</Link>,
   };
 }
@@ -23,12 +29,25 @@ export function makeOutlineComponents() {
  * <HandsOn />                        —— 对应 frontmatter.hands_on
  * <Quiz />                           —— 对应 frontmatter.quiz
  * <Lab name="lab-slug" />            —— 交互实验室入口
+ *
+ * Shiki 高亮不能直接写进 MDX 正文（raw HTML 里的 { 会被当表达式解析），
+ * 所以 prepareContent 先按代码文本建表，pre 组件查表注入。
  */
-export function makeMdxComponents(lesson: Lesson, quiz: QuizQuestion[], lang: Lang) {
+export function makeMdxComponents(
+  lesson: Lesson,
+  quiz: QuizQuestion[],
+  lang: Lang,
+  codeHtml: Map<string, string> = new Map()
+) {
   const media = new Map((lesson.media ?? []).map((m) => [m.name, m]));
 
   return {
     h2: ({ children }: any) => <h2 id={slugify(textOf(children))}>{children}</h2>,
+    pre: ({ children }: any) => {
+      const html = codeHtml.get(codeKey(textOf(children)));
+      if (!html) return <pre className="code-block">{children}</pre>;
+      return <div className="code-block" dangerouslySetInnerHTML={{ __html: html }} />;
+    },
     Callout: ({ type, children }: any) => <Callout type={type}>{children}</Callout>,
     Figure: ({ name }: any) => {
       const m = media.get(name);

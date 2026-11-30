@@ -9,6 +9,8 @@ const PAGES = [
   ['/zh/builds/b3-vehicle/s1-power-and-signals', [200]],
   ['/en/builds/b3-vehicle/s1-power-and-signals', [200]],
   ['/zh/lesson/b3-01-limiting-current', [200]],
+  ['/zh/lesson/b3-02-voltage-and-ground', [200]],
+  ['/zh/lesson/b3-03-pwm-and-adc', [200]],
   ['/zh/glossary', [200]],
   ['/zh/labs', [200]],
   ['/zh/labs/pid-sandbox', [200]],
@@ -91,5 +93,20 @@ const glossary = await (await fetch(BASE + '/zh/glossary')).text();
 const glossaryOk = glossary.includes('/zh/builds/b3-vehicle/s2-sensing#b3-05-reading-noisy-sensors');
 if (glossaryOk) console.log('✓ 术语表链接指向阶段大纲（未产出章节不产生 404）');
 else { fail++; console.log('✗ 术语表仍指向未产出的章节页'); }
+
+// Shiki（raw HTML 通过 MDX）与 KaTeX
+const l3 = await (await fetch(BASE + '/zh/lesson/b3-03-pwm-and-adc')).text();
+const shikiOk = /class="[^"]*shiki/.test(l3);
+if (shikiOk) console.log('✓ Shiki 代码块（raw HTML 通过 MDX）');
+else { fail++; console.log('✗ 代码块未高亮（Shiki 输出未通过 MDX）'); }
+if (l3.includes('class="katex"')) console.log('✓ KaTeX 公式（remark-math + rehype-katex）');
+else { fail++; console.log('✗ 公式未渲染（KaTeX 未生效）'); }
+if (l3.includes('aria-label="PWM 经 RC 滤波后变成可测量的模拟量，残留纹波"')) console.log('✓ 新图示内联渲染（RC 滤波）');
+else { fail++; console.log('✗ 新图示未渲染'); }
+const l2 = await (await fetch(BASE + '/zh/lesson/b3-02-voltage-and-ground')).text();
+if (l2.includes('地回路') && l2.includes('参考点不成立')) console.log('✓ b3-02 正文与图示渲染（含地回路图）');
+else { fail++; console.log('✗ b3-02 正文或图示缺失'); }
+if (l3.includes('0.806 mV')) console.log('✓ b3-03 自测题库渲染（量化台阶）');
+else { fail++; console.log('✗ b3-03 自测题库未渲染'); }
 
 process.exit(fail ? 1 : 0);

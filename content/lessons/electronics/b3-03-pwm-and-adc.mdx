@@ -1,0 +1,165 @@
+---
+id: b3-03-pwm-and-adc
+title:
+  zh: 占空比与采样：主控只能读离散量
+  en: Duty Cycle and Sampling — The Controller Only Reads Discrete Values
+level: L0
+discipline: electronics
+build: b3-vehicle
+stage: s1-power-and-signals
+prereqs: [b3-02-voltage-and-ground]
+media:
+  - name: duty
+    type: svg
+    src: assets/svg/electronics/duty-cycle-average.svg
+    caption: 同一个高电平，20% 与 60% 占空比的平均量不同。平均只在远大于纹波的时间尺度上成立。
+    source: 自制
+    license: CC BY 4.0
+  - name: filter
+    type: svg
+    src: assets/svg/electronics/rc-filter-pwm.svg
+    caption: PWM 经 RC 滤波变成可测量的模拟量：平滑度与延迟是同一枚硬币的两面。
+    source: 自制
+    license: CC BY 4.0
+lab: null
+quiz: quizzes/electronics/b3-03-pwm-and-adc.json
+hands_on:
+  materials:
+    - ESP32 开发板
+    - 电阻 10 kΩ
+    - 电容 1 µF 与 10 µF（各一个）
+    - 10 kΩ 电位器（作对照信号源）
+    - 万用表（或第二块板的 ADC）
+  steps:
+    - GPIO25 输出 1 kHz、60% 占空比的 PWM；经 10 kΩ + 10 µF 低通滤波后接 ADC 引脚（GPIO34）。
+    - 连续读 200 次，打印每次读数与累计均值，看直方图落在哪些台阶上。
+    - 把电容换成 1 µF（τ 从 100 ms 降到 10 ms），重新读 200 次：读数的散布变大，说明纹波进入 ADC。
+    - 用两个 100 kΩ 电阻从 3.3 V 分压，直接接 ADC 读数；再换成两个 1 kΩ 电阻重新读，比较两次。
+    - 把 ADC 引脚悬空（信号线断开）读一次，记录读数漂移范围——这就是参考点与输入电流共同作用的结果。
+  expected: 10 µF 时读数稳定在 1.98 V 附近（约 2460 台阶）；1 µF 时读数在 ±20–30 台阶内摆动。100 kΩ 分压比 1 kΩ 分压读数低几十 mV：差值 = 输入电流 × 源阻抗。悬空时读数无定值（回到 b3-02 的结论）。
+pitfalls:
+  - ADC 参考与供电电压不一致：代码按 3.3 V 换算，实际参考是 3.0 V 或内部参考，所有电压读数按比例偏移。
+  - 把 ADC 读数当作绝对电压：台阶、参考、输入电流三者都会改变含义。
+  - 用 PWM 当模拟输出而不滤波：万用表读到的是平均量，示波器看到的是方波，两者不是同一个信号。
+  - 分压电阻取太大（>100 kΩ）：源阻抗高，读数随负载变化，噪声也随阻抗上升。
+  - 超量程输入：超过参考电压时读数饱和并可能损坏引脚。
+citations:
+  - title: ESP32 ADC 特性与限制（Espressif 官方文档）
+    url: https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/adc.html
+    license: 引用（未转载原文）
+  - title: RC 低通滤波与时间常数（All About Circuits）
+    url: https://www.allaboutcircuits.com/textbook/alternating-current/chpt-3/low-pass-filters/
+    license: 引用（未转载原文）
+  - title: 自制图示：占空比与平均量（本章节图示 duty）
+    url: assets/svg/electronics/duty-cycle-average.svg
+    license: CC BY 4.0
+  - title: 自制图示：PWM 经 RC 滤波（本章节图示 filter）
+    url: assets/svg/electronics/rc-filter-pwm.svg
+    license: CC BY 4.0
+status: published
+updated: 2026-12-01
+---
+
+## 1. 一句话概念
+
+主控只有开关和台阶：输出侧用占空比表示「平均量」，输入侧用分辨率和采样次数换可读性。台阶以下的物理变化，永远读不到。
+
+## 2. 为什么要学
+
+s1 的产出是「稳定读到一个电位器的值」。这件事看似简单，实际卡在三个地方：参考点（b3-02）、台阶大小、源阻抗。后面每一阶段都建立在这个能力上——红外对管读到的是电压台阶，编码器读到的是脉冲计数，PID 处理的是「误差是否大于一个台阶」。
+
+分辨这些界限之后，排错才不会误判：读数乱跳时你要能判断它到底是噪声、量化、还是参考点变了。
+
+## 3. 核心概念
+
+**3.1 占空比就是平均量（在足够慢的对象上）**
+
+高电平 $V_H$、占空比 $D$ 时：
+
+$$V_{avg} = D \cdot V_H$$
+
+平均量成立的条件是被控对象的响应时间远大于 PWM 周期：LED 的热惯性、电机的机械惯性会在几个周期内积分。响应快于周期时（人眼看到闪烁、ADC 在某一瞬间采样），「平均」就不成立。
+
+**3.2 分辨率是硬上限**
+
+$$\Delta V = \frac{V_{ref}}{2^n}, \qquad \text{量化误差} = \pm \frac{\Delta V}{2}$$
+
+12 bit / 3.3 V → 0.806 mV；10 bit / 3.3 V → 3.22 mV。想读 0.5 mV 的物理变化，升位宽或过采样平均——后者靠采样次数换分辨率，代价是延迟。
+
+**3.3 参考电压必须与信号同源**
+
+代码里 `raw * 3.3 / 4096` 假设参考就是 3.3 V。ESP32 的 ADC 用内部参考时，实际台阶与供电有关；参考变动 5%，所有电压读数按比例偏移 5%。这不是误差，是标定基准变了。
+
+**3.4 采样与保持：读到的可能不是你以为的那个值**
+
+ADC 在采样瞬间把输入锁存。输入变化快于采样、或源阻抗高（采样电容需要充电），读到的就是充电过程中的中间值。判定办法：同一信号读两次——一次立即读，一次延时 10 ms 后读，两者不同说明源阻抗或建立时间不足。
+
+**3.5 PWM 不是模拟输出**
+
+要拿到可测量的模拟量，需要 RC 低通：
+
+$$\tau = RC, \qquad V_{ripple} \approx 2D(1-D) V_H \frac{T}{\tau}$$
+
+$\tau$ 决定两件事：平滑程度，以及响应延迟。加大电容读数更平滑，但读数反映的是过去 $\tau$ 时间里的状态——这在 s4 的控制环路里直接变成相位延迟。
+
+## 4. 图示与交互
+
+<Figure name="duty" />
+
+<Figure name="filter" />
+
+三个时间尺度的对照（PWM 1 kHz，T = 1 ms）：
+
+| 时间尺度 | 看到什么 | 含义 |
+|---|---|---|
+| 周期内（1 ms） | 方波 0 / 3.3 V | 瞬时值，不是平均量 |
+| $\tau$ = 10 ms | 平均值 + 158 mV 纹波 | 纹波 = 196 个 ADC 台阶 |
+| $\tau$ = 100 ms（10 µF） | 平均值 + 16 mV 纹波 | 纹波 = 20 个台阶，延迟 100 ms |
+
+## 5. 动手实验
+
+<HandsOn />
+
+第 2 步的关键现象：读数不是「1.98 V」，而是一组台阶上的分布。用下面这段代码观察分布：
+
+```cpp
+const int ADC_PIN = 34;      // ADC1, 12-bit, 3.3 V 参考
+const int PWM_PIN = 25;
+const int STEPS = 200;
+
+void setup() {
+  Serial.begin(115200);
+  ledcAttach(PWM_PIN, 1000, 10);   // 1 kHz, 10-bit
+  ledcWrite(PWM_PIN, 614);         // 614 / 1024 ≈ 60%
+}
+
+void loop() {
+  long sum = 0;
+  for (int i = 0; i < STEPS; i++) {
+    int raw = analogRead(ADC_PIN);
+    sum += raw;
+    Serial.printf("%d %.3f\n", raw, raw * 3.3f / 4096.0f);
+    delay(20);                     // 每 20 ms 一点，共 4 s ≈ 40 个 τ
+  }
+  Serial.printf("mean raw=%.1f  V=%.3f  (期望 2460 / 1.980 V)\n",
+                (double)sum / STEPS, (double)sum / STEPS * 3.3 / 4096.0);
+}
+```
+
+换成 1 µF 后重跑：均值不变（平均量成立），但散布从几个台阶扩大到几十台阶（纹波进入 ADC）。这就是「平滑度换延迟、延迟换稳定」的具体数字。
+
+## 6. 自测
+
+<Quiz />
+
+## 7. 常见坑与排错
+
+- **把 ADC 读数当绝对电压**：先确认参考电压，再换算。参考与供电不一致时，整章的数值都要重算。
+- **读数乱跳分不清来源**：按顺序排除——参考点（b3-02）→ 源阻抗（分压电阻大小）→ 量化台阶 → 滤波时间常数。每层都有对应判据。
+- **高阻抗分压**：100 kΩ 分压的输出阻抗是 50 kΩ；输入电流 1 µA 就造成 50 mV（约 60 个台阶）的偏移。改用 1 kΩ 后偏移消失——这本身是判据。
+- **PWM 直接当模拟输出接 ADC**：读数会落在某个瞬间值上，不是平均量。要平均就加 RC，要瞬时值就别用 PWM。
+- **超量程**：5 V 信号接 3.3 V 参考的 ADC，读数饱和并可能损坏。分压比先算，再接线。
+
+## 8. 来源与许可
+
+外部链接只做跳转与摘要，不转载原文；图示为自制，许可 CC BY 4.0。完整登记见 `docs/citations.csv`。

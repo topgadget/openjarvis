@@ -91,6 +91,8 @@ if (fs.existsSync(glossaryFile)) {
   }
 }
 
+const regFile = path.join(process.cwd(), 'docs', 'citations.csv');
+
 const produced = lessons.length;
 const planned = Object.values(graph).reduce((n, g) => n + g.nodes.filter((x) => x.status === 'planned').length, 0);
 const stagesTotal = Object.values(graph).reduce((n, g) => n + g.stages, 0);
@@ -107,13 +109,14 @@ const index = {
     media: lessons.reduce((n, l) => n + (l.media?.length ?? 0), 0),
     bilingual: lessons.filter((l) => l.title?.en).length,
     terms: fs.existsSync(glossaryFile) ? JSON.parse(fs.readFileSync(glossaryFile, 'utf8')).length : 0,
+    citations: fs.existsSync(regFile) ? fs.readFileSync(regFile, 'utf8').split(/\r?\n/).filter(Boolean).length - 1 : 0,
   },
   graph,
   brokenLinks,
 };
 
 fs.writeFileSync(path.join(CONTENT, 'index.json'), JSON.stringify(index, null, 2));
-console.log(`索引 ${index.counts.lessons} 章（已产出）+ ${index.counts.planned} 章（大纲）· ${index.counts.stages} 阶段 · ${index.counts.terms} 术语 · 死链 ${brokenLinks.length}`);
+console.log(`索引 ${index.counts.lessons} 章（已产出）+ ${index.counts.planned} 章（大纲）· ${index.counts.stages} 阶段 · ${index.counts.terms} 术语 · ${index.counts.citations} 引用 · 死链 ${brokenLinks.length}`);
 if (brokenLinks.length) {
   for (const b of brokenLinks) console.log(`  ✗ ${b}`);
   process.exit(1);

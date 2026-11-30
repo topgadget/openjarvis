@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { compileMDX } from 'next-mdx-remote/rsc';
 import { readLesson, readQuiz } from '@/lib/content';
+import { prepareContent, MDX_OPTIONS } from '@/lib/render';
 import { makeMdxComponents } from '@/lib/mdx';
 import { LESSON_SECTIONS, slugify } from '@/lib/slug';
 import { Callout } from '@/components/Callout';
@@ -16,10 +17,11 @@ export default async function LessonPage({ params }: { params: Promise<{ lang: s
   if (!lesson) notFound();
 
   const quiz = readQuiz(lesson.quiz);
-  const components = makeMdxComponents(lesson, quiz, L);
+  const { source, codeHtml } = await prepareContent(lesson.body);
+  const components = makeMdxComponents(lesson, quiz, L, codeHtml);
   const { content } = await compileMDX({
-    source: lesson.body,
-    options: { parseFrontmatter: false },
+    source,
+    options: { parseFrontmatter: false, mdxOptions: MDX_OPTIONS },
     components,
   });
 

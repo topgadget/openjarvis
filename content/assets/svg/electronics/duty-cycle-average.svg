@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 360" role="img" aria-label="占空比决定平均量：20% 与 60% 的平均电压不同">
+  <style>
+    .w { fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; }
+    .avg { fill: none; stroke: var(--c-accent); stroke-width: 2; stroke-dasharray: 6 5; }
+    .axis { fill: none; stroke: var(--c-muted); stroke-width: 1.5; }
+    .lbl { font: 13px/1.3 ui-monospace, monospace; fill: var(--c-ink); }
+    .accent { fill: var(--c-accent); }
+    .muted { fill: var(--c-muted); }
+  </style>
+
+  <!-- wave A: 20% duty -->
+  <path class="axis" d="M60 170 H460" />
+  <path class="w" d="M60 70 V170" />
+  <path class="w" d="M60 70 H80 V170 H160 V70 H180 V170 H260 V70 H280 V170 H360 V70 H380 V170 H460" />
+  <path class="avg" d="M60 150 H460" />
+  <text class="lbl" x="66" y="52">高电平 3.3 V</text>
+  <text class="lbl accent" x="382" y="144">平均 0.66 V</text>
+
+  <!-- wave B: 60% duty -->
+  <path class="axis" d="M60 310 H460" />
+  <path class="w" d="M60 210 V310" />
+  <path class="w" d="M60 210 H120 V310 H220 V210 H280 V310 H380 V210 H440 V310 H460" />
+  <path class="avg" d="M60 250 H460" />
+  <text class="lbl" x="66" y="192">高电平 3.3 V</text>
+  <text class="lbl accent" x="382" y="244">平均 1.98 V</text>
+
+  <text class="lbl muted" x="60" y="344">100 px = 1 ms（PWM 1 kHz）。平均量只在远大于纹波频率的时间尺度上成立</text>
+</svg>

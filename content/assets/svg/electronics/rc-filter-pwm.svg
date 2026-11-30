@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 360" role="img" aria-label="PWM 经 RC 滤波后变成可测量的模拟量，残留纹波">
+  <style>
+    .w { fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; }
+    .res { fill: none; stroke: var(--c-warn); stroke-width: 2; stroke-linecap: round; }
+    .cap { fill: none; stroke: var(--c-warn); stroke-width: 2; }
+    .out { fill: none; stroke: var(--c-signal); stroke-width: 2; }
+    .avg { fill: none; stroke: var(--c-accent); stroke-width: 1.5; stroke-dasharray: 6 5; }
+    .gnd { fill: none; stroke: var(--c-ink); stroke-width: 2; }
+    .lbl { font: 13px/1.3 ui-monospace, monospace; fill: var(--c-ink); }
+    .accent { fill: var(--c-accent); }
+    .muted { fill: var(--c-muted); }
+  </style>
+
+  <!-- circuit -->
+  <path class="w" d="M60 120 H100" />
+  <path class="res" d="M100 120 l10 -14 l14 14 l-14 14 l14 -14 l-14 14 l14 -14 H240" />
+  <circle cx="240" cy="120" r="4" style="fill: var(--c-ink)" />
+  <path class="w" d="M240 120 V168" />
+  <path class="cap" d="M222 168 H258" />
+  <path class="cap" d="M222 180 H258" />
+  <path class="w" d="M240 180 V222" />
+  <path class="gnd" d="M216 222 H264" />
+  <path class="gnd" d="M224 230 h-8 M236 230 h-8 M248 230 h-8 M260 230 h-8" />
+
+  <text class="lbl" x="60" y="102">输入：PWM 60%（1 kHz）</text>
+  <text class="lbl" x="112" y="98">R = 10 kΩ</text>
+  <text class="lbl" x="266" y="176">C = 10 µF</text>
+  <text class="lbl" x="300" y="112">输出节点 → ADC</text>
+
+  <!-- output: average + small ripple -->
+  <path class="avg" d="M60 296 H460" />
+  <path class="out" d="M60 295 q10 2 20 2 q10 0 20 -2 q10 -2 20 -2 q10 0 20 2 q10 2 20 2 q10 0 20 -2 q10 -2 20 -2 q10 0 20 2 q10 2 20 2 q10 0 20 -2 q10 -2 20 -2 q10 0 20 2 q10 2 20 2 q10 0 20 -2 q10 -2 20 -2 q10 0 20 2 q10 2 20 2 q10 0 20 -2" />
+
+  <text class="lbl accent" x="378" y="288">平均 1.98 V</text>
+  <text class="lbl muted" x="60" y="334">τ = RC = 100 ms（PWM 周期 1 ms）→ 纹波 ≈ 16 mV ≈ 20 个 ADC 台阶；建立时间 3τ ≈ 300 ms</text>
+  <text class="lbl muted" x="60" y="354">电容换成 1 µF：τ = 10 ms → 纹波 ≈ 158 mV，但延迟只有 10 ms</text>
+</svg>
