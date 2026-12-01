@@ -1,0 +1,104 @@
+---
+id: b1-13-first-signal-chain
+title:
+  zh: 第一条完整信号链：每一环都要有一条读得出的判据
+  en: "The First Complete Signal Chain: Every Ring Needs a Criterion That Can Be Read"
+level: L0
+discipline: sensing
+build: b1-board-lights
+stage: s4-getting-a-stable-reading
+prereqs: [b1-11-voltage-divider-and-potentiometer, b1-12-averaging-noise]
+media:
+  - name: first-signal-chain
+    type: svg
+    src: assets/svg/sensing/first-signal-chain.svg
+    caption: "Three rings, each carrying one readable criterion: the supply ring takes 5 V down to 3.3 V (a margin of 171 mV); the divider ring gives a midpoint of 1.65 V at 50% on a 10 kΩ potentiometer (a meter error of 0.41 mV, which cannot be judged); the ADC ring gives 2.3 mV after averaging 10 samples (the criterion line is 3 steps, 2.42 mV, and the margin of 0.12 mV also cannot be judged)."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/sensing/b1-13-first-signal-chain.json
+hands_on:
+  materials:
+    - "ESP32 board (3.3 V supply, 12 bit ADC)"
+    - "10 kΩ potentiometer held still at the 50% position"
+    - "multimeter (voltage range, input impedance 10 MΩ)"
+    - "USB supply (limit 500 mA)"
+    - "record table (20 groups of 10 samples, four columns: position, reading, number of samples, scatter)"
+  steps:
+    - "Read the three rings in order: the supply ring, the divider ring, the ADC ring, and write one criterion for each, stating which two points the reading is taken between and how many ground connections there are."
+    - "Supply ring: a terminal of 3.671 V against the 3.5 V the LDO needs, a margin of 171 mV, and that one can be judged (from b1-10)."
+    - "Divider ring: the calculation gives 1.65 V and the meter reads 1.64959 V, a difference of 0.41 mV; this one cannot be judged, so write 'cannot be judged' into the record table rather than writing that the error is small (from b1-11)."
+    - "ADC ring: run 20 groups of 10 samples and record the span of each group; the expectation is 2.3 mV and the criterion line is 2.42 mV, so a single group cannot be judged and the distribution of the 20 groups is what can be judged (from b1-12)."
+    - "When the three sources (calculation, meter, ADC) disagree, troubleshoot in the order supply, reference point, divider, ADC, changing one ring at a time."
+    - "Record both the passes and the failures: stop at the ring that does not match, and state the conditions (number of samples, sampling rate, reference point)."
+  expected: "About half of the 20 groups sit near the criterion line, because the gap between the expectation and the criterion line is smaller than one step (0.806 mV). Only two things on this chain can be judged: the 171 mV of the supply ring and the distribution of the ADC ring; the other two must be written as the boundary of what cannot be judged (0.41 mV, 0.12 mV)."
+pitfalls:
+  - "Adding the three criteria together: the margin of 171 mV (the supply), the systematic offsets of 0.41 mV (the meter load) and 3.2 mV (the reference point, from b1-06), and the scatter of 2.42 mV are three conventions, and the number they add up to, 173.83 mV, has no meaning."
+  - "Writing the acceptance test as 'a stable reading': an adjective is not reproducible; the criterion must be a number of steps, and the largest term (supply ripple of 5 mV, about 6 steps) decides whether the criterion holds."
+  - "Recording only the successful path: the boundaries of what cannot be judged (0.41 mV, 0.12 mV) must also be written into the document, otherwise the next reproduction will not match."
+  - "When the reference point does not hold, the numbers after it do not count: if any ring of the three breaks, the readings after it are not trustworthy (from b1-06)."
+  - "A record table without the number of samples and the measurement method: the same set of numbers is two different criteria at 10 samples and at 100 samples (the BOM convention of b3-17)."
+citations:
+  - title: "Understanding and calibrating the offset and gain for ADC systems（Texas Instruments, 2021-09-30）"
+    url: https://www.youtube.com/watch?v=zARSuyJtHYg
+    license: 引用（未转载原文）
+status: published
+updated: 2026-12-01
+---
+
+## 1. One-sentence concept
+
+A reproducible signal chain is supply, then divider, then ADC; each ring carries one criterion written as a number. If the reference point of any of the three rings does not hold, the readings after it do not count.
+
+## 2. Why learn this
+
+The B1 acceptance test reads an analogue quantity, so the criterion must be a number of steps rather than an adjective. This chapter joins the conventions of the earlier chapters into one chain: the meter as a load in b1-04, the reference point in b1-06, the step size in b1-09, the margin in b1-10, the source impedance in b1-11, the scatter in b1-12. This is the prototype of every acceptance test on the site, and the five acceptance items on the B3 project page use the same sentence pattern.
+
+## 3. Core concepts
+
+**3.1 Each ring carries its own criterion**
+
+The supply ring: a battery terminal of 3.671 V (3.7 V through 0.12 Ω of internal resistance, dropping 29 mV at 240 mA) against the 3.5 V the LDO needs, a margin of 171 mV, and that one can be judged (from b1-10).
+
+The divider ring: a 10 kΩ potentiometer at 50% gives a calculated midpoint of 1.65 V, the meter reads 1.64959 V, a difference of 0.41 mV, about 0.51 steps, smaller than one step (0.806 mV), so it cannot be judged (from b1-11).
+
+The ADC ring: the expected scatter after averaging 10 samples is 2.3 mV, the criterion line is 3 steps (2.42 mV), and the margin of 0.12 mV is smaller than one step, so a single group cannot be judged; judge on the distribution of 20 groups (from b1-12).
+
+**3.2 The three conventions cannot be added**
+
+171 mV is a margin (the supply), 0.41 mV is a systematic offset (the meter load), 2.42 mV is a scatter (a statistic). The three have different units and different statistical natures, so they cannot be added into one total error. What decides whether this chain can be judged is the largest term: the supply ripple of 5 mV (about 6 steps) and the wiper contact of 2–3 mV (the 6–9 Ω at 330 µA of b1-11).
+
+**3.3 The record table has four columns**
+
+Position, reading, number of samples, scatter. Each line also carries the conditions (source impedance, meter input impedance, reference point, sampling rate). Without the number of samples and the measurement method the reading cannot be reproduced (the BOM convention of b3-17).
+
+**3.4 The troubleshooting order**
+
+When the three sources (calculation, meter, ADC) disagree, troubleshoot in the order supply, reference point, divider, ADC, changing one ring at a time. This is the smallest version of the six-layer method of b3-16: judge first the one that can be judged, then go on.
+
+## 4. Figures and interaction
+
+<Figure name="first-signal-chain" />
+
+Each of the three rings carries its own criterion reading. The two that cannot be judged are drawn as dashed lines (0.41 mV, 0.12 mV) and the two that can be judged as solid lines (171 mV, the distribution of the 20 groups). No total error is drawn on the figure, because the three conventions cannot be added.
+
+## 5. Hands-on
+
+<HandsOn />
+
+Run 20 groups of 10 samples at a sampling rate of 1 kHz. Fill the four columns of the record table, and write the criterion in the header: the span of the scatter below 2.42 mV. Stop at the ring that does not match, and keep the failed run in the record table — recording only the successful path is not an acceptance test (from b3-17).
+
+## 6. Quiz
+
+<Quiz />
+
+## 7. Common traps and troubleshooting
+
+- **Adding the three criteria together**: the margin, the systematic offset and the scatter are three conventions and cannot be added; the largest term (supply ripple of 5 mV, about 6 steps) decides the criterion.
+- **Writing the acceptance test as an adjective**: 'a stable reading' is not reproducible; it must be a number of steps and a number of samples.
+- **Recording only the successful path**: the boundaries of what cannot be judged (0.41 mV, 0.12 mV) must be written into the document for the loop to close.
+- **A reference point that does not hold**: the numbers after it do not count (from b1-06).
+- **A record table without the conditions column**: the same set of numbers is two different criteria at 10 samples and at 100 samples.
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figures and the experiment on this page are self-made under CC BY 4.0; external links are citations and summaries only, the original text is not reproduced.

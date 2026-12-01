@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="第一条完整信号链的三环判据：电源环 5 V 到 3.3 V（余量 171 mV，判得出来）、分压环 10 kΩ 在 50% 的中点 1.65 V、表读 1.64959 V（差 0.41 mV，判不出来）、ADC 环 10 次平均后期望 2.3 mV、判据线 3 个台阶 2.42 mV、余量 0.12 mV 判不出来；三种口径不能相加，最大项（电源纹波 5 mV，约 6 个台阶）决定判据">
+  <style>
+    .axis { fill: none; stroke: var(--c-muted); stroke-width: 1.5; }
+    .ring { fill: color-mix(in srgb, var(--c-accent) 14%, transparent); stroke: var(--c-accent); stroke-width: 2; }
+    .ring2 { fill: color-mix(in srgb, var(--c-warn) 14%, transparent); stroke: var(--c-warn); stroke-width: 2; stroke-dasharray: 6 4; }
+    .arrow { fill: none; stroke: var(--c-muted); stroke-width: 2; stroke-linecap: round; }
+    .lbl { font: 13px/1.35 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .accent { fill: var(--c-accent); }
+    .warn { fill: var(--c-warn); }
+    .danger { fill: var(--c-danger); }
+  </style>
+
+  <text class="lbl" x="40" y="28">三环各带一条判据读数：实线框是判得出的，虚线框是判不出的</text>
+  <text class="lbl muted" x="40" y="46">参考点不成立时，后面的数都不作数</text>
+
+  <rect class="ring" x="40" y="70" width="150" height="150" rx="6" />
+  <text class="lbl accent" x="52" y="92">电源环</text>
+  <text class="lbl" x="52" y="112">5 V → 3.3 V</text>
+  <text class="lbl" x="52" y="132">端子 3.671 V</text>
+  <text class="lbl" x="52" y="152">LDO 需要 3.5 V</text>
+  <text class="lbl accent" x="52" y="172">余量 171 mV</text>
+  <text class="lbl accent" x="52" y="192">判得出来</text>
+
+  <path class="arrow" d="M192 145 H210" />
+  <path class="arrow" d="M204 139 L210 145 L204 151" />
+
+  <rect class="ring2" x="212" y="70" width="150" height="150" rx="6" />
+  <text class="lbl warn" x="224" y="92">分压环</text>
+  <text class="lbl" x="224" y="112">10 kΩ 在 50%</text>
+  <text class="lbl" x="224" y="132">算 1.65 V</text>
+  <text class="lbl" x="224" y="152">表读 1.64959 V</text>
+  <text class="lbl warn" x="224" y="172">差 0.41 mV（0.51 台阶）</text>
+  <text class="lbl warn" x="224" y="192">判不出来</text>
+
+  <path class="arrow" d="M364 145 H382" />
+  <path class="arrow" d="M376 139 L382 145 L376 151" />
+
+  <rect class="ring2" x="384" y="70" width="150" height="150" rx="6" />
+  <text class="lbl warn" x="396" y="92">ADC 环</text>
+  <text class="lbl" x="396" y="112">台阶 0.806 mV</text>
+  <text class="lbl" x="396" y="132">期望 2.3 mV</text>
+  <text class="lbl" x="396" y="152">判据线 3 台阶 2.42 mV</text>
+  <text class="lbl warn" x="396" y="172">余量 0.12 mV</text>
+  <text class="lbl warn" x="396" y="192">单组判不出来</text>
+
+  <text class="lbl danger" x="40" y="248">三种口径不能相加：余量 171 mV（电源）· 系统偏移 0.41 mV（表负载）· 散布 2.42 mV（统计量）</text>
+  <text class="lbl danger" x="40" y="268">最大项决定判据能不能成立：电源纹波 5 mV（约 6 个台阶）与 wiper 接触 2–3 mV</text>
+  <text class="lbl" x="40" y="290">记录表四列：位置、读数、次数、散布；每行写条件（源阻抗、表输入阻抗、参考点、采样率）</text>
+  <text class="lbl" x="40" y="312">排查顺序：电源 → 参考点 → 分压 → ADC，一次只改一环</text>
+  <text class="lbl muted" x="40" y="334">实验跑 20 组 × 10 次、1 kHz；只记录成功路径不算验收。</text>
+  <text class="lbl muted" x="40" y="356">判据写在表头：散布的极差在 2.42 mV 以下。判不出的边界也要写进文档。</text>
+</svg>

@@ -1,0 +1,111 @@
+---
+id: b1-11-voltage-divider-and-potentiometer
+title:
+  zh: 分压与电位器：表的内阻会进到分压里
+  en: "The Divider and the Potentiometer: the Meter's Resistance Joins the Divider"
+level: L0
+discipline: electronics
+build: b1-board-lights
+stage: s4-getting-a-stable-reading
+prereqs: [b1-09-adc-and-resolution, b1-04-measuring-voltage]
+media:
+  - name: voltage-divider-meter-loading
+    type: svg
+    src: assets/svg/electronics/voltage-divider-meter-loading.svg
+    caption: "A 10 kΩ potentiometer at 50% has 5 kΩ in the upper arm and 5 kΩ in the lower arm, giving a calculated midpoint of 1.65 V; the 10 MΩ meter across the lower arm turns it into 4.9975 kΩ, the reading is 1.64959 V, which is 0.41 mV lower (0.025%), about 0.51 steps — smaller than one step (0.806 mV), so it cannot be judged."
+    source: self-made
+    license: CC BY 4.0
+  - name: potentiometer-wiper
+    type: svg
+    src: assets/svg/electronics/potentiometer-wiper.svg
+    caption: "Three terminals and the wiper: the source impedance at positions 0%, 50% and 100% is 0 Ω, 2.5 kΩ and 0 Ω; the wiper contact resistance of 6–9 Ω at the divider current of 330 µA gives 2–3 mV (2.5–3.7 steps), which is 5–7 times larger than the meter's loading error, and that one can be judged."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/electronics/b1-11-voltage-divider-and-potentiometer.json
+hands_on:
+  materials:
+    - "10 kΩ potentiometer (three terminals: the two ends and the wiper)"
+    - "ESP32 board (3.3 V supply, 12 bit ADC)"
+    - "multimeter (voltage range, input impedance 10 MΩ)"
+    - "one 100 kΩ potentiometer (as the 10 times comparison range)"
+  steps:
+    - "Set the potentiometer to 50%, calculate the ideal midpoint 1.65 V first, then read it with the meter, and write the calculated number next to the reading, stating that the meter's input impedance is 10 MΩ."
+    - "Back-calculate the meter's loading error: source impedance 2.5 kΩ, error 0.025%, that is 0.41 mV; divided by the step of 0.806 mV it is 0.51, so it cannot be judged."
+    - "Read the same point with the ADC and record the step number 2047 (the rounding convention of b1-09), writing the meter reading and the ADC reading side by side in the record table."
+    - "Read once at position 0% and once at 100%: there the source impedance is 0 Ω and the meter's loading error is 0; write the step difference of each position separately, never merged into one line."
+    - "Read once more on the 100 kΩ range: source impedance 25 kΩ, error 0.25%, 4.1 mV, about 5 steps, and that one can be judged."
+    - "Press the potentiometer shaft gently and read once more, writing the number of steps the reading jumps as a criterion (position + number of samples + steps), and stating that this term comes from the wiper contact resistance rather than from the meter load."
+  expected: "At the 50% position the three sources (calculation, meter, ADC) do not fall inside the same step: the meter's loading error of 0.41 mV is smaller than one step, so it cannot be judged, while the wiper contact noise of 2–3 mV can be judged. The criterion must state the position, the source impedance, the meter input impedance, the reference point and the number of samples; the two ranges differ by a factor of 10 and cannot be merged into one line."
+pitfalls:
+  - "Treating the potentiometer as an ideal resistor: the wiper contact resistance of 6–9 Ω gives 2–3 mV at 330 µA, which is 5–7 times larger than the meter's loading error."
+  - "Forgetting that the meter's internal resistance changes the divider: 10 MΩ across the lower arm changes the divider ratio from 0.5 to 0.499875 (the b1-04 convention closes here)."
+  - "Confusing the nominal value with the source impedance: a 100 kΩ potentiometer at 50% has a source impedance of 25 kΩ, not 100 kΩ."
+  - "Putting the tolerance into the divider ratio: ±5% (9.5–10.5 kΩ) changes only the source impedance (2.375–2.625 kΩ) and the current (314–347 µA); the ideal divider ratio is still 0.5."
+  - "Writing a criterion such as 'reads 10 kΩ' without the tolerance and the measurement method (the BOM convention of b3-17)."
+citations:
+  - title: "How Potentiometers Work - With Real-Life Examples (How to Wire)（CircuitBread, 2024-02-02）"
+    url: https://www.youtube.com/watch?v=LBRM9lARNN8
+    license: 引用（未转载原文）
+status: published
+updated: 2026-12-01
+---
+
+## 1. One-sentence concept
+
+A divider's output hangs on the lower arm; once the meter or the ADC is connected, the meter's resistance becomes part of that lower arm. What is read is the divider under load, not the ideal divider.
+
+## 2. Why learn this
+
+b1-04 says the meter is also a load; this chapter hangs that load on a potentiometer and the convention closes here. The same potentiometer has three source impedances at three positions, so it has three reading errors. The B lines are accepted by reading an analogue quantity, so the criterion must be written as a number of steps, not as "the reading is close enough".
+
+## 3. Core concepts
+
+**3.1 The source impedance is the parallel pair on both sides of the wiper, not the potentiometer's nominal value**
+
+A 10 kΩ potentiometer at 50% has 5 kΩ above and 5 kΩ below, so the source impedance seen from the wiper is 5 kΩ ∥ 5 kΩ = 2.5 kΩ. At positions 0% and 100% the source impedance is 0 Ω, because the wiper sits directly on a terminal. So one potentiometer has three source impedances at three positions, and the criterion must say at which position the reading was taken.
+
+**3.2 The error after the meter is connected**
+
+10 MΩ across the lower arm turns 5 kΩ into 4.9975 kΩ, the divider ratio goes from 0.5 to 0.499875, and the reading is 1.64959 V — 0.41 mV below the calculated 1.65 V, that is 0.025%. Divided by the step of 0.806 mV this is 0.51, smaller than one step, so it cannot be judged; this is the same convention as 1 kΩ in b1-04.
+
+**3.3 Changing the range means changing the source impedance**
+
+A 100 kΩ potentiometer at 50% has a source impedance of 25 kΩ, a factor of 10; the error is 0.25%, 4.1 mV, about 5 steps, and that one can be judged. The range and the source impedance are not the same number (see 3.1): putting the nominal value straight into the error formula moves the answer by one order of magnitude.
+
+**3.4 The wiper contact resistance is the largest term in this chain**
+
+The divider current is 3.3 V ÷ 10 kΩ = 330 µA. The wiper contact resistance of 6–9 Ω gives 2–3 mV at that current, which is 2.5–3.7 steps, 5–7 times larger than the meter's loading error (0.41 mV) — this one can be judged, and it is the term that decides the criterion in this chain (see the noise table in b3-05). The test leads' 0.1 Ω carries only the meter's own current of 0.165 µA, dropping 16.5 nV, four orders of magnitude below one step, so it cannot be judged.
+
+**3.5 The tolerance changes the source impedance and the current, not the divider ratio**
+
+A ±5% 10 kΩ (9.5–10.5 kΩ) turns the source impedance into 2.375–2.625 kΩ and the current into 314–347 µA, while the ideal divider ratio is still 0.5. A criterion such as "reads 10 kΩ" must state the tolerance and the measurement method (the BOM convention of b3-17).
+
+## 4. Figures and interaction
+
+<Figure name="voltage-divider-meter-loading" />
+
+<Figure name="potentiometer-wiper" />
+
+The left figure puts the ideal divider and the divider under the meter on the same row (1.65 V against 1.64959 V); the right figure puts the source impedances of the three positions and the contact noise on the same row (0 Ω / 2.5 kΩ / 0 Ω, and 2–3 mV). The two numbers are written separately: the meter's error follows the source impedance, the contact noise follows the current, and the two cannot be combined into one "potentiometer error".
+
+## 5. Hands-on
+
+<HandsOn />
+
+The record table has one line per position, and each line carries the reading, the step number and the conditions (source impedance, meter input impedance, reference point, number of samples). The step differences of the three positions cannot be merged into one line: at 0% and 100% the meter's error is 0, while at 50% it cannot be judged. Writing "cannot be judged" in the record table is more reproducible than writing "the error is small".
+
+## 6. Quiz
+
+<Quiz />
+
+## 7. Common traps and troubleshooting
+
+- **Treating the potentiometer as an ideal resistor**: the criterion is "read the voltage across the wiper at 330 µA"; 2–3 mV is the largest term in this chain, 5–7 times larger than the meter's loading error.
+- **Forgetting that the meter is a load**: 10 MΩ across the lower arm changes the divider ratio from 0.5 to 0.499875.
+- **Confusing the nominal value with the source impedance**: on the 100 kΩ range at 50% the source impedance is 25 kΩ, and the error is 0.25% (4.1 mV, about 5 steps), which can be judged.
+- **Putting the tolerance into the divider ratio**: ±5% changes the source impedance and the current, not 0.5.
+- **A criterion without the conditions column**: position + source impedance + meter input impedance + reference point + number of samples; missing any one of them makes the reading impossible to reproduce.
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figures and the experiment on this page are self-made under CC BY 4.0; external links are citations and summaries only, the original text is not reproduced.

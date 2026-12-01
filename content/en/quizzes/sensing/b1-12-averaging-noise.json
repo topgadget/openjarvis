@@ -1,0 +1,73 @@
+{
+  "lesson": "b1-12-averaging-noise",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "The noise floor is 7.3 mV (9 steps); what is the expected scatter after averaging 10 samples?",
+      "options": ["0.73 mV", "2.3 mV (the divisor is the square root of 10, 3.16)", "2.42 mV", "9 steps"],
+      "answer": 1,
+      "explain": "The divisor is 3.16, not 10; 0.73 mV is the wrong result of dividing by 10, which is treating the square root of 10 as 10.",
+      "focus": "the divisor is the square root of 10"
+    },
+    {
+      "id": "q2",
+      "question": "The criterion line is 3 steps (2.42 mV), the expectation is 2.3 mV and the margin is 0.12 mV; can a single group be judged?",
+      "options": [
+        "No, because the margin of 0.12 mV is smaller than one step (0.806 mV)",
+        "Yes, because the expectation is below the criterion line",
+        "Yes, because 2.3 mV is smaller than 2.42 mV",
+        "It cannot be compared"
+      ],
+      "answer": 0,
+      "explain": "The resolution of a criterion must be better than the quantity being judged; to judge a single group, loosen the line to 4 steps (3.22 mV), or judge on the distribution of 10 groups.",
+      "focus": "the resolution of the criterion"
+    },
+    {
+      "id": "q3",
+      "question": "Inside a window of 10, a single spike of 40 mV lifts the mean by how much?",
+      "options": [
+        "40 mV",
+        "2.3 mV",
+        "4 mV (5 steps), while the median (window 5) does not move",
+        "0.12 mV"
+      ],
+      "answer": 2,
+      "explain": "40 mV divided by 10 is 4 mV, which is 5 steps at a step of 0.806 mV; the median is immune to a single outlier and fails when more than half the window is outliers.",
+      "focus": "the mean and the median"
+    },
+    {
+      "id": "q4",
+      "question": "For the same window of 10, what are the group delays at 1 kHz and at 100 Hz sampling?",
+      "options": ["4.5 ms and 4.5 ms", "10 ms and 100 ms", "45 ms and 4.5 ms", "4.5 ms and 45 ms"],
+      "answer": 3,
+      "explain": "The group delay is (10 minus 1) divided by 2, which is 4.5 samples (from b3-05): 4.5 ms at 1 kHz and 45 ms at 100 Hz, a factor of 10. The instrument's integrating window must match the period of the signal being measured.",
+      "focus": "the same window at two sampling rates"
+    },
+    {
+      "id": "q5",
+      "question": "A reference-point difference of 3.2 mV (from b1-06): what is it after averaging 100 samples?",
+      "options": [
+        "0.12 mV",
+        "It is still 3.2 mV, because averaging does not remove a systematic offset",
+        "3.2 mV divided by 10",
+        "0.403 mV"
+      ],
+      "answer": 1,
+      "explain": "Averaging changes random scatter, not an offset; quantisation at plus or minus 0.403 mV is the step itself, not random noise, so averaging cannot push it down.",
+      "focus": "averaging does not remove an offset"
+    },
+    {
+      "id": "q6",
+      "question": "When the post-average scatter is written into the acceptance test, which two missing items make it irreproducible?",
+      "options": [
+        "only the number of samples",
+        "only the measurement method",
+        "the sampling rate and the reference point",
+        "the number of samples and the measurement method, plus the sampling rate and the reference point (100 readings, 10 groups, 1 kHz, span)"
+      ],
+      "answer": 3,
+      "explain": "10 samples and 100 samples are two different criteria; the same number is 10 ms at 1 kHz and 100 ms at 100 Hz.",
+      "focus": "a criterion must carry its conditions"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "b1-11-voltage-divider-and-potentiometer",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "A 10 kΩ potentiometer at 50% — what is the source impedance seen from the wiper?",
+      "options": ["5 kΩ", "10 kΩ", "2.5 kΩ", "0 Ω"],
+      "answer": 2,
+      "explain": "5 kΩ in parallel with 5 kΩ is 2.5 kΩ; at positions 0% and 100% the source impedance is 0 Ω, because the wiper sits directly on a terminal. One potentiometer has three source impedances at three positions.",
+      "focus": "the source impedance is not the nominal value"
+    },
+    {
+      "id": "q2",
+      "question": "A 10 MΩ meter across the 5 kΩ lower arm — what is the reading error?",
+      "options": [
+        "0.41 mV (about 0.51 steps), cannot be judged",
+        "4.1 mV (about 5 steps), can be judged",
+        "0.806 mV, exactly one step",
+        "16.5 nV, cannot be judged"
+      ],
+      "answer": 0,
+      "explain": "5 kΩ becomes 4.9975 kΩ, the divider ratio goes from 0.5 to 0.499875, the reading is 1.64959 V, which is 0.41 mV below the calculated 1.65 V; divided by the step of 0.806 mV it is 0.51, smaller than one step, so it cannot be judged.",
+      "focus": "the meter is also a load"
+    },
+    {
+      "id": "q3",
+      "question": "On the 100 kΩ range at 50%, what are the source impedance and the meter error?",
+      "options": [
+        "25 kΩ, 0.25% (4.1 mV, cannot be judged)",
+        "25 kΩ, 0.25% (4.1 mV, about 5 steps), can be judged",
+        "100 kΩ, 1% (8.1 mV)",
+        "10 kΩ, 0.025% (0.41 mV)"
+      ],
+      "answer": 1,
+      "explain": "A 100 kΩ range at 50% has a source impedance of 25 kΩ (a factor of 10), an error of 0.25%, 4.1 mV, about 5 steps (the step is 0.806 mV), and that one can be judged. Putting the nominal value straight into the error formula moves the answer by one order of magnitude.",
+      "focus": "the range and the source impedance are two quantities"
+    },
+    {
+      "id": "q4",
+      "question": "What voltage does a wiper contact resistance of 6–9 Ω produce at the divider current of 330 µA?",
+      "options": [
+        "0.41 mV",
+        "0.12 mV",
+        "16.5 nV",
+        "2–3 mV (about 2.5–3.7 steps), can be judged"
+      ],
+      "answer": 3,
+      "explain": "6 Ω × 330 µA = 2 mV and 9 Ω × 330 µA = 2.97 mV, written as 2–3 mV; divided by the step of 0.806 mV it is 2.5–3.7 steps, 5–7 times larger than the meter's loading error, and it is the largest term that decides the criterion in this chain.",
+      "focus": "wiper contact noise"
+    },
+    {
+      "id": "q5",
+      "question": "On a ±5% 10 kΩ potentiometer (9.5–10.5 kΩ) at 50%, what does the tolerance change?",
+      "options": [
+        "the ideal divider ratio 0.5",
+        "only the source impedance (2.375–2.625 kΩ) and the current (314–347 µA); the divider ratio is still 0.5",
+        "the meter's internal resistance of 10 MΩ",
+        "the step of 0.806 mV"
+      ],
+      "answer": 1,
+      "explain": "The divider current is 3.3 V ÷ 10 kΩ = 330 µA, and with ±5% it is 314–347 µA; the tolerance changes the source impedance and the current, not 0.5.",
+      "focus": "the tolerance changes the conditions, not the ratio"
+    },
+    {
+      "id": "q6",
+      "question": "Why is a criterion such as 'reads 10 kΩ' not reproducible?",
+      "options": [
+        "because the tolerance is ±5%",
+        "because the meter's internal resistance is 10 MΩ",
+        "because the criterion does not state the tolerance, the measurement method and the conditions",
+        "because the step is 0.806 mV"
+      ],
+      "answer": 2,
+      "explain": "The criterion must be written as a conditions column: at position 50%, source impedance 2.5 kΩ, meter 10 MΩ, reference point, 10 samples; missing any one of them makes the reading impossible to reproduce (the BOM convention of b3-17).",
+      "focus": "a criterion must carry its conditions"
+    }
+  ]
+}

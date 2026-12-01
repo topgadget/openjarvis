@@ -65,6 +65,18 @@ const PAGES = [
   ['/assets/svg/electronics/adc-reference-mismatch.svg', [200]],
   ['/assets/svg/electronics/power-budget-board.svg', [200]],
   ['/assets/svg/electronics/usb-current-limit.svg', [200]],
+  ['/zh/builds/b1-board-lights/s4-getting-a-stable-reading', [200]],
+  ['/en/builds/b1-board-lights/s4-getting-a-stable-reading', [200]],
+  ['/zh/lesson/b1-11-voltage-divider-and-potentiometer', [200]],
+  ['/en/lesson/b1-11-voltage-divider-and-potentiometer', [200]],
+  ['/zh/lesson/b1-12-averaging-noise', [200]],
+  ['/en/lesson/b1-12-averaging-noise', [200]],
+  ['/zh/lesson/b1-13-first-signal-chain', [200]],
+  ['/en/lesson/b1-13-first-signal-chain', [200]],
+  ['/assets/svg/electronics/voltage-divider-meter-loading.svg', [200]],
+  ['/assets/svg/electronics/potentiometer-wiper.svg', [200]],
+  ['/assets/svg/sensing/averaging-histogram.svg', [200]],
+  ['/assets/svg/sensing/first-signal-chain.svg', [200]],
   ['/zh/glossary', [200]],
   ['/zh/labs', [200]],
   ['/zh/labs/pid-sandbox', [200]],
@@ -518,9 +530,48 @@ for (const [name, ok] of b1s3Checks) {
   console.log(`${ok ? '✓' : '✗'} ${name}`);
 }
 
+// T2.2 第四批（B1 s4）：判据写成可测量的数（散布 = 台阶），而不是形容词；
+// 判据的分辨率必须优于要判定的量，"等于"不算判得出。断言的是渲染页里的数仍然互相解释。
+const b1s4Ids = ['b1-11-voltage-divider-and-potentiometer', 'b1-12-averaging-noise', 'b1-13-first-signal-chain'];
+const b1s4Pages = {};
+for (const id of b1s4Ids) b1s4Pages[id] = await (await fetch(BASE + `/zh/lesson/${id}`)).text();
+const b1s4Svg = {};
+for (const f of ['electronics/voltage-divider-meter-loading', 'electronics/potentiometer-wiper', 'sensing/averaging-histogram', 'sensing/first-signal-chain'])
+  b1s4Svg[f] = await (await fetch(BASE + `/assets/svg/${f}.svg`)).text();
+const b1s4Checks = [
+  ['b1-11 源阻抗是 wiper 两边的并联（5 kΩ ∥ 5 kΩ = 2.5 kΩ，不是标称 10 kΩ）', b1s4Pages[b1s4Ids[0]].includes('5 kΩ ∥ 5 kΩ = 2.5 kΩ')],
+  ['b1-11 三个位置三个源阻抗（0%、100% 上是 0 Ω，表误差是 0）', b1s4Pages[b1s4Ids[0]].includes('0 Ω')],
+  ['b1-11 表负载误差判不出来（0.41 mV = 0.025% = 0.51 个台阶，小于 0.806 mV）', b1s4Pages[b1s4Ids[0]].includes('0.41 mV') && b1s4Pages[b1s4Ids[0]].includes('0.51') && b1s4Pages[b1s4Ids[0]].includes('判不出来')],
+  ['b1-11 分压比被表改变（0.5 对 0.499875，读数 1.64959 V）', b1s4Pages[b1s4Ids[0]].includes('0.499875') && b1s4Pages[b1s4Ids[0]].includes('1.64959 V')],
+  ['b1-11 换档就是换源阻抗（100 kΩ 档 25 kΩ → 0.25%、4.1 mV、约 5 个台阶，判得出来）', b1s4Pages[b1s4Ids[0]].includes('25 kΩ') && b1s4Pages[b1s4Ids[0]].includes('0.25%') && b1s4Pages[b1s4Ids[0]].includes('4.1 mV')],
+  ['b1-11 wiper 接触是这条链上最大的一项（6–9 Ω × 330 µA = 2–3 mV，比表负载大 5–7 倍）', b1s4Pages[b1s4Ids[0]].includes('6–9 Ω') && b1s4Pages[b1s4Ids[0]].includes('330 µA') && b1s4Pages[b1s4Ids[0]].includes('2–3 mV') && b1s4Pages[b1s4Ids[0]].includes('5–7 倍')],
+  ['b1-11 容差改的是条件不是比值（±5% → 2.375–2.625 kΩ、314–347 µA，0.5 不变）', b1s4Pages[b1s4Ids[0]].includes('2.375–2.625 kΩ') && b1s4Pages[b1s4Ids[0]].includes('314–347 µA')],
+  ['b1-12 除的是 √10 不是 10（7.3 mV → 2.3 mV = 2.86 个台阶，除以 3.16）', b1s4Pages[b1s4Ids[1]].includes('7.3 mV') && b1s4Pages[b1s4Ids[1]].includes('2.3 mV') && b1s4Pages[b1s4Ids[1]].includes('3.16') && b1s4Pages[b1s4Ids[1]].includes('2.86')],
+  ['b1-12 余量小于判据分辨率（0.12 mV < 0.806 mV，单组判不出来；放宽到 4 台阶 3.22 mV）', b1s4Pages[b1s4Ids[1]].includes('0.12 mV') && b1s4Pages[b1s4Ids[1]].includes('0.806 mV') && b1s4Pages[b1s4Ids[1]].includes('3.22 mV')],
+  ['b1-12 均值与中位数处理不同的东西（尖峰 40 mV → 均值抬起 4 mV、5 个台阶；中位数窗口 5 不动）', b1s4Pages[b1s4Ids[1]].includes('40 mV') && b1s4Pages[b1s4Ids[1]].includes('4 mV') && b1s4Pages[b1s4Ids[1]].includes('中位数')],
+  ['b1-12 同一个窗口在两个采样率上是两个延迟（4.5 ms 对 45 ms）', b1s4Pages[b1s4Ids[1]].includes('4.5 ms') && b1s4Pages[b1s4Ids[1]].includes('45 ms')],
+  ['b1-12 平均决定散布不决定偏移（参考点差 3.2 mV 仍在；量化 ±0.403 mV 不是随机噪声）', b1s4Pages[b1s4Ids[1]].includes('3.2 mV') && b1s4Pages[b1s4Ids[1]].includes('0.403 mV')],
+  ['b1-13 三环各有一条判据（171 mV 判得出、0.41 mV 判不出、0.12 mV 判不出）', b1s4Pages[b1s4Ids[2]].includes('171 mV') && b1s4Pages[b1s4Ids[2]].includes('3.671 V') && b1s4Pages[b1s4Ids[2]].includes('判得出来')],
+  ['b1-13 三种口径不能相加（余量 / 系统偏移 / 散布，最大项 5 mV 约 6 个台阶决定判据）', b1s4Pages[b1s4Ids[2]].includes('不能相加') && b1s4Pages[b1s4Ids[2]].includes('5 mV') && b1s4Pages[b1s4Ids[2]].includes('6 个台阶')],
+  ['b1-13 记录表四列与排查顺序（位置、读数、次数、散布；电源、参考点、分压、ADC）', b1s4Pages[b1s4Ids[2]].includes('位置、读数、次数、散布') && b1s4Pages[b1s4Ids[2]].includes('电源、参考点、分压、ADC')],
+  ['四张图示的 aria-label 带这一批的固定数字', b1s4Svg['electronics/voltage-divider-meter-loading'].includes('0.41 mV') && b1s4Svg['electronics/potentiometer-wiper'].includes('2–3 mV') && b1s4Svg['sensing/averaging-histogram'].includes('3.16') && b1s4Svg['sensing/first-signal-chain'].includes('171 mV')],
+  ['三章的自测题库都渲染（题面出现在页面上）', b1s4Ids.every((id) => {
+    const disc = { 'b1-11-voltage-divider-and-potentiometer': 'electronics', 'b1-12-averaging-noise': 'sensing', 'b1-13-first-signal-chain': 'sensing' }[id];
+    const qz = JSON.parse(fs.readFileSync(path.join(CONTENT, 'quizzes', disc, `${id}.json`), 'utf8'));
+    return b1s4Pages[id].includes(qz.questions[0].question);
+  })],
+  ['三章都写全判据的条件列（条件 + 次数 + 测量方法）', b1s4Ids.every((id) => b1s4Pages[id].includes('条件'))],
+  ['B1 s4 外链视频只做跳转（三个视频 ID 出现在页面上）', b1s4Pages[b1s4Ids[0]].includes('LBRM9lARNN8') && b1s4Pages[b1s4Ids[1]].includes('iPYacJZM5Z0') && b1s4Pages[b1s4Ids[2]].includes('zARSuyJtHYg')],
+];
+for (const [name, ok] of b1s4Checks) {
+  if (!ok) fail++;
+  console.log(`${ok ? '✓' : '✗'} ${name}`);
+}
+
 // 图示文件名是单一来源：同名不能画两组数。这一条守的是第三批改名的三个文件
-// （duty-cycle-50-percent / rc-filter-1k-100uf / power-budget-board 分别让给 b3-03 与 b3-06）。
-const s3Names = ['gpio-source-sink', 'first-loop', 'duty-cycle-50-percent', 'rc-filter-1k-100uf', 'adc-steps', 'adc-reference-mismatch', 'power-budget-board', 'usb-current-limit'];
+// （duty-cycle-50-percent / rc-filter-1k-100uf / power-budget-board 分别让给 b3-03 与 b3-06），
+// 以及第四批的四张新图（batch 4 的四个名字先与已有的 68 个比对过，无冲突）。
+const s3Names = ['gpio-source-sink', 'first-loop', 'duty-cycle-50-percent', 'rc-filter-1k-100uf', 'adc-steps', 'adc-reference-mismatch', 'power-budget-board', 'usb-current-limit', 'voltage-divider-meter-loading', 'potentiometer-wiper', 'averaging-histogram', 'first-signal-chain'];
 function walk(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
     e.isDirectory() ? walk(path.join(dir, e.name)) : (e.name.endsWith('.mdx') ? [path.join(dir, e.name)] : []));
@@ -538,7 +589,7 @@ if (nameProblems.length) {
   fail += nameProblems.length;
   nameProblems.forEach((n) => console.log(`✗ 图示文件名被两个章共用：${n}`));
 } else {
-  console.log(`✓ 8 张图示文件名各自只有一个主人（同名不画两组数）`);
+  console.log(`✓ ${s3Names.length} 张图示文件名各自只有一个主人（同名不画两组数）`);
 }
 
 process.exit(fail ? 1 : 0);

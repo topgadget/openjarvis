@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 460" role="img" aria-label="同一位置读 100 次：单读散布 7.3 mV（9 个台阶）；10 次平均后 2.3 mV（2.86 个台阶），除以的是 √10 = 3.16，不是 10。判据线 3 个台阶（2.42 mV）与期望 2.3 mV 的余量是 0.12 mV，小于一个台阶（0.806 mV），单组判不出来">
+  <style>
+    .axis { fill: none; stroke: var(--c-muted); stroke-width: 1.5; }
+    .bar { fill: color-mix(in srgb, var(--c-signal) 18%, transparent); stroke: var(--c-signal); stroke-width: 1.5; }
+    .bar2 { fill: color-mix(in srgb, var(--c-accent) 20%, transparent); stroke: var(--c-accent); stroke-width: 1.5; }
+    .line { fill: none; stroke: var(--c-danger); stroke-width: 2; stroke-dasharray: 6 4; }
+    .alt { fill: none; stroke: var(--c-muted); stroke-width: 1.5; stroke-dasharray: 4 4; }
+    .lbl { font: 13px/1.35 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .signal { fill: var(--c-signal); }
+    .accent { fill: var(--c-accent); }
+    .danger { fill: var(--c-danger); }
+  </style>
+
+  <text class="lbl" x="40" y="28">同一位置读 100 次，按 10 次分组；柱高是散布（极差），单位 mV</text>
+  <text class="lbl muted" x="40" y="46">竖刻度 30 px = 1 mV；红线是判据线 3 个台阶（2.42 mV），灰线是放宽后的 4 个台阶（3.22 mV）</text>
+
+  <path class="axis" d="M40 400 H520" />
+  <path class="line" d="M40 327 H520" />
+  <text class="lbl danger" x="452" y="321">判据线 2.42 mV</text>
+  <path class="alt" d="M40 303 H520" />
+  <text class="lbl muted" x="452" y="297">4 个台阶 3.22 mV</text>
+
+  <g>
+    <rect class="bar" x="70" y="181" width="90" height="219" />
+    <text class="lbl signal" x="70" y="175">7.3 mV = 9 个台阶</text>
+    <text class="lbl" x="70" y="424">单读散布</text>
+    <text class="lbl muted" x="70" y="442">100 次、1 kHz、极差</text>
+  </g>
+  <g>
+    <rect class="bar2" x="210" y="331" width="90" height="69" />
+    <text class="lbl accent" x="210" y="347">2.3 mV = 2.86 个台阶</text>
+    <text class="lbl" x="210" y="424">10 次平均后</text>
+    <text class="lbl muted" x="210" y="442">除以 √10 = 3.16，不是 10</text>
+  </g>
+  <g>
+    <path class="alt" d="M210 331 H320" />
+    <text class="lbl danger" x="330" y="330">余量 0.12 mV</text>
+    <text class="lbl danger" x="330" y="348">小于一个台阶 0.806 mV</text>
+    <text class="lbl danger" x="330" y="366">单组判不出来</text>
+    <text class="lbl muted" x="330" y="384">要单组判得出：放宽到 4 个台阶，或用 10 组的分布判</text>
+  </g>
+
+  <text class="lbl muted" x="40" y="456">口径成立的前提：白噪声、独立采样。平均只改散布，不改台阶宽，也不消除系统性偏移（参考点差 3.2 mV 仍在）。</text>
+</svg>

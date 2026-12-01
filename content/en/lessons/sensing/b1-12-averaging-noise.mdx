@@ -1,0 +1,121 @@
+---
+id: b1-12-averaging-noise
+title:
+  zh: 平均与噪声：用次数换分辨率，但除的是 √10 不是 10
+  en: "Averaging and Noise: Samples Are Traded for Resolution, but the Divisor Is the Square Root of 10, Not 10"
+level: L0
+discipline: sensing
+build: b1-board-lights
+stage: s4-getting-a-stable-reading
+prereqs: [b1-09-adc-and-resolution]
+media:
+  - name: averaging-histogram
+    type: svg
+    src: assets/svg/sensing/averaging-histogram.svg
+    caption: "Read 100 samples at the same position: the single-reading scatter is 7.3 mV (9 steps); after averaging 10 samples it is 2.3 mV (2.86 steps), because the divisor is √10 = 3.16, not 10. The gap between the criterion line of 3 steps (2.42 mV) and the expected 2.3 mV is 0.12 mV, smaller than one step (0.806 mV), so a single group cannot be judged."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/sensing/b1-12-averaging-noise.json
+hands_on:
+  materials:
+    - "ESP32 board (3.3 V supply, 12 bit ADC)"
+    - "10 kΩ potentiometer held still at the 50% position"
+    - "multimeter (10 MΩ, as the reference source)"
+    - "one loose Dupont wire (deliberately poor contact, to make a single spike)"
+    - "record table (100 readings, grouped by 10)"
+  steps:
+    - "Read 100 samples at rest at 50%, split them into 10 groups of 10, and record the span of each group and the overall mean."
+    - "Take the single-reading scatter as the noise floor: 7.3 mV, which is 9 steps (from b3-05)."
+    - "Compare each group's span with the criterion line of 3 steps (2.42 mV): the expectation is 2.3 mV and the margin is 0.12 mV, smaller than one step, so a single group cannot be judged — write this into the record table."
+    - "Make one single spike (40 mV) inside the same window and compare how much the mean is lifted (4 mV, 5 steps) with the median (window 5)."
+    - "Change the sampling rate from 1 kHz to 100 Hz and recalculate the window length and the group delay (100 ms and 45 ms)."
+    - "Compare the average with the reference source (the meter reading of 1.65 V), write the difference as a systematic offset, and state that averaging cannot remove it."
+  expected: "About half of the 10 groups sit near the criterion line, because the gap between the expected 2.3 mV and the criterion line of 2.42 mV is smaller than one step (0.806 mV); the criterion must state the number of samples (100 readings, 10 groups), the measurement method (span), the sampling rate (1 kHz) and the reference point, otherwise it cannot be reproduced. For the spike: the mean is lifted by 4 mV while the median does not move."
+pitfalls:
+  - "Writing the post-average scatter into the acceptance test without the number of samples and the sampling rate: 10 samples and 100 samples are two different criteria."
+  - "Treating √10 as 10: averaging 10 times divides by 3.16, not by 10."
+  - "Using averaging to fix a systematic offset: the 3.2 mV reference-point difference (from b1-06) is not averaged away."
+  - "Expecting averaging to improve quantisation: ±0.403 mV is the step itself, not random noise."
+  - "Using a long window on a slowly changing signal: 10 samples at 1 kHz is 10 ms, at 100 Hz it is 100 ms (group delay (10−1)/2 = 4.5 samples)."
+citations:
+  - title: "Exponential Moving Average filter（Gergely Bencsik, 2024-03-10）"
+    url: https://www.youtube.com/watch?v=iPYacJZM5Z0
+    license: 引用（未转载原文）
+status: published
+updated: 2026-12-01
+---
+
+## 1. One-sentence concept
+
+Averaging trades samples for scatter, but what it changes is a statistic, not accuracy; the divisor is √10, not 10. Averaging does not remove a systematic offset and cannot improve quantisation.
+
+## 2. Why learn this
+
+"Stable reading" is an adjective; the criterion is a number of scatter. This chapter writes the B1 acceptance convention as a comparable number (following the step size of b1-09 and the noise table of b3-05), and every later acceptance test uses the same sentence pattern.
+
+## 3. Core concepts
+
+**3.1 The noise floor is read, not calculated**
+
+Read 100 samples at a static position: the span is 7.3 mV, which is 9 steps (the four terms of b3-05: quantisation, supply ripple, contact resistance, mechanical vibration). This is a measured value, not the four terms added together.
+
+**3.2 The divisor is √10, not 10**
+
+A 10-sample average takes 7.3 mV down to 2.3 mV, which is 2.86 steps; the divisor is √10 = 3.16. "Averaging 10 times" is not "10 times more accurate". The convention holds only for white noise and independent samples: at 100 Hz sampling a window of 10 covers 100 ms, and if the period of the noise source is a whole multiple of the window length the samples are not independent, so √10 does not apply.
+
+**3.3 The criterion line, the expectation and the resolution of the criterion are three quantities**
+
+The criterion line is 3 steps (2.42 mV), the expectation is 2.3 mV, and the margin is 0.12 mV — smaller than one step (0.806 mV), so no single group can be judged. There are two judgeable ways to write it: judge on the distribution of 10 groups (writing each group's span into the record table), or loosen the criterion line to 4 steps (3.22 mV, the 10 bit step of b1-09), which can be judged on a single group.
+
+**3.4 The mean and the median handle different things**
+
+A single spike of 40 mV (about 50 steps) lifts the mean by 4 mV (5 steps) inside a window of 10, while the median (window 5) does not move. The median is immune to a single outlier, not to overall noise; it fails when more than half the samples in the window are outliers.
+
+**3.5 The same window is two delays at two sampling rates**
+
+At 1 kHz sampling with a window of 10, the group delay is (10−1)/2 = 4.5 samples = 4.5 ms (from b3-05). At 100 Hz sampling the same window of 10 is a window of 100 ms and a group delay of 45 ms, a factor of 10. The instrument's integrating window must match the period of the signal being measured.
+
+**3.6 Averaging sets the scatter, not the offset**
+
+A reference-point difference of 3.2 mV (from b1-06) is still there after averaging 100 samples. The same applies to quantisation at ±0.403 mV: that is the step itself, not random noise.
+
+## 4. Figures and interaction
+
+<Figure name="averaging-histogram" />
+
+The left column is the single-reading scatter (7.3 mV, 9 steps) and the right one is the scatter after averaging 10 samples (2.3 mV, 2.86 steps); the criterion line of 3 steps (2.42 mV) is drawn across both. The margin of 0.12 mV is smaller than one step (0.806 mV), and on the figure that width is exactly what cannot be judged.
+
+## 5. Hands-on
+
+<HandsOn />
+
+```cpp
+const int ADC_PIN = 35;
+
+int buf[10]; int n = 0; long sum = 0;
+
+void loop() {
+  int x = analogRead(ADC_PIN);
+  sum -= buf[n]; buf[n] = x; sum += x; n = (n + 1) % 10;
+  Serial.printf("raw=%4d mean10=%4d\n", x, sum / 10);
+  delay(1);
+}
+```
+
+Watch two things: the distribution of the spans of the 10 groups at rest (the criterion is the distribution, not one group), and the fact that the mean is lifted by 4 mV during the spike while the median does not move. The record table carries the number of samples, the measurement method, the sampling rate and the reference point; missing any one of them makes the reading impossible to reproduce.
+
+## 6. Quiz
+
+<Quiz />
+
+## 7. Common traps and troubleshooting
+
+- **Writing only the average as the criterion**: the criterion is the scatter (a span below 2.42 mV), and it must carry the number of samples (100 readings, 10 groups) and the sampling rate (1 kHz).
+- **Treating √10 as 10**: the expected 2.3 mV is the result of dividing by 3.16, not by 10.
+- **A margin smaller than the resolution of the criterion**: 0.12 mV is smaller than one step (0.806 mV), so a single group cannot be judged; write the boundary of what cannot be judged, or loosen the criterion line to 4 steps (3.22 mV).
+- **Using averaging to fix an offset**: the 3.2 mV reference-point difference is still there after averaging (from b1-06).
+- **A long window on a slow change**: a window of 10 is 4.5 ms at 1 kHz and 45 ms at 100 Hz.
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figures and the experiment on this page are self-made under CC BY 4.0; external links are citations and summaries only, the original text is not reproduced.

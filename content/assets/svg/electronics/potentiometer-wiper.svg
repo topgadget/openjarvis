@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 460" role="img" aria-label="电位器三个端子与 wiper：位置 0%、50%、100% 的源阻抗是 0 Ω、2.5 kΩ、0 Ω；wiper 接触电阻 6–9 Ω 在分压电流 330 µA 上是 2–3 mV（2.5–3.7 个台阶），比表的负载误差 0.41 mV 大 5–7 倍；100 kΩ 档在 50% 的源阻抗是 25 kΩ，误差 4.1 mV，约 5 个台阶">
+  <style>
+    .axis { fill: none; stroke: var(--c-muted); stroke-width: 1.5; }
+    .wire { fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; }
+    .track { fill: color-mix(in srgb, var(--c-signal) 15%, transparent); stroke: var(--c-signal); stroke-width: 1.5; }
+    .bar { fill: color-mix(in srgb, var(--c-accent) 20%, transparent); stroke: var(--c-accent); stroke-width: 1.5; }
+    .bar2 { fill: color-mix(in srgb, var(--c-warn) 18%, transparent); stroke: var(--c-warn); stroke-width: 1.5; }
+    .line { fill: none; stroke: var(--c-danger); stroke-width: 2; stroke-dasharray: 6 4; }
+    .node { fill: var(--c-accent); }
+    .lbl { font: 13px/1.35 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .signal { fill: var(--c-signal); }
+    .warn { fill: var(--c-warn); }
+    .accent { fill: var(--c-accent); }
+    .danger { fill: var(--c-danger); }
+  </style>
+
+  <text class="lbl" x="40" y="28">三个端子：轨的两端（端子 A、端子 B）与 wiper；wiper 接触电阻 6–9 Ω</text>
+  <text class="lbl muted" x="40" y="46">分压电流 3.3 V ÷ 10 kΩ = 330 µA（±5% 时 314–347 µA）</text>
+
+  <!-- resistive track and wiper at 50% -->
+  <rect class="track" x="60" y="80" width="360" height="18" />
+  <circle class="node" cx="60" cy="89" r="5" />
+  <circle class="node" cx="420" cy="89" r="5" />
+  <text class="lbl signal" x="60" y="70">端子 A</text>
+  <text class="lbl signal" x="392" y="70">端子 B</text>
+  <path class="wire" d="M240 46 V80" />
+  <path class="wire" d="M240 98 V130" />
+  <circle class="node" cx="240" cy="98" r="5" />
+  <path class="wire" d="M232 54 L240 80 L248 54" />
+  <text class="lbl accent" x="252" y="60">wiper 在 50%</text>
+  <text class="lbl" x="252" y="118">源阻抗 5 kΩ ∥ 5 kΩ = 2.5 kΩ</text>
+
+  <!-- the three positions -->
+  <text class="lbl" x="40" y="164">位置 → 源阻抗 → 表的负载误差（表 10 MΩ）</text>
+  <text class="lbl muted" x="60" y="184">0%：源阻抗 0 Ω → 误差 0（wiper 直接落在端子上）</text>
+  <text class="lbl warn" x="60" y="204">50%：源阻抗 2.5 kΩ → 误差 0.41 mV（0.025%）= 0.51 个台阶 → 判不出来</text>
+  <text class="lbl muted" x="60" y="224">100%：源阻抗 0 Ω → 误差 0</text>
+
+  <!-- the three terms on one scale: 30 px per mV, dashed line = one step -->
+  <path class="line" d="M40 376 H520" />
+  <text class="lbl danger" x="392" y="370">一个台阶 0.806 mV</text>
+  <path class="axis" d="M40 406 H520" />
+  <g>
+    <rect class="bar2" x="60" y="394" width="70" height="12" />
+    <text class="lbl warn" x="60" y="388">0.41 mV</text>
+    <text class="lbl" x="60" y="424">表负载（2.5 kΩ）</text>
+    <text class="lbl warn" x="60" y="442">柱顶在台阶线之下：判不出来</text>
+  </g>
+  <g>
+    <rect class="bar" x="180" y="316" width="70" height="90" />
+    <text class="lbl accent" x="180" y="310">2–3 mV（2.5–3.7 台阶）</text>
+    <text class="lbl" x="180" y="424">wiper 接触（6–9 Ω × 330 µA）</text>
+    <text class="lbl accent" x="180" y="442">比表负载大 5–7 倍：判得出来</text>
+  </g>
+  <g>
+    <rect class="bar" x="300" y="283" width="70" height="123" />
+    <text class="lbl accent" x="300" y="277">4.1 mV（约 5 台阶）</text>
+    <text class="lbl" x="300" y="424">100 kΩ 档的源阻抗 25 kΩ</text>
+    <text class="lbl accent" x="300" y="442">10 倍口径：判得出来</text>
+  </g>
+  <text class="lbl muted" x="40" y="456">同一个表、同一个台阶，三个口径分别随源阻抗与电流走，不能合并成「电位器误差」。</text>
+</svg>

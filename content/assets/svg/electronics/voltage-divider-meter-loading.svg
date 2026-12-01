@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" role="img" aria-label="10 kΩ 电位器放在 50%，上臂与下臂各 5 kΩ，算出中点 1.65 V；10 MΩ 的表并在下臂上把它变成 4.9975 kΩ，读数 1.64959 V，差 0.41 mV（0.025%），约 0.51 个台阶，小于一个台阶 0.806 mV，判不出来">
+  <style>
+    .axis { fill: none; stroke: var(--c-muted); stroke-width: 1.5; }
+    .wire { fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; }
+    .res { fill: color-mix(in srgb, var(--c-signal) 15%, transparent); stroke: var(--c-signal); stroke-width: 1.5; }
+    .load { fill: color-mix(in srgb, var(--c-warn) 18%, transparent); stroke: var(--c-warn); stroke-width: 1.5; }
+    .bar { fill: color-mix(in srgb, var(--c-warn) 18%, transparent); stroke: var(--c-warn); stroke-width: 1.5; }
+    .line { fill: none; stroke: var(--c-danger); stroke-width: 2; stroke-dasharray: 6 4; }
+    .node { fill: var(--c-accent); }
+    .lbl { font: 13px/1.35 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .signal { fill: var(--c-signal); }
+    .warn { fill: var(--c-warn); }
+    .accent { fill: var(--c-accent); }
+    .danger { fill: var(--c-danger); }
+  </style>
+
+  <text class="lbl" x="40" y="28">10 kΩ 电位器放在 50%：上臂 5 kΩ、下臂 5 kΩ，电源 3.3 V</text>
+  <text class="lbl muted" x="40" y="46">虚线是一个台阶（0.806 mV）。判据是读数，不是形容词。</text>
+
+  <!-- the divider -->
+  <path class="wire" d="M110 74 V112" />
+  <text class="lbl signal" x="70" y="66">3.3 V</text>
+  <rect class="res" x="100" y="112" width="20" height="52" />
+  <text class="lbl" x="130" y="142">上臂 5 kΩ</text>
+  <path class="wire" d="M110 164 V212" />
+  <circle class="node" cx="110" cy="212" r="5" />
+  <text class="lbl accent" x="130" y="206">wiper（输出）</text>
+  <text class="lbl accent" x="130" y="224">源阻抗 5 kΩ ∥ 5 kΩ = 2.5 kΩ</text>
+  <rect class="res" x="100" y="242" width="20" height="52" />
+  <text class="lbl" x="130" y="272">下臂 5 kΩ → 并表后 4.9975 kΩ</text>
+  <path class="wire" d="M110 294 V330" />
+  <path class="axis" d="M60 330 H170" />
+  <text class="lbl muted" x="60" y="348">参考点（GND）</text>
+
+  <!-- the meter, in parallel with the lower arm -->
+  <circle class="load" cx="260" cy="246" r="26" />
+  <text class="lbl warn" x="240" y="251">10 MΩ</text>
+  <path class="wire" d="M110 212 H260 V220" />
+  <path class="wire" d="M260 272 V330" />
+  <text class="lbl warn" x="300" y="246">表并在下臂上：表自己也是负载</text>
+
+  <!-- error against the one-step line -->
+  <path class="line" d="M40 388 H520" />
+  <text class="lbl danger" x="390" y="382">一个台阶 0.806 mV</text>
+  <rect class="bar" x="60" y="360" width="70" height="28" />
+  <text class="lbl warn" x="60" y="354">表的负载误差 0.41 mV（0.025%）= 0.51 个台阶</text>
+  <text class="lbl" x="60" y="410">算 1.65 V · 读 1.64959 V · 柱顶在台阶线之下：判不出来</text>
+  <text class="lbl muted" x="60" y="428">条件：DC 电压档、输入阻抗 10 MΩ、参考点 GND、位置 50%。</text>
+</svg>

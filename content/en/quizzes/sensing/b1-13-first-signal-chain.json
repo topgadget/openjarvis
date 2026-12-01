@@ -1,0 +1,83 @@
+{
+  "lesson": "b1-13-first-signal-chain",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Of the three ring criteria, which two can be judged?",
+      "options": [
+        "the 0.41 mV of the supply ring and the 0.12 mV of the divider ring",
+        "the 171 mV of the supply ring and the distribution of the 20 groups of the ADC ring",
+        "the 0.41 mV of the divider ring and the 2.42 mV of the ADC ring",
+        "all three can be judged"
+      ],
+      "answer": 1,
+      "explain": "The 171 mV (a terminal of 3.671 V against the 3.5 V the LDO needs) is a margin and can be judged; the ADC ring is judged on the distribution of 20 groups; the single-group 0.41 mV and 0.12 mV both cannot be judged.",
+      "focus": "what can be judged and what cannot"
+    },
+    {
+      "id": "q2",
+      "question": "Do the three numbers 171 mV, 0.41 mV and 2.42 mV make sense when added together?",
+      "options": [
+        "yes, adding them gives a total error of 173.83 mV",
+        "yes, because they have the same unit",
+        "no meaning, but averaging gives one",
+        "no meaning: the margin, the systematic offset and the scatter are three conventions, and the largest term (supply ripple of 5 mV, about 6 steps) decides the criterion"
+      ],
+      "answer": 3,
+      "explain": "The three conventions have different units and different statistical natures and cannot be added into one total error; the largest term decides whether the criterion holds.",
+      "focus": "different conventions cannot be added"
+    },
+    {
+      "id": "q3",
+      "question": "Which are the four columns of the record table?",
+      "options": [
+        "voltage, current, resistance, power",
+        "position, reading, number of samples, scatter",
+        "position, reading, temperature, humidity",
+        "mean, median, standard deviation, span"
+      ],
+      "answer": 1,
+      "explain": "Each line also carries the conditions (source impedance, meter input impedance, reference point, sampling rate); without the number of samples and the measurement method the reading cannot be reproduced (the BOM convention of b3-17).",
+      "focus": "the record table format"
+    },
+    {
+      "id": "q4",
+      "question": "When the three sources (calculation, meter, ADC) disagree, what is the troubleshooting order?",
+      "options": [
+        "ADC, divider, meter, supply",
+        "divider, ADC, supply, reference point",
+        "reference point, supply, ADC, divider",
+        "supply, reference point, divider, ADC, changing one ring at a time"
+      ],
+      "answer": 3,
+      "explain": "Judge first the one that can be judged (the 171 mV of the supply ring), then go on; this is the smallest version of the six-layer method of b3-16.",
+      "focus": "the troubleshooting order"
+    },
+    {
+      "id": "q5",
+      "question": "Running 20 groups of 10 samples, about half sit near the criterion line; why?",
+      "options": [
+        "because the sampling rate is 1 kHz",
+        "because the criterion line of 2.42 mV is too loose",
+        "because the gap of 0.12 mV between the expected 2.3 mV and the criterion line of 2.42 mV is smaller than one step (0.806 mV)",
+        "because the supply ripple of 5 mV is too large"
+      ],
+      "answer": 2,
+      "explain": "The resolution of a criterion must be better than the quantity being judged; to judge a single group, loosen the line to 4 steps (3.22 mV).",
+      "focus": "about half the groups on the line"
+    },
+    {
+      "id": "q6",
+      "question": "Why is writing the acceptance test as 'a stable reading' not reproducible?",
+      "options": [
+        "because the adjective is too long",
+        "because the criterion must be written as a number, a measurement method and a number of samples (the convention of b3-17)",
+        "because a reading cannot be stable",
+        "because 10 samples are too few"
+      ],
+      "answer": 1,
+      "explain": "A criterion is a number plus a measurement method plus a number of samples; recording only the successful path is not an acceptance test (the troubleshooting convention of b3-16).",
+      "focus": "a criterion is a reading, not an adjective"
+    }
+  ]
+}
