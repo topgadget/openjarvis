@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" role="img" aria-label="功率是电流的平方乘以电阻：220 Ω 上 31.8 mA 发出 222 mW，超过 1/8 W（125 mW）额定值 1.8 倍；换 1 kΩ 后电流 7.0 mA、功率 49 mW；同一块板子换 500 mW 档时 222 mW 是 44%">
+  <style>
+    .axis { fill: none; stroke: var(--c-muted); stroke-width: 1.5; }
+    .bar { fill: color-mix(in srgb, var(--c-warn) 18%, transparent); stroke: var(--c-warn); stroke-width: 1.5; }
+    .bar2 { fill: color-mix(in srgb, var(--c-signal) 18%, transparent); stroke: var(--c-signal); stroke-width: 1.5; }
+    .line { fill: none; stroke: var(--c-danger); stroke-width: 2; stroke-dasharray: 6 4; }
+    .lbl { font: 13px/1.35 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .warn { fill: var(--c-warn); }
+    .signal { fill: var(--c-signal); }
+    .danger { fill: var(--c-danger); }
+  </style>
+
+  <text class="lbl" x="40" y="28">同一个回路的两种走法（P = I²R）</text>
+  <path class="axis" d="M40 330 H520" />
+
+  <!-- rating line: 125 mW -->
+  <path class="line" d="M40 230 H520" />
+  <text class="lbl danger" x="404" y="222">1/8 W 档 = 125 mW（额定）</text>
+
+  <!-- 220 ohm at 31.8 mA: 222 mW -->
+  <rect class="bar" x="80" y="120" width="90" height="210" />
+  <text class="lbl warn" x="80" y="108">222 mW</text>
+  <text class="lbl" x="80" y="352">220 Ω · 31.8 mA</text>
+  <text class="lbl muted" x="80" y="372">0.0318² × 220 = 222 mW</text>
+
+  <!-- 1 kOhm at 7.0 mA: 49 mW -->
+  <rect class="bar2" x="270" y="290" width="90" height="40" />
+  <text class="lbl signal" x="270" y="282">49 mW</text>
+  <text class="lbl" x="270" y="352">1 kΩ · 7.0 mA</text>
+  <text class="lbl muted" x="270" y="372">0.007² × 1000 = 49 mW</text>
+
+  <!-- comparison -->
+  <text class="lbl warn" x="40" y="96">222 mW 对 125 mW → 1.8 倍额定值</text>
+  <text class="lbl muted" x="380" y="96">49 mW 只有档位的三分之一左右</text>
+  <text class="lbl" x="40" y="394">换 500 mW 档：222 ÷ 500 = 44%，同一块板从「超载」变成「留有余量」</text>
+</svg>

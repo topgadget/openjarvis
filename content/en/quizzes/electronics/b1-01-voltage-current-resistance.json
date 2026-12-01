@@ -1,0 +1,62 @@
+{
+  "lesson": "b1-01-voltage-current-resistance",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "A 9.0 V battery (internal resistance taken as zero), an LED drop of 2.0 V, a 220 Ω resistor in series. What is the current?",
+      "options": ["40.9 mA", "31.8 mA", "7.0 mA", "2.0 mA"],
+      "answer": 1,
+      "explain": "I = (9.0 − 2.0) / 220 = 31.8 mA. Subtract the drop first, then divide by the resistance."
+    },
+    {
+      "id": "q2",
+      "question": "Why must the LED's drop be subtracted in the equation?",
+      "options": [
+        "Because the resistor value is inaccurate",
+        "An LED is not a resistor — it takes about 2.0 V itself, and only the remaining drop falls across the resistor",
+        "Because the battery's internal resistance is too large",
+        "Because the ammeter changes the circuit"
+      ],
+      "answer": 1,
+      "explain": "9.0 / 220 gives 40.9 mA, which is the result of treating the LED as a wire. In reality the LED takes 2.0 V, so the current is 31.8 mA — 29% too large."
+    },
+    {
+      "id": "q3",
+      "question": "On an old battery the measured current is 30.5 mA and the resistor drop is 6.7 V. Roughly how much voltage does the internal resistance take?",
+      "options": ["0.3 V", "0.6 V", "2.0 V", "7.0 V"],
+      "answer": 0,
+      "explain": "9.0 − 2.0 − 6.7 = 0.3 V, taken by the internal resistance; internal resistance = 0.3 V ÷ 30.5 mA ≈ 9.4 Ω."
+    },
+    {
+      "id": "q4",
+      "question": "How long does a 250 mAh cell run at 31.8 mA?",
+      "options": ["7.9 hours", "0.3 hours", "9.4 hours", "220 hours"],
+      "answer": 0,
+      "explain": "250 mAh ÷ 31.8 mA ≈ 7.9 h. The basis is the same cell and the same current; an old cell ends sooner because its internal resistance pulls the terminal voltage below the cut-off."
+    },
+    {
+      "id": "q5",
+      "question": "Where does the water analogy mislead?",
+      "options": [
+        "The mapping of height difference to voltage and flow to current itself",
+        "Describing voltage as 'an amount of electricity', and flow as something the pump alone provides",
+        "Comparing a resistor to a narrowed pipe",
+        "The analogy is useless"
+      ],
+      "answer": 1,
+      "explain": "An analogy only builds intuition. Voltage is a difference between two points, not a stored quantity, and the flow is set by the resistance of the whole loop, not by the pump alone."
+    },
+    {
+      "id": "q6",
+      "question": "On the same series loop, how do the currents before the resistor, after the resistor and after the LED relate?",
+      "options": [
+        "They decrease in order, because power is consumed",
+        "They are the same number (31.8 mA); only the drop each part takes differs",
+        "It depends on where you measure",
+        "Current exists only in the resistor"
+      ],
+      "answer": 1,
+      "explain": "A series loop has one path, so the current is the same everywhere; what is consumed is power (P = I²R), not the current itself."
+    }
+  ]
+}

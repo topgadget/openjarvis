@@ -1,0 +1,101 @@
+---
+id: b1-02-ohms-law-with-led
+title:
+  zh: 把欧姆定律用在 LED 上
+  en: Ohm's Law With an LED
+level: L0
+discipline: electronics
+build: b1-board-lights
+stage: s1-circuit-basics
+prereqs: [b1-01-voltage-current-resistance]
+media:
+  - name: iv-curve
+    type: svg
+    src: assets/svg/electronics/led-iv-curve.svg
+    caption: The LED I–V curve — almost no current before the threshold, a sudden change of slope after it, which is why the current has to be limited.
+    source: self-made
+    license: CC BY 4.0
+  - name: reverse-calc
+    type: svg
+    src: assets/svg/electronics/resistor-reverse-calc.svg
+    caption: "Back-calculating the resistor from the target current: (9.0 − 2.0) / 0.020 = 350 Ω; the E12 series has no 350, so take 330 Ω → 21.2 mA, 6% above the target."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/electronics/b1-02-ohms-law-with-led.json
+hands_on:
+  materials:
+    - 9 V battery
+    - breadboard
+    - 1 red LED (Vf 2.0 V)
+    - one each of 220 Ω, 330 Ω and 1 kΩ resistor (0.5 W)
+    - multimeter
+  steps:
+    - "First reverse-calculate from the target of 20 mA: R = (9.0 − 2.0) / 0.020 = 350 Ω, and note the closest buyable E12 value, 330 Ω."
+    - Build the loop with the 330 Ω, measure the voltage across the LED and across the resistor, and back-calculate the current.
+    - Swap in the 220 Ω and the 1 kΩ, back-calculating the current each time (31.8 mA and 7.0 mA), and observe that brightness follows current rather than resistance.
+    - Record the gap between the target current and the actual current, noting that the cause is the value picked from the series, not an arithmetic error.
+  expected: About 21.2 mA on the 330 Ω (6% above target); 31.8 mA on the 220 Ω, clearly brighter; 7.0 mA on the 1 kΩ, clearly dimmer. Brightness follows current — that is the criterion, not an adjective.
+pitfalls:
+  - "Dividing the supply voltage by the resistance with no Vf: 9.0 / 220 = 40.9 mA, which is 29% larger than the actual 31.8 mA."
+  - "Using a GPIO as a supply: on 3.3 V, (3.3 − 2.0) / 0.020 = 65 Ω is a logic-level quantity, while a GPIO can only deliver 40 mA — fine for an indicator LED, not for a module."
+  - "Treating \"350 Ω\" as something you can buy: the E12 series has no such value, the closest is 330 Ω, and the 6% error must be written into the document."
+  - "Treating \"connect straight to the supply\" as safe without the internal-resistance condition: with only 9.4 Ω of internal resistance the current can reach 745 mA, enough to destroy the LED."
+citations:
+  - title: "Why use Current Limiting Resistors | AddOhms #8（AddOhms, 2014-02-09）"
+    url: https://www.youtube.com/watch?v=81zNcctopBI
+    license: 引用（未转载原文）
+  - title: LED forward voltage and current basics（All About Electronics）
+    url: https://www.allaboutcircuits.com/textbook/semiconductors/chapter-4/leds/
+    license: 引用（未转载原文）
+status: published
+updated: 2026-12-01
+---
+
+## 1. Concept in one sentence
+
+An LED is a non-linear device — past its threshold the current rises steeply, so a resistor has to pin it down. In design you work backwards: `R = (supply − Vf) / target current`.
+
+## 2. Why learn it
+
+Forward calculation is verification; backward calculation is design. The whole electrical chain of the robot does the same thing: decide how much current you want, then choose the parts that can provide it. The LED is the smallest example; motor drivers, sensor supplies and regulators are the same action at different scales. Once the backward calculation works, choosing resistors, fuses and supplies stops being guesswork.
+
+## 3. Core concepts
+
+**Vf is a function of the operating point, not a constant**: a red LED is about 2.0 V at 20 mA and about 1.8 V at 1 mA. A criterion must state the current condition as well, otherwise the number 2.0 V has no meaning.
+
+**Backward calculation**: target 20 mA, supply 9.0 V, Vf 2.0 V → `R = (9.0 − 2.0) / 0.020 = 350 Ω`. The E12 series has no 350 Ω; the closest buyable value is 330 Ω, giving 21.2 mA, 6% above target. The correct engineering statement is "take 330 Ω, current 21.2 mA (+6%)", not "we need 350 Ω".
+
+**A 3.3 V system**: `(3.3 − 2.0) / 0.020 = 65 Ω`. The same formula gives a completely different resistor at 3.3 V — the available drop shrinks from 7.0 V to 1.3 V.
+
+**What happens with no resistor**: if only the battery's internal resistance of 9.4 Ω remains, the current can reach (9.0 − 2.0) / 9.4 ≈ 745 mA. In practice the terminal voltage collapses, but this order of magnitude is enough to degrade an LED permanently. "Connect straight to the supply" is unsafe not because no number can be calculated, but because the number is too large.
+
+**Brightness follows current**: 31.8 mA on the 220 Ω, 21.2 mA on the 330 Ω, 7.0 mA on the 1 kΩ — brightness orders itself by current. Using brightness as a criterion is fine, provided you state which current it corresponds to.
+
+## 4. Figures and interaction
+
+<Figure name="iv-curve" />
+
+<Figure name="reverse-calc" />
+
+The two figures say one thing together: the curve shows that past the threshold the current is no longer under your control, and the calculation shows why you hand that control to the resistor.
+
+## 5. Hands-on
+
+<HandsOn />
+
+Criterion: the measured current on each of the three resistors must be within 6% of the back-calculated value (the error of the value taken from the series), and the order of brightness must match the order of current. The "conditions" column of the record table holds the battery type and the measurement points.
+
+## 6. Self-check
+
+<Quiz />
+
+## 7. Common pitfalls and debugging
+
+- **Fastest way to check whether current flows**: measure the drop across the resistor and back-calculate with `I = V_R / R`. Seeing the LED light only proves that some current flows, not how much.
+- **Brightness does not match the calculation**: first confirm the supply is 9.0 V or 3.3 V, then confirm the current condition attached to Vf.
+- **LED very bright, then dimming**: it is already over-current and the device is degraded; use a larger resistor and check whether it was ever connected straight to the supply.
+- **Taking the nominal resistance as the actual one**: resistance cannot be measured with power applied, and a breadboard jumper of about 0.1 Ω is not negligible in a low-resistance loop.
+
+## 8. Sources and licenses
+
+See `citations` in the frontmatter. The figures and the experiment on this page are self-made under CC BY 4.0; external links are jumps and summaries only, the original text is not reproduced.

@@ -1,0 +1,67 @@
+{
+  "lesson": "b1-03-resistor-power-rating",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "A 220 Ω resistor carrying 31.8 mA. What power does it dissipate?",
+      "options": ["125 mW", "222 mW", "49 mW", "44 mW"],
+      "answer": 1,
+      "explain": "P = I²R = 31.8² × 220 = 222 mW. The current is squared first, so doubling the current quadruples the power."
+    },
+    {
+      "id": "q2",
+      "question": "What does 222 mW mean against a 1/8 W (125 mW) rating?",
+      "options": [
+        "44% of the rating",
+        "about a third",
+        "1.8 times the rating — over it",
+        "nothing to do with the rating"
+      ],
+      "answer": 2,
+      "explain": "222 ÷ 125 = 1.8. On a 500 mW rating the same 222 mW becomes 44%."
+    },
+    {
+      "id": "q3",
+      "question": "Swap in a 1 kΩ resistor: current 7.0 mA, power 49 mW. What share of the 125 mW rating is that?",
+      "options": ["44%", "1.8 times", "70%", "about a third"],
+      "answer": 3,
+      "explain": "49 ÷ 125 ≈ 0.39, about a third. Dimming is the price, safety is the result."
+    },
+    {
+      "id": "q4",
+      "question": "After 30 minutes the surface reads about 40 °C. What conditions does this number need?",
+      "options": [
+        "only the measurement time",
+        "a 25 °C environment, still air, bare on the breadboard",
+        "only the temperature reading",
+        "no conditions needed"
+      ],
+      "answer": 1,
+      "explain": "The same package reads about 40 °C at its rated 125 mW and about 70 °C when loaded with 222 mW; without a 25 °C environment and still air the number has no meaning."
+    },
+    {
+      "id": "q5",
+      "question": "A breadboard jumper is about 0.1 Ω. In which loop can it not be ignored?",
+      "options": [
+        "the 220 Ω loop",
+        "the 1 kΩ loop",
+        "it can be ignored in all of them",
+        "a low-resistance loop with only 9.4 Ω of internal resistance (about 1%)"
+      ],
+      "answer": 3,
+      "explain": "0.1 ÷ 9.4 ≈ 1%. The resolution of a criterion must be finer than the quantity being judged, otherwise the measurement itself changes what is measured."
+    },
+    {
+      "id": "q6",
+      "question": "When the 220 Ω value is right but 222 mW exceeds the rating, what is the criterion?",
+      "options": [
+        "the resistance value",
+        "the ratio of power to the rating (1.8)",
+        "the surface temperature",
+        "the current (31.8 mA)"
+      ],
+      "answer": 1,
+      "explain": "The criterion is the ratio 1.8, not the reading itself; a correct reading only proves the first step, and the ratio of power to rating is the acceptance condition."
+    }
+  ]
+}

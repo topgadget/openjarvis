@@ -1,8 +1,17 @@
 id,title,url,license,used_in,type,registered_on,status
+c087,自制图示：空载 9.0 V；带上负载（内阻 9.4 Ω、30.5 mA）后端电压 8.7 V。「标称 9 V」只在空载时成立。,content/assets/svg/electronics/battery-internal-resistance.svg,CC BY 4.0,b1-01-voltage-current-resistance,自制 svg,2026-12-01,active
+c088,自制图示：单一串联回路上处处是同一个电流。电池给的是压降，电流是压降除以电阻的结果。,content/assets/svg/electronics/series-loop.svg,CC BY 4.0,b1-01-voltage-current-resistance,自制 svg,2026-12-01,active
+c004,Ohm's law（Khan Academy）,https://www.khanacademy.org/science/electrical-engineering/ee-circuit-analysis/ee-fundamentals,CC BY-NC-SA 4.0,b1-01-voltage-current-resistance,外链+摘要,2026-11-30,active
+c089,"Ohm's Law - The Learning Circuit（element14 presents, 2018-02-14）",https://www.youtube.com/watch?v=kQoLy_us5J4,引用（未转载原文）,b1-01-voltage-current-resistance,外链+摘要,2026-12-01,active
+c002,自制图示：LED 的伏安曲线：阈值前几乎无电流，阈值后斜率突变——这就是必须限流的原因。,content/assets/svg/electronics/led-iv-curve.svg,CC BY 4.0,b1-02-ohms-law-with-led,自制 svg,2026-11-30,active
+c090,自制图示：从目标电流反算电阻：(9.0 − 2.0) / 0.020 = 350 Ω；E12 系列没有 350，取 330 Ω → 21.2 mA（比目标高 6%）。,content/assets/svg/electronics/resistor-reverse-calc.svg,CC BY 4.0,b1-02-ohms-law-with-led,自制 svg,2026-12-01,active
+c003,LED forward voltage and current basics（All About Electronics）,https://www.allaboutcircuits.com/textbook/semiconductors/chapter-4/leds/,引用（未转载原文）,b1-02-ohms-law-with-led,外链+摘要,2026-11-30,active
+c091,"Why use Current Limiting Resistors | AddOhms #8（AddOhms, 2014-02-09）",https://www.youtube.com/watch?v=81zNcctopBI,引用（未转载原文）,b1-02-ohms-law-with-led,外链+摘要,2026-12-01,active
+c092,自制图示：封装尺寸决定额定功率（125 mW / 250 mW / 500 mW）；25 °C 环境中，125 mW 档跑到额定值时表面约 40 °C，被 222 mW 加载时约 70 °C。,content/assets/svg/electronics/package-rating.svg,CC BY 4.0,b1-03-resistor-power-rating,自制 svg,2026-12-01,active
+c093,自制图示：功率是电流的平方乘以电阻：220 Ω 上 31.8 mA 是 222 mW，超过 1/8 W（125 mW）档 1.8 倍；换 1 kΩ 后电流 7.0 mA、功率 49 mW。,content/assets/svg/electronics/power-dissipation.svg,CC BY 4.0,b1-03-resistor-power-rating,自制 svg,2026-12-01,active
+c094,Resistors（SparkFun Learn）,https://learn.sparkfun.com/tutorials/resistors,引用（未转载原文）,b1-03-resistor-power-rating,外链+摘要,2026-12-01,active
+c095,"Pick the Wrong Resistor Power Rating?（TheElectroBench, 2021-02-07）",https://www.youtube.com/watch?v=NtJGvyIYUGY,引用（未转载原文）,b1-03-resistor-power-rating,外链+摘要,2026-12-01,active
 c001,自制图示：电源、电阻与 LED 的串联回路。电流只有一条路径，电阻决定它的大小。,content/assets/svg/electronics/current-loop.svg,CC BY 4.0,b3-01-limiting-current,自制 svg,2026-11-30,active
-c002,自制图示：LED 的伏安特性：电压过阈值后电流迅速上升，所以必须限流。,content/assets/svg/electronics/led-iv-curve.svg,CC BY 4.0,b3-01-limiting-current,自制 svg,2026-11-30,active
-c003,LED forward voltage and current basics（All About Electronics）,https://www.allaboutcircuits.com/textbook/semiconductors/chapter-4/leds/,引用（未转载原文）,b3-01-limiting-current,外链+摘要,2026-11-30,active
-c004,Ohm's law（Khan Academy）,https://www.khanacademy.org/science/electrical-engineering/ee-circuit-analysis/ee-fundamentals,CC BY-NC-SA 4.0,b3-01-limiting-current,外链+摘要,2026-11-30,active
 c005,"自制图示：两块板各有一个""地""，用导线连起来时，它们是两个点，不是一点。环路里的地电流让参考点本身漂移。",content/assets/svg/electronics/ground-loop.svg,CC BY 4.0,b3-02-voltage-and-ground,自制 svg,2026-11-30,active
 c006,自制图示：同一个中间点，相对底轨读 +3.3 V，相对顶轨读 −1.7 V。数值本身没有意义，差才有意义。,content/assets/svg/electronics/reference-point.svg,CC BY 4.0,b3-02-voltage-and-ground,自制 svg,2026-11-30,active
 c007,"Ground, common ground and ground loops（All About Circuits）",https://www.allaboutcircuits.com/textbook/direct-current/chpt-23/practical-considerations-ground/,引用（未转载原文）,b3-02-voltage-and-ground,外链+摘要,2026-11-30,active

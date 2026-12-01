@@ -1,0 +1,99 @@
+---
+id: b1-01-voltage-current-resistance
+title:
+  zh: 电压、电流与电阻
+  en: Voltage, Current and Resistance
+level: L0
+discipline: electronics
+build: b1-board-lights
+stage: s1-circuit-basics
+prereqs: []
+media:
+  - name: series-loop
+    type: svg
+    src: assets/svg/electronics/series-loop.svg
+    caption: A single series loop — the same current at every point. The battery supplies a drop; current is that drop divided by the resistance.
+    source: self-made
+    license: CC BY 4.0
+  - name: internal-resistance
+    type: svg
+    src: assets/svg/electronics/battery-internal-resistance.svg
+    caption: Open circuit 9.0 V; under load (internal resistance 9.4 Ω, 30.5 mA) the terminal voltage is 8.7 V. The "nominal 9 V" only holds with no load.
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/electronics/b1-01-voltage-current-resistance.json
+hands_on:
+  materials:
+    - "9 V battery (best: one fresh cell around 2 Ω internal and one old cell around 9.4 Ω)"
+    - breadboard
+    - 1 red LED (Vf 2.0 V)
+    - 220 Ω resistor (0.5 W)
+    - multimeter
+  steps:
+    - "Calculate first: `I = (9.0 − 2.0) / 220 = 31.8 mA`, drop across the resistor 7.0 V, drop across the LED 2.0 V."
+    - "Build the loop and read the voltage across the resistor and across the LED; the two readings must add up to the battery's terminal voltage."
+    - "Back-calculate the current from the measured resistor drop (`I = V_R / R`) and compare it with the calculated 31.8 mA."
+    - "Then read the battery terminals under load and compare with the open-circuit 9.0 V, attributing the difference to the internal resistance."
+  expected: On a fresh battery the two currents agree (about 1% apart); on an old one the reading is 30.5 mA with 6.7 V across the resistor, about 4% apart — the gap is exactly the 0.3 V taken by the 9.4 Ω internal resistance. The part that does not match has to be explainable; that is what "calculation matches measurement" means.
+pitfalls:
+  - "Treating \"9 V\" as a number that is always true: the nameplate value only holds open circuit, and under load the terminal voltage is 8.7 V (old battery)."
+  - "Forgetting the LED's drop: 9.0 / 220 gives 40.9 mA, while the actual figure is 31.8 mA — 29% too large."
+  - "Treating current as \"what the battery gives\": current is the drop divided by the resistance. Change the resistor and the current changes; changing the battery only changes where the drop comes from."
+  - "Reconciling only on the successful path: a single reading cannot rule out contact resistance; read the same set of numbers twice, and only matching readings count as a criterion."
+citations:
+  - title: Ohm's law（Khan Academy）
+    url: https://www.khanacademy.org/science/electrical-engineering/ee-circuit-analysis/ee-fundamentals
+    license: CC BY-NC-SA 4.0
+  - title: "Ohm's Law - The Learning Circuit（element14 presents, 2018-02-14）"
+    url: https://www.youtube.com/watch?v=kQoLy_us5J4
+    license: 引用（未转载原文）
+status: published
+updated: 2026-12-01
+---
+
+## 1. Concept in one sentence
+
+Current is not "what the battery gives" — it is the result of a voltage difference divided by a resistance. Change the resistance and the current changes; change the battery and only the source of the drop changes.
+
+## 2. Why learn it
+
+This one phrase is reused on every build line: LED limiting, GPIO limits, motor stall current, fuse selection — all are the same equation written differently. Memorising it as "Ohm's law" is not much use; using it as an account is. Calculate the current, then the drop and the power on each part, then check every line with a multimeter. When calculation and measurement disagree, you must be able to say where the difference comes from (internal resistance, contact resistance, a forgotten drop). That is the acceptance standard of this whole course.
+
+## 3. Core concepts
+
+**Ohm's law**: `I = (V_source − V_load) / R`. A series loop has one path only, so the current at every point of the loop is the same number — 31.8 mA is the same at the resistor, at the LED and along the wire. What differs is the drop each part takes.
+
+**The two numbers of a 9 V battery**: 9.0 V open circuit, 8.7 V at the terminals under a 31.8 mA load. The difference of 0.3 V falls across the internal resistance — about 9.4 Ω on an old 9 V cell (0.3 V ÷ 31.8 mA), about 2 Ω on a fresh one (1% apart). So "9 V" is a conditional quantity, not a constant.
+
+**The water analogy, and where it fails**: height difference like voltage, flow like current, a narrowed pipe like resistance — those three hold. It fails in two places: voltage is a difference, not an amount of electricity stored; and flow is usually described as given by the pump, while in reality the flow is set by the resistance of the whole loop. An analogy builds intuition, it does not replace the equation.
+
+**Capacity and time**: a 250 mAh 9 V cell discharging at 31.8 mA runs for about 7.9 h. On an old cell it ends sooner, because the internal resistance pulls the terminal voltage below the cut-off.
+
+## 4. Figures and interaction
+
+<Figure name="series-loop" />
+
+<Figure name="internal-resistance" />
+
+Numbers to read off the figures: the same current around the loop (31.8 mA), 7.0 V across the resistor, 2.0 V across the LED, and the terminal voltage falling from 9.0 V to 8.7 V.
+
+## 5. Hands-on
+
+<HandsOn />
+
+The reconciliation table (write it all in one sitting): calculated current, measured resistor drop, back-calculated current, the difference, and who the difference belongs to. Without the "conditions" column (fresh or old battery) it cannot be reproduced.
+
+## 6. Self-check
+
+<Quiz />
+
+## 7. Common pitfalls and debugging
+
+- **Reading within 1% of the equation**: normal — that is the order of battery internal resistance and meter accuracy (about 2 Ω).
+- **About 4% apart**: most likely an old battery's internal resistance (about 9.4 Ω). Measuring the open-circuit terminal voltage confirms it.
+- **Calculated 40.9 mA, actual 31.8 mA**: the LED's 2.0 V drop was forgotten.
+- **The two readings do not add up to the terminal voltage**: the measurement points are wrong — voltage is a difference between two points, and placing the probes elsewhere reads a different segment of the loop.
+
+## 8. Sources and licenses
+
+See `citations` in the frontmatter. The figures and the experiment on this page are self-made under CC BY 4.0; external links are jumps and summaries only, the original text is not reproduced.

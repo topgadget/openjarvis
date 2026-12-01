@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 320" role="img" aria-label="单一串联回路：220 Ω 分掉 7.0 V、LED 分掉 2.0 V，回路上处处是同一个电流 31.8 mA——电流是压降除以电阻的结果，不是电池给的">
+  <style>
+    .w { fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; }
+    .res { fill: none; stroke: var(--c-warn); stroke-width: 2; stroke-linecap: round; }
+    .led { fill: none; stroke: var(--c-accent); stroke-width: 2; stroke-linejoin: round; }
+    .flow { fill: none; stroke: var(--c-signal); stroke-width: 2; }
+    .lbl { font: 13px/1.35 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .signal { fill: var(--c-signal); }
+  </style>
+
+  <!-- loop -->
+  <path class="w" d="M60 60 H170" />
+  <path class="w" d="M250 60 H460" />
+  <path class="w" d="M460 60 V110" />
+  <path class="w" d="M460 150 V260" />
+  <path class="w" d="M460 260 H60" />
+  <path class="w" d="M60 260 V170" />
+  <path class="w" d="M60 60 V140" />
+
+  <!-- battery -->
+  <path class="w" d="M45 140 H75" />
+  <path class="w" d="M52 170 H68" />
+  <text class="lbl signal" x="90" y="158">9.0 V（空载）</text>
+
+  <!-- resistor -->
+  <path class="res" d="M170 60 L182 45 L198 75 L214 45 L230 75 L242 60 L250 60" />
+  <text class="lbl" x="170" y="30">220 Ω → 7.0 V</text>
+
+  <!-- led -->
+  <path class="led" d="M445 110 L475 110 M445 150 L475 150" />
+  <path class="led" d="M452 130 L468 130" />
+  <path class="led" d="M446 104 L452 110 M456 100 L462 106" />
+  <path class="led" d="M454 96 L460 102 M462 92 L468 98" />
+  <text class="lbl" x="480" y="136">LED → 2.0 V</text>
+
+  <!-- same current everywhere -->
+  <path class="flow" d="M120 60 h10 M320 60 h10 M460 200 v10 M300 260 h10 M60 210 v10" />
+  <text class="lbl signal" x="120" y="288">回路上每一点都是同一个电流：31.8 mA</text>
+  <text class="lbl muted" x="120" y="308">理想算式（内阻 0）：31.8 mA；带上 9.4 Ω 内阻后是 30.5 mA（见另一张图）</text>
+  <text class="lbl" x="60" y="300">压降分配：7.0 V（电阻）+ 2.0 V（LED）= 9.0 V</text>
+</svg>

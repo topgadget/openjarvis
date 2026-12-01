@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" role="img" aria-label="额定功率由封装尺寸决定：1/8 W 档 125 mW、1/4 W 档 250 mW、1/2 W 档 500 mW；在 25 °C 环境中，125 mW 档跑到额定值时表面约 40 °C，被 222 mW 加载时约 70 °C——电阻值读得对，档位不对照样烧">
+  <style>
+    .body { fill: color-mix(in srgb, var(--c-muted) 12%, transparent); stroke: var(--c-ink); stroke-width: 2; }
+    .bar { fill: color-mix(in srgb, var(--c-signal) 18%, transparent); stroke: var(--c-signal); stroke-width: 1.5; }
+    .hot { fill: color-mix(in srgb, var(--c-warn) 18%, transparent); stroke: var(--c-warn); stroke-width: 2; }
+    .lead { fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; }
+    .axis { fill: none; stroke: var(--c-muted); stroke-width: 1.5; }
+    .lbl { font: 13px/1.35 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .warn { fill: var(--c-warn); }
+  </style>
+
+  <text class="lbl" x="40" y="28">封装尺寸决定散热的能力（同一根电阻体，面积越大越能散热）</text>
+
+  <!-- 125 mW package -->
+  <path class="lead" d="M40 90 H62" />
+  <rect class="hot" x="62" y="78" width="44" height="24" />
+  <path class="lead" d="M106 90 H130" />
+  <text class="lbl warn" x="138" y="94">1/8 W = 125 mW</text>
+  <text class="lbl muted" x="138" y="114">体长约 4 mm · 面包板常见</text>
+
+  <!-- 250 mW package -->
+  <path class="lead" d="M40 150 H62" />
+  <rect class="body" x="62" y="136" width="70" height="28" />
+  <path class="lead" d="M132 150 H158" />
+  <text class="lbl" x="166" y="154">1/4 W = 250 mW</text>
+  <text class="lbl muted" x="166" y="174">体长约 6 mm</text>
+
+  <!-- 500 mW package -->
+  <path class="lead" d="M40 210 H62" />
+  <rect class="body" x="62" y="194" width="104" height="32" />
+  <path class="lead" d="M166 210 H194" />
+  <text class="lbl" x="202" y="214">1/2 W = 500 mW</text>
+  <text class="lbl muted" x="202" y="234">体长约 10 mm</text>
+
+  <!-- temperature -->
+  <path class="axis" d="M40 340 H520" />
+  <rect class="bar" x="60" y="288" width="70" height="52" />
+  <text class="lbl" x="60" y="278">额定 125 mW → 约 40 °C</text>
+  <rect class="hot" x="170" y="252" width="70" height="88" />
+  <text class="lbl warn" x="170" y="242">实际 222 mW → 约 70 °C</text>
+  <text class="lbl muted" x="272" y="290">条件：25 °C 环境、静态空气、裸置于面包板上</text>
+  <text class="lbl" x="40" y="374">判据：先核对功率档位，再核对电阻值。读数对、器件在烧，就是档位不对。</text>
+</svg>

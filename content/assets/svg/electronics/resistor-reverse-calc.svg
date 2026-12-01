@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 380" role="img" aria-label="从目标电流反算电阻：目标 20 mA、电源 9.0 V、Vf 2.0 V → 350 Ω；E12 系列没有这一档，最接近的可买值是 330 Ω，实际电流 21.2 mA，比目标高 6%">
+  <style>
+    .box { fill: none; stroke: var(--c-ink); stroke-width: 2; }
+    .pick { fill: color-mix(in srgb, var(--c-signal) 18%, transparent); stroke: var(--c-signal); stroke-width: 2; }
+    .lbl { font: 13px/1.35 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .signal { fill: var(--c-signal); }
+    .warn { fill: var(--c-warn); }
+    .rule { fill: none; stroke: var(--c-muted); stroke-width: 1.5; }
+  </style>
+
+  <!-- step 1: target -->
+  <text class="lbl" x="40" y="34">① 先定目标电流：20 mA</text>
+  <text class="lbl muted" x="40" y="54">判据是电流，不是亮度</text>
+
+  <!-- step 2: available drop -->
+  <text class="lbl" x="40" y="88">② 可用压降：9.0 V − Vf 2.0 V = 7.0 V</text>
+
+  <!-- step 3: back-calculate -->
+  <rect class="box" x="40" y="110" width="220" height="60" />
+  <text class="lbl" x="56" y="134">③ R = 7.0 V ÷ 0.020 A = 350 Ω</text>
+  <text class="lbl muted" x="56" y="154">这是需求，不是货架上的东西</text>
+
+  <!-- E12 ladder -->
+  <text class="lbl" x="40" y="204">④ E12 系列：…220、330、470…（没有 350 这一档）</text>
+  <g>
+    <rect class="box" x="40" y="216" width="60" height="34" />
+    <text class="lbl" x="52" y="238">220</text>
+    <rect class="pick" x="108" y="216" width="60" height="34" />
+    <text class="lbl signal" x="120" y="238">330 ← 取这档</text>
+    <rect class="box" x="176" y="216" width="60" height="34" />
+    <text class="lbl muted" x="188" y="238">470</text>
+    <text class="lbl muted" x="250" y="238">没有 350</text>
+  </g>
+  <path class="rule" d="M138 250 V288" />
+
+  <!-- step 5: what you actually get -->
+  <text class="lbl warn" x="40" y="292">⑤ 取 330 Ω → I = 7.0 ÷ 330 = 21.2 mA（比目标高 6%）</text>
+  <text class="lbl" x="40" y="318">正确写法：「取 330 Ω，电流 21.2 mA（+6%）」</text>
+  <text class="lbl muted" x="40" y="344">错误写法：「需要 350 Ω」——取档误差必须写进文档，它不是算错</text>
+</svg>

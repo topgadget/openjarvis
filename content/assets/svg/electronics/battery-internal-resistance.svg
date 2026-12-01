@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 380" role="img" aria-label="9 V 电池的两个数：空载 9.0 V；内阻 9.4 Ω、负载电流 30.5 mA 时内阻分掉 0.3 V，端电压 8.7 V、220 Ω 上 6.7 V——「标称 9 V」只在空载时成立；理想算式的 31.8 mA 与实测 30.5 mA 差 4%">
+  <style>
+    .w { fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; }
+    .res { fill: none; stroke: var(--c-warn); stroke-width: 2; stroke-linecap: round; }
+    .axis { fill: none; stroke: var(--c-muted); stroke-width: 1.5; }
+    .bar { fill: color-mix(in srgb, var(--c-signal) 18%, transparent); stroke: var(--c-signal); stroke-width: 1.5; }
+    .bar2 { fill: color-mix(in srgb, var(--c-warn) 18%, transparent); stroke: var(--c-warn); stroke-width: 1.5; }
+    .lbl { font: 13px/1.35 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .signal { fill: var(--c-signal); }
+    .warn { fill: var(--c-warn); }
+  </style>
+
+  <!-- left: open circuit -->
+  <path class="w" d="M40 90 H150" />
+  <path class="w" d="M40 210 H150" />
+  <path class="res" d="M60 90 L72 75 L88 105 L104 75 L120 105 L132 90 L150 90" />
+  <text class="lbl warn" x="60" y="60">内阻 9.4 Ω</text>
+  <text class="lbl" x="160" y="95">端子</text>
+  <text class="lbl signal" x="160" y="118">空载 9.0 V</text>
+  <text class="lbl muted" x="40" y="240">空载时没有电流，内阻不分压</text>
+
+  <!-- right: loaded -->
+  <path class="w" d="M300 90 H400" />
+  <path class="w" d="M300 210 H400" />
+  <path class="res" d="M320 90 L332 75 L348 105 L364 75 L380 105 L392 90 L400 90" />
+  <text class="lbl warn" x="305" y="60">内阻 9.4 Ω（分掉 0.3 V）</text>
+  <path class="w" d="M400 90 V120" />
+  <path class="w" d="M400 180 V210" />
+  <path class="res" d="M430 120 L442 105 L458 135 L474 105 L490 135 L502 120 L520 120" />
+  <path class="w" d="M520 120 V180 H430 V180" />
+  <text class="lbl" x="430" y="100">220 Ω → 6.7 V</text>
+  <text class="lbl signal" x="405" y="160">端电压 8.7 V</text>
+  <text class="lbl" x="300" y="240">LED 2.0 V</text>
+
+  <!-- the two readings -->
+  <path class="axis" d="M40 320 H520" />
+  <rect class="bar" x="60" y="252" width="70" height="68" />
+  <text class="lbl" x="60" y="242">空载 9.0 V</text>
+  <rect class="bar2" x="170" y="263" width="70" height="57" />
+  <text class="lbl" x="170" y="253">带载 8.7 V</text>
+  <text class="lbl muted" x="260" y="290">差 0.3 V = 9.4 Ω × 30.5 mA</text>
+  <text class="lbl muted" x="260" y="312">理想算式 31.8 mA / 实测 30.5 mA（差 4%）</text>
+  <text class="lbl" x="40" y="352">判据：读数差必须能被解释。新电池内阻约 2 Ω（差约 1%），旧电池约 9.4 Ω（差 4%）；250 mAh ÷ 31.8 mA ≈ 7.9 h 用的是同一个电流口径。</text>
+</svg>

@@ -6,7 +6,7 @@ deliverable: 用 9 V 电池和电阻点亮 LED，并让"算出的电流"与"测�
 hours: 6
 discipline: electronics
 lessons: [b1-01-voltage-current-resistance, b1-02-ohms-law-with-led, b1-03-resistor-power-rating]
-figures: 4
+figures: 6
 ---
 
 ## 本阶段主线

@@ -1,0 +1,99 @@
+---
+id: b1-01-voltage-current-resistance
+title:
+  zh: 电压、电流与电阻
+  en: Voltage, Current and Resistance
+level: L0
+discipline: electronics
+build: b1-board-lights
+stage: s1-circuit-basics
+prereqs: []
+media:
+  - name: series-loop
+    type: svg
+    src: assets/svg/electronics/series-loop.svg
+    caption: 单一串联回路上处处是同一个电流。电池给的是压降，电流是压降除以电阻的结果。
+    source: 自制
+    license: CC BY 4.0
+  - name: internal-resistance
+    type: svg
+    src: assets/svg/electronics/battery-internal-resistance.svg
+    caption: 空载 9.0 V；带上负载（内阻 9.4 Ω、30.5 mA）后端电压 8.7 V。「标称 9 V」只在空载时成立。
+    source: 自制
+    license: CC BY 4.0
+quiz: quizzes/electronics/b1-01-voltage-current-resistance.json
+hands_on:
+  materials:
+    - 9 V 电池（内阻约 2 Ω 的新电池与约 9.4 Ω 的旧电池各一节最好）
+    - 面包板
+    - 1 个红色 LED（Vf 2.0 V）
+    - 220 Ω 电阻（0.5 W）
+    - 万用表
+  steps:
+    - 先算：`I = (9.0 − 2.0) / 220 = 31.8 mA`，电阻压降 7.0 V，LED 压降 2.0 V。
+    - 接好回路，用万用表分别读电阻两端与 LED 两端的电压，两个读数相加必须等于电池端电压。
+    - 用测得的电阻压降反算电流（`I = V_R / R`），与算出的 31.8 mA 对照。
+    - 再读电池两端的电压（带负载时），与空载时的 9.0 V 对照，把差值归给内阻。
+  expected: 新电池上两个电流一致（差约 1%）；旧电池上实测 30.5 mA、电阻压降 6.7 V，差约 4%——差值刚好是内阻 9.4 Ω 分掉的 0.3 V。对不上的部分必须能被解释，这才是「算与测对上」。
+pitfalls:
+  - 把「9 V」当成永远成立的数：标称值只在空载时成立，带上负载后端电压是 8.7 V（旧电池）。
+  - 忘记 LED 有压降：用 9.0 / 220 算出 40.9 mA，实际只有 31.8 mA，算大 29%。
+  - 把电流当成「电池给的」：电流是压降除以电阻的结果，换电阻就换电流，换电池只改变压降的来源。
+  - 只在成功路径上对账：只测一次不能排除接触电阻；同一组数至少读两次，两次一致才算判据。
+citations:
+  - title: Ohm's law（Khan Academy）
+    url: https://www.khanacademy.org/science/electrical-engineering/ee-circuit-analysis/ee-fundamentals
+    license: CC BY-NC-SA 4.0
+  - title: "Ohm's Law - The Learning Circuit（element14 presents, 2018-02-14）"
+    url: https://www.youtube.com/watch?v=kQoLy_us5J4
+    license: 引用（未转载原文）
+status: published
+updated: 2026-12-01
+---
+
+## 1. 一句话概念
+
+电流不是「电池给的」，是压降除以电阻的结果；改变电阻就改变电流，改变电池只会改变压降的来源。
+
+## 2. 为什么要学
+
+这一句式后面每条建造线都要反复使用——LED 限流、GPIO 上限、电机 stall 电流、保险丝选择，全都是同一条算式的不同写法。把它当成「欧姆定律」背下来没用，当成「账」用才有用：先算出电流，再算出每个元件上的压降和功率，然后用万用表逐条复核。算与测对不上时，能说出差值来自哪里（内阻、接触电阻、忘了压降），这是整套教材的验收口径。
+
+## 3. 核心概念
+
+**欧姆定律**：`I = (V_源 − V_负载) / R`。串联回路只有一条路径，所以回路上每一点的电流是同一个数——31.8 mA 在电阻上、在 LED 上、在导线上都相同，不同的只是各自分到的压降。
+
+**9 V 电池的两个数**：空载 9.0 V，带 31.8 mA 负载时端电压 8.7 V。差值 0.3 V 落在内阻上——旧 9 V 电池内阻约 9.4 Ω（0.3 V ÷ 31.8 mA），新电池约 2 Ω（差 1%）。所以「9 V」是条件量，不是常量。
+
+**水类比，以及它失效的地方**：水位差像电压、流量像电流、收窄的管子像电阻——这三条有用。它失效在两个地方：一是「电压是差」而不是「有多少电」，二是类比里水流往往被说成泵给的，而实际流量由整条回路的阻力决定。类比只能帮建立直觉，不能替代算式。
+
+**容量与时间的账**：一节 250 mAh 的 9 V 电池以 31.8 mA 放电，约 7.9 h。这个数在旧电池上更早结束，因为内阻把端电压拉到了截止电压以下。
+
+## 4. 图示与交互
+
+<Figure name="series-loop" />
+
+<Figure name="internal-resistance" />
+
+图上要读出的数：回路上同一个电流（31.8 mA）、电阻分到的 7.0 V、LED 分到的 2.0 V、电池端电压从 9.0 V 掉到 8.7 V。
+
+## 5. 动手实验
+
+<HandsOn />
+
+对账表（同一次测量里写全）：算出的电流、测出的电阻压降、反算的电流、差值、差值归给谁。缺「条件」这一列（新电池还是旧电池）就不能复现。
+
+## 6. 自测
+
+<Quiz />
+
+## 7. 常见坑与排错
+
+- **读数与算式差 1% 以内**：正常，是电池内阻与表精度的量级（约 2 Ω）。
+- **差 4% 左右**：多半是旧电池内阻（约 9.4 Ω）。补测空载端电压就能确认。
+- **算出 40.9 mA、实际只有 31.8 mA**：忘了 LED 的 2.0 V 压降。
+- **两个读数相加不等于端电压**：测量点选错了——电压是两点之差，表笔搭在别处读到的是另一段回路的压降。
+
+## 8. 来源与许可
+
+见 frontmatter 的 `citations`。本页图示与实验为自制，许可 CC BY 4.0；外部链接只做跳转与摘要，不转载原文。

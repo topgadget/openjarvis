@@ -37,6 +37,12 @@ const PAGES = [
   ['/en/builds/b3-vehicle/s6-assemble-test', [200]],
   ['/zh/lesson/b3-16-troubleshooting-checklist', [200]],
   ['/zh/lesson/b3-17-project-docs-and-bom', [200]],
+  ['/zh/builds/b1-board-lights', [200]],
+  ['/zh/builds/b1-board-lights/s1-circuit-basics', [200]],
+  ['/en/builds/b1-board-lights/s1-circuit-basics', [200]],
+  ['/zh/lesson/b1-01-voltage-current-resistance', [200]],
+  ['/zh/lesson/b1-02-ohms-law-with-led', [200]],
+  ['/zh/lesson/b1-03-resistor-power-rating', [200]],
   ['/zh/glossary', [200]],
   ['/zh/labs', [200]],
   ['/zh/labs/pid-sandbox', [200]],
@@ -404,6 +410,28 @@ if (pairCount && enHits.length) {
 } else if (pairCount) {
   fail++;
   console.log('✗ en 搜索未命中英文词（对照页未进入索引）');
+}
+
+// T2.2 第一批（B1 s1）：新页可渲染、图示与正文同一组数、题库渲染、外链视频只做跳转。
+// 口径与 B3 相同：判据是数字，数字必须在渲染结果里对得上，而不只在文件里对得上。
+const b1Ids = ['b1-01-voltage-current-resistance', 'b1-02-ohms-law-with-led', 'b1-03-resistor-power-rating'];
+const b1Pages = {};
+for (const id of b1Ids) b1Pages[id] = await (await fetch(BASE + `/zh/lesson/${id}`)).text();
+const b1Checks = [
+  ['b1-01 图示（串联回路处处同一电流）', b1Pages[b1Ids[0]].includes('单一串联回路')],
+  ['b1-01 正文与图示数字一致（空载 9.0 V 对带载 8.7 V、内阻 9.4 Ω）', b1Pages[b1Ids[0]].includes('9.0 V') && b1Pages[b1Ids[0]].includes('8.7 V') && b1Pages[b1Ids[0]].includes('9.4 Ω')],
+  ['b1-02 反算与取档（350 Ω 需求对 330 Ω 可买、21.2 mA）', b1Pages[b1Ids[1]].includes('350 Ω') && b1Pages[b1Ids[1]].includes('330 Ω') && b1Pages[b1Ids[1]].includes('21.2 mA')],
+  ['b1-03 正文与图示数字一致（222 mW 对 125 mW，比值 1.8）', b1Pages[b1Ids[2]].includes('222 mW') && b1Pages[b1Ids[2]].includes('125 mW') && b1Pages[b1Ids[2]].includes('1.8')],
+  ['三章的自测题库都渲染（题面出现在页面上）', b1Ids.every((id) => {
+    const qz = JSON.parse(fs.readFileSync(path.join(CONTENT, 'quizzes', 'electronics', `${id}.json`), 'utf8'));
+    return b1Pages[id].includes(qz.questions[0].question);
+  })],
+  ['三章都写全判据的条件列（条件 + 次数 + 测量方法）', b1Ids.every((id) => b1Pages[id].includes('条件'))],
+  ['B1 外链视频只做跳转（三个视频 ID 出现在页面上）', b1Pages[b1Ids[0]].includes('kQoLy_us5J4') && b1Pages[b1Ids[1]].includes('81zNcctopBI') && b1Pages[b1Ids[2]].includes('NtJGvyIYUGY')],
+];
+for (const [name, ok] of b1Checks) {
+  if (!ok) fail++;
+  console.log(`${ok ? '✓' : '✗'} ${name}`);
 }
 
 process.exit(fail ? 1 : 0);

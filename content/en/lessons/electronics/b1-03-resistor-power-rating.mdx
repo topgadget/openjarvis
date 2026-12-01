@@ -1,0 +1,103 @@
+---
+id: b1-03-resistor-power-rating
+title:
+  zh: 电阻的功率档位
+  en: The Resistor's Power Rating
+level: L0
+discipline: electronics
+build: b1-board-lights
+stage: s1-circuit-basics
+prereqs: [b1-02-ohms-law-with-led]
+media:
+  - name: power-dissipation
+    type: svg
+    src: assets/svg/electronics/power-dissipation.svg
+    caption: "Power is current squared times resistance: 222 mW at 31.8 mA on 220 Ω, which is 1.8 times the 1/8 W (125 mW) rating; on 1 kΩ the current is 7.0 mA and the power 49 mW."
+    source: self-made
+    license: CC BY 4.0
+  - name: package-rating
+    type: svg
+    src: assets/svg/electronics/package-rating.svg
+    caption: The package size sets the rating (125 mW / 250 mW / 500 mW); in a 25 °C environment the 125 mW package reads about 40 °C at its rating and about 70 °C when loaded with 222 mW.
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/electronics/b1-03-resistor-power-rating.json
+hands_on:
+  materials:
+    - 9 V battery
+    - breadboard
+    - 1 red LED (Vf 2.0 V)
+    - "two 220 Ω resistors: one on the 1/8 W rating (125 mW), one on the 1/2 W rating (500 mW)"
+    - one 1 kΩ resistor (125 mW rating)
+    - an infrared thermometer (if you have none, use a finger, but write "finger" into the conditions)
+  steps:
+    - "Run the 1/8 W 220 Ω for 30 minutes and read the surface temperature (about 40 °C, conditions: 25 °C environment, still air)."
+    - Swap in the same value on the 1/2 W rating and run for the same length of time, then compare the temperature rise.
+    - Swap in the 1 kΩ, back-calculate the power (49 mW) and confirm it sits inside the rating.
+    - Write power, rating, temperature and conditions on the same row; without the conditions column it is not a criterion.
+  expected: The 125 mW package reads about 70 °C when loaded with 222 mW; at the same power the 1/2 W package (44% load) should be clearly below 40 °C. Temperatures cannot be compared across packages — when the rating holds, the reading is right; when it does not, the reading is still right and the part is burning.
+pitfalls:
+  - "Checking only the resistance value, not the power rating: 220 Ω is right, and 222 mW against 125 mW is 1.8 times."
+  - "Treating \"it does not feel hot\" as the criterion: about 70 °C can be touched briefly, but it is already outside the rated conditions."
+  - "Stating a temperature rise without conditions: a 25 °C environment, still air, bare on the breadboard — without these three, the number 70 °C has no meaning."
+  - "Ignoring the breadboard jumper of about 0.1 Ω: negligible on 220 Ω, but about 1% in a loop with only 9.4 Ω of internal resistance."
+citations:
+  - title: "Pick the Wrong Resistor Power Rating?（TheElectroBench, 2021-02-07）"
+    url: https://www.youtube.com/watch?v=NtJGvyIYUGY
+    license: 引用（未转载原文）
+  - title: Resistors（SparkFun Learn）
+    url: https://learn.sparkfun.com/tutorials/resistors
+    license: 引用（未转载原文）
+status: published
+updated: 2026-12-01
+---
+
+## 1. Concept in one sentence
+
+A power rating is the ability to shed heat, not the ability to withstand electricity. When `P = I²R` exceeds the rating, the resistance value is right, the reading is right, and the part is burning.
+
+## 2. Why learn it
+
+Power is the account for the whole robot: the LED's 222 mW, the microcontroller's GPIO limit, the motor driver, the regulator output — all use the same phrase. Calculating current without calculating power produces records such as "220 Ω, 31.8 mA", which look correct and are overloaded. Writing power on the same row makes choosing the package a matter of arithmetic, and this habit runs straight into the power budget later in the B3 line.
+
+## 3. Core concepts
+
+**The three numbers together are the criterion**: 31.8 mA on 220 Ω gives 222 mW; the 1/8 W rating is 125 mW; 222 ÷ 125 = 1.8. Writing "220 Ω" is not complete; the complete form is "220 Ω, 222 mW, on the 1/8 W rating, 1.8 times".
+
+**Changing the rating changes the account**: swap the resistor for a 1 kΩ and the current becomes 7.0 mA, the power 49 mW, about a third of the rating. Dimming is the price, safety is the result — the same equation, two trade-offs.
+
+**The package sets the rating**: 125 mW (1/8 W), 250 mW (1/4 W), 500 mW (1/2 W). Same value, same current, different package, different amount of heat it can shed. In a 25 °C environment with still air, the 125 mW package reads about 40 °C at its rating and about 70 °C when loaded with 222 mW.
+
+**The missing term in a low-resistance loop**: a breadboard jumper of about 0.1 Ω. Negligible on 220 Ω; about 1% in a loop with only 9.4 Ω of internal resistance. The resolution of a criterion must be finer than the quantity it judges, otherwise the record cannot be reproduced.
+
+**The conditions of a temperature must be written out**: ambient temperature, still air or not, bare or mounted. The same 70 °C on a heat sink and on a breadboard are two different things.
+
+## 4. Figures and interaction
+
+<Figure name="power-dissipation" />
+
+<Figure name="package-rating" />
+
+The two figures say one thing together: the left one shows power following the square of the current (31.8 mA gives 222 mW), the right one shows the rating being set by the package (125 mW / 250 mW / 500 mW). The criterion is the relationship between those two numbers, not how it feels to the touch.
+
+## 5. Hands-on
+
+<HandsOn />
+
+Four columns in the record table: power, rating, temperature, conditions. The first three alone are not a criterion — 70 °C has to carry the 25 °C environment and still air, otherwise the number has no meaning.
+
+## 6. Self-check
+
+<Quiz />
+
+## 7. Common pitfalls and debugging
+
+- **Checking only the resistance value**: 220 Ω is right and 222 mW exceeds 125 mW — the most common case of "the calculation is right and it still burns".
+- **Treating the feel of the hand as the criterion**: about 70 °C can be touched briefly, but it is already outside the rated conditions; the criterion is the ratio of power to rating, 1.8.
+- **A temperature rise without conditions**: the same package reads about 40 °C at its rated 125 mW and about 70 °C at 222 mW in a 25 °C environment with still air; with a draught it is completely different.
+- **Ignoring the 0.1 Ω jumper**: in a low-resistance loop it is about 1%; the resolution of the criterion must be finer than it, otherwise the measurement changes what is measured.
+- **Comparing temperatures across packages**: a 44% load on the 1/2 W rating and a 1.8 times load on the 1/8 W rating are not the same criterion.
+
+## 8. Sources and licenses
+
+See `citations` in the frontmatter. The figures and the experiment on this page are self-made under CC BY 4.0; external links are jumps and summaries only, the original text is not reproduced.
