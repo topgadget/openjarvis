@@ -1,0 +1,83 @@
+{
+  "lesson": "b2-18-b2-docs",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "For the same reading of 0.025 mm the micrometer gives 5.0 marks but the caliper cannot judge it - why?",
+      "options": [
+        "because 0.025 mm is not a reading",
+        "because the micrometer gives 5.0 marks, so it can be judged",
+        "because the caliper gives 2.0 marks",
+        "because the same reading cannot be read on the caliper, it falls between 1.0 mark and 2.0 marks"
+      ],
+      "answer": 3,
+      "explain": "The marks of a criterion are given by the instrument that measures it (carried from b2-10): 0.025 mm against 0.005 mm is 5.0 marks, which can be judged, and it cannot be read on the caliper, so this item cannot be judged.",
+      "focus": "the marks of a criterion are given by the instrument"
+    },
+    {
+      "id": "q2",
+      "question": "Who gives the marks of the judgement line of 0.020 mm?",
+      "options": [
+        "because a judgement line given by a document needs no instrument",
+        "because the judgement line is a document convention (carried from b2-10), and its marks can only be given by the instrument that measures it: 4.0 marks on the micrometer can be judged and 1.0 mark on the caliper cannot",
+        "because 5.0 marks is bigger than 4.0 marks",
+        "because the caliper's 0.02 mm is bigger than the micrometer's 0.005 mm, so the caliper can judge"
+      ],
+      "answer": 1,
+      "explain": "The marks of a criterion come from the instrument that measures it (carried from b2-10 and b2-06): being equal to 1.0 mark is not judged, so the caliper row cannot judge.",
+      "focus": "the marks of the judgement line come from the instrument"
+    },
+    {
+      "id": "q3",
+      "question": "Why is item ③ drawn at the lower end of its range?",
+      "options": [
+        "because the reading 0.025 mm cannot be read, so only the largest number of marks can be used",
+        "because the caliper's 0.02 mm gives 2.0 marks",
+        "because a quantity an instrument cannot read can only be drawn by the range it falls in, and the marks are written at the lower end of the range",
+        "because 5.0 marks can be judged"
+      ],
+      "answer": 2,
+      "explain": "The marks of a criterion come from the instrument that measures it, and a reading an instrument cannot read has no instrument giving it, so that row is drawn by its range (carried from b2-05 and b2-12).",
+      "focus": "the range row is drawn at the lower end of the range"
+    },
+    {
+      "id": "q4",
+      "question": "Why does the test condition row have no bar on the figure?",
+      "options": [
+        "because it writes the preload state, the radius, the temperature state and the count, so it has no number and no bar",
+        "because the test conditions are all calculated quantities",
+        "because 0.150 N is a criterion",
+        "because the spring balance gives 0.1 N"
+      ],
+      "answer": 0,
+      "explain": "A calculated quantity has no instrument giving it marks, so that row has no bar and cannot be a criterion (carried from b2-12).",
+      "focus": "the test condition row is the one most often left out"
+    },
+    {
+      "id": "q5",
+      "question": "Why can the 0.150 N of item ⑦ be judged?",
+      "options": [
+        "because 1.5 marks is bigger than 1.0 mark",
+        "because the spring balance gives 0.1 N, 1.5 marks is bigger than 1.0 mark, and the criterion row states the count",
+        "because a count is not a reading",
+        "because 0.150 N is calculated, so it has no bar"
+      ],
+      "answer": 1,
+      "explain": "The criterion row must state the count (carried from b2-16), and half of the range is written on the marks of the spring balance (carried from b2-01 and b2-06).",
+      "focus": "the criterion row must state the count"
+    },
+    {
+      "id": "q6",
+      "question": "Why can the 2 rows of the attribution not be merged?",
+      "options": [
+        "because 3.6 marks is bigger than 1.0 mark",
+        "because the feeler gauge gives 0.05 mm",
+        "because the 3.6 marks are attributed to the instrument and the assembly skew to the feeler gauge, so the 2 rows cannot be merged (carried from b2-12)",
+        "because the micrometer's 0.005 mm is too small"
+      ],
+      "answer": 2,
+      "explain": "The marks given by an instrument can only be attributed to that instrument (carried from b2-07 and b2-15), so the attribution is written on 2 rows.",
+      "focus": "the attribution is split into 2 rows"
+    }
+  ]
+}

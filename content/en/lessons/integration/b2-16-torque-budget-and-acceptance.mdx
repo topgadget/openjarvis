@@ -1,0 +1,113 @@
+---
+id: b2-16-torque-budget-and-acceptance
+title:
+  zh: 预算是算出来的账、验收是读数·倍数的格没有仪器给它，上界只能写成上界
+  en: "The Budget Is a Calculated Account and Acceptance Is a Reading: a Multiplier Has No Instrument Behind It, and an Upper Bound Can Only Be Written as an Upper Bound"
+level: L1
+discipline: integration
+build: b2-motion-linkage
+stage: s6-testing-and-docs
+prereqs: [b2-08-torque-curve-and-stall, b2-15-bearings-and-assembly]
+media:
+  - name: torque-budget-acceptance
+    type: svg
+    src: assets/svg/integration/torque-budget-acceptance.svg
+    caption: "The spring balance gives 0.1 N and the digital thermometer gives 0.1 K (the marks of a criterion come from the instrument). Item ②: the digital thermometer gives 0.1 K, and 1.0 mark is the mark itself, so it is not judged. Item ③: the spring balance gives 0.1 N, a reading below 1 mark cannot be judged and 2.0 marks can be judged. Item ④: half the range is 0.150 N (1.5 marks), which can be judged, and the criterion row must state the count of 10. Item ⑤: the temperature rise reading 0.3 K (3.0 marks) can be judged, and 30 minutes is a time convention that cannot be pushed onto the instrument. Item ⑥: the difference from the line is 1.0 mark, the reading is 5.1 N, which cannot be judged. Item ⑦: no instrument gives the calculated multiplier marks, so that row has no bar and cannot be a criterion. Item ⑧: the demand is 25.0 marks, the difference is 27.0 marks, the line at 50.0 marks is a convention and not a criterion, the reading is 52.0 marks, and the marks are given by the instrument and that convention together. Item ⑨: bars are drawn to scale of the numbers, and the marks are the bar lengths. Item ⑩: the attribution - the instrument gives the readings, a calculated account has no instrument, so the attribution cannot be pushed onto the instrument. The figure carries no number that is not in the caption and no section number."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/integration/b2-16-torque-budget-and-acceptance.json
+hands_on:
+  materials:
+    - "Spring balance (range 10 N, resolution unit 0.1 N, carried from b2-01) and digital thermometer (resolution unit 0.1 K, carried from b2-03); the 100 mm arm is a conversion convention (carried from b2-14)"
+    - "The record table has 5 columns: item, number, measurement method, count, instrument row; the convention row and the reading row are written as 2 columns (carried from b2-10)"
+    - "The 10 fingertip force readings (highest 5.3 N, lowest 5.0 N) and the 1 continuous 30 minute temperature rise reading (0.3 K) are written on 2 tables"
+    - "The spring balance line in the BOM is written with the 10 N range (the range is written in the table header, carried from b2-10); the 5 N range written in the materials of the build page conflicts with the reading of 5.2 N, and that inconsistency is attributed to the document and not to the instrument"
+  steps:
+    - "Write the five acceptance items as 5 rows, each with a number, a measurement method and a count; a row without a count cannot be a criterion (carried from b2-01)."
+    - "Run 10 fingertip force readings and write the spread as the range / 2 (carried from b2-06): highest 5.3 N, lowest 5.0 N, range 0.3 N, range / 2 = 0.150 N (1.5 marks), which can be judged."
+    - "Convert the demand of 0.25 N·m on the 100 mm arm into 25.0 marks and the reading on that convention into 52.0 marks, and write the difference of 27.0 marks in the reading row (the marks are given by the spring balance and the 100 mm arm together)."
+    - "Calculate the supply account 1 time (0.147 × 8 × 0.729 = 0.857 N·m), write it in the calculation row and not in the criterion row; the margin 3.429 (intermediate value 3.4292) is a calculated multiplier, so that row has no bar (carried from b2-12)."
+    - "Run 1 continuous 30 minutes and record the temperature rise reading of 0.3 K (3.0 marks); write 'the force falls by no more than 0.1 N after 30 minutes' as an upper bound (carried from b2-08)."
+    - "If any one item does not match, attribute it to some 1 chapter of s1–s5: the difference in the third digit is the rounding order (carried from b2-01 and b2-04), the reversal spread belongs to s2 (the 12.0 marks carried from b2-05), and the temperature line is attributed to the convention and not to the instrument (carried from b2-11)."
+  expected: "The criterion is written on the spread of 10 readings: range / 2 = 0.150 N (1.5 marks), which can be judged; the acceptance line of ≥ 5 N (50.0 marks) is a document convention and not a criterion. The demand of 0.25 N·m on the 100 mm arm is 25.0 marks and the reading on that convention is 52.0 marks, a difference of 27.0 marks written in the reading row. The supply of 0.857 N·m is a calculated account with no instrument giving it marks, so the margin 3.429 (intermediate value 3.4292) cannot be a criterion and that row on the figure has no bar (carried from b2-12). 1 reading of 5.1 N differs from the acceptance line by 1.0 mark, and being equal to 1 mark is not judged, so that line cannot be judged (carried from b2-06). The temperature rise reading after 30 minutes is 0.3 K (3.0 marks), which is a reading and can be judged; 'the force falls by no more than 0.1 N after 30 minutes' can only be written as an upper bound (carried from b2-08)."
+pitfalls:
+  - "Using an ideal transmission without the efficiency margin: after 0.729 (carried from b2-06) is dropped, the difference between 0.147 × 8 = 1.176 N·m and 0.857 N·m has no attribution row."
+  - "Acceptance without a count: 1 reading of 5.1 N differs from the acceptance line by 1.0 mark, and being equal to 1 mark is not judged (carried from b2-06)."
+  - "Treating the margin 3.429 as a criterion: a multiplier is calculated and has no instrument giving it marks (carried from b2-12)."
+  - "Treating 'it holds' as acceptance: it has no reading, no count and no spread, and self-certification is not acceptance (carried from b2-01)."
+  - "Treating an upper bound as a reading: 'the force falls by no more than 0.1 N after 30 minutes' is the largest promised possibility, not a number read by an instrument (carried from b2-08)."
+  - "Comparing the demand 0.25 N·m directly with a reading in N: it must first be converted on the 100 mm arm, and the marks are given by that instrument and that convention together (carried from b2-14)."
+citations:
+  - title: "Använda dynamometer（Wikimedia Commons 文件页 · UJohansson1（YouTube）· 它画的是测力的仪器本身，不画判据——判据写在读数与次数上，算出来的倍数那一行没有格）"
+    url: https://commons.wikimedia.org/wiki/File:Använda_dynamometer.webm
+    license: CC BY 3.0
+status: published
+updated: 2026-12-02
+---
+
+## 1. One-sentence concept
+
+The budget is a calculated account (0.147 × 8 × 0.729 = 0.857 N·m) while acceptance is a reading: the fingertip force reads 5.2 N (52.0 marks) and can be judged; the acceptance line of ≥ 5 N (50.0 marks) is a document convention and not a criterion (carried from b2-08). The margin 3.429 (intermediate value 3.4292) is a calculated multiplier, and no instrument gives it marks, so that row has no bar and cannot be a criterion (carried from b2-12); an upper bound can only be written as an upper bound (carried from b2-08).
+
+## 2. Why learn this
+
+Carried from b2-12 (a calculated quantity has no instrument behind it) becomes the multiplier here; carried from b2-10 (the marks of a criterion must be given by the instrument that measures it) becomes the spring balance's 0.1 N and the digital thermometer's 0.1 K; carried from b2-08 (a ceiling value given by a datasheet is a convention) becomes the acceptance line and the upper bound; carried from b2-06 (being equal to 1 mark is not judged, the spread written as the range / 2, and an average that changes only the spread and not the width of the step) is used on the 10 readings; carried from b2-01 (self-certification is not acceptance) and b2-02 (discrete counts and measurement criteria written separately) is used on the line "it holds" - it has no reading, no count and no spread. The rounding order stays as it was (multiply first then round, keep the intermediate value to four places, display three, and displaying three means three decimal places): first the intermediate value 0.147 × 8 × 0.729 = 0.8573, displayed as 0.857, then 0.8573 / 0.25 = 3.4292, displayed as 3.429; computing from the displayed values gives 3.428, so the difference in the third digit is the rounding order. The division of attribution stays as it was: the difference in the third digit is the rounding order, and this stage writes only the part that an instrument or a convention can be attributed to. b2-17 makes the positional accuracy a criterion of its own, b2-18 writes the whole set as the four document parts, and b3-16 in B3 borrows the format of "one reading per layer" from this page.
+
+## 3. Core concepts
+
+**3.1 The marks of the instruments**
+
+The spring balance gives 0.1 N (range 10 N) and the digital thermometer gives 0.1 K. The 100 mm arm is a conversion convention, and it converts N into N·m, so the marks of N·m are given by the spring balance and the 100 mm arm together (carried from b2-14): the demand of 0.25 N·m is 25.0 marks, the reading of 5.2 N on that convention is 52.0 marks, a difference of 27.0 marks.
+
+**3.2 The budget is an account and not a reading**
+
+0.147 N·m is the convention at the stall point (carried from b2-07 and b2-08), 8 is a tooth count (carried from b2-04) and 0.729 is the efficiency multiplied stage by stage (carried from b2-06). The 0.857 N·m obtained from 3 numbers is an account, and no instrument gives it marks, so that row cannot be a criterion and has no bar on the figure (carried from b2-12). On the curve the demand corresponds to the line of the stall point, not to a reading at the working point - the working point must state the voltage and the speed point (carried from b2-07).
+
+**3.3 How the five acceptance items are written (number + measurement method + count)**
+
+1. Positional repeatability: the reversal spread of 100 unloaded cycles is 3.2° (6.4 marks), the protractor gives 0.5°, run 100 cycles (carried from b2-15 and b2-17).
+2. Fingertip force: 10 readings (highest 5.3 N, lowest 5.0 N), the spring balance gives 0.1 N, run 10 readings.
+3. Temperature rise: 0.3 K (3.0 marks) read over 30 continuous minutes, the digital thermometer gives 0.1 K, run 1 continuous window.
+4. The transmission account: 0.147 × 8 × 0.729 = 0.857 N·m, written in the calculation row; this item has no marks given by an instrument, so it cannot be a criterion.
+5. Documents and assembly: the 4 columns of the BOM and the test conditions written in full - this is a discrete count ("written in full"), written separately from the measurement criteria (carried from b2-02).
+
+**3.4 Counts and spread**
+
+The range of 10 readings is 0.3 N and the range / 2 = 0.150 N (1.5 marks), which can be judged; 1 reading of 5.1 N differs from the acceptance line by 1.0 mark, and being equal to 1 mark is not judged (carried from b2-06). An average changes only the spread and not the width of the step, so "the average position is right" cannot replace the spread.
+
+**3.5 An upper bound can only be written as an upper bound**
+
+0.3 K is a number read by an instrument (3.0 marks) and can be judged; "the force falls by no more than 0.1 N after 30 minutes" is the largest promised possibility and can only be written as an upper bound (carried from b2-08). The upper bound and the reading are written as 2 rows, and the upper bound cannot be pushed onto the instrument (carried from b2-11).
+
+**3.6 The same page must show 2 lines at once**
+
+The line that can be judged is the spread of 10 readings at 1.5 marks and the temperature rise at 3.0 marks; the line that cannot be judged is the single reading at 1.0 mark and the multiplier that has no marks from an instrument (carried from b2-12). That contrast is the criterion convention of this chapter.
+
+## 4. Figures and interaction
+
+<Figure name="torque-budget-acceptance" />
+
+The figure draws 11 lines: 1 line is the instrument's resolution unit, 7 lines are criteria and conventions (item ⑦ is a calculated multiplier, so that row has no bar), 1 line is the scale written as prose rather than a pixel count, 1 line is the attribution statement, and 1 line says that the figure carries no number that is not in the caption. The row order on the figure matches the item order of the caption, and the numbers within an item are written in ascending order.
+
+## 5. Hands-on experiment
+
+<HandsOn />
+
+Run 1 complete record through the five acceptance items: 100 cycles, 10 force readings, 30 continuous minutes. If any one item does not match, attribute it to some 1 chapter of s1–s5 and write the attribution in the attribution row of the record table rather than in an adjective. The same page must show both "the line that can be judged" and "the line that cannot be judged" - that contrast is the criterion convention of this chapter.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common pitfalls and troubleshooting
+
+- **Using an ideal transmission without the efficiency margin**: after 0.729 is dropped, the difference between 1.176 N·m and 0.857 N·m has no attribution row.
+- **Acceptance without a count**: a single result cannot be separated from the spread (carried from b2-06).
+- **Treating the margin as a criterion**: a multiplier has no marks from an instrument (carried from b2-12).
+- **Treating "it holds" as acceptance**: self-certification is not acceptance (carried from b2-01).
+- **Treating an upper bound as a reading**: an upper bound can only be written as an upper bound (carried from b2-08).
+- **Comparing a reading in N with a convention in N·m**: it must first be converted on the 100 mm arm (carried from b2-14).
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figure and the experiment on this page are self-made under CC BY 4.0; external links are only pointers plus a summary, the original text is not reproduced. The content date of that external file is 2014-08-15 and its first upload date is 2014-12-16.

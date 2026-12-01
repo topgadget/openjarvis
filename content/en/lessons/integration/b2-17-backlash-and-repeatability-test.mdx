@@ -1,0 +1,101 @@
+---
+id: b2-17-backlash-and-repeatability-test
+title:
+  zh: 死区是计数、1° 是 2.0 个格但单次判不出来，6.98 个格判得出来；位置重复性单独成判据，归因分给啮合死区与装配
+  en: "Backlash Is a Count: 1° Is 2.0 Marks but a Single Turn Cannot Be Judged, While 6.98 Marks Can Be Judged; Positional Repeatability Is a Criterion of Its Own, and the Attribution Is Split Between the Mesh Dead Zone and the Assembly"
+level: L1
+discipline: integration
+build: b2-motion-linkage
+stage: s6-testing-and-docs
+prereqs: [b2-05-backlash-and-gear-types, b2-15-bearings-and-assembly]
+media:
+  - name: repeatability-measurement
+    type: svg
+    src: assets/svg/integration/repeatability-measurement.svg
+    caption: "The feeler gauge gives 0.05 mm and the protractor gives 0.5° (the marks of a criterion come from the instrument). Item ②: a 0.010 mm clearance is 0.5 mark, smaller than 1 mark, so it cannot be judged. Item ③: a single rocking to see whether the reading changes is a count, so that row has no bar. Item ④: 1° is 2.0 marks, which cannot be judged. Item ⑤: the reading 0.349 mm is 6.98 marks, which can be judged, and it is converted on the 20 mm radius. Item ⑥: the single direction is 0.4° = 0.8 marks, reversing is 3.2° = 6.4 marks, which can be judged. Item ⑦: the difference of 5.6 marks is written on the 100 cycle loop, which can be judged. Item ⑧: the acceptance line of ≤ 3° = 6.0 marks is a convention, not a criterion. Item ⑨: 0.2 mm of skew is 4.0 marks, which can be judged and is attributed to the assembly. Item ⑩: 6.016° = 12.0 marks is attributed to the mesh dead zone. Item ⑪: the attribution lines cannot be merged - the assembly line goes to the feeler gauge and the mesh line goes to the protractor. Item ⑫: bars are drawn to scale of the numbers, and the marks are the bar lengths. The figure carries no number that is not in the caption and no section number."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/integration/b2-17-backlash-and-repeatability-test.json
+hands_on:
+  materials:
+    - "The feeler gauge (resolution unit 0.05 mm, carried from b2-07) and the protractor dial (0.5°, carried from b2-05); the caliper's 0.02 mm is used only to measure the clearance (carried from b2-10)"
+    - "The reading 0.349 mm on the 20 mm radius at the rocking end is written on the conversion row, and the marks are given by the feeler gauge and that radius convention together (carried from b2-14)"
+    - "The record table has 4 columns: item, number, measurement method, count; a single rocking turn is written on the counting row, not on the criterion row (carried from b2-02)"
+    - "The reversing reading 3.2° and the one way reading 0.4° of 100 unloaded cycles are written on 2 separate rows, and the difference 2.8° is written on the difference row (carried from b2-15)"
+  steps:
+    - "First write the count of the dead zone and the measurement on 2 separate rows: rocking once to see whether the reading changes is a count, and the number of marks is written on the feeler gauge reading (carried from b2-02)."
+    - "Run 100 unloaded cycles: the reversing reading is 3.2° (6.4 marks), the one way reading is 0.4° (0.8 marks), the difference 2.8° (5.6 marks) is written on the difference row, and this item can be judged (carried from b2-15)."
+    - "Convert 1° on the 20 mm radius into 0.349 mm (6.98 marks, feeler gauge) and write it on the conversion row, which can be judged; the 2.0 marks of the single rocking turn (protractor) cannot be judged (carried from b2-06)."
+    - "The clearance 0.010 mm (0.5 marks, caliper) can only be written as a convention and cannot be a criterion (carried from b2-15)."
+    - "The acceptance line ≤ 3° (6.0 marks) is written on the convention row; the test conditions (radius 20 mm, count 100 runs) are written on the test condition row (carried from b2-18)."
+    - "Write the attribution on 2 separate rows: the mesh dead zone item is attributed to s2 (carried from the 6.016° = 12.0 marks of b2-05), and the assembly skew of 0.2 mm (4.0 marks) is attributed to the feeler gauge item (carried from b2-15); the 2 rows cannot be merged."
+  expected: "The criterion is written on the 100 cycle loop: 6.4 marks for reversing against 0.8 marks for one way, a difference of 5.6 marks, which can be judged. 1° on the 20 mm radius is 6.98 marks, which can be judged; on the protractor it is 2.0 marks, larger than 1 mark, but a single rocking turn cannot be judged (carried from b2-06). The clearance of 0.5 marks can only be written as a convention (carried from b2-15); the acceptance line of 6.0 marks is a document convention, not a criterion. The attribution is split into 2 rows: the mesh dead zone item and the assembly skew item, and the whole of the 5.6 marks cannot be pushed onto the dead zone (carried from b2-12)."
+pitfalls:
+  - "Treating the dead zone as a measurement criterion: it is a count (rocking once to see whether the reading changes), and the counting row has no bar (carried from b2-02)."
+  - "Treating 2.0 marks as judged: being larger than 1 mark is not being judged, because a single rocking turn has no spread (carried from b2-06)."
+  - "A conversion row without the radius: 1° on the 20 mm radius is 6.98 marks, the radius is a convention, and the marks are given by the feeler gauge and the radius together (carried from b2-14)."
+  - "Treating the acceptance line as a criterion: ≤ 3° is a document convention (6.0 marks), not a mark given by an instrument (carried from b2-08)."
+  - "Merging the attribution: the 5.6 marks contain a mesh part and an assembly part, and 2 rows cannot be merged into 1 row (carried from b2-15)."
+  - "Not writing the test conditions: the same reading on another radius gives another number of marks, and the test condition row is the one most often left out (carried from b2-18)."
+citations:
+  - title: "Hand-made robotic arm with Arduino（Wikimedia Commons 文件页 · Giacomo Alessandroni · 它画的是手动臂的换向动作，不画判据——判据写在循环次数的散布上，次数写在判据行上）"
+    url: https://commons.wikimedia.org/wiki/File:Hand-made_robotic_arm_with_Arduino.webm
+    license: CC BY-SA 4.0
+status: published
+updated: 2026-12-02
+---
+
+## 1. One-sentence concept
+
+The dead zone is a count (rock once and see whether the reading changes), not a measurement criterion. 1° on the protractor is 2.0 marks - larger than 1 mark, but a single rocking turn has no spread, so it cannot be judged; the same 1° converted on the 20 mm radius is 0.349 mm, which is 6.98 marks of the feeler gauge, and it can be judged. Positional repeatability is a criterion of its own: of 100 unloaded cycles, the reversing reading of 6.4 marks against the one way reading of 0.8 marks, a difference of 5.6 marks, can be judged; the attribution is split into 2 rows - the mesh dead zone row and the assembly skew row.
+
+## 2. Why learn it
+
+Carried from b2-02 (a discrete count and a measurement criterion are written on 2 separate rows), here it becomes "the dead zone is a count"; carried from b2-06 (being equal to 1 mark is not judged, and an average changes only the spread and not the width of the step) is applied to a single rocking turn - 2.0 marks is larger than 1 mark, but without a spread it is not judged; carried from b2-05 (the protractor gives 0.5°, and the rocking end gives 6.016° = 12.0 marks) and carried from b2-15 (reversing 6.4 marks, clearance 0.5 marks, the acceptance line 6.0 marks is a convention) are the inputs of this chapter; carried from b2-14 (quantities of different dimensions must first be converted by the same convention, and the marks are given by the instrument and that convention together) is applied to the 20 mm radius; carried from b2-12 (a calculated quantity has no instrument giving it) is applied to the attribution - the 5.6 marks cannot be pushed whole onto the dead zone. The same page must show both items at once: item ⑤ and item ⑥ can be judged, item ② and item ④ cannot be judged. The order of rounding stays as it was (multiply first, then round, keep the intermediate value to four places, display three): multiply 20 × 0.017453 = 0.3491 first, display 0.349 mm, then divide by the feeler gauge's 0.05 mm to get 6.982 (the intermediate value at four places), and display three places as 6.98 marks; dividing the displayed 0.349 mm also gives 6.98, so the two paths agree at the third place and this total is computed from numbers written on the same page; the constant 0.017453 belongs to s3 (carried from b2-05).
+
+## 3. Core ideas
+
+**3.1 The dead zone is a count**
+
+Rock once and see whether the reading changes: that is a discrete count, with no marks and no bar (carried from b2-02). The counting row and the measurement criterion are written on 2 rows: the counting row says "changes or does not change", the criterion row says "on which side of the judgement line the read number lies".
+
+**3.2 The 2 criteria for the same 1°**
+
+On the protractor: 1° is 2.0 marks, larger than 1 mark, but a single rocking turn has no spread, so it cannot be judged (carried from b2-06). Converted on the 20 mm radius to the feeler gauge: the reading is 0.349 mm, which is 6.98 marks, and it can be judged (carried from b2-14). The same page must show these 2 items together, and that contrast is the criterion convention of this chapter.
+
+**3.3 Positional repeatability is a criterion of its own**
+
+100 unloaded cycles: the one way reading 0.4° (0.8 marks) against the reversing reading 3.2° (6.4 marks), a difference of 2.8° (5.6 marks), can be judged (carried from b2-15). The acceptance line ≤ 3° (6.0 marks) is a document convention and not a criterion (carried from b2-08) - the criterion is written on the spread of 100 cycles, and the criterion row must state the count.
+
+**3.4 The attribution is split into 2 rows**
+
+The assembly skew of 0.2 mm (4.0 marks, feeler gauge) is attributed to the assembly row; the mesh arc of 6.016° (12.0 marks, carried from b2-05) is attributed to the mesh dead zone row. The 5.6 marks cannot be pushed whole onto the dead zone, and 2 rows cannot be merged into 1 row (carried from b2-12). The clearance 0.010 mm (0.5 marks, carried from b2-15) is smaller than the caliper's mark and can only be written as a convention.
+
+## 4. Figure and interaction
+
+<Figure name="repeatability-measurement" />
+
+The figure draws thirteen lines: 1 line is the instrument's resolution unit, 8 lines are criteria and conventions (item ② can only be written as a convention and item ④ cannot be judged), 1 line is the counting row (so it has no bar), 1 line is the attribution statement, 1 line is the scale written as prose rather than a pixel count, and 1 line says that the figure carries no number that is not in the caption. The row order on the figure matches the item order of the caption, and the numbers within an item are written in ascending order.
+
+## 5. The hands-on test
+
+<HandsOn />
+
+Run 100 unloaded cycles with the record table: the reversing reading and the one way reading are written on 2 rows, and the difference is written on the difference row; the single rocking turn is written on the counting row. If any 1 item does not match, attribute it to some 1 chapter of s1 to s5, and write that attribution in the attribution row of the record table rather than in an adjective. The same page must show both "the item that can be judged" and "the item that cannot be judged" - that contrast is the criterion convention of this chapter.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common traps and troubleshooting
+
+- **Treating the dead zone as a measurement criterion**: the counting row has no bar (carried from b2-02).
+- **Treating 2.0 marks as judged**: being larger than 1 mark is not being judged, because a single turn has no spread (carried from b2-06).
+- **A conversion row without the radius**: the marks are given by the feeler gauge and the radius convention together (carried from b2-14).
+- **Treating the acceptance line as a criterion**: ≤ 3° is a document convention (carried from b2-08).
+- **Merging the attribution**: the mesh row and the assembly row cannot be merged from 2 rows into 1 row (carried from b2-15).
+- **Not writing the test conditions**: the same reading on another radius gives another number of marks (carried from b2-18).
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figure and the experiment on this page are self-made under CC BY 4.0; external links are only pointers plus a summary, the original text is not reproduced. The content date of that external file is 2021-12-14 and its first upload date is 2021-12-15.

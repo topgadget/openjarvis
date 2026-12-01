@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 760" role="img" aria-label="塞尺 0.05 mm、量角器 0.5°（判据的格由仪器给）。第②条：0.010 mm 游隙 = 0.5 个格，比 1 个格小，判不出来。第③条：单次摇动读数变不变是计数，该行没有条长。第④条：1° 是 2.0 个格，判不出来。第⑤条：读 0.349 mm 是 6.98 个格，判得出来，它按 20 mm 半径折算。第⑥条：单向 0.4° = 0.8 个格，换向 3.2° = 6.4 个格，判得出来。第⑦条：5.6 个格的差写在 100 次循环上，判得出来。第⑧条：验收线 ≤ 3° = 6.0 个格是口径，不是判据。第⑨条：0.2 mm 偏斜 = 4.0 个格，判得出来，归装配。第⑩条：6.016° = 12.0 个格，归啮合死区。第⑪条：归因的行不能合并——装配的行归塞尺、啮合的行归量角器。第⑫条：条长按数字按比例画，格数即条长。图上不出现不属于图注的数字、不出现章节编号。">
+  <style>
+    .bar { fill: color-mix(in srgb, var(--c-accent) 20%, transparent); stroke: var(--c-accent); stroke-width: 1.5; }
+    .bar2 { fill: color-mix(in srgb, var(--c-warn) 18%, transparent); stroke: var(--c-warn); stroke-width: 1.5; }
+    .bar3 { fill: color-mix(in srgb, var(--c-muted) 18%, transparent); stroke: var(--c-muted); stroke-width: 1.5; }
+    .bar4 { fill: color-mix(in srgb, var(--c-danger) 16%, transparent); stroke: var(--c-danger); stroke-width: 1.5; }
+    .lbl { font: 13px/1.4 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .accent { fill: var(--c-accent); }
+    .warn { fill: var(--c-warn); }
+    .danger { fill: var(--c-danger); }
+  </style>
+
+  <text class="lbl muted" x="40" y="26">塞尺 0.05 mm、量角器 0.5°（判据的格由仪器给）</text>
+
+  <rect class="bar4" x="40" y="40" width="6" height="16" />
+  <text class="lbl danger" x="40" y="74">第②条：0.010 mm 游隙 = 0.5 个格，比 1 个格小，判不出来</text>
+
+  <text class="lbl muted" x="40" y="122">第③条：单次摇动读数变不变是计数，该行没有条长</text>
+
+  <rect class="bar4" x="40" y="148" width="24" height="16" />
+  <text class="lbl danger" x="40" y="182">第④条：1° 是 2.0 个格，判不出来</text>
+
+  <rect class="bar" x="40" y="220" width="83.76" height="16" />
+  <text class="lbl accent" x="40" y="254">第⑤条：读 0.349 mm 是 6.98 个格，判得出来，它按 20 mm 半径折算</text>
+
+  <rect class="bar" x="40" y="292" width="76.8" height="16" />
+  <text class="lbl accent" x="40" y="326">第⑥条：单向 0.4° = 0.8 个格，换向 3.2° = 6.4 个格，判得出来</text>
+
+  <rect class="bar" x="40" y="364" width="67.2" height="16" />
+  <text class="lbl accent" x="40" y="398">第⑦条：5.6 个格的差写在 100 次循环上，判得出来</text>
+
+  <rect class="bar2" x="40" y="436" width="72" height="16" />
+  <text class="lbl warn" x="40" y="470">第⑧条：验收线 ≤ 3° = 6.0 个格是口径，不是判据</text>
+
+  <rect class="bar" x="40" y="508" width="48" height="16" />
+  <text class="lbl accent" x="40" y="542">第⑨条：0.2 mm 偏斜 = 4.0 个格，判得出来，归装配</text>
+
+  <rect class="bar3" x="40" y="580" width="144" height="16" />
+  <text class="lbl muted" x="40" y="614">第⑩条：6.016° = 12.0 个格，归啮合死区</text>
+
+  <text class="lbl muted" x="40" y="662">第⑪条：归因的行不能合并——装配的行归塞尺、啮合的行归量角器</text>
+  <text class="lbl muted" x="40" y="694">第⑫条：条长按数字按比例画，格数即条长</text>
+  <text class="lbl muted" x="40" y="726">图上不出现不属于图注的数字、不出现章节编号</text>
+</svg>

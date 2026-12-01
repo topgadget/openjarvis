@@ -1,0 +1,83 @@
+{
+  "lesson": "b2-17-backlash-and-repeatability-test",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why is the dead zone written on the counting row rather than on the criterion row?",
+      "options": [
+        "Because the counting row has no bar and cannot be a criterion",
+        "Because 2.0 marks can be judged",
+        "Because the feeler gauge gives marks of 0.05 mm",
+        "Because 100 cycles is too many"
+      ],
+      "answer": 0,
+      "explain": "The counting row says changes or does not change, the criterion row says on which side of the judgement line the reading lies (carried from b2-02).",
+      "focus": "The counting row has no bar"
+    },
+    {
+      "id": "q2",
+      "question": "Why can neither item ② nor item ④ be judged?",
+      "options": [
+        "Because 0.5 mark is smaller than 1.0 mark, so both items can be judged",
+        "Because the clearance is not a reading",
+        "Because 0.5 mark is smaller than 1 mark and can only be written as a convention, while 2.0 marks is larger than 1 mark but has no spread",
+        "Because 6.98 marks can be judged"
+      ],
+      "answer": 2,
+      "explain": "The same page must show both the item that can be judged and the item that cannot be judged (carried from b2-06).",
+      "focus": "The same page must show both items"
+    },
+    {
+      "id": "q3",
+      "question": "Why does the same 1° have 2 criteria?",
+      "options": [
+        "Because the protractor cannot read 1°",
+        "Because on the protractor it is 2.0 marks and cannot be judged, while on the 20 mm radius the reading 0.349 mm is 6.98 marks and can be judged, the marks being given by the feeler gauge and that radius convention together",
+        "Because 0.349 mm is a calculated value",
+        "Because the radius is not a convention"
+      ],
+      "answer": 1,
+      "explain": "The marks of a conversion are given by the instrument and that convention together (carried from b2-14).",
+      "focus": "Marks given by instrument plus convention"
+    },
+    {
+      "id": "q4",
+      "question": "Why must the attribution be written on 2 rows?",
+      "options": [
+        "Because 4.0 marks is too small",
+        "Because the whole of the 5.6 marks can be pushed onto the mesh dead zone",
+        "Because the feeler gauge gave 0.05 mm",
+        "Because 4.0 marks is attributed to the assembly and 12.0 marks to the mesh, the calculated difference has no instrument giving it, and 2 rows cannot be merged"
+      ],
+      "answer": 3,
+      "explain": "A calculated quantity has no instrument giving it marks (carried from b2-12).",
+      "focus": "The attribution is split into 2 rows"
+    },
+    {
+      "id": "q5",
+      "question": "Why is positional repeatability a criterion of its own?",
+      "options": [
+        "Because the criterion is written on the spread of 100 cycles, and the criterion row must state the count",
+        "Because 0.4° is a reading",
+        "Because the acceptance line ≤ 3° is a criterion",
+        "Because 6.0 marks is larger than 5.6 marks"
+      ],
+      "answer": 0,
+      "explain": "A row without a count cannot be a criterion (carried from b2-01), and the difference of 5.6 marks is written on the 100 runs (carried from b2-15).",
+      "focus": "The criterion row must state the count"
+    },
+    {
+      "id": "q6",
+      "question": "Why can the 6.0 marks of item ⑧ not be a criterion?",
+      "options": [
+        "Because 3° cannot be read",
+        "Because the protractor gives 0.5°, so 6.0 marks can be judged",
+        "Because ≤ 3° is a document convention, and the marks of the judgement line are not given by an instrument",
+        "Because 6.0 marks is larger than 5.6 marks"
+      ],
+      "answer": 2,
+      "explain": "The marks of a criterion come from the instrument that measures it, and a document convention has no instrument (carried from b2-01 and b2-08).",
+      "focus": "The marks of a criterion come from the instrument"
+    }
+  ]
+}

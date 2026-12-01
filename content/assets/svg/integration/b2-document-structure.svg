@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 560" role="img" aria-label="千分尺 0.005 mm、卡尺 0.02 mm、弹簧秤 0.1 N、量角器 0.5°（判据的格由仪器给）。第②条：读数 0.025 mm 在千分尺上是 5.0 个格，判得出来。第③条：同样的读数在卡尺上读不到，它落在 1.0 个格与 2.0 个格之间，所以该行判不出来。第④条：判定线的格由量它的仪器给——卡尺上是 1.0 个格（等于 1 个格，判不出来），千分尺上是 4.0 个格（判得出来）。第⑤条：测试条件行最常被漏写，它写预压状态、半径、温度状态与次数，该行没有数字所以没有条长。第⑥条：文档那套记录里只有仪器读得到的量才是判据，算出来的量那行没有条长。第⑦条：力极差折半是 0.150 N（1.5 个格，弹簧秤），判得出来，判据行必须写次数 10。第⑧条：归因分 2 行——预压差是 3.6 个格归仪器，装配偏斜归塞尺，不能合并。第⑨条：替代型号那行登记进入计算的量（额定扭矩、游隙、材料等级），不是型号名，所以该行没有条长。第⑩条：条长按数字按比例画，格数即条长。第⑪条：自证不算验收——写「我装好了」的那行没有读数、没有次数，所以没有条长。图上不出现不属于图注的数字、不出现章节编号。">
+  <style>
+    .bar { fill: color-mix(in srgb, var(--c-accent) 20%, transparent); stroke: var(--c-accent); stroke-width: 1.5; }
+    .bar2 { fill: color-mix(in srgb, var(--c-warn) 18%, transparent); stroke: var(--c-warn); stroke-width: 1.5; }
+    .bar3 { fill: color-mix(in srgb, var(--c-muted) 18%, transparent); stroke: var(--c-muted); stroke-width: 1.5; }
+    .bar4 { fill: color-mix(in srgb, var(--c-danger) 16%, transparent); stroke: var(--c-danger); stroke-width: 1.5; }
+    .lbl { font: 13px/1.4 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .accent { fill: var(--c-accent); }
+    .warn { fill: var(--c-warn); }
+    .danger { fill: var(--c-danger); }
+  </style>
+
+  <text class="lbl muted" x="40" y="26">千分尺 0.005 mm、卡尺 0.02 mm、弹簧秤 0.1 N、量角器 0.5°（判据的格由仪器给）</text>
+
+  <rect class="bar" x="40" y="40" width="60" height="16" />
+  <text class="lbl accent" x="40" y="74">第②条：读数 0.025 mm 在千分尺上是 5.0 个格，判得出来</text>
+
+  <rect class="bar4" x="40" y="104" width="12" height="16" />
+  <text class="lbl danger" x="40" y="138">第③条：同样的读数在卡尺上读不到，它落在 1.0 个格与 2.0 个格之间，所以该行判不出来</text>
+
+  <rect class="bar" x="40" y="168" width="48" height="16" />
+  <text class="lbl accent" x="40" y="202">第④条：判定线的格由量它的仪器给——卡尺上是 1.0 个格（等于 1 个格，判不出来），千分尺上是 4.0 个格（判得出来）</text>
+
+  <text class="lbl muted" x="40" y="234">第⑤条：测试条件行最常被漏写，它写预压状态、半径、温度状态与次数，该行没有数字所以没有条长</text>
+
+  <text class="lbl muted" x="40" y="266">第⑥条：文档那套记录里只有仪器读得到的量才是判据，算出来的量那行没有条长</text>
+
+  <rect class="bar" x="40" y="298" width="18" height="16" />
+  <text class="lbl accent" x="40" y="332">第⑦条：力极差折半是 0.150 N（1.5 个格，弹簧秤），判得出来，判据行必须写次数 10</text>
+
+  <rect class="bar3" x="40" y="362" width="43.2" height="16" />
+  <text class="lbl muted" x="40" y="396">第⑧条：归因分 2 行——预压差是 3.6 个格归仪器，装配偏斜归塞尺，不能合并</text>
+
+  <text class="lbl muted" x="40" y="428">第⑨条：替代型号那行登记进入计算的量（额定扭矩、游隙、材料等级），不是型号名，所以该行没有条长</text>
+
+  <text class="lbl muted" x="40" y="460">第⑩条：条长按数字按比例画，格数即条长</text>
+  <text class="lbl muted" x="40" y="492">第⑪条：自证不算验收——写「我装好了」的那行没有读数、没有次数，所以没有条长</text>
+
+  <text class="lbl muted" x="40" y="524">图上不出现不属于图注的数字、不出现章节编号</text>
+</svg>

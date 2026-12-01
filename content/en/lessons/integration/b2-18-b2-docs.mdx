@@ -1,0 +1,109 @@
+---
+id: b2-18-b2-docs
+title:
+  zh: 文档要把「哪个数字决定哪条判据」与测试条件写全·同一个读数按千分尺是 5.0 个格判得出来，按卡尺是 1.0 个格判不出来
+  en: "A Document Must Write Out Which Number Decides Which Criterion and the Test Conditions: the Same Reading Is 5.0 Marks on the Micrometer and Can Be Judged, but It Is 1.0 Mark on the Caliper and Cannot Be Judged"
+level: L1
+discipline: integration
+build: b2-motion-linkage
+stage: s6-testing-and-docs
+prereqs: [b2-16-torque-budget-and-acceptance, b2-17-backlash-and-repeatability-test]
+media:
+  - name: b2-document-structure
+    type: svg
+    src: assets/svg/integration/b2-document-structure.svg
+    caption: "The micrometer gives 0.005 mm, the caliper gives 0.02 mm, the spring balance gives 0.1 N and the protractor gives 0.5° (the marks of a criterion come from the instrument). Item ②: the reading 0.025 mm is 5.0 marks on the micrometer, and it can be judged. Item ③: the same reading cannot be read on the caliper, it falls between 1.0 mark and 2.0 marks, so that row cannot be judged. Item ④: the marks of the judgement line come from the instrument that measures it - on the caliper it is 1.0 mark (equal to 1 mark, so it cannot be judged), on the micrometer it is 4.0 marks, and it can be judged. Item ⑤: the test condition row is the row most often left out, it writes the preload state, the radius, the temperature state and the count, and because it has no number it has no bar. Item ⑥: in the document set, only a quantity an instrument can read is a criterion, so the row of a calculated quantity has no bar. Item ⑦: half the range is 0.150 N (1.5 marks of the spring balance), which can be judged, and the criterion row must state the count of 10. Item ⑧: the attribution is split into 2 rows - the preload difference is 3.6 marks and is attributed to the instrument, the assembly skew is attributed to the feeler gauge, and they cannot be merged. Item ⑨: the alternative part row registers the quantities that enter the calculation (rated torque, play, material grade) rather than the part name, so that row has no bar. Item ⑩: bars are drawn to scale of the numbers, and the marks are the bar lengths. Item ⑪: self-certification is not acceptance - the row saying 「I assembled it」 has no reading and no count, so it has no bar. The figure carries no number that is not in the caption and no section number."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/integration/b2-18-b2-docs.json
+hands_on:
+  materials:
+    - "The micrometer (resolution unit 0.005 mm) and the vernier caliper (0.02 mm, carried from b2-10) measure the same batch of samples; the spring balance 0.1 N (carried from b2-01), the protractor 0.5° (carried from b2-05) and the feeler gauge 0.05 mm (carried from b2-07)"
+    - "The record table has 5 columns: item, number, measurement method, count, attribution row; the test condition row writes the preload state, the radius and the temperature state (carried from b2-11)"
+    - "The same batch of 10 samples is read 1 time on each of the 2 instruments, and the reading and the number of marks are written on 2 rows (carried from b2-12)"
+    - "The alternative part row writes the quantities that enter the calculation: rated torque, play, material grade (carried from b2-08)"
+  steps:
+    - "First read the same batch of 10 samples on the micrometer and write the 0.025 mm as 5.0 marks (which can be judged); then read the same batch on the caliper, where it falls between 1.0 mark and 2.0 marks, so this item cannot be judged (carried from b2-06)."
+    - "Write the judgement line of 0.020 mm as a document convention (carried from b2-10), which is 4.0 marks on the micrometer and 1.0 mark on the caliper, and write them on 2 rows."
+    - "Run 10 force readings and write the half range 0.150 N (1.5 marks) on the criterion row together with the count (carried from b2-16)."
+    - "Write the test conditions on the test condition row: preload state, radius, temperature state, count (carried from b2-11)."
+    - "Write the attribution on 2 rows: the preload difference of 3.6 marks is attributed to the instrument (the 1.8° carried from b2-15), and the assembly skew is attributed to the feeler gauge (carried from b2-07) (carried from b2-12)."
+    - "Hand it to a second person to run as written, and attribute every inconsistency to one of the four document parts (usually the shrinkage or the preload state is not written)."
+  expected: "The same reading is 5.0 marks on the micrometer (which can be judged) and cannot be read on the caliper (it falls between 1.0 mark and 2.0 marks), so it cannot be judged; the judgement line of 0.020 mm is 4.0 marks on the micrometer and 1.0 mark on the caliper, and being equal to a single mark is not judged (carried from b2-06). The test condition row has no number, so that row on the figure has no bar (carried from b2-12); the criterion row must state the count (carried from b2-16): half of the range of ten readings is 0.150 N (1.5 marks), which can be judged. The attribution is split into two rows: the preload difference of 3.6 marks is attributed to the instrument (the 1.8° carried from b2-15) and the assembly skew to the feeler gauge (carried from b2-07). Self-certification is not acceptance (carried from b2-01)."
+pitfalls:
+  - "Treating a document convention as a criterion: the judgement line written on the tolerance drawing is a convention, and its marks come from the instrument that measures it (carried from b2-10)."
+  - "Treating the micrometer's 5.0 marks as the whole criterion: the overshoot is 1.0 mark, and being equal to a single mark is not judged (carried from b2-06)."
+  - "Not writing the test conditions: the same parameters on another preload state give another number of marks (carried from b2-11)."
+  - "Registering the part name of an alternative part: register the quantities that enter the calculation (rated torque, play, material grade) (carried from b2-08)."
+  - "Merging the attribution: the 3.6 marks are attributed to the instrument and the assembly skew to the feeler gauge, and the two rows cannot be merged (carried from b2-12)."
+  - "Recording only the successful path: the column 「which layer the conclusion is in」 of the five columns of the failure record is the one most often left empty (carried from b2-01)."
+citations:
+  - title: "Parallax error in physics（Wikimedia Commons 文件页 · Mosborne01 · 它画的是读数的视线偏差——读数行的格由仪器给，测试条件行最常被漏写）"
+    url: https://commons.wikimedia.org/wiki/File:Parallax_error_in_physics.ogv
+    license: CC BY-SA 3.0
+status: published
+updated: 2026-12-02
+---
+
+## 1. One-sentence concept
+
+The point of a document is to write out which number decides which criterion. The same reading of 0.025 mm is 5.0 marks on the micrometer (0.005 mm), and it can be judged; on the caliper (0.02 mm) it cannot be read - it falls between 1.0 mark and 2.0 marks, so it cannot be judged. The judgement line itself is a document convention: on the micrometer it is 4.0 marks and on the caliper it is 1.0 mark, and being equal to a single mark is not judged (carried from b2-06). What is most often left out is not the number but the test conditions.
+
+## 2. Why learn it
+
+Carried from b2-10 (the marks of a criterion must be given by the instrument that measures it) becomes here two instruments measuring the same size: the micrometer's 0.005 mm and the caliper's 0.02 mm. Carried from b2-06 (being equal to a single mark is not judged) is applied to the difference between the judgement line and the reading: 5.0 marks against 4.0 marks, a difference of 1.0 mark. Carried from b2-12 (a calculated quantity has no instrument giving it) is applied to the calculation row of the document - the rows of the shrinkage and of a multiplier have no bar. Carried from b2-01 (self-certification is not acceptance) is applied to the row 「I assembled it」. Carried from b2-11 (a time convention and a temperature convention cannot be pushed onto an instrument) is applied to the test condition row. Carried from b2-16 (the criterion row must state the count) and carried from b2-15 (the attribution is split into two rows) are the format sources of this page; carried from b2-08 (a datasheet rating is a convention) is applied to the alternative part row; and b3-17 in B3 is the whole-machine version of the same convention. The order of rounding stays as it was (multiply first, then round, keep the intermediate value to four places, display three): 0.025 mm / 0.005 mm = 5.0 marks, 0.020 mm / 0.005 mm = 4.0 marks, 0.020 mm / 0.02 mm = 1.0 mark - what is divided is the resolution unit given by the instrument, so all three items are marks given by an instrument.
+
+## 3. Core ideas
+
+**3.1 The 2 criteria for the same size**
+
+The micrometer gives a mark of 0.005 mm and the caliper gives a mark of 0.02 mm. The reading 0.025 mm is 5.0 marks on the micrometer, and it cannot be read on the caliper (it falls between 1.0 mark and 2.0 marks), so this item cannot be judged on the caliper (carried from b2-10). The same page must show both items at once: item ② and item ③.
+
+**3.2 The marks of the judgement line come from the instrument**
+
+The judgement line is written on the tolerance drawing and it is a document convention (carried from b2-10); its marks can only be given by the instrument that measures it: 4.0 marks on the micrometer (which can be judged) and 1.0 mark on the caliper, and being equal to a single mark is not judged (carried from b2-06).
+
+**3.3 The test condition row**
+
+The test condition row writes the preload state, the radius, the temperature state and the count. It has no number, so that row on the figure has no bar (carried from b2-12). This is the row most often left out: the same parameters on another preload state give another number of marks, and a second person reproduces another number.
+
+**3.4 The attribution is split into two rows**
+
+The attribution is split into two rows: the preload difference is 3.6 marks and is attributed to the instrument (the 1.8° carried from b2-15, the protractor giving a mark of 0.5°), and the assembly skew is attributed to the feeler gauge (the 0.05 mm carried from b2-07). The two rows cannot be merged (carried from b2-12).
+
+**3.5 The four document parts and the alternative part row**
+
+The four document parts are the BOM, the tolerance drawing, the parameters and the failure record. What is registered must be "the quantities that enter the calculation" (rated torque, play, material grade) rather than the part name (carried from b2-08); a calculated quantity (the shrinkage, a multiplier) has no instrument giving it marks, so that row has no bar and cannot be a criterion (carried from b2-12).
+
+**3.6 Self-certification is not acceptance**
+
+The row 「I assembled it」 has no reading, no count and no spread, so it is not a criterion (carried from b2-01). An alternative part registered as "the same appearance" is the same case.
+
+## 4. Figure and interaction
+
+<Figure name="b2-document-structure" />
+
+The figure draws twelve lines: 1 line is the instrument's resolution unit, 5 lines are the criterion rows that have a bar (item ③ is drawn at the lower end of its range), 5 lines have no bar (the test condition row, the four document parts, the alternative part row, the scale written as prose rather than a pixel count, and self-certification), and 1 line says that the figure carries no number that is not in the caption. The row order on the figure matches the item order of the caption, and the numbers within an item are written in ascending order.
+
+## 5. The hands-on test
+
+<HandsOn />
+
+Measure the same batch of 10 samples with the micrometer and the caliper, and write the reading and the number of marks on two rows; write the test conditions on the test condition row and the attribution on the attribution row. If any one place does not match, attribute it to one of the four document parts (usually the shrinkage or the preload state is not written), and write that attribution in the record table rather than in an adjective. The same page must show both "the item that can be judged" and "the item that cannot be judged" - that contrast is the criterion convention of this chapter.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common traps and troubleshooting
+
+- **Treating a document convention as a criterion**: the judgement line written on the tolerance drawing is a convention, and its marks come from the instrument that measures it (carried from b2-10).
+- **Treating the micrometer's 5.0 marks as the whole criterion**: the overshoot is 1.0 mark, and being equal to a single mark is not judged (carried from b2-06).
+- **Not writing the test conditions**: the same parameters on another preload state give another number of marks (carried from b2-11).
+- **Registering the part name of an alternative part**: register the quantities that enter the calculation (rated torque, play, material grade) (carried from b2-08).
+- **Merging the attribution**: the 3.6 marks are attributed to the instrument and the assembly skew to the feeler gauge, and the two rows cannot be merged (carried from b2-12).
+- **Recording only the successful path**: the column 「which layer the conclusion is in」 of the five columns of the failure record is the one most often left empty (carried from b2-01).
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figure and the experiment on this page are self-made under CC BY 4.0; external links are only pointers plus a summary, the original text is not reproduced. The content date of that external file is 2011-05-26 and its first upload date is 2011-05-25.

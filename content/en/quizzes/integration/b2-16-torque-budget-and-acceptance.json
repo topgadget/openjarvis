@@ -1,0 +1,83 @@
+{
+  "lesson": "b2-16-torque-budget-and-acceptance",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why can't the margin 3.429 (intermediate value 3.4292) be an acceptance criterion?",
+      "options": [
+        "Because a multiplier is calculated and no instrument gives it marks, so that row has no bar",
+        "Because 0.25 N·m is too small",
+        "Because the range of the spring balance is 10 N",
+        "Because 0.857 N·m is too large"
+      ],
+      "answer": 0,
+      "explain": "A calculated quantity has no instrument giving it marks (carried from b2-12).",
+      "focus": "The multiplier has no instrument"
+    },
+    {
+      "id": "q2",
+      "question": "What are the two things that must be separated in the 30 minute line?",
+      "options": [
+        "The 0.3 K read by the thermometer and 0.1 N are both readings",
+        "30 minutes is a number read by the instrument",
+        "0.3 K is a reading, 0.1 N is an upper bound, and 30 minutes is a time convention that cannot be pushed onto the instrument",
+        "0.1 K is a reading"
+      ],
+      "answer": 2,
+      "explain": "An upper bound can only be written as an upper bound (carried from b2-08), and a time convention cannot be pushed onto the instrument (carried from b2-11).",
+      "focus": "Upper bound against reading"
+    },
+    {
+      "id": "q3",
+      "question": "Why is 1 reading of 5.1 N not judged?",
+      "options": [
+        "Because 5.1 N is larger than the line",
+        "Because the difference from the line is 1.0 mark, and being equal to one mark is not judged; the condition for judging is to run 10 readings",
+        "Because the resolution unit of the spring balance is 0.1 N",
+        "Because 5.2 N is the correct reading"
+      ],
+      "answer": 1,
+      "explain": "Being equal to one mark is not judged (carried from b2-06), and an average changes only the spread and not the width of the step.",
+      "focus": "Counts and spread"
+    },
+    {
+      "id": "q4",
+      "question": "The line at 50.0 marks and the reading at 52.0 marks differ by 27.0 marks; who gives this mark?",
+      "options": [
+        "The spring balance gives it, so no conversion is needed",
+        "The protractor gives it, because 0.5° is its resolution unit",
+        "Only readings can be compared, marks cannot",
+        "It is given by the spring balance and the 100 mm arm convention together"
+      ],
+      "answer": 3,
+      "explain": "The marks of a conversion are given by the instrument and that convention together (carried from b2-14).",
+      "focus": "Marks given by instrument plus convention"
+    },
+    {
+      "id": "q5",
+      "question": "Why must acceptance items be written as number plus measurement method plus count?",
+      "options": [
+        "Because the count is optional",
+        "Because a row without a count cannot be a criterion, and the spread must be written as the range / 2",
+        "Because 100 runs are needed",
+        "Because 10 runs are enough"
+      ],
+      "answer": 1,
+      "explain": "The range / 2 of 10 readings is 1.5 marks (carried from b2-06); a row without a count cannot be a criterion (carried from b2-01).",
+      "focus": "Number plus method plus count"
+    },
+    {
+      "id": "q6",
+      "question": "Why must the attribution be written in the attribution row of the record table?",
+      "options": [
+        "Because the 1.5 marks of the spread of 10 readings is attributed to the instrument, while the multiplier row has no marks and cannot be attributed to the instrument",
+        "Because the attribution can be written in an adjective",
+        "Because the instrument gave 0.1 N, so it can be attributed to the instrument",
+        "Because 100 mm is a convention, so it can be attributed to the arm"
+      ],
+      "answer": 0,
+      "explain": "A calculated quantity has no instrument, so the attribution cannot be pushed onto the instrument (carried from b2-12).",
+      "focus": "Attribution cannot be pushed onto the instrument"
+    }
+  ]
+}
