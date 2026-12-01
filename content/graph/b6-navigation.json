@@ -1,0 +1,25 @@
+{
+  "build": "b6-navigation",
+  "nodes": [
+    { "id": "b6-01-nodes-topics-qos", "stage": "s1-ros2-communication", "level": "L3", "discipline": "programming-control", "prereqs": [] },
+    { "id": "b6-02-time-and-stamping", "stage": "s1-ros2-communication", "level": "L3", "discipline": "programming-control", "prereqs": ["b6-01-nodes-topics-qos"] },
+    { "id": "b6-03-ros2-toolchain-and-diagnostics", "stage": "s1-ros2-communication", "level": "L3", "discipline": "programming-control", "prereqs": ["b6-01-nodes-topics-qos"] },
+    { "id": "b6-04-tf2-tree", "stage": "s2-frames-and-urdf", "level": "L3", "discipline": "programming-control", "prereqs": ["b6-01-nodes-topics-qos", "b6-02-time-and-stamping"] },
+    { "id": "b6-05-urdf-vs-real-machine", "stage": "s2-frames-and-urdf", "level": "L3", "discipline": "programming-control", "prereqs": ["b6-04-tf2-tree", "b6-03-ros2-toolchain-and-diagnostics"] },
+    { "id": "b6-06-frames-conventions", "stage": "s2-frames-and-urdf", "level": "L3", "discipline": "programming-control", "prereqs": ["b6-04-tf2-tree"] },
+    { "id": "b6-07-wheel-odometry-b3", "stage": "s3-odometry-and-filtering", "level": "L3", "discipline": "sensing", "prereqs": ["b6-03-ros2-toolchain-and-diagnostics"] },
+    { "id": "b6-08-imu-and-drift", "stage": "s3-odometry-and-filtering", "level": "L3", "discipline": "sensing", "prereqs": ["b6-07-wheel-odometry-b3"] },
+    { "id": "b6-09-ekf-fusion", "stage": "s3-odometry-and-filtering", "level": "L3", "discipline": "sensing", "prereqs": ["b6-07-wheel-odometry-b3", "b6-08-imu-and-drift"] },
+    { "id": "b6-10-closed-loop-drift-test", "stage": "s3-odometry-and-filtering", "level": "L3", "discipline": "integration", "prereqs": ["b6-09-ekf-fusion"] },
+    { "id": "b6-11-lidar-noise", "stage": "s4-slam-mapping", "level": "L3", "discipline": "sensing", "prereqs": ["b6-02-time-and-stamping", "b6-03-ros2-toolchain-and-diagnostics"] },
+    { "id": "b6-12-scan-matching", "stage": "s4-slam-mapping", "level": "L3", "discipline": "sensing", "prereqs": ["b6-11-lidar-noise", "b6-04-tf2-tree"] },
+    { "id": "b6-13-loop-closure", "stage": "s4-slam-mapping", "level": "L3", "discipline": "sensing", "prereqs": ["b6-12-scan-matching", "b6-10-closed-loop-drift-test"] },
+    { "id": "b6-14-map-accuracy-check", "stage": "s4-slam-mapping", "level": "L3", "discipline": "integration", "prereqs": ["b6-13-loop-closure", "b6-07-wheel-odometry-b3"] },
+    { "id": "b6-15-costmap-layers", "stage": "s5-planning-and-nav2", "level": "L3", "discipline": "programming-control", "prereqs": ["b6-12-scan-matching", "b6-14-map-accuracy-check"] },
+    { "id": "b6-16-planner-vs-controller", "stage": "s5-planning-and-nav2", "level": "L3", "discipline": "programming-control", "prereqs": ["b6-15-costmap-layers", "b6-06-frames-conventions"] },
+    { "id": "b6-17-recovery-and-failure-classification", "stage": "s5-planning-and-nav2", "level": "L3", "discipline": "integration", "prereqs": ["b6-16-planner-vs-controller", "b6-13-loop-closure"] },
+    { "id": "b6-18-sim-vs-real-gap", "stage": "s6-sim2real-and-acceptance", "level": "L3", "discipline": "integration", "prereqs": ["b6-16-planner-vs-controller", "b6-09-ekf-fusion"] },
+    { "id": "b6-19-navigation-acceptance", "stage": "s6-sim2real-and-acceptance", "level": "L3", "discipline": "integration", "prereqs": ["b6-18-sim-vs-real-gap", "b6-14-map-accuracy-check", "b6-17-recovery-and-failure-classification"] },
+    { "id": "b6-20-navigation-docs", "stage": "s6-sim2real-and-acceptance", "level": "L3", "discipline": "integration", "prereqs": ["b6-19-navigation-acceptance"] }
+  ]
+}
