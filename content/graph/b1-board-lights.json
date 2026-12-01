@@ -1,0 +1,20 @@
+{
+  "build": "b1-board-lights",
+  "nodes": [
+    { "id": "b1-01-voltage-current-resistance", "stage": "s1-circuit-basics", "level": "L0", "discipline": "electronics", "prereqs": [] },
+    { "id": "b1-02-ohms-law-with-led", "stage": "s1-circuit-basics", "level": "L0", "discipline": "electronics", "prereqs": ["b1-01-voltage-current-resistance"] },
+    { "id": "b1-03-resistor-power-rating", "stage": "s1-circuit-basics", "level": "L0", "discipline": "electronics", "prereqs": ["b1-02-ohms-law-with-led"] },
+    { "id": "b1-04-measuring-voltage", "stage": "s2-measuring-the-circuit", "level": "L0", "discipline": "electronics", "prereqs": ["b1-01-voltage-current-resistance"] },
+    { "id": "b1-05-measuring-current-and-continuity", "stage": "s2-measuring-the-circuit", "level": "L0", "discipline": "electronics", "prereqs": ["b1-04-measuring-voltage"] },
+    { "id": "b1-06-reference-point", "stage": "s2-measuring-the-circuit", "level": "L0", "discipline": "electronics", "prereqs": ["b1-04-measuring-voltage"] },
+    { "id": "b1-07-gpio-and-first-code", "stage": "s3-the-microcontroller", "level": "L0", "discipline": "programming-control", "prereqs": ["b1-02-ohms-law-with-led", "b1-05-measuring-current-and-continuity"] },
+    { "id": "b1-08-pwm-duty-and-average", "stage": "s3-the-microcontroller", "level": "L0", "discipline": "programming-control", "prereqs": ["b1-07-gpio-and-first-code"] },
+    { "id": "b1-09-adc-and-resolution", "stage": "s3-the-microcontroller", "level": "L0", "discipline": "electronics", "prereqs": ["b1-07-gpio-and-first-code", "b1-06-reference-point"] },
+    { "id": "b1-10-powering-the-board", "stage": "s3-the-microcontroller", "level": "L0", "discipline": "electronics", "prereqs": ["b1-07-gpio-and-first-code"] },
+    { "id": "b1-11-voltage-divider-and-potentiometer", "stage": "s4-getting-a-stable-reading", "level": "L0", "discipline": "electronics", "prereqs": ["b1-09-adc-and-resolution", "b1-04-measuring-voltage"] },
+    { "id": "b1-12-averaging-noise", "stage": "s4-getting-a-stable-reading", "level": "L0", "discipline": "sensing", "prereqs": ["b1-09-adc-and-resolution"] },
+    { "id": "b1-13-first-signal-chain", "stage": "s4-getting-a-stable-reading", "level": "L0", "discipline": "sensing", "prereqs": ["b1-11-voltage-divider-and-potentiometer", "b1-12-averaging-noise"] },
+    { "id": "b1-14-breadboard-habits", "stage": "s5-first-project-docs", "level": "L0", "discipline": "manufacturing", "prereqs": ["b1-13-first-signal-chain", "b1-06-reference-point"] },
+    { "id": "b1-15-b1-acceptance-and-docs", "stage": "s5-first-project-docs", "level": "L0", "discipline": "integration", "prereqs": ["b1-13-first-signal-chain"] }
+  ]
+}
