@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 470" role="img" aria-label="能量账：真值口径 1.233 J 等于 0.899 J 加 0.334 J（0.123 + 0.111 + 0.100），文档口径 1.257 J 等于 0.916 J 加 0.341 J（0.126 + 0.113 + 0.102）；两个口径的差是取整的差（输入 0.024 J、输出 0.017 J、损耗 0.007 J，按中间量保留四位取整是 0.018 J 与 0.006 J），不是效率；虚线是 0.1 K 数字温度计的分辨单位，每圈 0.013 K 是 0.13 个单位（判不出来），10 圈 0.129 K 是 1.3 个单位（刚过判定线），100 圈的 33.41 J 给 1.285 K 是 12.9 个单位（判得出来）">
+  <style>
+    .axis { fill: none; stroke: var(--c-muted); stroke-width: 1.5; }
+    .wire { fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; }
+    .thick { fill: none; stroke: var(--c-ink); stroke-width: 5; stroke-linecap: round; }
+    .track { fill: none; stroke: var(--c-muted); stroke-width: 1.5; stroke-dasharray: 3 3; }
+    .line { fill: none; stroke: var(--c-danger); stroke-width: 2; stroke-dasharray: 6 4; }
+    .bar { fill: color-mix(in srgb, var(--c-accent) 20%, transparent); stroke: var(--c-accent); stroke-width: 1.5; }
+    .bar2 { fill: color-mix(in srgb, var(--c-warn) 18%, transparent); stroke: var(--c-warn); stroke-width: 1.5; }
+    .node { fill: var(--c-accent); }
+    .lbl { font: 13px/1.4 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .accent { fill: var(--c-accent); }
+    .signal { fill: var(--c-signal); }
+    .warn { fill: var(--c-warn); }
+    .danger { fill: var(--c-danger); }
+    .note { fill: var(--c-muted); }
+  </style>
+
+  <text class="lbl" x="40" y="26">能量账：输入功 = 输出功 + 每级损耗（条长按能量的比例画）</text>
+
+  <!-- 真值口径 -->
+  <path class="axis" d="M40 52 H520" />
+  <rect class="bar" x="40" y="60" width="135" height="16" />
+  <text class="lbl accent" x="44" y="84">输出 0.899 J</text>
+  <rect class="bar2" x="175" y="60" width="18" height="16" />
+  <rect class="bar2" x="193" y="60" width="17" height="16" />
+  <rect class="bar2" x="210" y="60" width="15" height="16" />
+  <text class="lbl warn" x="232" y="72">损耗 0.334 J（0.123 + 0.111 + 0.100）</text>
+  <text class="lbl" x="40" y="106">真值口径 1.233 J = 0.899 J + 0.334 J</text>
+
+  <!-- 文档口径（先乘后取整） -->
+  <path class="axis" d="M40 122 H520" />
+  <rect class="bar" x="40" y="130" width="137" height="16" />
+  <text class="lbl accent" x="44" y="154">输出 0.916 J</text>
+  <rect class="bar2" x="177" y="130" width="19" height="16" />
+  <rect class="bar2" x="196" y="130" width="17" height="16" />
+  <rect class="bar2" x="213" y="130" width="15" height="16" />
+  <text class="lbl warn" x="235" y="142">损耗 0.341 J（0.126 + 0.113 + 0.102）</text>
+  <text class="lbl" x="40" y="168">文档口径 1.257 J = 0.916 J + 0.341 J</text>
+
+  <!-- 两个口径的差：放大显示（1000 px = 1 J） -->
+  <path class="axis" d="M40 186 H520" />
+  <text class="lbl" x="40" y="200">两个口径的差是取整的差，不是效率（这一段按放大的比例画）</text>
+  <rect class="bar2" x="40" y="210" width="17" height="14" />
+  <text class="lbl warn" x="62" y="222">输出的差 0.017 J</text>
+  <rect class="bar2" x="62" y="210" width="7" height="14" />
+  <text class="lbl danger" x="74" y="222">损耗的差 0.007 J</text>
+  <text class="lbl" x="176" y="222">合计 0.024 J（0.017 + 0.007）</text>
+  <text class="lbl muted" x="40" y="244">按中间量保留四位取整是 0.018 J 与 0.006 J，两条路径结论一致</text>
+
+  <!-- 温度判据：30 px = 1 个 0.1 K 的分辨单位 -->
+  <path class="axis" d="M40 262 H520" />
+  <path class="line" d="M70 258 V452" />
+  <text class="lbl danger" x="76" y="276">0.1 K 的分辨单位（判定线：差大于一个单位才算判得出来）</text>
+
+  <rect class="bar2" x="40" y="296" width="4" height="12" />
+  <text class="lbl warn" x="52" y="308">每圈 0.013 K，是 0.13 个单位，落在线内（判不出来）</text>
+
+  <rect class="bar2" x="40" y="322" width="39" height="12" />
+  <text class="lbl warn" x="87" y="334">10 圈 0.129 K，是 1.3 个单位，刚过判定线</text>
+
+  <rect class="bar" x="40" y="348" width="387" height="12" />
+  <text class="lbl accent" x="434" y="360">100 圈 12.9 个单位（判得出来）</text>
+  <text class="lbl" x="40" y="382">100 圈的损耗 33.41 J 给 1.285 K，所以这一行画成粗线</text>
+
+  <text class="lbl muted" x="40" y="406">「摸起来热」不是判据：判据是读数与它的分辨单位</text>
+  <text class="lbl muted" x="40" y="428">能量账与扭矩账必须互相对得上，对不上就有一级没算效率</text>
+</svg>

@@ -1,0 +1,83 @@
+{
+  "lesson": "b2-02-torque-as-transmission",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "For a 20T/40T transmission, how are the count criterion and the measurement criterion written?",
+      "options": [
+        "As one line: 20/40 = 2, so this line needs no instrument resolution",
+        "As two lines: 20/40 = 2 is an integer count (2 turns against 1 turn), and 0.010 N·m is the resolution given by the instrument",
+        "As 'the criterion of 2 against 1'",
+        "As 0.010 N·m, because the 0.1 N scale is the criterion"
+      ],
+      "answer": 1,
+      "explain": "Counts and measurements are two criteria: the tooth count and the turn count are integers (20/40 = 2, 2 against 1), and the resolution is the 0.010 N·m given by the 0.1 N scale on a 100 mm arm.",
+      "focus": "Count criterion and measurement criterion written separately"
+    },
+    {
+      "id": "q2",
+      "question": "The power on both sides is 1.233 W, why can this not be written as 'the power is multiplied'?",
+      "options": [
+        "Because at 0.9 the output is 0.353, not 0.392",
+        "Because the input side is 60 rpm and the output side is 30 rpm",
+        "Because 1.233 W is the same number on both sides",
+        "Because the formula gives 1.233 W on both sides: 0.196 × 6.283 = 1.233 J per turn, 0.392 × 6.283 = 2.466 J per turn, and 2.466 × 0.5 turns per second gives 1.233 W"
+      ],
+      "answer": 3,
+      "explain": "What is multiplied is the reading 0.392, not the power; the power on both sides is 1.233 W.",
+      "focus": "The power is the same on both sides"
+    },
+    {
+      "id": "q3",
+      "question": "When the discount of 0.9 per stage is written as a criterion, what is the difference?",
+      "options": [
+        "0.039 N·m, which is 3.9 resolution units of 0.010 N·m, and it can be judged",
+        "0.353 N·m, so it can be judged",
+        "0.38 units, cannot be judged",
+        "The difference in the 4th place, which is a rounding-order difference"
+      ],
+      "answer": 0,
+      "explain": "0.392 × 0.9 = 0.353, the difference is 0.039, divided by 0.010 gives 3.9, which is greater than 1 resolution unit; the criterion must be written as a relationship to the 0.1 N scale.",
+      "focus": "The discount written as a number of resolution units"
+    },
+    {
+      "id": "q4",
+      "question": "Why must the rounding order be written into the document?",
+      "options": [
+        "Because 1.109 W and 1.110 W are the same number",
+        "Because the display shows three places and intermediate values keep four",
+        "Because multiplying first then rounding gives 1.110 W while multiplying back from the displayed value gives 1.109 W, and the difference is in the 4th place, which is a rounding-order difference rather than a loss",
+        "Because 1.2328 → 1.233 W is a loss"
+      ],
+      "answer": 2,
+      "explain": "The same formula under two roundings gives 1.110 and 1.109, a difference in the 4th place; the convention is to multiply first then round, keep intermediate values to four places and display three.",
+      "focus": "The rounding order written into the document"
+    },
+    {
+      "id": "q5",
+      "question": "When the transmission ratio is checked against the speed readings, which one is a count and which one is a measurement?",
+      "options": [
+        "60 rpm / 30 rpm = 2 is a count and needs no instrument resolution",
+        "20/40 = 2 is an integer count (2 turns against 1 turn), while 60 rpm / 30 rpm = 2 is a reading that needs the resolution of 0.010 N·m",
+        "Both are criteria and both need instrument resolution",
+        "Neither needs resolution because the transmission ratio is a geometric quantity"
+      ],
+      "answer": 1,
+      "explain": "Tooth counts and turn counts are integers (20/40 = 2, 2 against 1), while speed and torque are readings; write '2 against 1' and '0.010 N·m' on different rows.",
+      "focus": "Discrete counts and measurement criteria kept apart"
+    },
+    {
+      "id": "q6",
+      "question": "How is the inverse ratio 5000 rpm / 784 rpm ≈ 6.4 written into the criterion?",
+      "options": [
+        "As the same criterion as 20/40 = 2",
+        "As 1.233 W",
+        "As the reading of 0.392 N·m",
+        "As the inverse ratio of speed: 6.4 is a ratio of readings (5000 / 784), not a tooth count; the power on both sides is 1.233 W"
+      ],
+      "answer": 3,
+      "explain": "6.4 is a ratio of speed readings (see b3-07), the power is still 1.233 W, and the 22 mN·m on the output shaft is the quantity after the gearbox.",
+      "focus": "The inverse ratio is of speed readings"
+    }
+  ]
+}

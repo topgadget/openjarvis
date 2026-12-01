@@ -86,6 +86,17 @@ const PAGES = [
   ['/assets/svg/manufacturing/breadboard-reference.svg', [200]],
   ['/assets/svg/integration/b1-bom-template.svg', [200]],
   ['/assets/svg/integration/acceptance-rerun.svg', [200]],
+  ['/zh/builds/b2-motion-linkage/s1-levers-and-torque', [200]],
+  ['/en/builds/b2-motion-linkage/s1-levers-and-torque', [200]],
+  ['/zh/lesson/b2-01-levers-and-moments', [200]],
+  ['/en/lesson/b2-01-levers-and-moments', [200]],
+  ['/zh/lesson/b2-02-torque-as-transmission', [200]],
+  ['/en/lesson/b2-02-torque-as-transmission', [200]],
+  ['/zh/lesson/b2-03-work-and-energy-in-mechanism', [200]],
+  ['/en/lesson/b2-03-work-and-energy-in-mechanism', [200]],
+  ['/assets/svg/mechanical-design/lever-moment.svg', [200]],
+  ['/assets/svg/mechanical-design/torque-speed-tradeoff.svg', [200]],
+  ['/assets/svg/mechanical-design/work-conservation.svg', [200]],
   ['/zh/glossary', [200]],
   ['/zh/labs', [200]],
   ['/zh/labs/pid-sandbox', [200]],
@@ -613,10 +624,54 @@ for (const [name, ok] of b1s5Checks) {
   console.log(`${ok ? '✓' : '✗'} ${name}`);
 }
 
+// 批次 6（B2 s1 杠杆与扭矩）：判据分辨率来自仪器、离散计数与测量判据分开写、能量账与扭矩账对得上
+const b2s1Ids = ['b2-01-levers-and-moments', 'b2-02-torque-as-transmission', 'b2-03-work-and-energy-in-mechanism'];
+const b2s1Pages = {};
+for (const id of b2s1Ids) b2s1Pages[id] = await (await fetch(BASE + `/zh/lesson/${id}`)).text();
+const b2s1EnPages = {};
+for (const id of b2s1Ids) b2s1EnPages[id] = await (await fetch(BASE + `/en/lesson/${id}`)).text();
+const b2s1Stage = await (await fetch(BASE + '/zh/builds/b2-motion-linkage/s1-levers-and-torque')).text();
+const b2s1Svg = {};
+for (const f of ['mechanical-design/lever-moment', 'mechanical-design/torque-speed-tradeoff', 'mechanical-design/work-conservation'])
+  b2s1Svg[f] = await (await fetch(BASE + `/assets/svg/${f}.svg`)).text();
+const b2s1Checks = [
+  ['阶段页渲染三章的 h3（大纲层与正文层同口径）', b2s1Ids.every((id) => b2s1Stage.includes(`id="${id}"`))],
+  ['b2-01 判据分辨率来自仪器而不是算式（0.1 N 的秤在 100 mm 臂上给 0.010 N·m，取整误差 0.38 个单位判不出来）', b2s1Pages[b2s1Ids[0]].includes('0.010 N·m') && b2s1Pages[b2s1Ids[0]].includes('0.38') && b2s1Pages[b2s1Ids[0]].includes('判不出来')],
+  ['b2-01 两个口径分开写（真值 1.962 N、文档口径 2 N，后者不能写成实测）', b2s1Pages[b2s1Ids[0]].includes('1.962 N') && b2s1Pages[b2s1Ids[0]].includes('只能写成口径')],
+  ['b2-01 同一台秤同一判定线给出两条结论（105 mm 的 0.93 个单位判不出来、110 mm 的 1.78 个判得出来）', b2s1Pages[b2s1Ids[0]].includes('0.93') && b2s1Pages[b2s1Ids[0]].includes('1.78')],
+  ['b2-01 臂长是支点到作用线的垂直距离（sin30 = 0.5 → 0.981 N → 0.098 N·m，两本账分开）', b2s1Pages[b2s1Ids[0]].includes('sin30 = 0.5') && b2s1Pages[b2s1Ids[0]].includes('0.981 N')],
+  ['b2-01 杠杆自重是判得出来的量（20 g、重心 150 mm、0.029 N·m、2.9 个单位），不能算作测量误差', b2s1Pages[b2s1Ids[0]].includes('0.029 N·m') && b2s1Pages[b2s1Ids[0]].includes('2.9')],
+  ['b2-02 离散计数与测量判据写成两条线（20/40 = 2、2 圈对 1 圈；0.010 N·m 来自仪器）', b2s1Pages[b2s1Ids[1]].includes('20/40 = 2') && b2s1Pages[b2s1Ids[1]].includes('2 圈对输出 1 圈')],
+  ['b2-02 功率两侧是同一个数（1.233 W），放大的是读数不是功率', b2s1Pages[b2s1Ids[1]].includes('1.233 W') && b2s1Pages[b2s1Ids[1]].includes('0.392 N·m')],
+  ['b2-02 折扣写成判据（0.9 → 0.353 N·m，差 0.039 是 3.9 个分辨单位，判得出来）', b2s1Pages[b2s1Ids[1]].includes('0.353 N·m') && b2s1Pages[b2s1Ids[1]].includes('3.9')],
+  ['b2-02 取整顺序写进文档（先乘后取整 1.110 W 对按展示值反乘 1.109 W，差在第 4 位）', b2s1Pages[b2s1Ids[1]].includes('1.110 W') && b2s1Pages[b2s1Ids[1]].includes('1.109 W')],
+  ['b2-03 效率按级而不是按总传动比（0.729 → 0.899 J；用 0.9 会得 1.110 J，差 0.211 J）', b2s1Pages[b2s1Ids[2]].includes('0.729') && b2s1Pages[b2s1Ids[2]].includes('0.899 J') && b2s1Pages[b2s1Ids[2]].includes('0.211 J')],
+  ['b2-03 合计必须从同一页写出的量算（12.328 = 8.987 + 3.341，不能写成 12.330 J）', b2s1Pages[b2s1Ids[2]].includes('12.328 = 8.987 + 3.341') && b2s1Pages[b2s1Ids[2]].includes('12.330 J')],
+  ['b2-03 两个口径的差是取整的差而不是效率（0.024 = 0.017 + 0.007；按中间量保留四位是 0.018 与 0.006）', b2s1Pages[b2s1Ids[2]].includes('0.0177 + 0.0065 = 0.0242') && b2s1Pages[b2s1Ids[2]].includes('0.018 J')],
+  ['b2-03 温度这一层的判据写仪器分辨率（每圈 0.13 个单位判不出来、10 圈 1.3 个刚过线、100 圈 12.9 个判得出来）', b2s1Pages[b2s1Ids[2]].includes('0.13') && b2s1Pages[b2s1Ids[2]].includes('刚过判定线') && b2s1Pages[b2s1Ids[2]].includes('12.9')],
+  ['三张图示的 aria-label 带这一批的固定数字', b2s1Svg['mechanical-design/lever-moment'].includes('0.010 N·m') && b2s1Svg['mechanical-design/torque-speed-tradeoff'].includes('1.233 W') && b2s1Svg['mechanical-design/work-conservation'].includes('33.41 J')],
+  ['图示与正文口径一致（图上不写「实测 2 N」，只写判据分辨率）', b2s1Svg['mechanical-design/lever-moment'].includes('不写实测 2 N') && b2s1Pages[b2s1Ids[0]].includes('图上不画「实测 2 N」')],
+  ['三章的自测题库都渲染（题面出现在页面上）', b2s1Ids.every((id) => {
+    const qz = JSON.parse(fs.readFileSync(path.join(CONTENT, 'quizzes', 'mechanical-design', `${id}.json`), 'utf8'));
+    return b2s1Pages[id].includes(qz.questions[0].question);
+  })],
+  ['三章题库答案下标与批次 6 锁定的那组一致（2,0,3,1,2,0 / 1,3,0,2,1,3 / 0,2,1,3,0,2）', ['2,0,3,1,2,0', '1,3,0,2,1,3', '0,2,1,3,0,2'].every((set, i) => {
+    const qz = JSON.parse(fs.readFileSync(path.join(CONTENT, 'quizzes', 'mechanical-design', `${b2s1Ids[i]}.json`), 'utf8'));
+    return qz.questions.map((q) => q.answer).join(',') === set;
+  })],
+  ['三章的英文对照页都渲染（八段英文标题 + 同一组数字）', b2s1Ids.every((id) => b2s1EnPages[id].includes('One-sentence concept') && b2s1EnPages[id].includes('Sources and licence'))],
+  ['B2 s1 外链只做跳转（三个引用页出现在页面上）', b2s1Pages[b2s1Ids[0]].includes('Einseitiger_Hebel_(x,_y).webm') && b2s1Pages[b2s1Ids[1]].includes('Gears_animation_A-B-1.ogv') && b2s1Pages[b2s1Ids[2]].includes('Physicsworks.ogv')],
+];
+for (const [name, ok] of b2s1Checks) {
+  if (!ok) fail++;
+  console.log(`${ok ? '✓' : '✗'} ${name}`);
+}
+
 // 图示文件名是单一来源：同名不能画两组数。这一条守的是第三批改名的三个文件
 // （duty-cycle-50-percent / rc-filter-1k-100uf / power-budget-board 分别让给 b3-03 与 b3-06），
-// 第四批的四张新图，以及第五批的三张新图（12 + 3 = 15 个名字先与已有的 svg 文件比对过，无冲突）。
-const figureNames = ['gpio-source-sink', 'first-loop', 'duty-cycle-50-percent', 'rc-filter-1k-100uf', 'adc-steps', 'adc-reference-mismatch', 'power-budget-board', 'usb-current-limit', 'voltage-divider-meter-loading', 'potentiometer-wiper', 'averaging-histogram', 'first-signal-chain', 'breadboard-reference', 'b1-bom-template', 'acceptance-rerun'];
+// 第四批的四张新图、第五批的三张新图（12 + 3 = 15），以及第六批的三张新图（15 + 3 = 18）。
+// 这 18 个名字都先与已有的 svg 文件比对过，无冲突。
+const figureNames = ['gpio-source-sink', 'first-loop', 'duty-cycle-50-percent', 'rc-filter-1k-100uf', 'adc-steps', 'adc-reference-mismatch', 'power-budget-board', 'usb-current-limit', 'voltage-divider-meter-loading', 'potentiometer-wiper', 'averaging-histogram', 'first-signal-chain', 'breadboard-reference', 'b1-bom-template', 'acceptance-rerun', 'lever-moment', 'torque-speed-tradeoff', 'work-conservation'];
 function walk(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
     e.isDirectory() ? walk(path.join(dir, e.name)) : (e.name.endsWith('.mdx') ? [path.join(dir, e.name)] : []));

@@ -1,0 +1,83 @@
+{
+  "lesson": "b2-01-levers-and-moments",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "How is the criterion written when a 200 g counterweight hangs on a 100 mm arm?",
+      "options": [
+        "As 2 N, because 2 N is what the spring scale reads",
+        "As 'the error is small'",
+        "As two conventions: true value 1.962 N, document convention 2 N, difference 0.038 N",
+        "As 0.196 N"
+      ],
+      "answer": 2,
+      "explain": "The criterion writes two conventions: the true value 200 g × 9.81 = 1.962 N, the document convention 2 N, and the difference of 0.038 N is 0.38 resolution units, so it cannot be judged.",
+      "focus": "Convention and measurement kept apart"
+    },
+    {
+      "id": "q2",
+      "question": "What resolution unit does a 0.1 N spring scale give?",
+      "options": [
+        "0.010 N·m on the 100 mm arm and 0.005 N·m on the 50 mm arm",
+        "0.196 N·m",
+        "1.962 N",
+        "There is no resolution unit because this layer cannot be judged"
+      ],
+      "answer": 0,
+      "explain": "Resolution comes from the instrument: 0.1 × 0.100 = 0.010 and 0.1 × 0.050 = 0.005, so the same judgement line is two different quantities on the two arms.",
+      "focus": "Resolution comes from the instrument"
+    },
+    {
+      "id": "q3",
+      "question": "At a 30° oblique pull, how is the criterion written?",
+      "options": [
+        "Using cosθ, because the component along the bar makes no torque",
+        "Using 1.962 N times 100 mm",
+        "Writing the arm length as the length of the bar",
+        "Using sinθ = 0.5, the effective component of 0.981 N, giving 0.098 N·m"
+      ],
+      "answer": 3,
+      "explain": "At 30°, sin30 = 0.5; the same 0.098 N·m also comes from a perpendicular pull on the 50 mm arm, but that is another account (smaller force versus shorter arm).",
+      "focus": "Perpendicular component and two accounts"
+    },
+    {
+      "id": "q4",
+      "question": "The arm is measured at 105 mm and at 110 mm: which one can be judged?",
+      "options": [
+        "Both, because 105 mm and 110 mm differ by 5 mm",
+        "The 110 mm one: expected 1.784 N, difference 0.178 N, which is 1.78 units",
+        "The 105 mm one: the difference is 0.93 units, so it can be judged",
+        "Neither, because a 0.1 N scale cannot judge an arm length"
+      ],
+      "answer": 1,
+      "explain": "The difference at 105 mm is 0.093 N, which is 0.93 units and below the judgement line; the difference at 110 mm is 0.178 N, which is 1.78 units, and that can be judged.",
+      "focus": "Which one can be judged"
+    },
+    {
+      "id": "q5",
+      "question": "Does a difference equal to 1 resolution unit count as judged?",
+      "options": [
+        "Yes, because 1 unit is the limit of the instrument",
+        "Yes, as long as the reading is stable",
+        "No: the criterion resolution must be finer than the quantity judged, and equal does not count",
+        "No, because a 0.1 N scale is not reproducible"
+      ],
+      "answer": 2,
+      "explain": "The judgement line says a difference greater than 1 unit; the rounding error of 0.38 units (0.038 N) does not even reach 1 unit.",
+      "focus": "Equal does not count as judged"
+    },
+    {
+      "id": "q6",
+      "question": "The lever's own weight of 20 g, with its centre of gravity at 150 mm, gives 0.029 N·m: how is this item written?",
+      "options": [
+        "Into the account: it is 2.9 resolution units, it can be judged, and the scale is zeroed first",
+        "As measurement error",
+        "As 0.196 N, so it cannot be judged",
+        "As not judgeable, because it is below 1 unit"
+      ],
+      "answer": 0,
+      "explain": "20 g × 9.81 = 0.196 N, which on 150 mm gives 0.029 N·m, that is 2.9 units of 0.010 N·m, so it can be judged and belongs in the account rather than in the error.",
+      "focus": "A judgeable quantity is not an error"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 450" role="img" aria-label="同一个力 1.962 N 挂在同一个支点的两条臂上：100 mm 侧给 0.196 N·m，50 mm 侧给 0.098 N·m；虚线是 0.1 N 弹簧秤在 100 mm 臂上给出的分辨单位 0.010 N·m，取整误差 0.038 N（0.38 个单位）落在这条线内，所以图上不写实测 2 N">
+  <style>
+    .axis { fill: none; stroke: var(--c-muted); stroke-width: 1.5; }
+    .wire { fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; }
+    .thick { fill: none; stroke: var(--c-ink); stroke-width: 5; stroke-linecap: round; }
+    .track { fill: none; stroke: var(--c-muted); stroke-width: 1.5; stroke-dasharray: 3 3; }
+    .line { fill: none; stroke: var(--c-danger); stroke-width: 2; stroke-dasharray: 6 4; }
+    .bar { fill: color-mix(in srgb, var(--c-accent) 20%, transparent); stroke: var(--c-accent); stroke-width: 1.5; }
+    .bar2 { fill: color-mix(in srgb, var(--c-warn) 18%, transparent); stroke: var(--c-warn); stroke-width: 1.5; }
+    .node { fill: var(--c-accent); }
+    .lbl { font: 13px/1.4 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .accent { fill: var(--c-accent); }
+    .signal { fill: var(--c-signal); }
+    .warn { fill: var(--c-warn); }
+    .danger { fill: var(--c-danger); }
+    .note { fill: var(--c-muted); }
+  </style>
+
+  <text class="lbl" x="40" y="28">同一个力 1.962 N：判据是力 × 臂长，臂长量到支点到作用线的垂直距离</text>
+
+  <!-- 杠杆示意：支点 + 两条臂 -->
+  <path class="axis" d="M60 120 H520" />
+  <path class="thick" d="M120 120 H412" />
+  <path class="wire" d="M120 120 H267" />
+  <path class="node" d="M120 132 l-14 20 h28 z" />
+  <text class="lbl" x="60" y="168">支点</text>
+  <path class="wire" d="M412 120 v34" />
+  <circle class="accent" cx="412" cy="160" r="5" />
+  <text class="lbl accent" x="378" y="192">100 mm</text>
+  <path class="wire" d="M267 120 v34" />
+  <circle class="warn" cx="267" cy="160" r="5" />
+  <text class="lbl warn" x="243" y="192">50 mm</text>
+  <text class="lbl" x="60" y="216">挂在臂端的配重给 1.962 N（同一条判据，两个臂长）</text>
+
+  <!-- 力矩读数：条长按分辨单位 0.010 N·m 的比例画 -->
+  <path class="axis" d="M60 240 H520" />
+  <rect class="bar" x="60" y="250" width="294" height="14" />
+  <text class="lbl accent" x="360" y="261">100 mm 臂 · 0.196 N·m</text>
+  <rect class="bar2" x="60" y="272" width="147" height="14" />
+  <text class="lbl warn" x="213" y="283">50 mm 臂 · 0.098 N·m（同一台秤，臂长减半）</text>
+
+  <!-- 判据分辨率线：0.1 N 的秤给的 0.010 N·m -->
+  <path class="line" d="M75 246 V316" />
+  <text class="lbl danger" x="81" y="312">分辨单位 0.010 N·m（0.1 N × 100 mm）· 判定线是差大于一个单位</text>
+
+  <!-- 取整误差落在分辨线内 -->
+  <rect class="bar2" x="60" y="330" width="6" height="12" />
+  <text class="lbl warn" x="72" y="341">取整误差 0.038 N = 0.38 个单位，落在这条线内</text>
+  <text class="lbl muted" x="60" y="368">所以图上不写「实测 2 N」：2 与 1.962 在 0.1 N 的秤上是同一格</text>
+
+  <text class="lbl muted" x="60" y="396">判定线：差必须大于一个分辨单位才算判得出来，等于一个不算</text>
+  <text class="lbl muted" x="60" y="424">斜拉时判据是支点到作用线的垂直距离（乘 sinθ），两本账分开写：力变小 / 臂变短</text>
+</svg>

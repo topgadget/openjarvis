@@ -1,0 +1,83 @@
+{
+  "lesson": "b2-03-work-and-energy-in-mechanism",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why must efficiency be counted per stage rather than by the total transmission ratio?",
+      "options": [
+        "Because 0.9 cubed = 0.729, and 1.233 × 0.729 = 0.899 J; using the total efficiency 0.9 gives 1.110 J, a difference of 0.211 J",
+        "Because 0.334 J is a loss",
+        "Because 12.328 = 8.987 + 3.341",
+        "Because 0.1 K cannot be judged"
+      ],
+      "answer": 0,
+      "explain": "Stage by stage gives 0.899 J, the total efficiency 0.9 gives 1.110 J, a difference of 0.211 J; this is a difference of convention, not the same account.",
+      "focus": "Efficiency counted per stage"
+    },
+    {
+      "id": "q2",
+      "question": "How is the difference between the two conventions (input 0.024 J) broken down?",
+      "options": [
+        "As a loss: output 0.017 J and loss 0.007 J",
+        "Keeping intermediate values to four places: 0.018 J and 0.006 J",
+        "As a rounding difference: by the displayed values it is 0.017 J and 0.007 J, by intermediate values it is 0.018 J and 0.006 J, and the two paths give the same conclusion",
+        "As a difference of efficiency: 1.233 J and 1.257 J differ by 0.024 J"
+      ],
+      "answer": 2,
+      "explain": "By the displayed values 0.017 + 0.007 = 0.024; by intermediate values 0.0177 + 0.0065 = 0.0242, which rounds to 0.018 and 0.006, matching the same 0.024.",
+      "focus": "The difference of convention is not a loss"
+    },
+    {
+      "id": "q3",
+      "question": "Why must the total over 10 turns be calculated from the quantities written on the same page?",
+      "options": [
+        "Because 12.330 J is easier to write",
+        "Because 12.328 = 8.987 + 3.341, and writing it as 12.330 J does not match",
+        "Because the document convention is 12.566 = 9.161 + 3.405",
+        "Because the loss per stage is 0.123 + 0.111 + 0.100 = 0.334 J"
+      ],
+      "answer": 1,
+      "explain": "The total must come from the quantities on the same page: over 10 turns the input is 12.328 J, the output is 8.987 J and the loss is 3.341 J, and the document convention is 12.566 = 9.161 + 3.405.",
+      "focus": "The total calculated from quantities on the same page"
+    },
+    {
+      "id": "q4",
+      "question": "How is the criterion written at the temperature layer?",
+      "options": [
+        "Just write the 0.1 K reading",
+        "Write 'it feels warm'",
+        "Write 1.285 K, so it can be judged",
+        "Write it as a relationship to the 0.1 K: 0.013 K per turn (0.13 units) cannot be judged, 0.129 K over 10 turns (1.3 units) is just past the judgement line, and 33.41 J / 26 J/K = 1.285 K over 100 turns (12.9 units) can be judged"
+      ],
+      "answer": 3,
+      "explain": "The criterion must state the resolution: with a heat capacity of 26 J/K the 0.013 K per turn is 0.13 units and cannot be judged, while 12.9 units can be judged.",
+      "focus": "The criterion states the instrument resolution"
+    },
+    {
+      "id": "q5",
+      "question": "What does it mean when the energy account and the torque account do not match?",
+      "options": [
+        "That one stage was counted without an efficiency: 1.233 J and 0.196 N·m × 6.283 must match each other",
+        "That the rounding convention was written wrong: 1.257 J",
+        "That the loss is 0.341 J",
+        "That 0.729 was used wrongly"
+      ],
+      "answer": 0,
+      "explain": "The two ways of writing give the same number (1.962 N × 0.6283 m = 1.233 J), so if they do not match, an item is missing from the account.",
+      "focus": "The energy account and the torque account must match"
+    },
+    {
+      "id": "q6",
+      "question": "How are 'just past the judgement line' and 'can be judged' written separately at the temperature layer?",
+      "options": [
+        "They are the same, both count as judged",
+        "1.3 units count as judged, 12.9 units do not",
+        "The judgement line is a difference greater than 1 resolution unit: 0.13 units cannot be judged, 1.3 units are just past the line, and 12.9 units can be judged",
+        "The 0.1 K reading is the criterion, so all of them can be judged"
+      ],
+      "answer": 2,
+      "explain": "A difference equal to 1 resolution unit does not count as judged; 1.3 units is only just past the line and is affected by ambient drift, while 12.9 units is a stable criterion.",
+      "focus": "Equal to 1 unit does not count as judged"
+    }
+  ]
+}

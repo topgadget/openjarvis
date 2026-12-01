@@ -1,0 +1,107 @@
+---
+id: b2-02-torque-as-transmission
+title:
+  zh: 传动放大扭矩不放大功率·离散计数与测量判据要分开写
+  en: "A Transmission Multiplies Torque, Not Power: Discrete Counts and Measurement Criteria Must Be Written Separately"
+level: L0
+discipline: mechanical-design
+build: b2-motion-linkage
+stage: s1-levers-and-torque
+prereqs: [b2-01-levers-and-moments]
+media:
+  - name: torque-speed-tradeoff
+    type: svg
+    src: assets/svg/mechanical-design/torque-speed-tradeoff.svg
+    caption: "The same power of 1.233 W on both sides of the transmission: the input is 0.196 N·m at 60 rpm, the output is 0.392 N·m at 30 rpm (20T/40T gives 2, and 2 turns against 1 turn). With 0.9 per stage the output is 0.353 N·m, and the difference from the ideal, 0.039 N·m, is 3.9 resolution units (and can be judged); the figure draws the discrete counts (teeth, turns) and the measurement criterion (the 0.010 N·m given by the 0.1 N spring scale) as two separate lines."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/mechanical-design/b2-02-torque-as-transmission.json
+hands_on:
+  materials:
+    - 20T and 40T gears (or a 2:1 belt pulley)
+    - Spring scale with a resolution of 0.1 N and a 100 mm arm (the torque criterion, resolution unit 0.010 N·m)
+    - Turn counting (2 input turns against 1 output turn) and speed readings (60 rpm against 30 rpm)
+    - Record table (tooth counts, turn counts, torque on both ends, efficiency per stage, rounding order)
+    - Calculator (multiply first then round, keep intermediate values to four places and display three)
+  steps:
+    - "Write the discrete counts first: 20T/40T gives 2, turn the input shaft by hand 2 turns and the output shaft turns 1 turn; this class is integers and needs no instrument resolution."
+    - "The input side gives 0.196 N·m from a 200 g counterweight on a 100 mm arm, and the output side reads the ideal 0.392 N·m with the same scale on the same 100 mm arm."
+    - "Write the difference between the two ends as a criterion: the ideal against the value after the 0.9 discount differs by 0.039 N·m, which converted to a force is 0.39 N, that is 3.9 notches of 0.1 N, and that can be judged (see b2-01)."
+    - "Run 10 repeats and record the discount of each stage; write 'the power is the same on both sides' separately from 'the power is multiplied', both sides are 1.233 W."
+    - "Calculate the ratio from the tooth counts (20/40 = 2) and check it against the speed readings (60 rpm / 30 rpm = 2); counts are integers and readings are measurements, so keep them on separate lines."
+    - "Write the rounding order into the document: multiply first then round gives 1.110 W, while multiplying back from the displayed value gives 1.109 W, and the difference is the rounding order rather than a loss."
+  expected: "The tooth counts and turn counts are integers (20/40 = 2, 2 turns against 1 turn), the torques are readings (0.196 and 0.392 N·m, resolution unit 0.010 N·m); after the 0.9 discount it is 0.353 N·m, a difference of 0.039 from the ideal (3.9 units, judgeable); the power on both sides is 1.233 W, and the output side after the discount is 1.110 W."
+pitfalls:
+  - "Calculating the transmission ratio without the efficiency of each stage: at 0.9 the output is 0.353 rather than 0.392, a difference of 0.039 N·m (3.9 resolution units)."
+  - "Treating 'slowing down' as 'increasing force' while forgetting that the speed is also a criterion: 5000 rpm / 784 rpm ≈ 6.4 is this inverse ratio (see b3-07)."
+  - "Writing 'the power is the same on both sides' as 'the power is multiplied': 1.233 W is the same number on both sides."
+  - "Writing the discrete count and the measurement criterion as one line: 20/40 = 2 is a count and needs no resolution, while 0.010 N·m comes from the 0.1 N scale, so these are not one criterion."
+  - "Not writing the rounding order into the document: multiply first then round gives 1.110 W, multiplying back from the displayed value gives 1.109 W, and the difference is in the 4th place."
+citations:
+  - title: "Gears animation A-B-1（Wikimedia Commons 文件页 · User:Guam · 内容日期 2014-05-23 · 首次上传 2014-05-23 · 两级齿轮啮合）"
+    url: https://commons.wikimedia.org/wiki/File:Gears_animation_A-B-1.ogv
+    license: CC BY-SA 3.0
+  - title: "Physclips: Rotation, torques, precession（ComPADRE detail page 8689 · University of New South Wales · Joe Wolfe）"
+    url: https://www.compadre.org/uCOMP/items/detail.cfm?ID=8689
+    license: 引用（未转载原文）
+status: published
+updated: 2026-12-01
+---
+
+## 1. One-sentence concept
+
+On a transmission chain the torque can be multiplied but no work is saved: torque ×2 means the speed ÷2, and the arc length travelled per turn is also ÷2; what is multiplied is the reading, not the power.
+
+## 2. Why learn this
+
+The 784 rpm convention in B3 is this inverse ratio — 5000 rpm / 784 rpm ≈ 6.4, and the 22 mN·m on the output shaft is the quantity after the gearbox. b2-04 writes this inverse ratio as tooth counts, and b2-08 caps it with the stall torque. This chapter adds one convention: the count criterion (teeth, turns) and the measurement criterion (torque readings) cannot be written as one line.
+
+## 3. Core concepts
+
+**3.1 What is in inverse ratio is the speed, not the power**
+
+The input is 0.196 N·m at 60 rpm, the output is 0.392 N·m at 30 rpm. The power on both sides is 1.233 W: keeping intermediate values to four places, the input side is 0.1962 × 6.2832 = 1.2328 J per turn (three places on display, 1.233 J), and 60 rpm is 1 turn per second, so 1.2328 W, which displays as 1.233 W; the output side is 0.3924 × 6.2832 = 2.4655 J per turn (three places on display, 2.466 J), 30 rpm is 0.5 turn per second, and 2.4655 × 0.5 = 1.2328, also 1.233 W. Multiplying back from the displayed values, 0.196 × 6.283 gives 1.2315, which displays as 1.231 W, a difference from 1.233 in the 4th place — that is a rounding-order difference, not a failure of conservation. Writing down 'the power is multiplied' is the pitfall of this chapter.
+
+**3.2 Turn counts are discrete counts, torque is a measurement criterion**
+
+20T/40T gives 2, and turning by hand 2 turns against 1 turn — these are integers and need no instrument resolution. On the torque side the criterion resolution is the 0.010 N·m that a 0.1 N spring scale gives on a 100 mm arm. The count criterion and the measurement criterion must be written as two lines: one is '2 against 1', the other is 'a difference greater than 1 resolution unit'.
+
+**3.3 Writing the discount per stage as a number of resolution units**
+
+At 0.9 the output is 0.353 N·m (0.392 × 0.9), a difference of 0.039 N·m from the ideal, which is 3.9 resolution units and can be judged. This contrasts exactly with the 0.38 units of b2-01 (cannot be judged): the same judgement line, one is enough and the other is not.
+
+**3.4 Writing the rounding order into the document**
+
+The convention is to multiply first then round, keep intermediate values to four places and display three: 1.2328 → 1.233 W. Multiplying back from the displayed value, 0.353 × 3.142, gives 1.109 W, while multiplying first then rounding (1.2328 × 0.9) gives 1.110 W. The difference is in the 4th place, and it is a rounding-order difference, not a loss.
+
+**3.5 Three transformations under one convention**
+
+Gears use tooth counts (20/40 = 2), belts use the diameter ratio, lead screws use the lead; all three give a ratio, and none multiplies power. The source of the ratio is a geometric quantity, and the criterion still has to be written on the side the instrument gives.
+
+## 4. Figures and interaction
+
+<Figure name="torque-speed-tradeoff" />
+
+The figure draws the same power of 1.233 W on both sides: input 0.196 N·m / 60 rpm, output 0.392 N·m / 30 rpm. The solid line is the ideal, the thin line is the 0.353 N·m after the 0.9 discount, the 0.039 in between is 3.9 resolution units; the discrete counts (2 against 1) are drawn as the upper line and the measurement criterion (0.010 N·m) as the lower line.
+
+## 5. Hands-on experiment
+
+<HandsOn />
+
+Run 10 repeats: the tooth-count and turn-count columns are integers, the torque columns are readings. Write '2 against 1' and '0.039 N·m (3.9 units)' on different rows; mixing counts and readings in one table makes the criterion unreproducible.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common pitfalls and troubleshooting
+
+- **Calculating the transmission ratio without the efficiency per stage**: at 0.9 the output is 0.353, not 0.392; the difference of 0.039 N·m (3.9 units) can be judged.
+- **Treating 'slowing down' as 'increasing force'**: the speed is also a criterion, 5000 / 784 ≈ 6.4 (see b3-07).
+- **Writing power as multiplied**: both sides are 1.233 W.
+- **Writing counts and readings as one line**: 20/40 = 2 needs no instrument resolution, 0.010 N·m does.
+- **Not writing the rounding order**: 1.110 W (multiply first then round) and 1.109 W (multiply back from the displayed value) differ in the 4th place.
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figure and the experiment on this page are self-made under CC BY 4.0; external links are only pointers plus a summary, the original text is not reproduced.

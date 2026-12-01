@@ -1,0 +1,107 @@
+---
+id: b2-03-work-and-energy-in-mechanism
+title:
+  zh: 功不省只换形式·能量账与扭矩账必须对得上
+  en: "Work Is Not Saved, Only Exchanged: The Energy Account and the Torque Account Must Match"
+level: L0
+discipline: mechanical-design
+build: b2-motion-linkage
+stage: s1-levers-and-torque
+prereqs: [b2-02-torque-as-transmission]
+media:
+  - name: work-conservation
+    type: svg
+    src: assets/svg/mechanical-design/work-conservation.svg
+    caption: "The account of input work = output work + loss per stage: the true-value convention gives 1.233 J = 0.899 J + 0.334 J (0.123 + 0.111 + 0.100), the document convention gives 1.257 J = 0.916 J + 0.341 J (0.126 + 0.113 + 0.102). The difference between the two conventions is a rounding difference (input 0.024 J, output 0.017 J, loss 0.007 J; keeping intermediate values to four places gives 0.018 J and 0.006 J), not an efficiency. The dashed line is the resolution unit of the 0.1 K digital thermometer: 0.013 K per turn (0.13 units, cannot be judged), 0.129 K over 10 turns (1.3 units, just past the judgement line), and 33.41 J over 100 turns gives 1.285 K (12.9 units, can be judged)."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/mechanical-design/b2-03-work-and-energy-in-mechanism.json
+hands_on:
+  materials:
+    - 200 g counterweight and a 100 mm arm (see b2-01, giving 0.196 N·m)
+    - Digital thermometer with a resolution of 0.1 K (attached to the gear side)
+    - A PLA gear set of 20 g (specific heat 1.3 kJ/(kg·K), heat capacity 26 J/K)
+    - Three-stage transmission (0.9 per stage, total efficiency 0.729)
+    - Record table (turns, input work, output work, loss per stage, temperature rise, how many resolution units the difference makes)
+  steps:
+    - "Calculate the input work for one turn: keeping intermediate values to four places, 1.962 × 0.6283 = 1.2327 J and 0.1962 × 6.2832 = 1.2328 J, both displayed as 1.233 J (the four-place difference is in the 4th place, a rounding difference rather than an account that fails to match); multiplying back from the displayed values, 0.196 × 6.283 gives 1.2315, displayed as 1.231 J; the document convention (multiply first then round) is 0.2 × 6.2832 = 1.2566 J, displayed as 1.257 J."
+    - "Write the loss stage by stage rather than by the total efficiency: 0.123 + 0.111 + 0.100 = 0.334 J, output 0.899 J; using the total efficiency 0.9 gives 1.110 J, and that row stays in the table because it is a difference of convention, not a loss."
+    - "Run 10 turns: input 12.328 J, output 8.987 J, loss 3.341 J, and the total must be calculated from the quantities written on the same page (12.328 = 8.987 + 3.341); the document convention is 12.566 = 9.161 + 3.405."
+    - "Read the gear side with the 0.1 K thermometer: 0.013 K per turn (0.13 resolution units, cannot be judged), 0.129 K over 10 turns (1.3 units, just past the judgement line), and 33.41 J over 100 turns gives 1.285 K (12.9 units, can be judged)."
+    - "Write 'it feels warm' outside the criterion: the criterion is 33.41 J / 26 J/K = 1.285 K, not a feeling; the document convention's 34.05 J gives 1.31 K (13.1 units), and the judgement conclusion does not change."
+    - "Write the difference between the two conventions into the account rather than as a loss: by the displayed values it is input 0.024 J, output 0.017 J, loss 0.007 J; keeping intermediate values to four places gives 0.018 J and 0.006 J (0.0177 + 0.0065 = 0.0242)."
+  expected: "The energy account for 10 turns matches (12.328 = 8.987 + 3.341); the difference between the two conventions is written as a rounding difference (input 0.024 J, output 0.017 J, loss 0.007 J), not as an efficiency; the temperature criterion is written as a relationship to the 0.1 K: 0.13 units per turn cannot be judged, 1.3 units over 10 turns is just past the line, and 12.9 units over 100 turns can be judged; the energy account and the torque account must match each other (1.2328 J and 0.1962 × 6.2832 are the same entry in the account, both displayed as 1.233 J)."
+pitfalls:
+  - "Treating the rated torque as the output torque (ignoring the discount per stage): the output work is 0.899 J (0.729), not 1.233 J."
+  - "Using the total efficiency 0.9 instead of 0.9 cubed: 1.233 × 0.9 = 1.110 J, a difference of 0.211 J from the 0.899 J calculated stage by stage."
+  - "Writing the difference between the two conventions as a loss: the input side 0.024 J, the output side 0.017 J and the loss 0.007 J are rounding differences; keeping intermediate values to four places gives 0.018 J and 0.006 J."
+  - "Treating 'it feels warm' as the criterion: the criterion is 33.41 J / 26 J/K = 1.285 K (12.9 units of 0.1 K), and the 0.013 K per turn (0.13 units) cannot be judged."
+  - "The energy account and the torque account do not match: if they do not, one stage was counted without an efficiency; the 10-turn total is written 12.328 = 8.987 + 3.341, not 12.330 J."
+citations:
+  - title: "Physicsworks.ogv（Wikimedia Commons 文件页 · MIT 8.01 Lecture 11 · Walter Lewin · 内容日期 1999-10-04 · 首次上传 2011-02-21 · 势能守恒演示）"
+    url: https://commons.wikimedia.org/wiki/File:Physicsworks.ogv
+    license: CC BY 3.0
+  - title: "Arbeit（Rhetos 概念页 · 物理意义上的功是力沿路径的分量乘以距离 · N·m = J）"
+    url: https://www.rhetos.de/html/lex/arbeit.htm
+    license: 引用（未转载原文）
+status: published
+updated: 2026-12-01
+---
+
+## 1. One-sentence concept
+
+Work is force times distance, or torque times angle; any 'saving of force' costs distance, and friction only converts work into heat. The input work of 1.233 J under the true-value convention does not become 1.233 J of output work, because the 0.9 of each stage takes away 0.334 J.
+
+## 2. Why learn this
+
+The power budget in B3 (see b3-07) uses this conservation equation, and b2-06 turns the 0.9 per stage into a measurable account. The convention of this chapter is that the energy account and the torque account must match, and if they do not, one stage was counted without an efficiency; the difference between the two conventions (true value and rounding) cannot be written as a loss.
+
+## 3. Core concepts
+
+**3.1 Two ways of writing the same work**
+
+Under the convention 'multiply first then round, keep intermediate values to four places, display three places' (see b2-02): the force side is 1.962 N × 0.6283 m = 1.2327 J, the torque side is 0.1962 N·m × 6.2832 rad = 1.2328 J, and both display as 1.233 J — the four-place intermediates differ in the 4th place (2π taken to four places is 6.2832, and a tenth of it is 0.6283, one rounded up and the other down), so here we can only write 'the same displayed value', not 'the same four-digit number'. Multiplying back from the displayed values gives 0.196 × 6.283 = 1.2315, which displays as 1.231 J, a difference from 1.233 in the 4th place: that is a rounding-order difference, not an energy account that fails to match. The document convention is 0.2 × 6.2832 = 1.2566 J, displayed as 1.257 J. The energy account and the torque account must match each other: 1.2328 J and 0.1962 × 6.2832 are the same entry in the account.
+
+**3.2 Counting efficiency per stage rather than by the total transmission ratio**
+
+The product of three stages is 0.9 cubed, 0.729, so the output work is 1.233 × 0.729 = 0.899 J. Written stage by stage: 0.123 + 0.111 + 0.100 = 0.334 J, and 1.233 − 0.334 = 0.899 J. Under the document convention the stages are 0.126 + 0.113 + 0.102 = 0.341 J, and 1.257 − 0.341 = 0.916 J. Using the total efficiency 0.9 gives 1.110 J, a difference of 0.211 J from 0.899 J.
+
+**3.3 The difference between the two conventions is a rounding difference, not an efficiency**
+
+Subtracting the displayed values: the input side is 0.024 J (1.257 − 1.233), the output side is 0.017 J (0.916 − 0.899) and the loss is 0.007 J (0.341 − 0.334), and 0.017 + 0.007 = 0.024. Keeping intermediate values to four places before rounding: input 0.0238, output 0.0177, loss 0.0065, and 0.0177 + 0.0065 = 0.0242, which displays as 0.018 J and 0.006 J; the two paths give the same conclusion.
+
+**3.4 The total must be calculated from the quantities written on the same page**
+
+Over 10 turns: input 12.328 J, output 8.987 J, loss 3.341 J, and 12.328 = 8.987 + 3.341. The document convention is 12.566 = 9.161 + 3.405. Writing the total as 12.330 J does not match, because it was not calculated from the quantities on the same page.
+
+**3.5 Temperature is a criterion, a feeling is not**
+
+A PLA gear set of 20 g, specific heat 1.3 kJ/(kg·K), heat capacity 26 J/K. The loss of 0.334 J per turn gives 0.013 K, which is 0.13 units of the 0.1 K resolution, so it cannot be judged; the 3.341 J of 10 turns gives 0.129 K (1.29 units, written as 1.3), just past the judgement line; the 33.41 J of 100 turns gives 1.285 K (12.9 units), and that can be judged. The document convention's 34.05 J gives 1.31 K (13.1 units), and the judgement conclusion does not change.
+
+## 4. Figures and interaction
+
+<Figure name="work-conservation" />
+
+The figure draws the account: input work = output work + loss per stage (1.233 = 0.899 + 0.334), and the dashed line is the 0.1 K resolution unit. The row for one turn falls inside that line (0.13 units) while the row for 100 turns falls outside it (12.9 units), so the figure draws those two rows with different line weights.
+
+## 5. Hands-on experiment
+
+<HandsOn />
+
+Run 10 repeats rather than 1: each time write the turns, the input work, the output work, the loss per stage, the temperature rise and how many resolution units the difference makes. The column 'it feels warm' is not a criterion; only the 0.1 K reading and its resolution unit are.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common pitfalls and troubleshooting
+
+- **Treating the rated torque as the output torque**: the output work is 0.899 J (0.729), not 1.233 J.
+- **Using the total efficiency 0.9 instead of 0.9 cubed**: 1.233 × 0.9 = 1.110 J, a difference of 0.211 J from 0.899 J.
+- **Writing the difference between conventions as a loss**: 0.024 J, 0.017 J and 0.007 J are rounding differences.
+- **Treating a feeling as the criterion**: the criterion is 33.41 J / 26 J/K = 1.285 K (12.9 units).
+- **The energy account and the torque account do not match**: if they do not, one stage was counted without an efficiency, and 10 turns is written 12.328 = 8.987 + 3.341.
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figure and the experiment on this page are self-made under CC BY 4.0; external links are only pointers plus a summary, the original text is not reproduced.

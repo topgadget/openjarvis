@@ -1,0 +1,111 @@
+---
+id: b2-01-levers-and-moments
+title:
+  zh: 力矩是力乘以臂长·判据分辨率来自弹簧秤而不是算式
+  en: "Torque Is Force Times Arm Length: The Criterion Resolution Comes from the Instrument, Not the Formula"
+level: L0
+discipline: mechanical-design
+build: b2-motion-linkage
+stage: s1-levers-and-torque
+prereqs: []
+media:
+  - name: lever-moment
+    type: svg
+    src: assets/svg/mechanical-design/lever-moment.svg
+    caption: "The same 1.962 N hanging on two arms: the 100 mm side gives 0.196 N·m (solid line), the 50 mm side gives 0.098 N·m (thin line); the dashed line is the resolution unit of 0.010 N·m that a 0.1 N spring scale gives on the 100 mm arm. The rounding error of 0.038 N (0.38 units) falls inside that line, so the figure does not write 'measured 2 N'."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/mechanical-design/b2-01-levers-and-moments.json
+hands_on:
+  materials:
+    - 200 g counterweight (giving 1.962 N)
+    - Spring scale with a resolution of 0.1 N
+    - Two arms on the same pivot (100 mm and 50 mm)
+    - Protractor (reading sinθ at a 30° pull)
+    - Record table (convention, reading, expected value, difference, how many resolution units that difference makes)
+  steps:
+    - "Write the two conventions first: the true-value convention is 200 g × 9.81 = 1.962 N, the document convention is 2 N; convert the difference of 0.038 N into 0.38 resolution units, which cannot be judged, and write that into the table instead of writing 'the error is small'."
+    - "Hang the counterweight on the 100 mm arm and balance it with the spring scale on the other end: the expected value is 1.962 N, and the scale still reads the same notch (1.9 or 2.0); keep the reading and the convention in separate columns."
+    - "Switch to the 50 mm arm: the torque is 0.098 N·m, and the resolution unit on that side is 0.1 × 0.050 = 0.005 N·m, finer than the 0.010 N·m on the 100 mm side, so the same judgement line is not the same quantity on the two sides."
+    - "Pull at 30°: sin30 = 0.5, the effective component is 0.981 N, giving 0.098 N·m on the 100 mm arm; keep the two accounts separate (one is a smaller force, one is a shorter arm), and measure the arm as the perpendicular distance from the pivot to the line of action."
+    - "Measure the arm at 105 mm and at 110 mm: the expected values are 1.869 N and 1.784 N, differences of 0.093 N (0.93 units, cannot be judged) and 0.178 N (1.78 units, can be judged); write the two conclusions separately."
+    - "The lever's own weight of 20 g gives 0.196 N, and its centre of gravity at 150 mm gives 0.029 N·m (2.9 units): zero the scale first or put that item into the account, then run 10 repeats and record the scatter."
+  expected: "Write the two conventions separately (true value 1.962 N, document convention 2 N); the criterion resolution is the 0.010 N·m given by the 0.1 N scale (0.005 N·m on the 50 mm arm); the rounding error of 0.38 units cannot be judged, the 0.93 units at 105 mm cannot be judged, and the 1.78 units at 110 mm and the 2.9 units from the lever's own weight can be judged. The 'cannot be judged' row must stay in the 10-repeat record table."
+pitfalls:
+  - "Treating 'tightening' as a torque unit: 1.962 N is not 0.196 N·m, what is missing in between is the arm length; N and N·m cannot be written as the same quantity."
+  - "Treating the arm length as the length of the bar: when θ is not 90° you must multiply by sinθ (0.5 at 30°), and the criterion is the perpendicular distance from the pivot to the line of action."
+  - "Treating the rounded convention as a measurement: 2 N and 1.962 N are the same notch on a 0.1 N scale, and the difference of 0.038 N is 0.38 resolution units."
+  - "Writing a criterion without the instrument resolution: 0.093 N at 105 mm (0.93 units) cannot be judged while 0.178 N at 110 mm (1.78 units) can, and without the 0.1 N you cannot see why the two differ."
+  - "Putting the lever's own weight into the measurement error: 20 g with its centre of gravity at 150 mm gives 0.029 N·m, which is 2.9 resolution units and can be judged, so it must be zeroed out or written into the account."
+citations:
+  - title: "Einseitiger Hebel (x, y)（Wikimedia Commons 文件页 · Rhetos · 内容日期 2024-05-24 · 首次上传 2024-05-26 · 单侧杠杆 y = 10/x）"
+    url: https://commons.wikimedia.org/wiki/File:Einseitiger_Hebel_(x,_y).webm
+    license: CC BY-SA 4.0
+  - title: "Einseitiger Hebel (umgekehrt proportional)（Rhetos 实验描述页 · 1 至 30 cm 的孔位与所需拉力）"
+    url: https://www.rhetos.de/html/lex/einseitiger_hebel_(umgekehrt_proportional).htm
+    license: 引用（未转载原文）
+status: published
+updated: 2026-12-01
+---
+
+## 1. One-sentence concept
+
+Torque is force times arm length; the same 1.962 N (a 200 g counterweight) is 0.196 N·m on a 100 mm arm and 0.098 N·m on a 50 mm arm.
+
+## 2. Why learn this
+
+Choosing a motor in B3 (b3-07), calculating stiffness in B4 and cylinder thrust in B8 all use the same sentence pattern: force × arm length. This chapter writes out the two places where that pattern goes wrong most easily — the arm length is the perpendicular distance from the pivot to the line of action, not the length of the bar, and the resolution of a criterion comes from the instrument (a 0.1 N spring scale), not from the formula.
+
+## 3. Core concepts
+
+**3.1 N is not N·m**
+
+200 g × 9.81 m/s² = 1.962 N. Only when it hangs on a 100 mm arm does it become 1.962 × 0.100 = 0.196 N·m. The spring scale reads N, and the torque is a calculated quantity; without an arm length there is no N·m.
+
+**3.2 Two conventions: the true value and the rounding**
+
+The true-value convention is 1.962 N, the document convention is 2 N, and the difference is 0.038 N. On a 0.1 N scale that is 0.38 resolution units, so it cannot be judged. '2 N' can therefore only be written as a convention, never as a measurement.
+
+**3.3 The criterion resolution comes from the instrument**
+
+A 0.1 N spring scale gives a resolution unit of 0.010 N·m on a 100 mm arm (0.005 N·m on a 50 mm arm). The judgement line: a difference counts as judged only when it is larger than 1 resolution unit, and equal to 1 unit does not count. The rounding error is 0.38 units, so a single reading cannot be judged.
+
+**3.4 The criterion for an oblique pull is sinθ**
+
+At θ = 30°, sin30 = 0.5, the effective component is 1.962 × 0.5 = 0.981 N, which gives 0.098 N·m on the 100 mm arm. That is the same number as 0.098 N·m from a perpendicular pull on the 50 mm arm, but it is two accounts: one account is a smaller force, the other is a shorter arm. The arm length must be measured as the perpendicular distance from the pivot to the line of action.
+
+**3.5 Arm-length measurement error: which one can be judged**
+
+Measured at 105 mm: the expected value is 1.869 N, a difference of 0.093 N from 1.962, which is 0.93 units and cannot be judged. Measured at 110 mm: the expected value is 1.784 N, a difference of 0.178 N, which is 1.78 units and can be judged. The same scale and the same judgement line give two different conclusions — the criterion must be written as a relationship to the 0.1 N.
+
+**3.6 Zero out the lever's own weight first**
+
+The lever's own weight of 20 g gives 0.196 N, and with its centre of gravity at 150 mm that gives 0.029 N·m, which is 2.9 resolution units (and can be judged). This item is a quantity that can be judged, so it must be zeroed out first or written into the account, not counted as measurement error.
+
+## 4. Figures and interaction
+
+<Figure name="lever-moment" />
+
+The same 1.962 N hanging on two arms: the solid line is the 0.196 N·m on the 100 mm side, the thin line is the 0.098 N·m on the 50 mm side, and the dashed line is the 0.010 N·m resolution unit. The rounding error of 0.38 units falls inside that line, so the figure draws the resolution of the criterion rather than a 'measured 2 N'.
+
+## 5. Hands-on experiment
+
+<HandsOn />
+
+Run the record table 10 times, writing the convention, the reading, the expected value, the difference and how many resolution units that difference makes each time. The conclusion on the 105 mm row is 'cannot be judged', and that row must stay in the table; writing it as 'the error is small' makes it unreproducible.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common pitfalls and troubleshooting
+
+- **Treating 'tightening' as a torque unit**: the criterion is that N and N·m cannot be mixed. 1.962 N is not 0.196 N·m, and what is missing in between is the arm length.
+- **Treating the arm length as the length of the bar**: when θ is not 90° you multiply by sinθ (0.5 at 30°), and the criterion is the perpendicular distance from the pivot to the line of action.
+- **Treating the rounded convention as a measurement**: 2 N and 1.962 N are the same notch on a 0.1 N scale, and the difference of 0.038 N is 0.38 resolution units.
+- **Writing a criterion without the instrument resolution**: 0.093 N at 105 mm (0.93 units) cannot be judged while 0.178 N at 110 mm (1.78 units) can.
+- **Putting the lever's own weight into the error**: 20 g with its centre of gravity at 150 mm gives 0.029 N·m (2.9 units), which can be judged, so it must be zeroed out or written into the account.
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figure and the experiment on this page are self-made under CC BY 4.0; external links are only pointers plus a summary, the original text is not reproduced.
