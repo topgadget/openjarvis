@@ -1,0 +1,167 @@
+---
+id: b3-04-ir-line-sensor
+title:
+  zh: 红外对管——它测的是反射率，不是颜色
+  en: The IR Pair Measures Reflectance, Not Colour
+level: L1
+discipline: sensing
+build: b3-vehicle
+stage: s2-sensing
+prereqs: [b3-03-pwm-and-adc]
+media:
+  - name: ir-pair
+    type: svg
+    src: assets/svg/sensing/ir-emitter-receiver.svg
+    caption: Emitter and receiver — reflectance sets the receiver-side current, which sets the output voltage. Black versus white is 5% versus 85%.
+    source: self-made
+    license: CC BY 4.0
+  - name: hysteresis
+    type: svg
+    src: assets/svg/sensing/comparator-threshold.svg
+    caption: A single threshold flips repeatedly under noise; hysteresis replaces one threshold with two, and the price is lag.
+    source: self-made
+    license: CC BY 4.0
+  - name: height
+    type: svg
+    src: assets/svg/sensing/mounting-height.svg
+    caption: Mounting height sets the spot size. From 3 mm to 10 mm the black-white difference shrinks from 4.1 V to 1.6 V — the same threshold means something different.
+    source: self-made
+    license: CC BY 4.0
+  - name: video
+    type: video
+    src: https://www.youtube.com/watch?v=5jh-5HGvC-I
+    caption: External video (jump and summary only, the original text is not reproduced) — the full wiring and calibration of a line-following car, which matches the order of judgement used in this section.
+    source: external
+    license: 引用（未转载原文）
+quiz: en/quizzes/sensing/b3-04-ir-line-sensor.json
+hands_on:
+  materials:
+    - 1 IR pair module (TCRT5000 or QTR-1A, analog output)
+    - ESP32 development board
+    - a black line (electrical tape or a printed black-and-white strip) and white card stock
+    - a ruler (to control mounting height at 3 / 5 / 10 mm)
+    - a light shield (or no shield, as the control)
+  steps:
+    - Size the limiting resistor for the emitter at 17 mA — with a 5 V supply and Vf taken as 1.3 V you get about 220 Ω.
+    - At 5 mm height read the white surface and the black line, 20 times each, recording minimum, maximum and mean.
+    - Change the height to 3 mm and to 10 mm, repeat the same measurement, and compare how the black-white difference changes.
+    - Add a light shield (or block ambient light by hand), read once more, and see how far both readings shift together.
+    - Pick a threshold between the two readings and make a judgement, then hold the sensor over the grey zone (the edge of the black line) and watch whether the output chatters.
+  expected: At 5 mm the black-white difference is about 4 V, so the threshold is easy to pick; at 10 mm it shrinks to 1.6 V and the readings at the edge become unstable. Ambient light shifts both readings together (usually 0.2–0.5 V), so the threshold has to be picked again. Held on the edge the output flips repeatedly — that is exactly what hysteresis is for.
+pitfalls:
+  - Mounting the sensor on the shadowed side, or letting the body's reflected light enter the receiver — the reading is dominated by the mechanics, not by the ground.
+  - The threshold drifts with temperature — a phototransistor's responsivity is about 0.3%/°C, and the indoor-outdoor temperature difference over a day is enough to change the judgement.
+  - Calibrating only once — ambient light and surface material (matte paper and glossy printed paper reflect differently) both change the meaning, so calibration must be done under the actual use conditions.
+  - Treating a digital-output module's indicator LED as "the judgement is right" — the LED shows the comparator state, not the number of noise events; near the threshold it flickers.
+citations:
+  - title: Pololu QTR-1A 反射式传感器（工作电流、最佳检测距离、输出接法）
+    url: https://www.pololu.com/product/2458
+    license: 引用（未转载原文）
+  - title: Comparators with hysteresis（All About Circuits）
+    url: https://www.allaboutcircuits.com/textbook/designing-analog-chips/comparators/comparators
+    license: 引用（未转载原文）
+  - title: Optoreflector（Northwestern Mechatronics Wiki）
+    url: https://hades.mech.northwestern.edu/index.php/Optoreflector
+    license: 引用（未转载原文）
+status: published
+updated: 2026-12-01
+---
+
+## 1. Concept in one sentence
+
+The IR pair is a pair in the literal sense — emitter plus receiver. The difference in how strongly light comes back is the black-white difference; it measures reflectance, not colour.
+
+## 2. Why learn it
+
+The first judgement on a line-following car is "is this line here". It looks simple, but it contains three independent parts — emitter power, geometry (height and spot size), and the receiver-side threshold. Change any one and the same threshold means something different.
+
+This chapter is also the first time you meet a sensor that is not an ideal switch. Every later sensing stage (ultrasonic, encoder, current sampling) meets the same problem — between the reading and the physical quantity sits a transfer function, and that transfer function changes with conditions.
+
+## 3. Core concepts
+
+**3.1 Reflectance, not colour**
+
+The receiver sees light that left the emitter and came back off the surface. Received power falls roughly with the square of the distance:
+
+$$P_{rx} \propto \frac{\rho}{r^2}$$
+
+where ρ is the surface reflectance. White card ρ ≈ 0.85, black line ρ ≈ 0.05 — a factor of 17 apart, and that is the signal. "Black" itself does not matter — matte black paper and glossy black plastic can differ by a factor of 3 while both look black.
+
+**3.2 The receiver side gives a current, and the current becomes a voltage through a resistor**
+
+The typical wiring (QTR-1A) — 10 kΩ pulled up to VCC, phototransistor from the output node to GND. Strong reflection → large photocurrent → output pulled low.
+
+| Surface | Reflectance | Photocurrent | Output voltage |
+|---|---|---|---|
+| white | ~85% | ≈ 450 µA | 5 − 4.5 = 0.5 V |
+| black line | ~5% | ≈ 40 µA | 5 − 0.4 = 4.6 V |
+
+Note the direction — the black line reads a high voltage. Counter-intuitive when judging, but it is only the result of who is on the pull-up and who is on the pull-down.
+
+**3.3 Digital output versus analog output — the difficulty sits in different places**
+
+Digital output (the comparator plus potentiometer on the module) hands "choosing the threshold" to hardware. It is simple, but you have handed the adjustable range to a fixed hardware threshold; when signal-to-noise is insufficient (spot too large, ambient light too strong), no threshold can save it.
+
+Analog output keeps the threshold in software, where it can be re-picked per condition — the price is that every reading needs a judgement rule and needs noise handling (next chapter). The test — when the black-white difference is more than 6 times the noise, use analog plus a software threshold; when it is under 3 times, fix the geometry first and do not tune the threshold.
+
+**3.4 What the hysteresis window solves**
+
+A single threshold flips repeatedly near the critical value because of noise. Hysteresis uses two thresholds (rise 3.0 V, fall 2.0 V), so noise inside the window no longer causes a flip. The price is lag — the input has to travel from 2.9 V to 3.1 V before it flips, and a slow signal gets eaten.
+
+For line following, lag is usually an advantage (the mechanics already have delay); for the control loop it is extra delay that must be compensated by the sampling period (stage s4).
+
+**3.5 Ambient light is an additive term**
+
+Sunlight and incandescent lamps contain infrared, which raises the receiver current and shifts both readings together. A 0.3 V shift is negligible inside a 4 V difference, but it is 19% of a 1.6 V difference. So fix the mounting height first and ambient light second — reversing the order turns a geometry problem into a threshold problem.
+
+## 4. Figures and interaction
+
+<Figure name="ir-pair" />
+
+<Figure name="hysteresis" />
+
+<Figure name="height" />
+
+<Figure name="video" />
+
+## 5. Hands-on
+
+<HandsOn />
+
+The code uses a 12 bit ADC (step 0.806 mV, from b3-03), reads 20 times and records the spread:
+
+```cpp
+const int IR_PIN = 35;
+
+void setup() { Serial.begin(115200); }
+
+void loop() {
+  long sum = 0; int minv = 4096, maxv = 0;
+  for (int i = 0; i < 20; i++) {
+    int v = analogRead(IR_PIN);
+    sum += v; if (v < minv) minv = v; if (v > maxv) maxv = v;
+    delay(10);
+  }
+  Serial.printf("min=%d max=%d avg=%d  span=%d steps\n",
+                minv, maxv, sum / 20, maxv - minv);
+  delay(1000);
+}
+```
+
+The test — the white surface averages about 620 counts (0.5 V), the black line about 5700 counts (4.6 V), and the span should stay under 300 counts. A span above 1000 counts says the problem is not the sensor but the supply or the reference point (b3-06).
+
+## 6. Self-check
+
+<Quiz />
+
+## 7. Common pitfalls and debugging
+
+- **Mounted on the shadowed side** — the test is to lift the car and read the sensor against white paper, then against black paper; if the two readings are close, the receiver is seeing the body, not the ground.
+- **Body reflection contamination** — when glossy plastic or metal sits in front of the receiver, the black reading comes out high. The test is that the black-line reading changes with chassis posture.
+- **Threshold drifting with temperature** — read continuously for 10 minutes and watch the overall shift of the two readings, not a single judgement.
+- **Treating "the indicator LED is on" as a correct judgement** — the LED is the comparator output and flickers near the threshold; the number of flickers is the number of noise events.
+- **Changing the ground without recalibrating** — matte paper, glossy printed paper and a wooden table have different reflectance, so the same threshold means different things.
+
+## 8. Sources and licenses
+
+External links are jumps and summaries only, the original text is not reproduced; the figures are self-made under CC BY 4.0. The full registry is in `docs/citations.csv`.

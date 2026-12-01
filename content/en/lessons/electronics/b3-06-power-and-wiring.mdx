@@ -1,0 +1,192 @@
+---
+id: b3-06-power-and-wiring
+title:
+  zh: 供电与走线——读数可信的前提是电流有路可回
+  en: Power and Wiring — A Reading Is Only as Trustworthy as Its Return Path
+level: L1
+discipline: electronics
+build: b3-vehicle
+stage: s2-sensing
+prereqs: [b3-04-ir-line-sensor, b3-05-reading-noisy-sensors, b3-02-voltage-and-ground]
+media:
+  - name: power-budget
+    type: svg
+    src: assets/svg/electronics/power-budget.svg
+    caption: A current budget splits into average and peak — the peak sets the supply and the wire gauge, the average sets how long the battery lasts. Contact resistance along the path is usually larger than the wire itself.
+    source: self-made
+    license: CC BY 4.0
+  - name: decoupling
+    type: svg
+    src: assets/svg/electronics/decoupling-placement.svg
+    caption: The same 0.1 µF, placed at the supply entry versus at the device pin, gives a 40% different source impedance at 1 MHz, and at 10 MHz the wire's inductance is 40 times the capacitor.
+    source: self-made
+    license: CC BY 4.0
+  - name: return-path
+    type: svg
+    src: assets/svg/electronics/signal-return-path.svg
+    caption: Signal current must have a return path. At low frequency it takes the whole ground wire, at high frequency it takes the space directly under the signal line; crossing a ground split forces it to detour and the loop area grows from 5.0 k to 15.5 k mm².
+    source: self-made
+    license: CC BY 4.0
+  - name: video
+    type: video
+    src: https://www.youtube.com/watch?v=BcJ6UdDx1vg
+    caption: External video (jump and summary only, the original text is not reproduced) — how a bypass capacitor works on a real device and where it should sit, matching the impedance arithmetic in this section.
+    source: external
+    license: 引用（未转载原文）
+quiz: en/quizzes/electronics/b3-06-power-and-wiring.json
+hands_on:
+  materials:
+    - ESP32 development board + IR pair (analog output, from b3-04)
+    - 1 ceramic 0.1 µF capacitor and 1 electrolytic 100 µF capacitor
+    - a length of 10 cm jumper wire (as the "long wire" control)
+    - multimeter (or the ADC of a second board as a comparison reading)
+    - a DC motor (TT motor, to make one real peak current)
+  steps:
+    - Put the 0.1 µF at the supply entry, read 200 times at rest, and record mean, standard deviation and worst value (span).
+    - Move the same capacitor to the sensor's supply pin (within 1 cm) and read 200 times again, comparing with the same test.
+    - Run the motor once and stall it while recording the ADC reading — align "the instant the motor is energised" and "the reading jumps" on the same timestamp.
+    - Change the sensor's ground wire from "the nearest point" to "detour 20 cm first" and read again, comparing how span changes.
+    - Measure the resistance of this path with a multimeter (battery to device, both directions) and compare it with b3-05's noise components to decide which term dominates.
+  expected: After the capacitor moves to the device pin, span falls from about 10 steps to 6–7 steps; while the motor is stalled the reading jumps by tens to a hundred steps, consistent in magnitude with the 84 mV (104 steps) computed from the path resistance; lengthening the ground wire raises span but leaves the mean unchanged — that is more noise, not bias.
+pitfalls:
+  - Supplying from a USB port while driving a motor — peak current exceeds the USB port's 500 mA, the controller resets, and the program looks like it "reboots at random".
+  - Putting the decoupling capacitor at the supply end instead of the device pin — it works at low frequency, but at high frequency the lead inductance dominates, and no amount of capacitance helps.
+  - Treating "the LED lights up" as "the supply is fine" — lighting needs only 10 mA and 0.1 V of headroom, while a stable reading needs headroom of a few millivolts; the tests are completely different.
+  - Counting wire gauge but not contact resistance — breadboard contacts and jumper plug contacts are usually an order of magnitude larger than the resistance of the same length of copper wire.
+  - Running a signal line across a ground split — the reading gets worse because of the return path, and swapping the sensor does not fix it.
+citations:
+  - title: AN5603 Power Supply Decoupling and Layout Considerations（Microchip 应用笔记，旁路电容位置与引线电感）
+    url: https://ww1.microchip.com/downloads/aemDocuments/documents/TCG/ApplicationNotes/ApplicationNotes/AN5603-Power-Supply-Decoupling-and-Layout-Considerations-DS00005603.pdf
+    license: 引用（未转载原文）
+  - title: Bypass and Decoupling Capacitor Placement Guidelines（Altium）
+    url: https://resources.altium.com/p/bypass-and-decoupling-capacitor-placement-guidelines
+    license: 引用（未转载原文）
+  - title: AN1325 Choosing and Using Bypass Capacitors（Renesas）
+    url: https://www.renesas.com/en/document/apn/an1325-choosing-and-using-bypass-capacitors
+    license: 引用（未转载原文）
+status: published
+updated: 2026-12-01
+---
+
+## 1. Concept in one sentence
+
+Sensor and controller must share one reference point and receive enough instantaneous current; wire gauge, path and decoupling position decide whether a reading is trustworthy — "it lights up" and "it reads stably" are two completely different tests.
+
+## 2. Why learn it
+
+The first two chapters of stage s2 rest on one assumption — a reading represents a physical quantity. That assumption holds only under three conditions:
+
+1. the device got the current it needed at that moment (not the average, the peak);
+2. its "ground" is the same point as your ADC's "ground" (b3-02);
+3. that current has a definite path back to where it started.
+
+Most debugging failures on the car are patches applied to these three — swap the sensor, add a capacitor, tune the threshold — while what actually changed is often the path. This chapter gives quantified tests, turning "it feels unstable" into measurable millivolts and measurable steps.
+
+## 3. Core concepts
+
+**3.1 The current budget splits into average and peak**
+
+| Device | Average | Peak | When the peak appears |
+|---|---|---|---|
+| ESP32 | 40 mA | 240 mA | radio turns on, GPIOs switch together |
+| IR pair ×2 | 34 mA | 34 mA | constant (the emitter conducts continuously) |
+| TT motor (6 V) | 120 mA | 300 mA (stalled) | start, jammed, reversing |
+| total | 194 mA | 574 mA | when all three coincide |
+
+The average decides how long the battery lasts; the peak decides the supply and the wire gauge. A USB port usually gives 500 mA — a stalled motor together with the radio exceeds it and the controller drops out and resets. That is not a software bug, it is a budget shortfall.
+
+**3.2 The drop comes from the whole path, not only from the wire gauge**
+
+A 24 AWG jumper wire is about 0.084 Ω/m, so 10 cm is 0.0084 Ω — small enough to ignore. The big term is contact resistance — a breadboard contact is about 0.15 Ω each, and two of them make 0.30 Ω. The whole loop (both directions) is about 0.28 Ω:
+
+- 194 mA → 54 mV (67 steps)
+- 300 mA stalled → 84 mV (104 steps)
+
+104 steps is 100 times ADC's own single step. So in b3-05's noise table, "supply ripple 6 steps" is often not ripple but the instantaneous drop along this path. The test — align the ADC reading with the motor current timestamp; if the jump is synchronous with the current peak, it is a path problem.
+
+**3.3 A decoupling capacitor's value is in position, not in capacitance**
+
+A capacitor's impedance falls with frequency, a wire's impedance rises with frequency:
+
+| Item | 1 MHz | 10 MHz |
+|---|---|---|
+| 10 cm jumper wire (≈100 nH) | 0.63 Ω | 6.3 Ω |
+| 0.1 µF ceramic capacitor | 1.59 Ω | 0.159 Ω |
+
+At 1 MHz the two are the same order; at 10 MHz the wire's inductance is 40 times the capacitor's. At that point "100 µF at the supply end" cannot rescue a 1 MHz switching transient — the source impedance the device sees is mostly the 6.3 Ω of wire. The 100 µF's role is a low-frequency energy pool (absorbing slow change, supplying large transient current); the 0.1 µF's role is a local high-frequency charge reservoir. They are not the same thing and cannot replace each other.
+
+**3.4 Current returns to where it started**
+
+Signal current leaves the device and an equal amount of current must return to the supply. This return path:
+
+- at low frequency takes the lowest-resistance route (the whole ground wire);
+- at high frequency takes the lowest-inductance route (directly under the signal line).
+
+These are not the same route. When a signal line crosses a ground split, the high-frequency return is forced to detour, and the loop area grows from about 5.0 k mm² to about 15.5 k mm² — with the same switching current, radiation and self-coupling both about ×3. That explains "swapping the sensor did nothing, moving the wire off the split fixed it".
+
+**3.5 "It lights up" does not mean "it reads stably"**
+
+Lighting an LED needs — current inside the rated range, drop with headroom. A stable reading needs — a stable reference point, enough instantaneous current, a predictable return path, noise below the judgement margin. The first fails as "does not light or burns out"; the second fails as "looks normal but the data is not trustworthy", and the second is more expensive, because it makes every later stage stand on wrong data.
+
+## 4. Figures and interaction
+
+<Figure name="power-budget" />
+
+<Figure name="decoupling" />
+
+<Figure name="return-path" />
+
+<Figure name="video" />
+
+## 5. Hands-on
+
+<HandsOn />
+
+A histogram says more than the mean (same mean, different distribution):
+
+```cpp
+const int ADC_PIN = 35;
+
+int hist[16];
+long sum = 0, sq = 0;
+int mn = 4096, mx = 0, n = 0;
+
+void report() {
+  double mean = (double)sum / n;
+  double sd = sqrt((double)sq / n - mean * mean);
+  Serial.printf("n=%d mean=%.1f sd=%.2f span=%d\n", n, mean, sd, mx - mn);
+  for (int i = 0; i < 16; i++) {
+    Serial.printf("%2d:%4d ", i, hist[i]);
+    for (int k = 0; k < hist[i] / 20; k++) Serial.print('#');
+    Serial.print('\n');
+  }
+}
+
+void loop() {
+  int v = analogRead(ADC_PIN);
+  hist[v % 16]++;
+  sum += v; sq += (long)v * v;
+  if (v < mn) mn = v; if (v > mx) mx = v;
+  n++;
+  if (n >= 200) { report(); n = 0; sum = 0; sq = 0; mn = 4096; mx = 0; }
+  delay(5);
+}
+```
+
+Look at three things — the mean (is there bias), the standard deviation (how large is the noise), the shape of the distribution (wide and flat, or a few extreme values). The latter means spikes, which belong to contact or the return path, not to thermal noise.
+
+## 6. Self-check
+
+<Quiz />
+
+## 7. Common pitfalls and debugging
+
+- **USB supply plus a motor** — the test is that the reset happens at the moment of current peak. Use a separate battery, or separate the motor supply from the logic supply and join them at one point only.
+- **Wrong decoupling position** — the test is the change of span after moving the capacitor. Same capacitor, same reading conditions, moving it 9 cm should produce a visible improvement; no improvement means the noise source is not on this path.
+- **Ignoring contact resistance** — the test is to measure the whole path (both directions) with a multimeter and compare with the wire-gauge calculation. Breadboard plus jumper wires is often worse than 1 m of copper wire.
+- **Unpredictable return path** — the test is to move the signal line off the ground split (same board, same wire) and read again. A better reading says the problem is the return path.
+- **Counting only average current** — battery capacity is calculated from the average, supply and wire gauge from the peak; mixing them yields the wrong conclusion "endurance is enough but it resets".
+
+## 8. Sources and licenses
+
+External links are jumps and summaries only, the original text is not reproduced; the figures are self-made under CC BY 4.0. The full registry is in `docs/citations.csv`.

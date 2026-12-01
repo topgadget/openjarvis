@@ -1,0 +1,179 @@
+---
+id: b3-05-reading-noisy-sensors
+title:
+  zh: 噪声与滤波——用多次测量换确定性
+  en: Noise and Filtering — Trading Samples for Certainty
+level: L1
+discipline: sensing
+build: b3-vehicle
+stage: s2-sensing
+prereqs: [b3-04-ir-line-sensor, b3-03-pwm-and-adc]
+media:
+  - name: noise-sources
+    type: svg
+    src: assets/svg/sensing/noise-sources.svg
+    caption: Noise is the sum of several sources. Quantisation is the floor, and supply ripple plus contact resistance are usually larger; a 12 bit ADC under 9 steps of noise is really about 8 bit.
+    source: self-made
+    license: CC BY 4.0
+  - name: filter-delay
+    type: svg
+    src: assets/svg/sensing/moving-average-vs-lowpass.svg
+    caption: Same smoothness, two delays — moving average 4.5 ms, first-order low pass 10 ms. Once delay enters the control loop it must be compensated by the sampling period.
+    source: self-made
+    license: CC BY 4.0
+  - name: median
+    type: svg
+    src: assets/svg/sensing/spike-median.svg
+    caption: Under a single spike the mean is smeared while the median barely moves — median filtering immunises against a single outlier, not against noise as a whole.
+    source: self-made
+    license: CC BY 4.0
+  - name: video
+    type: video
+    src: https://www.youtube.com/watch?v=dPvD5F2oq-A
+    caption: External video (jump and summary only, the original text is not reproduced) — a worked moving-average on ADC readings, matching the delay arithmetic in this section.
+    source: external
+    license: 引用（未转载原文）
+quiz: en/quizzes/sensing/b3-05-reading-noisy-sensors.json
+hands_on:
+  materials:
+    - the IR pair from b3-04 (analog output)
+    - ESP32 development board
+    - white card stock (as the stationary reference surface)
+    - a black line (to make one real step)
+    - a length of jumper wire (deliberately bad contact, to make a spike)
+  steps:
+    - Hold the sensor still on the white card and read 200 times, recording mean, standard deviation and maximum minus minimum (span).
+    - Run three filters on the same data (moving average N=10, first-order low pass α=0.1, median window 5) and record the difference between each output and the true value.
+    - Move the sensor from the white surface across to the black line (a real step) and record, for each filter, the time needed for the output to reach 90% of the true value.
+    - Make one spike on the bad-contact jumper wire and compare how much each filter output is lifted.
+    - Change the sampling period from 1 ms to 10 ms (same filter window) and compare delay and jitter again.
+  expected: At rest the span is about 10 steps (7 mV). The three filters smooth about equally but delay differs — mean 4.5 ms, low pass 10 ms, median about 2–3 ms (and it needs no accumulated window). On the spike run the mean is lifted by 20 steps while the median barely moves. Once the sampling period becomes 10 ms, the same window means 10 times the delay.
+pitfalls:
+  - Treating a smooth curve as accurate data — smoothing only lowers variance, it does not correct a systematic bias (offset, calibration, mounting height).
+  - Filtering so hard that the control lags — the displayed curve looks good, but the control is acting on the world as it was 10 ms ago.
+  - Mean filtering treating real change as noise when the value keeps changing — a continuous change in a curve gets flattened and the car looks sluggish.
+  - The median fails once outliers are more than half the window — two adjacent spikes are enough to push the median up to the spike value.
+  - Filtering inside an interrupt — sampling steps are uneven, so delay becomes uncertain and the D term amplifies it (see stage s4).
+citations:
+  - title: Processing Analog Sensor Data with Digital Filtering（Microchip 应用笔记，四种滤波算法的延迟与实现）
+    url: https://ww1.microchip.com/downloads/en/Appnotes/ProcessAnalogSensorDataDigitalFiltering-DS00004515.pdf
+    license: 引用（未转载原文）
+status: published
+updated: 2026-12-01
+---
+
+## 1. Concept in one sentence
+
+Noise is not "occasional mistakes" — every reading carries a deviation. Filtering is deliberately trading many measurements for certainty, and the price is delay.
+
+## 2. Why learn it
+
+From this stage on, the controller starts making decisions from readings. The controller's input is "the state you think it is", but it is really a weighted average of the last few samples. The stronger the smoothing, the further away that past is.
+
+A common misjudgement on the car is — the curve looks good, so the data is trusted, and then the control parameters get blamed. The real order is — measure noise first (span and standard deviation on a stationary surface), then decide whether the delay is acceptable, and only then tune the control.
+
+## 3. Core concepts
+
+**3.1 Noise comes from several separable sources**
+
+The step of a 12 bit / 3.3 V ADC is 0.806 mV (b3-03). That is the resolution floor, not the whole noise. The additive terms:
+
+| Source | Typical size | Can filtering solve it |
+|---|---|---|
+| quantisation | ±0.5 steps | no (it is resolution itself) |
+| supply ripple | 5 mV (6 steps) | yes, but fix the supply first (b3-06) |
+| contact resistance | 2–3 mV | partly (median), the real fix is mechanical |
+| mechanical vibration | 3–4 mV | yes, but it must be weighed against mechanical response speed |
+
+Root-sum-square ≈ 9 steps ≈ 7.3 mV. Effective resolution is about 4096 / 9 ≈ 450 levels ≈ 8.8 bit. **Fix the cheapest sources first (supply and contact), then talk about filtering.**
+
+**3.2 Three filters, each trading something different**
+
+- Moving average (sum over N samples divided by N) — smoothness grows with N, group delay ≈ (N−1)/2 samples; no immunity to a single spike, because the spike is smeared across the whole window.
+- First-order low pass (`y += α(x − y)`) — time constant ≈ 1/α samples; needs one variable and one subtraction, so it is the cheapest on CPU; equally sensitive to spikes.
+- Median filter (the middle value of the window) — almost completely immune to a single outlier, but it needs sorting, so the CPU cost is the highest; it fails once outliers are more than half the window.
+
+**3.3 Delay has to be counted inside the control loop**
+
+Sampling at 1 kHz with a low pass of α = 0.1 gives a time constant of 10 ms. A car at 0.5 m/s covers 5 mm in those 10 ms. That 5 mm is not an error, it is the position the controller bases its decision on. Inside the loop it appears as phase lag, and the more lag, the easier oscillation becomes (stage s4 quantifies this).
+
+The test — if the control period is 20 ms and the filter delay exceeds 5 ms, choose a different window; if the error comes mainly from the mechanics, the filter should be weaker than the mechanical response.
+
+**3.4 How to measure noise instead of guessing it**
+
+Three indicators on a stationary reference surface — mean (bias), standard deviation (noise), span (worst value). When logging, record the sampling timestamps as well, otherwise you cannot separate "the data changed" from "the filter is lagging".
+
+## 4. Figures and interaction
+
+<Figure name="noise-sources" />
+
+<Figure name="filter-delay" />
+
+<Figure name="median" />
+
+<Figure name="video" />
+
+Three filters on the same data (sampling at 1 kHz, true value 178 steps, spike 375):
+
+| Filter | Output (no spike) | Output after the spike | Group delay | CPU |
+|---|---|---|---|---|
+| none | 178 | 375 | 0 | lowest |
+| mean N=10 | 178 | 198 | 4.5 ms | low |
+| low pass α=0.1 | 178 | 196 | 10 ms | low |
+| median window 5 | 178 | 180 | 2–3 ms | highest (sorting) |
+
+## 5. Hands-on
+
+<HandsOn />
+
+```cpp
+const int ADC_PIN = 35;
+
+int buf[10]; int n = 0;
+int win[5]; int w = 0;
+long sum = 0;
+int32_t lp = 0;
+
+int median5() {
+  for (int i = 0; i < 5; i++)
+    for (int j = i + 1; j < 5; j++)
+      if (win[j] < win[i]) { int t = win[i]; win[i] = win[j]; win[j] = t; }
+  return win[2];
+}
+
+void loop() {
+  int x = analogRead(ADC_PIN);
+
+  // moving average N = 10
+  sum -= buf[n]; buf[n] = x; sum += x; n = (n + 1) % 10;
+  int ma = sum / 10;
+
+  // first-order low pass alpha = 0.1
+  lp += (x - lp) / 10;
+
+  // median window 5
+  for (int i = 4; i > 0; i--) win[i] = win[i - 1];
+  win[0] = x; if (w < 5) w++;
+
+  Serial.printf("raw=%4d ma=%4d lp=%4d med=%4d\n", x, ma, (int)lp, w == 5 ? median5() : ma);
+  delay(1);
+}
+```
+
+Watch two things — how far the four curves differ at rest (how much noise is pushed down), and how long each takes to reach the true value on a step (how much delay is amplified). These two indicators decide the choice together; looking at either one alone picks wrong.
+
+## 6. Self-check
+
+<Quiz />
+
+## 7. Common pitfalls and debugging
+
+- **Confusing smooth with accurate** — the test is the standard deviation on a stationary reference surface. A display curve that is smooth but whose mean sits 20 steps off says systematic bias (calibration or reference point), not noise.
+- **Filtering too hard** — the test is the time to reach 90% of the true value after a step, compared with the control period; past 1/4 of the control period, reduce the window.
+- **Filtering in an interrupt** — when sampling steps are uneven the delay is not fixed and the D term amplifies it (b3-11). The test is the variance of the timestamp intervals.
+- **Ignoring the cheap noise sources** — contact resistance and supply ripple are usually several times larger than quantisation, so fixing hardware is cheaper than tuning the window.
+- **Logging only the filtered value** — debugging needs the raw value and the timestamp; storing only the mean conflates "the data is wrong" with "the data is late".
+
+## 8. Sources and licenses
+
+External links are jumps and summaries only, the original text is not reproduced; the figures are self-made under CC BY 4.0. The full registry is in `docs/citations.csv`.

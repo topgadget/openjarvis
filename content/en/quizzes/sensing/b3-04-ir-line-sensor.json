@@ -1,0 +1,86 @@
+{
+  "lesson": "b3-04-ir-line-sensor",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "The black-versus-white that an IR pair distinguishes is, in essence, which quantity?",
+      "options": ["colour", "reflectance", "temperature", "surface roughness"],
+      "answer": 1,
+      "explain": "The receiver sees the infrared that comes back. Two surfaces that both look 「black」 can differ in reflectance by a factor of 3; the judgement follows reflectance, not colour.",
+      "focus": "reflectance, not colour"
+    },
+    {
+      "id": "q2",
+      "question": "For the same pair, analog output is 「harder to tune」 than digital output. What is the main reason?",
+      "options": [
+        "Analog output is less accurate",
+        "You pick the threshold yourself and have to handle noise; digital output pins the judgement to a hardware threshold, and when signal-to-noise is insufficient no threshold can help",
+        "Digital output cannot be connected to an ADC",
+        "Analog output needs an external supply"
+      ],
+      "answer": 1,
+      "explain": "A digital module hands 「choosing the threshold」 to hardware — simple but immovable. Analog output lets you re-pick the threshold per condition, and the price is that noise and drift must be handled. The real difference is that when geometry or light is insufficient, the digital module's fixed threshold fails outright.",
+      "focus": "analog versus digital output"
+    },
+    {
+      "id": "q3",
+      "question": "What problem does the hysteresis window solve?",
+      "options": [
+        "Insufficient signal-to-noise",
+        "Noise near the threshold makes the output flip repeatedly",
+        "Changes in mounting height",
+        "Ambient light shifting both readings"
+      ],
+      "answer": 1,
+      "explain": "Hysteresis replaces a single threshold with a rising and a falling one, so noise inside the window no longer causes flipping. It does not improve signal-to-noise — when the signal itself is smaller than the noise, widening the window only makes the judgement duller.",
+      "focus": "the hysteresis window"
+    },
+    {
+      "id": "q4",
+      "question": "Mounting height rises from 3 mm to 10 mm and the black-white difference shrinks from 4.1 V to 1.6 V. What is the main cause?",
+      "options": [
+        "Emitter power falls",
+        "The spot grows and part of it falls outside the black line, so the reading is a black-white mix; at the same time received power falls with distance",
+        "ADC resolution falls",
+        "Ambient light is amplified"
+      ],
+      "answer": 1,
+      "explain": "Spot diameter grows with height (at 5 mm height about Ø8 mm, at 10 mm height about Ø16 mm). With a 12 mm line, at 10 mm height the black-white mix at the judgement edge shrinks the difference — that is a geometry problem, and tuning the threshold cannot solve it.",
+      "focus": "mounting height and the spot"
+    },
+    {
+      "id": "q5",
+      "question": "White surface 0.5 V, black line 4.6 V, and ambient light raises both readings by 0.3 V. What is the most sensible order of handling?",
+      "options": [
+        "Raise the threshold by 0.3 V immediately",
+        "Check the geometry first (height, shielding), then recalibrate — a whole-shift of 0.3 V is negligible inside a 4.1 V difference",
+        "Switch to a 16 bit ADC",
+        "Widen the hysteresis window to 1 V"
+      ],
+      "answer": 1,
+      "explain": "A whole-shift does not affect a difference-based judgement, only the absolute threshold. With a black-white difference of 4.1 V, a 0.3 V shift is 7%; if the difference were only 1.6 V, the same shift would be 19% — fix the geometry first, then talk about the threshold.",
+      "focus": "ambient light interference"
+    },
+    {
+      "id": "q6",
+      "question": "Pull-up resistor 10 kΩ, VCC 5 V, photocurrent 450 µA on the white surface — what is the output node voltage?",
+      "options": ["4.5 V", "0.5 V", "2.5 V", "5 V"],
+      "answer": 1,
+      "explain": "5 − 450 µA × 10 kΩ = 0.5 V. Stronger reflection pulls the output lower, which is the result of 「who is on the pull-up and who is on the pull-down」 — easy to get the direction wrong when judging.",
+      "focus": "the transfer relation on the receiver side"
+    },
+    {
+      "id": "q7",
+      "question": "Both the black-line and white-surface readings come out high, and the span over 20 reads reaches 1000 counts (about 0.8 V). Which layer do you suspect first?",
+      "options": [
+        "The sensor is broken",
+        "Reflected light from the body or ambient-light contamination, and only then the threshold",
+        "The ADC has too few bits",
+        "The wires are too long"
+      ],
+      "answer": 1,
+      "explain": "A large span together with an overall high reading means an extra light path is entering the receiver. The test — lift the car and read once against white paper; if the black-line reading is close to the white-paper reading, the problem is in the mechanics rather than the electronics.",
+      "focus": "debugging order"
+    }
+  ]
+}

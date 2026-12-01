@@ -1,0 +1,81 @@
+{
+  "lesson": "b3-05-reading-noisy-sensors",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Changing the filter window from 5 to 20 — what is certain to get worse?",
+      "options": ["CPU usage", "delay (response speed)", "static noise", "quantisation step"],
+      "answer": 1,
+      "explain": "Smoothness and delay are two sides of the same coin. A moving average's group delay is about (N−1)/2 samples — at N = 20 with 1 kHz sampling that is about 9.5 ms. CPU cost also grows, but it is controllable; delay is not freely chosen.",
+      "focus": "filtering versus delay"
+    },
+    {
+      "id": "q2",
+      "question": "Under what circumstance does mean filtering hide a real change?",
+      "options": [
+        "When noise is large",
+        "When the object's rate of change is close to or faster than the filter delay (for example fast change in a continuous curve gets flattened)",
+        "When the sampling rate is too low",
+        "When the ADC has too few bits"
+      ],
+      "answer": 1,
+      "explain": "Mean filtering does not distinguish noise from real change — it smooths both the same way. When the change is faster than the delay, the controller sees a past state, and the symptom is sluggishness rather than a jumping reading.",
+      "focus": "mean filtering hides change"
+    },
+    {
+      "id": "q3",
+      "question": "Median filtering is almost immune to a single spike. Why?",
+      "options": [
+        "It averages the spike away",
+        "It takes the middle value after sorting, so a single outlier does not decide the median",
+        "It only accepts low-frequency components",
+        "Its window is larger than the mean's"
+      ],
+      "answer": 1,
+      "explain": "In a window of 5, one spike ranks last, so the median is still the normal value. Once outliers are more than half the window (for example two adjacent spikes inside a window of 5), the median is contaminated and immunity fails.",
+      "focus": "median filtering"
+    },
+    {
+      "id": "q4",
+      "question": "A 12 bit ADC (4096 levels) under about 9 steps of noise — how many levels can it actually resolve?",
+      "options": ["4096", "about 450 (about 8.8 bit)", "about 90", "12"],
+      "answer": 1,
+      "explain": "4096 / 9 ≈ 450 levels. When noise is larger than one step, the extra bits are false precision — oversampling and averaging recover part of the resolution (every 4 times of averaging buys 1 bit), but what it buys is delay.",
+      "focus": "effective number of bits"
+    },
+    {
+      "id": "q5",
+      "question": "On a stationary reference surface the curve is smooth, but the mean sits 20 steps above the theoretical value. What does that say?",
+      "options": [
+        "Noise is being filtered correctly, the data is trustworthy",
+        "There is systematic bias (calibration, reference point or ambient light), and filtering does not correct bias",
+        "The sampling rate is too low",
+        "Median filtering has failed"
+      ],
+      "answer": 1,
+      "explain": "Filtering lowers variance, it does not correct offset. The test — look at standard deviation (noise) and mean (bias) separately; they point to completely different debugging paths, the first to noise sources, the second to reference point and calibration.",
+      "focus": "smooth is not accurate"
+    },
+    {
+      "id": "q6",
+      "question": "The sampling period changes from 1 ms to 10 ms and the window stays 10. What does the delay become?",
+      "options": ["4.5 ms", "45 ms", "10 ms", "unchanged"],
+      "answer": 1,
+      "explain": "Delay is counted in samples, so with the window unchanged it scales in proportion to the sampling period — 4.5 samples × 10 ms = 45 ms. The same window under slower sampling means stronger filtering.",
+      "focus": "sampling rate and delay"
+    },
+    {
+      "id": "q7",
+      "question": "A car at 0.5 m/s uses a first-order low pass with α = 0.1 (sampling at 1 kHz) and a control period of 20 ms. What is the main problem with this combination?",
+      "options": [
+        "Not enough CPU",
+        "The filter delay of 10 ms is half the control period, and phase lag easily causes oscillation",
+        "Quantisation error is too large",
+        "Median filtering is too slow"
+      ],
+      "answer": 1,
+      "explain": "A 10 ms delay equals 5 mm of position error, and it enters the control loop as phase lag. The test — filter delay should be well below the control period (usually under 1/4), otherwise reduce the window or sample faster.",
+      "focus": "delay entering the loop"
+    }
+  ]
+}

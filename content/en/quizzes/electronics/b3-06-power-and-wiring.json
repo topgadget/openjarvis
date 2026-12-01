@@ -1,0 +1,91 @@
+{
+  "lesson": "b3-06-power-and-wiring",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "The tests for 「the LED lights up」 and 「the reading is stable」 differ. What is the main difference?",
+      "options": [
+        "The first needs more current",
+        "Lighting needs current inside the rated range and drop with headroom; a stable reading needs a stable reference point, enough instantaneous current, a predictable return path, and noise below the judgement margin",
+        "The second needs a more expensive sensor",
+        "The first does not depend on wiring, the second does"
+      ],
+      "answer": 1,
+      "explain": "Lighting fails as 「does not light or burns out」, reading fails as 「looks normal but the data is not trustworthy」. The second is more expensive, because it makes all later stages stand on wrong data.",
+      "focus": "two sets of tests"
+    },
+    {
+      "id": "q2",
+      "question": "The same 0.1 µF capacitor at the supply entry versus at the device pin — why does position matter more than capacitance?",
+      "options": [
+        "A capacitor nearer the supply has larger capacitance",
+        "At high frequency lead inductance dominates — at 10 MHz a 10 cm jumper wire is about 6.3 Ω, which is 40 times the capacitor's impedance (0.159 Ω)",
+        "Ceramic capacitors only work at low frequency",
+        "A capacitor must be connected between the supply terminals"
+      ],
+      "answer": 1,
+      "explain": "A capacitor's impedance falls with frequency while a wire's rises. Once frequency makes the wire's inductance much larger than the capacitor, increasing capacitance does nothing — position is the deciding term.",
+      "focus": "decoupling position"
+    },
+    {
+      "id": "q3",
+      "question": "What are the roles of a 100 µF electrolytic capacitor and a 0.1 µF ceramic capacitor in a circuit?",
+      "options": [
+        "They can replace each other",
+        "The 100 µF is a low-frequency energy pool (absorbing slow change, supplying large transient current), the 0.1 µF is a local high-frequency charge reservoir",
+        "The 100 µF filters and the ceramic one limits current",
+        "Ceramic capacitors are only for PWM output"
+      ],
+      "answer": 1,
+      "explain": "They work in different frequency bands and cannot replace each other. With only the 100 µF, high-frequency transients still come from the distant supply; with only the 0.1 µF, the energy demand of slow changes still has to cross the whole path.",
+      "focus": "division of labour between the two capacitors"
+    },
+    {
+      "id": "q4",
+      "question": "A 10 cm jumper wire (24 AWG, about 0.0084 Ω) in series with two breadboard contacts (about 0.15 Ω each), the whole loop about 0.28 Ω. What is the drop at 300 mA stalled?",
+      "options": ["2.5 mV", "84 mV", "30 mV", "0.8 mV"],
+      "answer": 1,
+      "explain": "0.28 × 0.3 = 84 mV, about 104 ADC steps. The big term is contact resistance, not wire gauge — that is the common reason for 「the wire is thick but the reading still jumps」.",
+      "focus": "contact resistance dominates"
+    },
+    {
+      "id": "q5",
+      "question": "In a current budget, what does the average decide and what does the peak decide?",
+      "options": [
+        "Both decide wire gauge",
+        "The average decides battery endurance, the peak decides supply and wire gauge",
+        "The peak decides battery capacity",
+        "The average decides how many decoupling capacitors"
+      ],
+      "answer": 1,
+      "explain": "Mixing them yields the wrong conclusion 「endurance is enough but it resets」 at the same time. A USB port usually gives 500 mA, while this project's peak budget is about 574 mA — a stalled motor together with the radio causes a reset.",
+      "focus": "average versus peak"
+    },
+    {
+      "id": "q6",
+      "question": "Why does the reading get worse when a signal line crosses a ground split?",
+      "options": [
+        "The split ground does not conduct",
+        "The high-frequency return current takes the lowest-inductance route (directly under the signal line), and a gap forces it to detour, so the loop area grows from about 5.0 k mm² to about 15.5 k mm²",
+        "The ADC needs an independent supply",
+        "A ground split changes the quantisation step"
+      ],
+      "answer": 1,
+      "explain": "At low frequency the return takes the lowest-resistance route (the whole ground wire), at high frequency the lowest-inductance route (directly under the signal line), and these are not the same route. The test — same board, same wire, move the line off the gap and read once more; improvement means a return-path problem.",
+      "focus": "the return path"
+    },
+    {
+      "id": "q7",
+      "question": "At the instant the motor is energised the ADC shows a jump of about 100 steps. What is the most sensible first debugging step?",
+      "options": [
+        "Switch to a 16 bit ADC",
+        "Align the reading with the motor current timestamp and check whether the jump is synchronous with the current peak; if it is, it is a path and instantaneous-current problem",
+        "Widen the filter window",
+        "Swap the sensor"
+      ],
+      "answer": 1,
+      "explain": "More filtering only smears the jump, it does not remove it. A jump synchronous with the current peak says the problem is path resistance and instantaneous current demand; if it is not synchronous, go back to the geometry and ambient light of b3-04.",
+      "focus": "debugging order"
+    }
+  ]
+}

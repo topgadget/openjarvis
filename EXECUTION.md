@@ -154,6 +154,17 @@ s4 起每个阶段文件末尾增加「本章用的固定数字」小节，正�
 
 **T2.6 成对口径（2026-12-01）**：中文母版是单源，英文是镜像文件（同一 `id`、同一目录名）。逐字一致：`id/level/discipline/build/stage/prereqs/status/title`（双语对象）、media 的 `name`/`src`/`license`、citations 的 URL/标题/许可。可翻译：正文、图注、pitfalls、hands_on、题库文本，但**条数必须一一对应、每条的数字多重集必须相同**——数字是判据的骨架，翻译不允许走样。8 段结构的编号与顺序固定（`## 1.`–`## 8.`），措辞按语言不同，TOC 从正文自己的 `##` 标题生成，所以两种语言的锚点都能跳。缺对照页 = warning（与"引用未产出的章节"同一口径），已补齐但字段或数字对不上 = error。题库镜像同题数、同题目 id、同答案下标、每题同一组数字。每批四道闸门全绿后提交。
 
+**T2.6 逐阶段进度**（每阶段一个 commit；「缺对照」列即 validate 的警告数，补齐后归 0）：
+
+| 阶段 | 章（学科目录） | 对照累计 | 缺对照警告 | 状态 |
+|---|---|---|---|---|
+| s1-power-and-signals | b3-01–03（electronics） | 3/17 | 14 | ■ |
+| s2-sensing | b3-04–06（sensing 2 · electronics 1） | 6/17 | 11 | ■ |
+| s3-driving | b3-07–09（mechanical-design · electronics · electrical-automation） | 9/17 | 8 | □ |
+| s4-closed-loop | b3-10–12（programming-control 2 · sensing） | 12/17 | 5 | □ |
+| s5-make-board | b3-13–15（electronics 2 · manufacturing） | 15/17 | 2 | □ |
+| s6-assemble-test | b3-16–17（integration） | 17/17 | 0 | □ |
+
 **验收**：≥120 章、≥150 SVG、8 条建造线项目页齐全、术语表 200+、搜索可命中全部内容、引用登记表无缺项。
 
 ---
