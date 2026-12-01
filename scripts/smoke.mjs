@@ -220,9 +220,17 @@ else { fail++; console.log('✗ Shiki 输出的是单主题（缺 --shiki-light/
 // 否则边框翻深色而 --c-* 仍是浅色（两边不同步）。
 const cssMatch = l3.match(/href="(\/_next\/static\/css\/[^"]+\.css)"/);
 const cssHref = cssMatch ? cssMatch[1] : '';
-const css = cssHref ? await (await fetch(BASE + cssHref)).text() : '';
+const cssRes = cssHref ? await fetch(BASE + cssHref) : null;
+let css = cssRes ? await cssRes.text() : '';
+let cssSource = `HTTP ${cssRes ? cssRes.status : '未取到'}`;
+// dev 服务器的静态资源路由对普通 fetch 返回 400（浏览器客户端拿到 200），
+// 所以取不到时读同一份构建产物，并把"读的是哪一份"写在读数里，不能默认相等。
+if (cssRes && cssRes.status !== 200) {
+  const disk = path.join(process.cwd(), '.next', 'static', 'css', 'app', 'layout.css');
+  if (fs.existsSync(disk)) { css = fs.readFileSync(disk, 'utf8'); cssSource = `构建产物 ${path.relative(process.cwd(), disk)}`; }
+}
 const darkOk = /prefers-color-scheme:\s*dark/.test(css) && /--code-ink/.test(css);
-if (cssHref && darkOk) console.log('✓ 深色模式口径一致（系统偏好 + .dark 走同一组变量）');
+if (cssHref && darkOk) console.log(`✓ 深色模式口径一致（系统偏好 + .dark 走同一组变量 · 读数来源：${cssSource}）`);
 else { fail++; console.log(`✗ 深色模式不完整（CSS ${cssHref || '未取到'} · 媒体查询 ${/prefers-color-scheme:\s*dark/.test(css)} · --code-ink ${/--code-ink/.test(css)}）`); }
 if (l3.includes('class="katex"')) console.log('✓ KaTeX 公式（remark-math + rehype-katex）');
 else { fail++; console.log('✗ 公式未渲染（KaTeX 未生效）'); }
@@ -754,12 +762,115 @@ for (const [name, ok] of b2s2Checks) {
   console.log(`${ok ? '✓' : '✗'} ${name}`);
 }
 
+// 批次 8（B2 s3 执行器选型与堵转）：封顶值是口径、上界只能写成上界、
+// 派生量的分辨单位由两台仪器共同给、仪器负担大于余量时测量本身改变判定
+const b2s3Ids = ['b2-07-choosing-actuators', 'b2-08-torque-curve-and-stall', 'b2-09-power-wiring-brownout'];
+const b2s3Pages = {};
+for (const id of b2s3Ids) b2s3Pages[id] = await (await fetch(BASE + `/zh/lesson/${id}`)).text();
+const b2s3EnPages = {};
+const b2s3EnStatus = {};
+for (const id of b2s3Ids) {
+  const r = await fetch(BASE + `/en/lesson/${id}`);
+  b2s3EnStatus[id] = r.status;
+  b2s3EnPages[id] = await r.text();
+}
+const b2s3Stage = await (await fetch(BASE + '/zh/builds/b2-motion-linkage/s3-choosing-actuators')).text();
+const b2s3Svg = {};
+const b2s3Files = ['electrical-automation/actuator-classes', 'electrical-automation/servo-torque-curve', 'electrical-automation/brownout-wiring-drop'];
+for (const f of b2s3Files) b2s3Svg[f] = await (await fetch(BASE + `/assets/svg/${f}.svg`)).text();
+const b2s3Captions = {};
+for (const id of b2s3Ids) {
+  const raw = fs.readFileSync(path.join(CONTENT, 'lessons', 'electrical-automation', `${id}.mdx`), 'utf8');
+  const fm = raw.slice(0, raw.indexOf('---', 3));
+  for (const m of fm.matchAll(/name: (\S+)\n[\s\S]*?src: (assets\/svg\/\S+\.svg)\n[\s\S]*?caption: "([^"]*)"/g))
+    b2s3Captions[m[2].replace('assets/svg/', '').replace(/\.svg$/, '')] = m[3];
+}
+const b2s3Checks = [
+  ['阶段页渲染三章的 h3（大纲层与正文层同口径）', b2s3Ids.every((id) => b2s3Stage.includes(`id="${id}"`))],
+  ['阶段页的口径规矩写「上界只能写成上界」与「派生量的分辨单位由两台仪器共同给」', b2s3Stage.includes('上界只能写成上界') && b2s3Stage.includes('派生量（Kt）的分辨单位由构成它的两台仪器共同给')],
+  ['阶段页复述批次 7 的归因分工（0.147 是这一阶段的账）与批次 6 的取整规矩', b2s3Stage.includes('承 b2-06') && b2s3Stage.includes('先乘后取整、中间量保留四位、展示取三位')],
+  ['阶段页写出仪器分辨单位（电压档 0.01 V、电流档 10 mA、电阻档 0.1 Ω、判定线 0.010 N·m 与 0.1 K）', b2s3Stage.includes('0.01 V（承 b1-04）') && b2s3Stage.includes('10 mA、负担约 0.1 V（承 b1-05）') && b2s3Stage.includes('电阻档（量程 200 Ω）0.1 Ω') && b2s3Stage.includes('判定线 0.010 N·m（承 b2-01）与 0.1 K（承 b2-03）')],
+  ['b2-07 数据表封顶值是口径、判据是写在判定线上的缺口（0.103 = 10.3 个格判得出来）', b2s3Pages[b2s3Ids[0]].includes('数据表给的封顶值（1.5 kg·cm = 0.147 N·m）是口径') && b2s3Pages[b2s3Ids[0]].includes('减封顶 0.147 得 0.103，是 10.3 个 0.010 N·m 的格，判得出来')],
+  ['b2-07 需求线写在式子上（指尖 5 N × 臂 50 mm = 0.25 N·m，承 b4-01）与判定线 0.010 N·m 是两条东西', b2s3Pages[b2s3Ids[0]].includes('指尖 5 N × 臂 50 mm = 0.25 N·m（承 b4-01）。判定线是承 b2-01 的 0.010 N·m')],
+  ['b2-07 同一个 1.5 kg·cm 的两条换算（g = 9.81 给 0.14715、g = 10 给 0.150），差 0.003 是 0.3 个格判不出来、归因是换算常数', b2s3Pages[b2s3Ids[0]].includes('按 g = 9.81 是 0.14715（展示 0.147），按 g = 10 是 0.150。差 0.003，是 0.3 个格，判不出来')],
+  ['b2-07 同一个输入值的两条取整路径写在一起（1.1772 对 1.176、0.858 对 0.857，差 0.001 是 0.1 个格）', b2s3Pages[b2s3Ids[0]].includes('0.147 × 8 = 1.177（中间量保留四位 1.1772）对按展示值 1.176，差 0.001（0.1 个格，判不出来）') && b2s3Pages[b2s3Ids[0]].includes('乘 0.729 给 0.858（四位）对 0.857（按展示值），差 0.001（0.1 个格）')],
+  ['b2-07 裕度必须含效率折扣（3.4 对 4.7 差 0.319 = 31.9 个格，归因是效率折扣不是取整顺序）', b2s3Pages[b2s3Ids[0]].includes('含效率的裕度 0.857 / 0.25 = 3.4；不打折的理想值 1.176 / 0.25 = 4.7。两条差 0.319 N·m（31.9 个格），归因是效率折扣，不是取整顺序')],
+  ['b2-07 静态保持账与加速账分行（0.031 对 0.043 差 0.012 = 1.2 个格；惯量按平方给 64）', b2s3Pages[b2s3Ids[0]].includes('静态保持只需电机侧 0.25 / 8 = 0.031 N·m；含效率是 0.25 / (8 × 0.729) = 0.043，差 0.012（1.2 个格，判得出来）') && b2s3Pages[b2s3Ids[0]].includes('惯量折算，按传动比的平方给 64（承 b2-04）')],
+  ['b2-07 三类执行器是三种判据来源（步数是计数、不需要仪器分辨率，承 b2-04）', b2s3Pages[b2s3Ids[0]].includes('位置靠步数计数（这一类是计数，不需要仪器分辨率，承 b2-04）')],
+  ['b2-08 圈数为 0 时机械账合不上（输出 0 W、分母是 0，每圈 0.334 J 不能用）', b2s3Pages[b2s3Ids[1]].includes('堵转时圈数 = 0，这一条的分母是 0，不能用') && b2s3Pages[b2s3Ids[1]].includes('输入 0.65 A × 5 V = 3.250 W，输出 0 W')],
+  ['b2-08 热账只能写成上界（5 秒 16.250 J → 0.625 K = 6.25 个格判得出来；10 秒 32.500 J → 1.250 K = 12.5 个格）', b2s3Pages[b2s3Ids[1]].includes('5 秒：3.250 × 5 = 16.250 J，按 26 J/K 给 0.625 K，对判定线 0.1 K 是 6.25 个格，判得出来。10 秒：32.500 J 给 1.250 K（12.5 个格）')],
+  ['b2-08 上界写成实测就是自证（26 J/K 是 20 g PLA 的口径，电机绕组不是 PLA）', b2s3Pages[b2s3Ids[1]].includes('26 J/K 是 20 g PLA 的口径（承 b2-03），电机绕组不是 PLA') && b2s3Pages[b2s3Ids[1]].includes('承 b2-01 的')],
+  ['b2-08 派生量 Kt 的分辨单位由两台仪器共同给（0.010 N·m ÷ 10 mA = 1.0 mN·m/A，即 1000 mN·m/A）', b2s3Pages[b2s3Ids[1]].includes('它的分辨单位由两台仪器共同给：0.010 N·m ÷ 10 mA = 1.0 mN·m/A（写成 Kt 的量纲是 1000 mN·m/A）')],
+  ['b2-08 同一条不一致的两条读法都写（扭矩判据 0.100 = 10.0 个格判得出来 / Kt 自己的单位 153 = 0.153 个格判不出来）', b2s3Pages[b2s3Ids[1]].includes('与 0.147 差 0.100（10.0 个 0.010 N·m 的格，判得出来）；同一条不一致按 Kt 自己的单位是 153，只有 0.153 个格，判不出来')],
+  ['b2-08 Kt 差 153 的归因是另一台电机（6.4 是它的减速比），不是仪器', b2s3Pages[b2s3Ids[1]].includes('73 mN·m/A 是另一台电机在 6.4 减速后的输出轴值') && b2s3Pages[b2s3Ids[1]].includes('这一条的归因是口径（两台不同的电机），不是仪器')],
+  ['b2-08 堵转电流与运行电流分栏（650 mA 是 65 个 10 mA 的格、对 300 mA 差 350 mA = 35 个格判得出来）', b2s3Pages[b2s3Ids[1]].includes('650 mA，电流档 10 mA 的 65 个格') && b2s3Pages[b2s3Ids[1]].includes('差 350 mA 是 35 个 10 mA 的格，判得出来')],
+  ['b2-09 单程与回路是两条口径（400 mm 单程 0.4 Ω，回路 2 × 0.4 = 0.8 Ω，压降 0.26 与 0.52 V）', b2s3Pages[b2s3Ids[2]].includes('每米 2 Ω 是文档口径。100 mm 单程 0.2 Ω；400 mm 单程 0.4 Ω；回路是去和回两根线，2 × 0.4 = 0.8 Ω（承 b3-06 的回路口径）')],
+  ['b2-09 判定线是文档口径、余量写成对它的差（7、6、32 个 0.01 V 的格，只有第一条过线）', b2s3Pages[b2s3Ids[2]].includes('端子电压 4.87、4.74、4.48 V 对它的差是 7、6、32 个 0.01 V 的格。只有第一条过线')],
+  ['b2-09 仪器负担（0.1 V = 10 个格）大于余量 7 个格时，测量本身改变判定（4.87 → 4.77，翻成不过线 3 个格）', b2s3Pages[b2s3Ids[2]].includes('电流档的负担约 0.1 V = 10 个格，大于第①条的 7 个格') && b2s3Pages[b2s3Ids[2]].includes('第①条从 4.87 变成 4.77')],
+  ['b2-09 表内阻误差（4 × 10⁻⁸ V）判不出来与电流档负担 10 个格是两回事', b2s3Pages[b2s3Ids[2]].includes('电压档的输入阻抗误差在这个量上判不出来（4 × 10⁻⁸ V）') && b2s3Pages[b2s3Ids[2]].includes('承 b1-04')],
+  ['b2-09 表笔电阻与判定量同量级时两线测量不能归因（四线 Kelvin 才把表笔剔除，承 b3-13）', b2s3Pages[b2s3Ids[2]].includes('两线测量的读数含表笔电阻（约 0.2 Ω），所以 2 个格的读数不能归因到线；四线（Kelvin，承 b3-13）把表笔剔除后才是线的读数')],
+  ['b2-09 蜂鸣只证明导通（承 b1-05 的阈值），不算读数', b2s3Pages[b2s3Ids[2]].includes('蜂鸣响只证明导通（承 b1-05 的阈值），不能当读数')],
+  ['b2-09 上界的两条口径（电动势 5 V 给 16.250 J、端子电压 4.87 V 给 15.828 J，差 0.422 J = 0.016 K = 0.16 个格，判不出来）', b2s3Pages[b2s3Ids[2]].includes('按电动势 5 V 算是 16.250 J、按端子电压 4.87 V 算是 15.828 J，差 0.422 J')],
+  ['三张图示的图注、aria-label、图上文字三处数字集合一致（按计数比对）', b2s3Files.every((f) => {
+    const cap = numSet(b2s3Captions[f]);
+    const aria = numSet(b2s3Svg[f].match(/aria-label="([^"]+)"/)[1]);
+    const drawn = numSet([...b2s3Svg[f].replace(/<style>[\s\S]*?<\/style>/, '').matchAll(/>([^<]*)</g)].map((x) => x[1]).join(' '));
+    return JSON.stringify(cap) === JSON.stringify(aria) && extraNums(drawn, cap).length === 0 && extraNums(cap, drawn).length === 0;
+  })],
+  ['三张图示的比例尺写成散文而不是像素数（图上不出现 px 数）', b2s3Files.every((f) => b2s3Captions[f].includes('按比例画') && !/(px|像素)/.test(b2s3Svg[f].replace(/<style>[\s\S]*?<\/style>/, '')))],
+  ['三张图示不出现章节编号（图上只画数字不画归属）', b2s3Files.every((f) => !/b\d-\d\d/.test(b2s3Svg[f]))],
+  ['三章的自测题库都渲染（题面出现在页面上）', b2s3Ids.every((id) => {
+    const qz = JSON.parse(fs.readFileSync(path.join(CONTENT, 'quizzes', 'electrical-automation', `${id}.json`), 'utf8'));
+    return b2s3Pages[id].includes(qz.questions[0].question);
+  })],
+  ['三章题库答案下标与批次 8 锁定的那组一致（0,2,1,1,3,2 / 1,2,2,0,3,0 / 1,2,1,2,1,3）', ['0,2,1,1,3,2', '1,2,2,0,3,0', '1,2,1,2,1,3'].every((set, i) => {
+    const qz = JSON.parse(fs.readFileSync(path.join(CONTENT, 'quizzes', 'electrical-automation', `${b2s3Ids[i]}.json`), 'utf8'));
+    const enqz = JSON.parse(fs.readFileSync(path.join(CONTENT, 'en', 'quizzes', 'electrical-automation', `${b2s3Ids[i]}.json`), 'utf8'));
+    return qz.questions.map((q) => q.answer).join(',') === set && enqz.questions.map((q) => q.answer).join(',') === set;
+  })],
+  ['三章的英文对照页都渲染（八段英文标题 + 同一组数字）', b2s3Ids.every((id) => b2s3EnPages[id].includes('One-sentence concept') && b2s3EnPages[id].includes('Sources and licence'))],
+  ['英文对照页 HTTP 200（含冒号的列表项不加引号会被 gray-matter 读成映射，页面报 "Objects are not valid as a React child" → 500；判据是状态码不是形容词）', b2s3Ids.every((id) => b2s3EnStatus[id] === 200) && b2s3Ids.every((id) => !b2s3EnPages[id].includes('__next_error__'))],
+  ['frontmatter 的每条列表项必须解析成字符串（materials/steps/pitfalls/citations 的值都是字符串，不是映射）', b2s3Ids.every((id) => {
+    for (const dir of ['lessons', 'en/lessons']) {
+      const data = matter(fs.readFileSync(path.join(CONTENT, dir, 'electrical-automation', `${id}.mdx`), 'utf8')).data;
+      for (const v of [...(data.hands_on?.materials ?? []), ...(data.hands_on?.steps ?? []), ...(data.pitfalls ?? [])]) if (typeof v !== 'string') return false;
+      for (const c of data.citations ?? []) if (typeof c.title !== 'string' || typeof c.url !== 'string' || typeof c.license !== 'string') return false;
+    }
+    return true;
+  })],
+  ['英文对照页的数字与母版同集合（按集合比对，缺项与多项都算不一致）', b2s3Ids.every((id) => {
+    const raw = fs.readFileSync(path.join(CONTENT, 'lessons', 'electrical-automation', `${id}.mdx`), 'utf8');
+    const en = fs.readFileSync(path.join(CONTENT, 'en', 'lessons', 'electrical-automation', `${id}.mdx`), 'utf8');
+    const a = [...new Set(numSet(raw))].sort(), b = [...new Set(numSet(en))].sort();
+    const miss = a.filter((n) => !b.includes(n)), extra = b.filter((n) => !a.includes(n));
+    if (miss.length || extra.length) console.log(`  ${id}: 缺 ${miss.join(' ')} · 多 ${extra.join(' ')}`);
+    return miss.length === 0 && extra.length === 0;
+  })],
+  ['B2 s3 外链只做跳转（三个引用页出现在页面上）', b2s3Pages[b2s3Ids[0]].includes('Electric_motor_-_stepper_motor') && b2s3Pages[b2s3Ids[1]].includes('Spherical_Magnet_Through_an_Aluminum_Tube') && b2s3Pages[b2s3Ids[2]].includes('3_Simple_Examples')],
+  ['归因分工：阶段页的 deliverable 未改口径（650 mA × 0.2 Ω = 0.13 V 仍写在 build 页与阶段页上，且与文件逐字节一致）', (() => {
+    const build = fs.readFileSync(path.join(CONTENT, 'builds', 'b2-motion-linkage.md'), 'utf8');
+    const stage = fs.readFileSync(path.join(CONTENT, 'stages', 'b2-motion-linkage', 's3-choosing-actuators.md'), 'utf8');
+    const block = (build.match(/- slug: s3-choosing-actuators[\s\S]*?(?=\n  - slug:|\n## |\n\S)/) || [])[0] ?? '';
+    const line = (block.match(/^    deliverable: (.+)$/m) || [])[1];
+    const fm = stage.slice(0, stage.indexOf('---', 3));
+    return line !== undefined && line === (fm.match(/^deliverable: (.+)$/m) || [])[1] && line.includes('650 mA × 0.2 Ω = 0.13 V');
+  })()],
+  ['本批的三章都同时出现「判得出来的那条」与「判不出来的那条」（同一页两条都要在）', b2s3Ids.every((id) => {
+    const p = b2s3Pages[id];
+    return p.includes('判得出来') && p.includes('判不出来');
+  })],
+];
+for (const [name, ok] of b2s3Checks) {
+  if (!ok) fail++;
+  console.log(`${ok ? '✓' : '✗'} ${name}`);
+}
+
 // 图示文件名是单一来源：同名不能画两组数。这一条守的是第三批改名的三个文件
 // （duty-cycle-50-percent / rc-filter-1k-100uf / power-budget-board 分别让给 b3-03 与 b3-06），
 // 第四批的四张新图、第五批的三张新图（12 + 3 = 15），第六批的三张新图（15 + 3 = 18），
-// 以及第七批的四张新图（18 + 4 = 22）。
-// 这 22 个名字都先与已有的 svg 文件比对过，无冲突。
-const figureNames = ['gpio-source-sink', 'first-loop', 'duty-cycle-50-percent', 'rc-filter-1k-100uf', 'adc-steps', 'adc-reference-mismatch', 'power-budget-board', 'usb-current-limit', 'voltage-divider-meter-loading', 'potentiometer-wiper', 'averaging-histogram', 'first-signal-chain', 'breadboard-reference', 'b1-bom-template', 'acceptance-rerun', 'lever-moment', 'torque-speed-tradeoff', 'work-conservation', 'gear-train-three-stage', 'ratio-vs-teeth', 'backlash-deadband', 'efficiency-per-mesh'];
+// 第七批的四张新图（18 + 4 = 22），以及第八批的三张新图（22 + 3 = 25）。
+// 这 25 个名字都先与已有的 svg 文件比对过，无冲突。
+const figureNames = ['gpio-source-sink', 'first-loop', 'duty-cycle-50-percent', 'rc-filter-1k-100uf', 'adc-steps', 'adc-reference-mismatch', 'power-budget-board', 'usb-current-limit', 'voltage-divider-meter-loading', 'potentiometer-wiper', 'averaging-histogram', 'first-signal-chain', 'breadboard-reference', 'b1-bom-template', 'acceptance-rerun', 'lever-moment', 'torque-speed-tradeoff', 'work-conservation', 'gear-train-three-stage', 'ratio-vs-teeth', 'backlash-deadband', 'efficiency-per-mesh', 'actuator-classes', 'servo-torque-curve', 'brownout-wiring-drop'];
 function walk(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
     e.isDirectory() ? walk(path.join(dir, e.name)) : (e.name.endsWith('.mdx') ? [path.join(dir, e.name)] : []));

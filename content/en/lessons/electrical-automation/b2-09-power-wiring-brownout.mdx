@@ -1,0 +1,103 @@
+---
+id: b2-09-power-wiring-brownout
+title:
+  zh: 单程与回路是两条口径·仪器的负担可以大于判定余量
+  en: "One Way and Round Trip Are Two Conventions: the Instrument's Burden Can Exceed the Judging Margin"
+level: L1
+discipline: electrical-automation
+build: b2-motion-linkage
+stage: s3-choosing-actuators
+prereqs: [b2-08-torque-curve-and-stall]
+media:
+  - name: brownout-wiring-drop
+    type: svg
+    src: assets/svg/electrical-automation/brownout-wiring-drop.svg
+    caption: "The same current 0.65 A gives four terminal voltages on four lines, with the judgement line 4.8 V and the voltmeter's resolution unit 0.01 V. One: 100 mm one way, 0.2 Ω, gives 0.13 V and 4.87 V, a difference of 7 marks (can be judged); two: 400 mm one way, 0.4 Ω, gives 0.26 V and 4.74 V, a difference of 6 marks (below the line); three: the round trip (the wire going and the wire returning, 0.8 Ω) gives 0.52 V and 4.48 V, a difference of 32 marks; four: the ammeter burden 0.1 V gives 4.77 V, a difference of 3 marks. The 5 V supply is an electromotive force, and all four on the figure are terminal voltages. Bars are drawn to scale of the numbers."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/electrical-automation/b2-09-power-wiring-brownout.json
+hands_on:
+  materials:
+    - A 5 V supply (electromotive force) plus jumper wires of 100 mm and 400 mm (the document convention of 2 Ω per metre)
+    - Multimeter voltmeter range (20 V range, resolution unit 0.01 V, carried from b1-04) plus the ammeter (2 A range, resolution unit 10 mA, burden about 0.1 V, carried from b1-05)
+    - Four-wire (Kelvin) measurement against two-wire measurement (carried from b3-13)
+    - "Record table: one line for each of the four wires (one way, round trip and burden registered separately, and one line cannot mix two conventions)"
+  steps:
+    - "First write the convention as a formula: 2 Ω per metre, so 100 mm one way is 0.2 Ω, 400 mm one way is 0.4 Ω, and the round trip is two wires, 2 × 0.4 = 0.8 Ω."
+    - "Compute the drop on the four lines: 0.65 × 0.2 = 0.13 V, 0.65 × 0.4 = 0.26 V, 0.65 × 0.8 = 0.52 V, and the terminal voltages are 4.87, 4.74 and 4.48 V."
+    - "Write the judgement line on the formula: 4.8 V is the document convention (the margin style carried from b1-10, not a measurement); 4.87 − 4.8 = 0.07 V is 7 marks and can be judged, while 4.74 and 4.48 are below the line, by 6 and 32 marks."
+    - "Add the instrument's own burden: the ammeter burden is about 0.1 V (carried from b1-05), so the first line changes from 4.87 to 4.77 and the judgement turns from 7 marks above the line to 3 marks below it — the burden is larger than the margin, so the measurement itself changes the judgement."
+    - "Compare the test lead resistance: the ohmmeter's resolution unit is 0.1 Ω on the 200 Ω range, so 0.2 Ω is 2 marks, 0.4 Ω is 4 marks and 0.8 Ω is 8 marks; but the test lead resistance of about 0.2 Ω is the same order as the first quantity, so a two-wire measurement cannot attribute the reading to the wire, and only four-wire measurement (carried from b3-13) removes the leads."
+    - "Run 10 times, recording the reading column and the convention column each time: the beep only proves continuity (the threshold carried from b1-05), it does not prove 0.2 Ω, and the beep and the reading cannot be written in the same column."
+  expected: "One current on three lines — 0.2 Ω one way, 0.4 Ω one way and 0.8 Ω round trip — gives 4.87, 4.74 and 4.48 V, which are 7, 6 and 32 marks against the judgement line 4.8 V, and only the first line is above it. The test lead resistance of about 0.2 Ω is the same order as the judged quantity (2 marks), so a two-wire measurement cannot be attributed; the burden 0.1 V (10 marks) is greater than the margin of 7 marks, so the act of measuring itself changes the conclusion."
+pitfalls:
+    - "Writing one way and round trip as the same quantity: 400 mm one way is 0.4 Ω while the round trip is 2 × 0.4 = 0.8 Ω, and the drops are 0.26 V and 0.52 V."
+    - "Treating the judgement line 4.8 V as a measurement: it is the document convention (carried from b1-10), and the margin must be written as the difference from this line — 7, 6 and 32 marks."
+    - "Treating the test lead resistance as 0: 0.2 Ω is 2 marks of the ohmmeter's 0.1 Ω unit and is the same order as the judged quantity, so it cannot be judged, and the attribution is the two-wire measurement rather than the wire."
+    - "Treating the beep as 0.2 Ω: the beep only proves continuity (the threshold carried from b1-05), and the reading and the beep are two columns."
+    - "Treating 5 V as the terminal voltage: 5 V is the electromotive force (carried from b1-10), and at 0.65 A the terminal is 4.87 V; the two upper bounds, 16.250 J and 15.828 J, differ by 0.422 J (0.016 K, 0.16 marks) and cannot be judged, and the attribution is electromotive force against terminal voltage."
+citations:
+  - title: "Ohm's Law. (- 3 Simple Examples)（Wikimedia Commons 文件页 · Universaldenker ⚛ Physics · 首次上传 2023-06-12 · U = RI 的图像与三个未知量例题，实验用的导线电阻约 0.5 Ω，与本页每米 2 Ω 的口径不同）"
+    url: https://commons.wikimedia.org/wiki/File:Ohm's_Law._(-_3_Simple_Examples).webm
+    license: CC BY 3.0
+status: published
+updated: 2026-12-01
+---
+
+## 1. One-sentence concept
+
+The same machine and the same current, with the criterion depending on which two points the difference is measured between: 0.2 Ω one way gives 4.87 V (7 marks above the line), the 400 mm one way gives 4.74 V (6 marks below the line), and the round trip at 0.8 Ω gives 4.48 V (32 marks below it). When the instrument's own burden (the ammeter, about 0.1 V, 10 marks) is greater than the margin of 7 marks, the measurement itself changes the conclusion.
+
+## 2. Why learn this
+
+Carried from b1-04 (the voltmeter input impedance of 10 MΩ, whose error on 0.2 Ω is 4 × 10⁻⁸ V, far below one mark, so it cannot be judged), from b1-05 (the circuit must be broken to measure current, the shunt and the burden) and from b1-10 (an electromotive force is not the terminal voltage, and the criterion is written on the margin). The driver board wiring of B3 (carried from b3-09) uses precisely these four lines; the gripper holding of B4 (carried from b4-11) uses it too.
+
+## 3. Core concepts
+
+**3.1 One way and round trip are two conventions**
+
+2 Ω per metre is the document convention. 100 mm one way is 0.2 Ω; 400 mm one way is 0.4 Ω; the round trip is the wire going and the wire returning, 2 × 0.4 = 0.8 Ω (the round trip convention carried from b3-06). The same 0.65 A gives 0.13, 0.26 and 0.52 V — these three numbers cannot be written as one "wire resistance".
+
+**3.2 The judgement line is a convention and the margin is written on the formula**
+
+4.8 V is the threshold the document gives (the style carried from b1-10: threshold plus margin, not a measurement). The terminal voltages 4.87, 4.74 and 4.48 V differ from it by 7, 6 and 32 marks of the 0.01 V unit, and only the first line is above it. The 171 mV carried from b1-10 is another line of the same convention.
+
+**3.3 The instrument's burden must be compared with the judging margin**
+
+The voltmeter input impedance error cannot be judged on this quantity (4 × 10⁻⁸ V), but the ammeter burden of about 0.1 V is 10 marks, greater than the 7 marks on the first line: put the meter in series in the circuit and the reading turns from 7 marks above the line to 3 marks below it. The criterion must state whether the instrument's burden is included, otherwise the reader cannot tell whether the reversal came from the wire or from the meter.
+
+**3.4 When the test lead resistance is the same order as the judged quantity it cannot be attributed**
+
+The ohmmeter's resolution unit on the 200 Ω range is 0.1 Ω: 0.2 Ω is 2 marks, 0.4 Ω is 4 marks and 0.8 Ω is 8 marks, so on resolution alone it can be judged. But a two-wire reading includes the test lead resistance (about 0.2 Ω), so a reading of 2 marks cannot be attributed to the wire; only four-wire measurement (Kelvin, carried from b3-13) removes the leads, and then the reading is the wire's. The beep only proves continuity (the threshold carried from b1-05) and cannot serve as a reading.
+
+**3.5 The two conventions of the upper bound (carried from b2-08)**
+
+From the electromotive force 5 V the figure is 16.250 J, and from the terminal voltage 4.87 V it is 15.828 J, a difference of 0.422 J; with 26 J/K (carried from b2-03) that is 0.016 K, which is 0.16 marks and cannot be judged. The attribution of this line is electromotive force against terminal voltage, not the heat capacity and not the instrument.
+
+## 4. Figures and interaction
+
+<Figure name="brownout-wiring-drop" />
+
+The four lines on the figure are drawn to scale of the numbers, and the judgement line 4.8 V is drawn as a horizontal line; the fourth line (the burden) is drawn below the first, because it is added by the instrument itself. The figure shows no number that does not belong to the caption and no lesson number.
+
+## 5. Hands-on experiment
+
+<HandsOn />
+
+Run 10 times rather than 1: record the reading column and the convention column for each line, and state whether that line is one way, round trip or burden. The same page must show both "7 marks, can be judged" and "0.16 marks, cannot be judged" — one is a physical quantity and the other is a difference of convention.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common traps and troubleshooting
+
+- **Writing one way and round trip as the same quantity**: 400 mm one way is 0.4 Ω while the round trip is 2 × 0.4 = 0.8 Ω, and the drops are 0.26 V and 0.52 V.
+- **Treating the judgement line 4.8 V as a measurement**: it is the document convention (carried from b1-10), and the margin must be written as the difference from this line — 7, 6 and 32 marks.
+- **Treating the test lead resistance as 0**: 0.2 Ω is 2 marks of the ohmmeter's 0.1 Ω unit and is the same order as the judged quantity, so it cannot be judged, and the attribution is the two-wire measurement rather than the wire.
+- **Treating the beep as 0.2 Ω**: the beep only proves continuity (the threshold carried from b1-05), and the reading and the beep are two columns.
+- **Treating 5 V as the terminal voltage**: 5 V is the electromotive force (carried from b1-10), and at 0.65 A the terminal is 4.87 V; the two upper bounds, 16.250 J and 15.828 J, differ by 0.422 J (0.016 K, 0.16 marks) and cannot be judged, and the attribution is electromotive force against terminal voltage.
+
+## 8. Sources and licence
+
+See `citations` in the front matter. The figures and experiments on this page are self-made under CC BY 4.0; external links are jumps and summaries only, and the original text is not reproduced.

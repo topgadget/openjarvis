@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 430" role="img" aria-label="同一个电流 0.65 A 在四条线上给四个端子电压，判定线 4.8 V、电压档的分辨单位是 0.01 V。① 100 mm 单程 0.2 Ω → 0.13 V → 4.87 V，差 7 个格（判得出来）；② 400 mm 单程 0.4 Ω → 0.26 V → 4.74 V，差 6 个格（不过线）；③ 回路（去和回两根线，0.8 Ω）→ 0.52 V → 4.48 V，差 32 个格；④ 电流档负担 0.1 V → 4.77 V，差 3 个格。电源 5 V 是电动势，图上四条都是端子电压。条长按数字按比例画。">
+  <style>
+    .axis { fill: none; stroke: var(--c-muted); stroke-width: 1.5; }
+    .line { fill: none; stroke: var(--c-danger); stroke-width: 2; stroke-dasharray: 6 4; }
+    .bar { fill: color-mix(in srgb, var(--c-accent) 20%, transparent); stroke: var(--c-accent); stroke-width: 1.5; }
+    .bar2 { fill: color-mix(in srgb, var(--c-warn) 18%, transparent); stroke: var(--c-warn); stroke-width: 1.5; }
+    .bar3 { fill: color-mix(in srgb, var(--c-muted) 18%, transparent); stroke: var(--c-muted); stroke-width: 1.5; }
+    .bar4 { fill: color-mix(in srgb, var(--c-danger) 16%, transparent); stroke: var(--c-danger); stroke-width: 1.5; }
+    .lbl { font: 13px/1.4 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .accent { fill: var(--c-accent); }
+    .warn { fill: var(--c-warn); }
+    .danger { fill: var(--c-danger); }
+  </style>
+
+  <text class="lbl" x="40" y="26">同一个电流 0.65 A；判定线 4.8 V；电压档的分辨单位 0.01 V</text>
+
+  <path class="axis" d="M40 44 H520" />
+
+  <rect class="bar" x="40" y="56" width="292.2" height="16" />
+  <text class="lbl accent" x="40" y="86">① 100 mm 单程 0.2 Ω → 0.13 V → 4.87 V（差 7 个格，判得出来）</text>
+
+  <rect class="bar2" x="40" y="98" width="284.4" height="16" />
+  <text class="lbl warn" x="40" y="128">② 400 mm 单程 0.4 Ω → 0.26 V → 4.74 V（差 6 个格，不过线）</text>
+
+  <rect class="bar3" x="40" y="140" width="268.8" height="16" />
+  <text class="lbl muted" x="40" y="170">③ 回路（去和回两根线，0.8 Ω）→ 0.52 V → 4.48 V（差 32 个格）</text>
+
+  <rect class="bar4" x="40" y="182" width="286.2" height="16" />
+  <text class="lbl danger" x="40" y="212">④ 电流档负担 0.1 V → 4.77 V（差 3 个格，仪器自己加上去的）</text>
+
+  <path class="line" d="M40 228 H520" />
+  <text class="lbl danger" x="40" y="248">判定线写在式子上：电源 5 V 是电动势，图上四条都是端子电压（条长按数字按比例画）</text>
+
+  <text class="lbl muted" x="40" y="274">只有第①条过线；把表串进回路时，过线的结论翻成不过线——这一条必须写在判据里</text>
+  <text class="lbl muted" x="40" y="296">两线测量的读数含表笔电阻，四线才把表笔剔除（图上不写归属）</text>
+</svg>

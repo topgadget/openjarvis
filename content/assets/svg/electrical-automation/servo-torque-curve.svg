@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" role="img" aria-label="堵转点两本账分开画。机械账：封顶 0.147 N·m（判定线 0.010），圈数为 0，所以每圈 0.334 J 这一条不能用（分母是它）。电账：电流 0.65 A 是电流档 10 mA 的 65 个格（判得出来），输入功率 3.250 W，5 秒 16.250 J，按 26 J/K（20 g PLA 的口径，电机绕组不是 PLA）给 0.625 K，对判定线 0.1 K 是 6.25 个格。右半把这一栏标成「上界」。条长按数字按比例画。">
+  <style>
+    .axis { fill: none; stroke: var(--c-muted); stroke-width: 1.5; }
+    .line { fill: none; stroke: var(--c-danger); stroke-width: 2; stroke-dasharray: 6 4; }
+    .curve { fill: none; stroke: var(--c-ink); stroke-width: 2; }
+    .bar { fill: color-mix(in srgb, var(--c-accent) 20%, transparent); stroke: var(--c-accent); stroke-width: 1.5; }
+    .bar2 { fill: color-mix(in srgb, var(--c-warn) 18%, transparent); stroke: var(--c-warn); stroke-width: 1.5; }
+    .bar3 { fill: color-mix(in srgb, var(--c-muted) 18%, transparent); stroke: var(--c-muted); stroke-width: 1.5; }
+    .lbl { font: 13px/1.4 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .accent { fill: var(--c-accent); }
+    .warn { fill: var(--c-warn); }
+    .danger { fill: var(--c-danger); }
+  </style>
+
+  <text class="lbl" x="40" y="26">堵转点两本账分开画（条长按数字按比例画）</text>
+
+  <path class="axis" d="M40 44 H250" />
+  <path class="curve" d="M40 58 L250 118" />
+  <text class="lbl" x="40" y="140">机械账：封顶 0.147 N·m（判定线 0.010）</text>
+  <text class="lbl muted" x="40" y="162">圈数为 0，所以每圈 0.334 J 这一条不能用（分母是它）</text>
+
+  <path class="line" d="M40 180 H520" />
+  <text class="lbl danger" x="40" y="200">电账：电流 0.65 A 是电流档 10 mA 的 65 个格（判得出来）</text>
+
+  <text class="lbl muted" x="40" y="224">输入功率与能量（左栏）</text>
+  <rect class="bar" x="40" y="232" width="130" height="14" />
+  <text class="lbl accent" x="178" y="244">输入功率 3.250 W</text>
+  <rect class="bar" x="40" y="252" width="325" height="14" />
+  <text class="lbl accent" x="373" y="264">5 秒 → 16.250 J</text>
+
+  <text class="lbl muted" x="40" y="290">右半这一栏标成「上界」：26 J/K 是 20 g PLA 的口径，电机绕组不是 PLA</text>
+  <rect class="bar2" x="40" y="298" width="250" height="14" />
+  <text class="lbl warn" x="298" y="310">给 0.625 K，对判定线 0.1 K 是 6.25 个格（判得出来）</text>
+  <text class="lbl muted" x="40" y="336">上界的意思是「假设全部输入功率变成这部分热」，这一条不能写进读数栏</text>
+</svg>

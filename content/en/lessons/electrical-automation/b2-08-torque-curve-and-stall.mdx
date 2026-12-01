@@ -1,0 +1,103 @@
+---
+id: b2-08-torque-curve-and-stall
+title:
+  zh: 堵转点封的是机械账·热账只能写成上界
+  en: "At Stall the Mechanical Account Closes: The Heat Account Can Only Be Written as an Upper Bound"
+level: L1
+discipline: electrical-automation
+build: b2-motion-linkage
+stage: s3-choosing-actuators
+prereqs: [b2-07-choosing-actuators]
+media:
+  - name: servo-torque-curve
+    type: svg
+    src: assets/svg/electrical-automation/servo-torque-curve.svg
+    caption: "The two accounts at the stall point are drawn separately. Mechanical account: the cap 0.147 N·m (judgement line 0.010), and the number of turns is 0, so the per-turn 0.334 J line cannot be used (its denominator is it). Electrical account: the current 0.65 A is 65 marks of the ammeter's 10 mA unit (can be judged), the input power is 3.250 W, 5 seconds gives 16.250 J, and with 26 J/K (the convention of 20 g of PLA, the motor windings are not PLA) it gives 0.625 K, which is 6.25 marks against the judgement line 0.1 K. The right half marks this column as an upper bound. Bars are drawn to scale of the numbers."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/electrical-automation/b2-08-torque-curve-and-stall.json
+hands_on:
+  materials:
+    - A servo plus an adjustable load (spring scale, 5 N range, resolution unit 0.1 N, carried from b2-01)
+    - Ammeter range 2 A (resolution unit 10 mA) plus a stopwatch (two groups, 5 seconds and 10 seconds)
+    - Heat capacity convention 20 g of PLA, 1.3 kJ/(kg·K), giving 26 J/K (carried from b2-03) plus the judgement line 0.1 K (carried from b2-03)
+    - Record table with three columns (reading, upper bound, attribution); the upper bound cannot be written into the reading column
+  steps:
+    - "First find the cap point: load until it just stops moving, and record the scale reading and the current; this line is a reading, registered in a separate column from the datasheet's 0.147."
+    - "Compute this machine's own Kt: 0.147 / 0.65 = 0.226 N·m/A (226 mN·m/A). The resolution unit of Kt is given by two instruments together: the torque is 0.010 N·m, that is 10 mN·m, and the current is 10 mA, so it is 1.0 mN·m per mA, written in Kt's dimension as 1000 mN·m/A."
+    - "Misuse the 73 mN·m/A carried from b3-07 once and see how wrong it is: on the torque criterion, 73 × 0.65 = 47.45 mN·m (displayed 0.047), a difference of 0.100 from 0.147, which is 10.0 marks of the 0.010 N·m unit and can be judged; the same inconsistency on Kt's own unit is 153, only 0.153 marks, cannot be judged. The attribution is that this Kt belongs to another motor (6.4 is its gear ratio), not to this one and not to the instrument."
+    - "Run 5 seconds and 10 seconds once each: 5 seconds gives 16.250 J and 0.625 K (6.25 marks, can be judged), 10 seconds gives 32.500 J and 1.250 K (12.5 marks); this column can only be written as an upper bound, because 26 J/K is the convention of 20 g of PLA."
+    - "Confirm that with 0 turns the mechanical account does not close: input 3.250 W, output 0 W, and the denominator of efficiency is 0 (carried from b2-06), so this page can only use the input power account."
+    - "Split the upper bound and the measurement into two columns: the measurement is the reading of the scale and the meter, while the upper bound comes from the assumption that all the electrical power becomes the heat of this 20 g; the two columns cannot be merged."
+  expected: "The cap point is a reading convention and the datasheet is another convention; with 0 turns the per-turn 0.334 J cannot be used (the denominator is 0, carried from b2-06); the heat account can only be written as an upper bound — 5 seconds gives 16.250 J and 0.625 K (6.25 marks), which can be judged against the judgement line 0.1 K; the resolution unit of Kt is 1.0 mN·m/A given by two instruments, and 226 against 73 differs by 153, which is 0.153 marks and cannot be judged, while on the torque criterion the difference 0.100 is 10.0 marks of the 0.010 N·m unit and can be judged; the attribution is different motors (6.4 is the gear ratio), not the instrument."
+pitfalls:
+    - "Writing the cap point as the datasheet value: the datasheet states no speed or temperature conditions; the cap point on this page is a reading and must be kept in a separate column from the datasheet."
+    - "Using the per-turn line at the stall point: the number of turns is 0, the denominator carried from b2-06 is 0, and this line cannot be used."
+    - "Writing the upper bound as a measurement: 26 J/K is the heat capacity convention of 20 g of PLA (carried from b2-03), the motor windings are not PLA, so it can only be written as an upper bound."
+    - "Mixing Kt from another motor: 226 mN·m/A against 73 mN·m/A differs by 153, which is 0.153 marks of the unit 1.0 mN·m/A and cannot be judged; on the torque criterion the difference 0.100 is 10.0 marks of the 0.010 N·m unit and can be judged; the attribution is that the gear ratio 6.4 belongs to the other one, not the instrument."
+    - "Writing the current 0.65 A and the running current 0.3 A as the same quantity: the difference 350 mA is 35 marks of the 10 mA unit (can be judged), and the two accounts — heat and torque — each use a different one."
+citations:
+  - title: "Spherical Magnet Through an Aluminum Tube, Part 1（Wikimedia Commons 文件页 · 首次上传 2018-06-20 · 磁铁在铝管里落到 terminal velocity：阻力与速度的平衡；只做类比，不是同一台电机的同一本账）"
+    url: https://commons.wikimedia.org/wiki/File:Spherical_Magnet_Through_an_Aluminum_Tube,_Part_1.webm
+    license: CC BY 3.0
+status: published
+updated: 2026-12-01
+---
+
+## 1. One-sentence concept
+
+At the stall point the mechanical account closes: output 0 W, turns 0, and the denominator of efficiency is 0 (carried from b2-06). There the current is at its maximum (650 mA, which is 65 marks of the ammeter's 10 mA unit) and the input power 3.250 W becomes heat entirely — but the heat account can only be written as an upper bound, because 26 J/K is the convention of 20 g of PLA (carried from b2-03) and the motor windings are not PLA.
+
+## 2. Why learn this
+
+The temperature rise judgement line 0.1 K carried from b2-03 and the rule from b2-06 that efficiency cannot be computed with no load are both used here at once: the stall point is the special case where the output is 0. The Kt carried from b3-07 (73 mN·m/A) belongs to another motor, and misusing it once here shows how far off it is. The holding time of B4's gripper (carried from b4-11) uses precisely the heat upper bound of this page.
+
+## 3. Core concepts
+
+**3.1 The cap point is a convention, the reading is another column**
+
+The datasheet's 0.147 N·m states no speed or temperature conditions, so it is a convention (carried from b2-07). Run once, loaded until it just stops moving: the scale and the meter give readings, and the two columns stay separate. Judging whether it is enough uses the reading, while selection and the document use the convention, and the two cannot replace each other (carried from b2-01, self-certification is not acceptance).
+
+**3.2 With 0 turns the mechanical account does not close**
+
+Carried from b2-06: the per-turn 0.334 J was computed from 1.2328 W and the time of 1 turn, and at stall the turns are 0, so the denominator of that line is 0 and it cannot be used. There the input 0.65 A × 5 V = 3.250 W and the output is 0 W, so the heat account must be replaced by the input power account.
+
+**3.3 The heat account can only be written as an upper bound**
+
+5 seconds: 3.250 × 5 = 16.250 J, and with 26 J/K it gives 0.625 K, which is 6.25 marks against the judgement line 0.1 K and can be judged. 10 seconds: 32.500 J gives 1.250 K (12.5 marks). Both of these are upper bounds — the assumption is that all the input power becomes the heat of this 20 g; the real motor has a different heat capacity, so one can only write an upper bound and cannot write a measured temperature rise.
+
+**3.4 The resolution unit of a derived quantity comes from two instruments**
+
+Kt = torque ÷ current, and its resolution unit is given by two instruments together: 0.010 N·m ÷ 10 mA = 1.0 mN·m/A (written in Kt's dimension it is 1000 mN·m/A). This machine: 0.147 / 0.65 = 0.226 N·m/A (226 mN·m/A). The 73 mN·m/A carried from b3-07 is the output-shaft value of another motor after its gear ratio 6.4, and misusing it at 650 mA gives 47.45 mN·m (displayed 0.047), a difference of 0.100 from 0.147 (10.0 marks of the 0.010 N·m unit, can be judged); the same inconsistency on Kt's own unit is 153, only 0.153 marks, cannot be judged — the attribution here is a convention (two different motors), not the instrument.
+
+**3.5 The two current quantities cannot be mixed**
+
+650 mA is the stall current and 300 mA is the running current (carried from b3-07); the difference 350 mA is 35 marks of the 10 mA unit and can be judged. The heat account uses the stall one, and which one the torque account uses depends on the conditions written into the criterion; average and peak are two columns (carried from b1-10).
+
+## 4. Figures and interaction
+
+<Figure name="servo-torque-curve" />
+
+The left half draws the curve and the cap point, the right half draws the upper bound temperature rise, and the words "upper bound" are written on the figure because the nature of that column is an upper bound. The figure shows no number that does not belong to the caption and no lesson number.
+
+## 5. Hands-on experiment
+
+<HandsOn />
+
+Run 5 times rather than 1: each time record the scale reading, the current, the time, the upper bound temperature rise and the attribution. The same page must show both the line that can be judged and the line that can only be written as an upper bound — if the upper bound is written as a measurement, the criterion on this page becomes self-certification.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common traps and troubleshooting
+
+- **Writing the cap point as the datasheet value**: the datasheet states no speed or temperature conditions; the cap point on this page is a reading and must be kept in a separate column from the datasheet.
+- **Using the per-turn line at the stall point**: the number of turns is 0, the denominator carried from b2-06 is 0, and this line cannot be used.
+- **Writing the upper bound as a measurement**: 26 J/K is the heat capacity convention of 20 g of PLA (carried from b2-03), the motor windings are not PLA, so it can only be written as an upper bound.
+- **Mixing Kt from another motor**: 226 mN·m/A against 73 mN·m/A differs by 153, which is 0.153 marks of the unit 1.0 mN·m/A and cannot be judged; on the torque criterion the difference 0.100 is 10.0 marks of the 0.010 N·m unit and can be judged; the attribution is that the gear ratio 6.4 belongs to the other one, not the instrument.
+- **Writing the current 0.65 A and the running current 0.3 A as the same quantity**: the difference 350 mA is 35 marks of the 10 mA unit (can be judged), and the two accounts each use a different one.
+
+## 8. Sources and licence
+
+See `citations` in the front matter. The figures and experiments on this page are self-made under CC BY 4.0; external links are jumps and summaries only, and the original text is not reproduced.

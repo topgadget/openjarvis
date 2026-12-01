@@ -107,6 +107,22 @@ for (const discipline of fs.existsSync(lessonDir) ? fs.readdirSync(lessonDir) : 
     if (!data.pitfalls?.length) err(rel, 'pitfalls 不能为空');
     if (!data.citations?.length) err(rel, 'citations 不能为空（含"自制 + 许可"）');
 
+    // YAML 口径：含冒号的列表项必须加引号。不加引号时 gray-matter 把这一条读成映射
+    // （键是判据的句子本身），页面渲染报 "Objects are not valid as a React child"，
+    // 判据文本从页面上消失，所以这条算错误不算警告。
+    const mustBeString = (label, v) => { if (typeof v !== 'string') err(rel, `${label} 必须是字符串（含冒号的列表项要加引号）`); };
+    for (const [i, m] of (data.hands_on?.materials ?? []).entries()) mustBeString(`hands_on.materials[${i}]`, m);
+    for (const [i, s] of (data.hands_on?.steps ?? []).entries()) mustBeString(`hands_on.steps[${i}]`, s);
+    for (const [i, p] of (data.pitfalls ?? []).entries()) mustBeString(`pitfalls[${i}]`, p);
+    for (const [i, c] of (data.citations ?? []).entries()) {
+      for (const k of ['title', 'url', 'license']) mustBeString(`citations[${i}].${k}`, c[k]);
+    }
+    for (const [i, m] of (data.media ?? []).entries()) {
+      for (const k of ['name', 'type', 'src', 'caption', 'source', 'license']) {
+        if (m[k] !== undefined) mustBeString(`media[${i}].${k}`, m[k]);
+      }
+    }
+
     for (const c of data.citations ?? []) {
       const url = /^https?:\/\//.test(c.url) ? c.url : `content/${String(c.url).replace(/^content\//, '')}`;
       citationKeys.push({ rel, url });

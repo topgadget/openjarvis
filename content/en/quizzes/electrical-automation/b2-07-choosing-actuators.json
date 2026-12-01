@@ -1,0 +1,83 @@
+{
+  "lesson": "b2-07-choosing-actuators",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why cannot the datasheet's stall 1.5 kg·cm (0.147 N·m) serve as the criterion?",
+      "options": [
+        "Because it states no speed, temperature or load conditions, while the criterion on this page is the shortfall 0.103 N·m, which is 10.3 marks of the 0.010 N·m unit and can be judged",
+        "Because 1.5 is less than 0.25, so it is not enough",
+        "Because g is taken as 9.81",
+        "Because the spring scale's resolution unit is 0.1 N"
+      ],
+      "answer": 0,
+      "explain": "A datasheet value without conditions is not a criterion; the judged quantity is the shortfall, which is written on the judgement line rather than in whether it is enough.",
+      "focus": "The cap is a convention while the shortfall is the criterion"
+    },
+    {
+      "id": "q2",
+      "question": "The same 1.5 kg·cm gives 0.147 with g = 9.81 and 0.150 with g = 10; how is the difference 0.003 written?",
+      "options": [
+        "As two measurements",
+        "0.3 marks, can be judged",
+        "0.3 marks (the judgement line 0.010 N·m), cannot be judged; the attribution is whether the conversion constant is 9.81 or 10, not the instrument",
+        "The attribution is the spring scale's resolution unit 0.1 N"
+      ],
+      "answer": 2,
+      "explain": "Less than one resolution unit is not judged as possible; a difference of convention and the resolving power of an instrument are two attributions.",
+      "focus": "The conversion constant is a convention, not an instrument"
+    },
+    {
+      "id": "q3",
+      "question": "The margin including efficiency 3.4 against the ideal margin 4.7 differs by 0.319 (31.9 marks); what is the attribution?",
+      "options": [
+        "The rounding order",
+        "The efficiency discount (the per-stage counting 0.9 cubed = 0.729 carried from b2-06); the rounding order's difference is in the 3rd place, which is 0.1 marks and cannot be judged",
+        "The gear ratio 8",
+        "The instrument's resolution unit"
+      ],
+      "answer": 1,
+      "explain": "The difference of 31.9 marks comes from the efficiency discount; the rounding order contributes only the difference in the 3rd place, and the two cannot be written as the same kind.",
+      "focus": "The margin must include the efficiency discount"
+    },
+    {
+      "id": "q4",
+      "question": "Why are the static holding account and the acceleration account written on separate lines?",
+      "options": [
+        "Because 0.012 is 1.2 marks",
+        "Holding is a division on the motor side (0.25 / 8 = 0.031, and 0.043 with efficiency, a difference of 0.012 which is 1.2 marks), while acceleration uses the square of the gear ratio and gives 64 (carried from b2-04), so the two accounts appear under different conditions",
+        "Because acceleration needs no torque",
+        "Because holding needs no efficiency"
+      ],
+      "answer": 1,
+      "explain": "Holding is static and acceleration is dynamic; 64 appears only during acceleration and cannot be written on the same line as holding's 1.2 marks.",
+      "focus": "Static holding and the inertia conversion on separate lines"
+    },
+    {
+      "id": "q5",
+      "question": "What is the difference between the three actuator classes written as?",
+      "options": [
+        "By which one has more force",
+        "By which one is cheaper",
+        "The stepper is closed loop",
+        "Three sources of criteria: the servo is closed on position but caps at the cap point, the stepper is open loop and counts steps but drops steps past the loss-of-steps point, and the DC motor is fast but has no position criterion"
+      ],
+      "answer": 3,
+      "explain": "Step counting gives integers (carried from b2-04) and needs no instrument resolution; ranking by force loses each one's judgement condition.",
+      "focus": "The three classes are three sources of criteria"
+    },
+    {
+      "id": "q6",
+      "question": "How does the demand line 0.25 N·m come about?",
+      "options": [
+        "Read from an instrument",
+        "Given by the datasheet",
+        "By multiplying force by arm length: 5 N at the fingertip times a 50 mm arm gives 0.25 N·m (the convention carried from b4-01); it is a different thing from the judgement line 0.010 N·m (carried from b2-01)",
+        "Given by a feeling"
+      ],
+      "answer": 2,
+      "explain": "The demand line comes from a formula and the judgement line from an instrument, and the two cannot be merged into one.",
+      "focus": "The demand line is written on a formula"
+    }
+  ]
+}

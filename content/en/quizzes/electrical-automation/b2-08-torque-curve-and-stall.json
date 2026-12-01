@@ -1,0 +1,83 @@
+{
+  "lesson": "b2-08-torque-curve-and-stall",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why cannot the per-turn 0.334 J line be used at the stall point (carried from b2-06)?",
+      "options": [
+        "Because 0.334 J is too small",
+        "Because at stall the number of turns is 0 and the denominator is 0, so this line cannot be used; there only the input power account can be used",
+        "Because the efficiency is 0.729",
+        "Because the input power at stall is 0"
+      ],
+      "answer": 1,
+      "explain": "Stall is the special case where the output is 0 and the denominator of efficiency is 0, so the criterion is replaced by the input power account.",
+      "focus": "With a denominator of 0 the mechanical account does not close"
+    },
+    {
+      "id": "q2",
+      "question": "Why can the heat account only be written as an upper bound?",
+      "options": [
+        "Because 5 seconds is too short",
+        "Because 0.625 K can be judged",
+        "Because 26 J/K is the heat capacity convention of 20 g of PLA (carried from b2-03) and the motor windings are not PLA; it assumes that all the input power becomes the heat of this part, so it can only be written as an upper bound and not as a measured temperature rise",
+        "Because the judgement line 0.1 K cannot be judged"
+      ],
+      "answer": 2,
+      "explain": "An upper bound comes from an assumption; the 6.25 marks on the judgement line 0.1 K can be judged, but writing an upper bound as a measurement turns the criterion on this page into self-certification.",
+      "focus": "An upper bound cannot be written as a measurement"
+    },
+    {
+      "id": "q3",
+      "question": "Where does the resolution unit 1.0 mN·m/A of Kt come from?",
+      "options": [
+        "From the datasheet",
+        "From one instrument",
+        "Given by two instruments together: 0.010 N·m ÷ 10 mA = 1.0 mN·m/A",
+        "From the gear ratio 6.4"
+      ],
+      "answer": 2,
+      "explain": "The resolution unit of a derived quantity is given by the two instruments that make it up, and one of them cannot be taken alone.",
+      "focus": "The resolution unit of a derived quantity comes from two instruments"
+    },
+    {
+      "id": "q4",
+      "question": "Misusing the 73 mN·m/A carried from b3-07 at 650 mA, where is the error?",
+      "options": [
+        "On the torque criterion, 73 × 0.65 = 47.45 mN·m (displayed 0.047), a difference of 0.100 from 0.147, which is 10.0 marks of the 0.010 N·m unit and can be judged; the same inconsistency on Kt's own unit is 153, only 0.153 marks, cannot be judged; the attribution is that this figure belongs to another motor (6.4 is its gear ratio)",
+        "Because 73 is less than 226",
+        "Because 650 mA is 65 marks of the 10 mA unit",
+        "Because Kt cannot be multiplied by current"
+      ],
+      "answer": 0,
+      "explain": "The Kt of the same motor is 0.147 / 0.65 = 0.226 N·m/A (226 against 73 differs by 153, which is 0.153 marks); using it across machines is an attribution error, not a rounding error, and not the instrument.",
+      "focus": "Kt cannot be mixed across machines"
+    },
+    {
+      "id": "q5",
+      "question": "Why cannot the stall current 0.65 A and the running current 0.3 A be written as the same quantity?",
+      "options": [
+        "Because 0.3 A is an average",
+        "Because 0.65 A is a peak",
+        "Because both are readings",
+        "Because the difference 350 mA is 35 marks of the 10 mA unit (can be judged), the heat account uses the stall one, and which one the torque account uses must be written into the criterion with its conditions (the average and peak columns carried from b1-10)"
+      ],
+      "answer": 3,
+      "explain": "The two accounts each use a different current; average and peak are columns, not the same number.",
+      "focus": "Stall current and running current are separate"
+    },
+    {
+      "id": "q6",
+      "question": "Why must the cap point be registered in a separate column from the datasheet?",
+      "options": [
+        "The cap point is a reading, given by the scale and the meter when loaded until it just stops moving, while the datasheet is another convention, and the two cannot replace each other (carried from b2-01, self-certification is not acceptance)",
+        "Because the cap point is larger than the datasheet value",
+        "Because the datasheet cannot be read",
+        "Because the spring scale's resolution unit is 0.1 N"
+      ],
+      "answer": 0,
+      "explain": "Self-certification is not acceptance: judging the datasheet by the datasheet closes the criterion.",
+      "focus": "Reading and convention in separate columns"
+    }
+  ]
+}

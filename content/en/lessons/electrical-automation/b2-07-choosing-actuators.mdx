@@ -1,0 +1,103 @@
+---
+id: b2-07-choosing-actuators
+title:
+  zh: 数据表的封顶值是口径·缺口才是判据
+  en: "A Datasheet Cap Is a Convention: The Shortfall Is the Criterion"
+level: L1
+discipline: electrical-automation
+build: b2-motion-linkage
+stage: s3-choosing-actuators
+prereqs: [b2-04-gear-ratio-and-torque, b2-06-efficiency-per-mesh]
+media:
+  - name: actuator-classes
+    type: svg
+    src: assets/svg/electrical-automation/actuator-classes.svg
+    caption: "What the torque of the three actuator classes depends on: the servo is closed on position but capped, the stepper is open loop but loses steps, the DC motor is fast but has no position criterion. The demand line 0.25 N·m sits above the cap 0.147 N·m, and the shortfall 0.103 N·m is 10.3 marks of the 0.010 N·m unit (can be judged). The geared value including efficiency, 0.857 (8 × 0.729), gives a margin of 3.4, while the ideal value gives 4.7, a difference of 0.319 (31.9 marks). Bars are drawn to scale of the numbers, and the curves show shape only without a scale."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/electrical-automation/b2-07-choosing-actuators.json
+hands_on:
+  materials:
+    - A servo (datasheet stall 1.5 kg·cm = 0.147 N·m) plus an 8:1 reduction stage (carried from the 20T/40T × 2 × 2 × 2 in b2-04)
+    - Spring scale with a 5 N range (resolution unit 0.1 N, carried from b2-01) plus a 50 mm arm, so the demand is 0.25 N·m
+    - Judgement line 0.010 N·m (carried from b2-01) plus a record table (shortfall, how many marks, attribution)
+    - "The same 1.5 kg·cm converted two ways: g = 9.81 and g = 10"
+  steps:
+    - "Write the demand as a formula rather than an adjective: 5 N at the fingertip times a 50 mm arm gives 0.25 N·m; this line is carried from b4-01, not added by this page."
+    - "Read the datasheet cap: 1.5 kg·cm with g = 9.81 is 0.14715 (displayed 0.147) and with g = 10 is 0.150; the difference between the two, 0.003, is 0.3 marks and cannot be judged, and the attribution is the conversion constant rather than the instrument."
+    - "Judge the shortfall: 0.25 − 0.147 = 0.103, which is 10.3 marks and can be judged; this is the selection criterion, while the datasheet value itself is not."
+    - "Run 10 times rather than 1: each time record the loading angle, the scale reading and whether it stalls; register the stall reading separately from the datasheet convention."
+    - "Recompute the margin after the 8:1 reduction: with efficiency 0.147 × 8 × 0.729 = 0.857, the margin is 0.857 / 0.25 = 3.4; the ideal value (no discount) is 4.7, a difference of 0.319 (31.9 marks)."
+    - "Static holding gets its own column: the motor side needs 0.25 / 8 = 0.031, and with efficiency 0.043, a difference of 0.012 (1.2 marks, can be judged); this line cannot be written together with the inertia conversion during acceleration."
+  expected: "The shortfall 0.103 (10.3 marks) can be judged while the conversion constant's difference 0.003 (0.3 marks) cannot; the margin including efficiency, 3.4, against the ideal 4.7, a difference of 0.319 (31.9 marks), must be attributed to the efficiency discount rather than to rounding; the holding account 0.031 against 0.043 differs by 0.012 (1.2 marks) and is written on a separate line from the inertia conversion's 64."
+pitfalls:
+    - "Treating the datasheet's 0.147 as the criterion: it states no speed or temperature conditions, while the criterion is the shortfall 0.103 (10.3 marks)."
+    - "Writing the 0.147 from g = 9.81 and the 0.150 from g = 10 as two measurements: the difference 0.003 is 0.3 marks and cannot be judged, and the attribution is the conversion constant."
+    - "Computing the margin from the ideal value: 4.7 against 3.4 including efficiency, a difference of 0.319 (31.9 marks), attributed to the efficiency discount rather than to rounding order."
+    - "Writing static holding together with acceleration: holding is 0.031 against 0.043 (difference 0.012, 1.2 marks), while the inertia conversion during acceleration uses the square and gives 64."
+    - "Ranking the three actuator classes by which one has more force: the stepper is open loop and loses steps, the servo is closed loop and caps, the DC motor has no position criterion — these are three sources of criteria."
+citations:
+  - title: "Electric motor - stepper motor（Wikimedia Commons 文件页 · HomoFaciens · 首次上传 2018-07-11 · 从步进电机改成电子换向电机的过程，分别测输入电功率与输出机械功率，含晶体管损耗与效率两段）"
+    url: https://commons.wikimedia.org/wiki/File:Electric_motor_-_stepper_motor.webm
+    license: CC BY 3.0
+status: published
+updated: 2026-12-01
+---
+
+## 1. One-sentence concept
+
+The cap a datasheet gives (1.5 kg·cm = 0.147 N·m) is a convention, because it states no speed, temperature or load conditions. The criterion on this page is the shortfall: the demand of 0.25 N·m (5 N at the fingertip times a 50 mm arm) minus the cap 0.147 gives 0.103, which is 10.3 marks of the 0.010 N·m unit and can be judged. The difference between the three actuator classes is not which one has more force, but what the torque depends on and where each one is capped.
+
+## 2. Why learn this
+
+This page joins the mechanical account to the electrical account: carried from b2-01 (the resolution of a criterion comes from the instrument), from b2-04 (a discrete count needs no instrument resolution) and from b2-06 (efficiency is counted stage by stage). The 5 N of B4's gripper becomes a torque shortfall here for the first time; what b4-01's "a reduction or a gear change is needed" lacks is precisely the numbers on this page. The 0.1 K judgement line carried from b2-03 becomes the stall temperature rise in b2-08.
+
+## 3. Core concepts
+
+**3.1 The three classes are three sources of criteria**
+
+Servo: closed on position, but the torque is capped at the cap point, and past that point the position is not met. Stepper: open loop, position comes from step counting (this kind is a count and needs no instrument resolution, carried from b2-04), but a load past the loss-of-steps point drops steps. DC motor: high speed, but no position criterion, so position must be added by an encoder. Writing the three as "which one has more force" loses each one's own judgement condition.
+
+**3.2 The demand line comes from a formula, not from a feeling**
+
+5 N at the fingertip times a 50 mm arm gives 0.25 N·m (carried from b4-01). The judgement line is the 0.010 N·m carried from b2-01. The shortfall 0.25 − 0.147 = 0.103 is 10.3 marks and can be judged — this is the criterion behind "one servo is not enough, a reduction or a gear change is needed".
+
+**3.3 The conversion constant is a convention, not an instrument**
+
+The same 1.5 kg·cm: with g = 9.81 it is 0.14715 (displayed 0.147), with g = 10 it is 0.150. The difference 0.003 is 0.3 marks and cannot be judged. This must be attributed to whether g is taken as 9.81 or 10 (a convention), not written as the resolving power of an instrument and not as two measurements.
+
+**3.4 The margin must include the efficiency discount**
+
+The locked quantities from batch 7: 0.147 × 8 = 1.177 (intermediates kept to four places, 1.1772) against 1.176 from the displayed values, a difference of 0.001 (0.1 marks, cannot be judged); multiplying by 0.729 gives 0.858 (four places) against 0.857 (from the displayed values), a difference of 0.001 (0.1 marks). The margin including efficiency is 0.857 / 0.25 = 3.4; the ideal value without the discount is 1.176 / 0.25 = 4.7. The two differ by 0.319 N·m (31.9 marks), and the attribution is the efficiency discount, not the rounding order.
+
+**3.5 Holding account and acceleration account on separate lines**
+
+Static holding needs only 0.25 / 8 = 0.031 N·m on the motor side; including efficiency it is 0.25 / (8 × 0.729) = 0.043, a difference of 0.012 (1.2 marks, can be judged). During acceleration what appears is the inertia conversion, which uses the square of the gear ratio and gives 64 (carried from b2-04), and cannot be written on the same line as the holding account.
+
+## 4. Figures and interaction
+
+<Figure name="actuator-classes" />
+
+On the figure the three curves show shape only (no scale), and a scale appears only at the demand line 0.25 and the cap 0.147; the shortfall is drawn as 10.3 marks on the judgement line 0.010. The right half puts both margins on the same judgement line: 3.4 including efficiency and 4.7 ideal, a difference of 0.319 (31.9 marks). The figure shows no number that does not belong to the caption and no lesson number.
+
+## 5. Hands-on experiment
+
+<HandsOn />
+
+Run 10 times rather than 1: each time record the loading angle, the scale reading and whether it stalls, and register "datasheet convention" and "reading on this page" in two columns. The same page must show both "10.3 marks, can be judged" and "0.3 marks, cannot be judged" — the page is not complete without one of them, because these two are a physical quantity and a difference of convention respectively.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common traps and troubleshooting
+
+- **Treating the datasheet's 0.147 as the criterion**: it states no speed or temperature conditions, while the criterion is the shortfall 0.103 (10.3 marks).
+- **Writing the 0.147 from g = 9.81 and the 0.150 from g = 10 as two measurements**: the difference 0.003 is 0.3 marks and cannot be judged, and the attribution is the conversion constant.
+- **Computing the margin from the ideal value**: 4.7 against 3.4 including efficiency, a difference of 0.319 (31.9 marks), attributed to the efficiency discount rather than to rounding order.
+- **Writing static holding together with acceleration**: holding is 0.031 against 0.043 (difference 0.012, 1.2 marks), while the inertia conversion during acceleration uses the square and gives 64.
+- **Ranking the three actuator classes by which one has more force**: the stepper is open loop and loses steps, the servo is closed loop and caps, the DC motor has no position criterion — these are three sources of criteria.
+
+## 8. Sources and licence
+
+See `citations` in the front matter. The figures and experiments on this page are self-made under CC BY 4.0; external links are jumps and summaries only, and the original text is not reproduced.

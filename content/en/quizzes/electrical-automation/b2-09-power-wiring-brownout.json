@@ -1,0 +1,83 @@
+{
+  "lesson": "b2-09-power-wiring-brownout",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why are 400 mm one way and the round trip two conventions?",
+      "options": [
+        "Because 0.4 Ω is 4 marks of the 0.1 Ω unit",
+        "One way is 0.4 Ω (4 marks) while the round trip is the wire going and the wire returning, 2 × 0.4 = 0.8 Ω (8 marks), and the drops are 0.26 V and 0.52 V; the same 0.65 A gives three numbers, which cannot be written as one 'wire resistance'",
+        "Because 0.65 A does not change",
+        "Because the round trip has no drop"
+      ],
+      "answer": 1,
+      "explain": "The criterion must state whether that line is one way, round trip or burden.",
+      "focus": "One way and round trip are two conventions"
+    },
+    {
+      "id": "q2",
+      "question": "How is the judgement line 4.8 V written into the document?",
+      "options": [
+        "As a measurement",
+        "As 7 marks",
+        "As a threshold given by the convention plus the margin (carried from b1-10): the terminal voltages 4.87, 4.74 and 4.48 V differ from it by 7, 6 and 32 marks of the 0.01 V unit, and only the first line is above it",
+        "As the beep"
+      ],
+      "answer": 2,
+      "explain": "The threshold is given by the document while the margin is the difference written on the formula; the reading is the terminal voltage.",
+      "focus": "The judgement line is a convention and the margin is written on the formula"
+    },
+    {
+      "id": "q3",
+      "question": "Why can the ammeter burden 0.1 V change the conclusion of the judgement?",
+      "options": [
+        "Because 0.1 V is greater than 0.01 V",
+        "Because the burden is 10 marks, greater than the margin of 7 marks on the first line: putting the meter in series turns the first line from 4.87 to 4.77 and the conclusion from 7 marks above the line to 3 marks below it, so the criterion must state whether the instrument's burden is included",
+        "Because the test lead resistance is about 0.2 Ω",
+        "Because the meter internal resistance is 10 MΩ"
+      ],
+      "answer": 1,
+      "explain": "When the instrument's burden is greater than the margin, the measurement itself changes the judgement, and this must be written into the criterion.",
+      "focus": "When the burden exceeds the margin the measurement changes the conclusion"
+    },
+    {
+      "id": "q4",
+      "question": "Why cannot a two-wire measurement attribute the reading to the wire?",
+      "options": [
+        "Because the ohmmeter cannot judge",
+        "Because 0.2 Ω is 2 marks",
+        "Because a two-wire reading includes the test lead resistance (about 0.2 Ω, 2 marks), which is the same order as the judged quantity; only four-wire measurement (carried from b3-13) removes the leads, and the beep only proves continuity (the threshold carried from b1-05) and is not a reading",
+        "Because the test lead resistance is 0"
+      ],
+      "answer": 2,
+      "explain": "Being resolvable does not mean the attribution holds; if the leads are inside the reading they must be removed.",
+      "focus": "A systematic error of the same order cannot be attributed"
+    },
+    {
+      "id": "q5",
+      "question": "The meter internal resistance 10 MΩ carried from b1-04 cannot be judged on this page, why?",
+      "options": [
+        "Because 10 MΩ is too large",
+        "Because the error 4 × 10⁻⁸ V is far below one resolution unit (0.01 V); this line cannot be judged, and it is a different thing from the ammeter burden of 10 marks",
+        "Because 4 × 10⁻⁸ V is greater than 7 marks",
+        "Because the voltmeter's resolution unit is 0.1 V"
+      ],
+      "answer": 1,
+      "explain": "The voltmeter's effect on the judged quantity is below one mark, so what reverses the conclusion on this page is the ammeter rather than the voltmeter.",
+      "focus": "The line that cannot be judged must also be written"
+    },
+    {
+      "id": "q6",
+      "question": "The two conventions of the upper bound differ by 0.422 J (carried from b2-08); what is the attribution?",
+      "options": [
+        "The heat capacity",
+        "The instrument",
+        "The rounding order",
+        "Electromotive force against terminal voltage: 16.250 J from 5 V and 15.828 J from 4.87 V, a difference of 0.422 J; with 26 J/K that is 0.016 K, which is 0.16 marks of the 0.1 K unit and cannot be judged"
+      ],
+      "answer": 3,
+      "explain": "This line is neither the heat capacity nor the instrument but a difference of two conventions, and being below one mark it can only be written as an attribution and not as a criterion.",
+      "focus": "The two conventions of the upper bound"
+    }
+  ]
+}
