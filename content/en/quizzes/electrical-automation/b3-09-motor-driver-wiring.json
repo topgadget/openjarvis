@@ -1,0 +1,96 @@
+{
+  "lesson": "b3-09-motor-driver-wiring",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why must the fuse sit on the battery side, before every branch?",
+      "options": [
+        "It blows faster when it is close to the battery",
+        "What it protects is the weakest conductor — the current must pass through the fuse before it splits, so any drawing in which a branch appears after the fuse leaves one conductor unprotected",
+        "A fuse can only be in series with one device",
+        "the logic branch does not need protection"
+      ],
+      "answer": 1,
+      "explain": "The test is to draw the fault current — on a battery-terminal short, the path of the fault current must contain the fuse. When only the motor branch is protected, the first thing burned is the most expensive one.",
+      "focus": "position is decided by the fault path"
+    },
+    {
+      "id": "q2",
+      "question": "What are the three constraints on the fuse rating (25 °C)?",
+      "options": [
+        "choosing only by the peak 574 mA",
+        "the floor = average ÷ 0.75 (259 mA); the ceiling = the weakest conductor (24 AWG, about 0.7 A); plus checking that the peak transient does not trip it",
+        "the floor from the stalled current 300 mA, the ceiling from the battery capacity",
+        "fixed by the module's datasheet"
+      ],
+      "answer": 1,
+      "explain": "Satisfying only one end is wrong: a 259 mA fast-blow fuse is risky at stall (it sits close to its rating), and a 1 A fuse cannot protect 24 AWG (about 0.7 A) — taking 1 A only holds when the motor wire is rated ≥ 1 A.",
+      "focus": "both ends must be satisfied"
+    },
+    {
+      "id": "q3",
+      "question": "Why can the 100 µF and the 0.1 µF not replace each other?",
+      "options": [
+        "the capacitance is different, so they cannot be swapped",
+        "they work in different frequency bands — the 100 µF self-resonates at about 20 kHz, so at 1 MHz it is mostly ESL (about 8 nH) plus ESR; the high-frequency charge can only come from the local 0.1 µF",
+        "electrolytic capacitors cannot be used in PWM circuits",
+        "a ceramic capacitor is too small to matter"
+      ],
+      "answer": 1,
+      "explain": "The 100 µF handles the 「slow」 energy (the tens of milliseconds of motor start and stall), the 0.1 µF handles the 「fast」 charge (the switching edge). The role is decided by the frequency band, and the position decides whether the role can be delivered.",
+      "focus": "two frequency bands, two roles"
+    },
+    {
+      "id": "q4",
+      "question": "What is the circuit difference between coasting and braking, and what are the mechanical consequences?",
+      "options": [
+        "they are the same, only the software names differ",
+        "coasting — all four switches off, the current freewheels through the body diodes and the motor decelerates freely; braking — the two switches on one side conduct, the terminals are shorted, about 2.7 mN·m of braking but the shock lands on the gearbox",
+        "braking works by increasing the PWM duty cycle",
+        "coasting produces a 300 V spike"
+      ],
+      "answer": 1,
+      "explain": "Electrical braking exists only while the motor turns, and 2.7 mN·m is below the friction 5 mN·m, so it cannot hold the car on a slope. Which one to choose is a mechanical request (stopping time, shock, holding on a slope), not a circuit question.",
+      "focus": "two different mechanical requests"
+    },
+    {
+      "id": "q5",
+      "question": "In the voltage-drop budget of the whole loop, which is the largest single item at the stalled current 300 mA?",
+      "options": [
+        "10 cm of dupont wire, 0.017 Ω",
+        "the fuse and its contacts, about 0.15 Ω (about 50 mV), which exceeds TB6612's 30 mV",
+        "the battery's internal resistance 0.12 Ω is always the largest",
+        "there is no drop, only power"
+      ],
+      "answer": 1,
+      "explain": "Contact resistance is often one order of magnitude larger than the wire itself (b3-06). With about 0.28 Ω for the whole loop, 300 mA gives 84 mV. The driver chip's 30 mV and the contacts' 50 mV are the same order — 「the big item sits at the contact point」 is the normal state of this kind of circuit.",
+      "focus": "contact resistance is the usual big item"
+    },
+    {
+      "id": "q6",
+      "question": "What happens when logic ground and power ground are each connected once (two ground connections)?",
+      "options": [
+        "it only looks untidy, it does not affect function",
+        "the ground wire becomes a loop — the power current produces a drop of tens of millivolts on the shared segment, and the enable pin cannot read the right level; it recovers after joining at a single point",
+        "two ground connections increase the quantization step",
+        "a ground loop only affects AC circuits"
+      ],
+      "answer": 1,
+      "explain": "The test is to disconnect the second connection and keep only the single join — the reading recovers. A reference point must be defined by the current path (b3-02); 「both are called ground」 does not mean the same point.",
+      "focus": "single-point ground"
+    },
+    {
+      "id": "q7",
+      "question": "After the motor wire is lengthened from 10 cm to 40 cm, the neighbouring ADC jitters more. What is the first debugging step?",
+      "options": [
+        "switch to a 16 bit ADC",
+        "bring the wire back to 10 cm, or move the 0.1 µF to the device pin, and compare the two — if the jitter changes with position it is a coupling-path problem, not a sensor problem",
+        "widen the filtering window",
+        "use a thicker motor wire and declare the problem solved"
+      ],
+      "answer": 1,
+      "explain": "A long wire on a PWM edge is both a transmitting and a receiving antenna. The test is to change only one variable under the same reading conditions (length or position). Widening the filter only spreads the jitter out.",
+      "focus": "change only one variable"
+    }
+  ]
+}

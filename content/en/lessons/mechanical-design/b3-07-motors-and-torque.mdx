@@ -1,0 +1,152 @@
+---
+id: b3-07-motors-and-torque
+title:
+  zh: 电机与扭矩——转速和扭矩是此消彼长的两个量
+  en: Motors and Torque — Speed and Torque Trade Against Each Other
+level: L1
+discipline: mechanical-design
+build: b3-vehicle
+stage: s3-driving
+prereqs: [b3-01-limiting-current, b3-02-voltage-and-ground]
+media:
+  - name: curve
+    type: svg
+    src: assets/svg/mechanical-design/torque-speed-curve.svg
+    caption: What the motor can give (the curve) and what the load demands (the line) — their crossing is the operating point. The two end points must be read on the same shaft.
+    source: self-made
+    license: CC BY 4.0
+  - name: gear
+    type: svg
+    src: assets/svg/mechanical-design/gear-ratio-tradeoff.svg
+    caption: The same motor with different gear ratios — the torque is multiplied, and speed and response time become slower by the same factor.
+    source: self-made
+    license: CC BY 4.0
+  - name: wheel
+    type: svg
+    src: assets/svg/mechanical-design/wheel-force.svg
+    caption: Torque → thrust on the ground → acceleration. When thrust exceeds the friction ceiling the wheel slips, and the extra torque becomes sliding instead of acceleration.
+    source: self-made
+    license: CC BY 4.0
+  - name: video
+    type: video
+    src: https://www.youtube.com/watch?v=pxtRlKs0pAg
+    caption: External video (jump and summary only, the original text is not reproduced) — why a brushed DC motor has a speed-torque curve and how the load line is drawn, which matches the convention used in this section.
+    source: external
+    license: 引用（未转载原文）
+quiz: en/quizzes/mechanical-design/b3-07-motors-and-torque.json
+hands_on:
+  materials:
+    - 1 TT motor (6 V) + a supply (adjustable to 6 V)
+    - ammeter (or the current range of a multimeter, range ≥ 500 mA)
+    - a way to count revolutions (slow-motion phone video counting the spokes, or a light gate)
+    - a ramp (settable to about 10% slope)
+    - a small known weight or a spring scale (to apply a known load torque)
+  steps:
+    - Run unloaded until steady and record the speed. The TT motor body is about 5000 rpm; what you measure is the gearbox output shaft, which should be about 784 rpm.
+    - Stall it (hold the output shaft) and record the current. It should be close to 300 mA — this reading gives the winding resistance directly (6 V / 300 mA ≈ 20 Ω).
+    - Measure the operating-point speed under a known load (a spring scale pulled at the wheel rim, force × radius = torque) and compare it with the load-line crossing.
+    - Derive Kt backwards (stalled torque ÷ stalled current) and check the convention — Kt_eff on the output shaft ≈ 73 mN·m/A, Kt on the body ≈ 11.5 mN·m/A, the two differ by about 6.4 — that is the gear ratio.
+    - Put it on the 10% slope and record whether it starts, the stalled current and the temperature rise, then compare with the prediction of section 3.4.
+  expected: 784 rpm unloaded (output shaft), 300 mA stalled, about 606 rpm after a 5 mN·m load; a 10% slope needs 0.245 N per wheel (7.96 mN·m), which is 36% of the stalled torque, so starting on the slope should succeed but be clearly slower than on flat ground. Using 5000 rpm for the prediction puts the whole set of numbers about 6.4 times off — that is this chapter's convention rule.
+pitfalls:
+  - A datasheet draws 5000 rpm (the body) and 22 mN·m (the output shaft) on the same curve — the two end points are not from one shaft, and the prediction is off by 6.4. Every motor number must be read on the same shaft.
+  - Counting only what the motor can give, not the friction ceiling the ground provides (μN ≈ 0.4 × 2.45 N = 0.98 N per wheel). Past the ceiling the wheel slips and the extra torque produces no acceleration.
+  - Looking at average current without peak current — the stalled current is 2.5 times the average, and heating follows I², not I.
+  - Ignoring gear efficiency. Taking 0.9 for a single stage is a reasonable starting point, but a multi-stage gearbox's efficiency is the product of the stages, and 0.9 to the fourth power is 0.66.
+  - Reading "high nominal speed" as "the car is fast". The speed at the wheel is set by the operating point, and the operating point is set by the load line.
+citations:
+  - title: Brushed DC Motor Theory（Northwestern Mechatronics Wiki，Kt/Ke 关系与转速—扭矩曲线）
+    url: https://hades.mech.northwestern.edu/index.php/Brushed_DC_Motor_Theory
+    license: 引用（未转载原文）
+  - title: Choosing a Motor and Gearing Combination（Northwestern Mechatronics Wiki，工作点与减速比选择）
+    url: https://hades.mech.northwestern.edu/index.php/Choosing_a_Motor_and_Gearing_Combination
+    license: 引用（未转载原文）
+status: published
+updated: 2026-12-01
+---
+
+## 1. Concept in one sentence
+
+Whether a wheel can move depends on the ratio between the available torque and the resisting torque; speed and torque trade against each other — and that trade only holds on one shaft.
+
+## 2. Why learn it
+
+The earlier chapters dealt with signals. This chapter deals with force for the first time — the motor turns electrical energy into torque, the gears multiply the torque (and discount the speed at the same time), the wheel turns torque into thrust on the ground, and the ground uses friction to decide how much of it you can take.
+
+Every link on this chain has a ceiling, and the tightest one decides the whole vehicle's behaviour. A datasheet gives only the motor link, and it often mixes two numbers taken on different shafts — that is the trap beginners step in most often, and also the easiest one to verify.
+
+## 3. Core concepts
+
+**3.1 The speed-torque curve and the load line**
+
+A permanent-magnet brushed DC motor at a fixed voltage loses speed linearly with torque. TT motor (6 V, read on the gearbox output shaft):
+
+- stalled torque 22 mN·m (which corresponds to a stalled current of 300 mA, so Kt_eff ≈ 73 mN·m/A);
+- no-load speed 784 rpm (torque 0);
+- friction and rolling resistance about 5 mN·m, which is a horizontal line (independent of speed).
+
+The two lines cross at the operating point ≈ 606 rpm. Once the load is on, the speed drops from 784 to 606 — the part that drops is not a loss, it is the motor giving force.
+
+**3.2 Two shafts, 6.4 times apart**
+
+The same motor can produce two Kt values. On the motor body, Kt = Ke ≈ 11.5 mN·m/A with 5000 rpm no-load. On the gearbox output shaft — 22 mN·m and 784 rpm. The ratio 5000 / 784 ≈ 6.4 is the gear ratio.
+
+The rule is one line — **torque and speed must be read on the same shaft**. When a datasheet draws 5000 rpm and 22 mN·m on the same line, it is already lying, because the two end points are not from one source.
+
+**3.3 A gear ratio trades shape, not energy**
+
+For a single gear stage take an efficiency of 0.9. The TT motor with three gear ratios (wheel diameter 65 mm, r = 32.5 mm):
+
+| Gear ratio G | Output torque (mN·m) | No-load speed (rpm) | Thrust per wheel (N) |
+|---|---|---|---|
+| 1 | 22 | 784 | 0.68 |
+| 3 | 59 | 261 | 1.83 |
+| 5 | 99 | 157 | 3.05 |
+
+Whatever multiple the torque grows by, speed and response time become slower by the same multiple. A gear ratio creates no energy — it redistributes the same power between "force" and "speed".
+
+**3.4 The ground is the final judge**
+
+The friction ceiling μN — μ ≈ 0.4, each wheel carries about 2.45 N, so at most 0.98 N per wheel. At G = 5 the motor can give 3.05 N, but the ground is only willing to give 0.98 N — the extra becomes slipping. With a vehicle mass of 0.5 kg the actual acceleration is 0.98 × 2 / 0.5 = 3.9 m/s², not 7.3 m/s².
+
+A 10% slope needs 0.49 N for the whole vehicle, 0.245 N per wheel, which corresponds to 7.96 mN·m — inside the friction ceiling, but already 36% of the stalled torque. Failing to start on a slope is usually not lack of friction but lack of torque margin.
+
+**3.5 Heating follows I²**
+
+The winding resistance is about 20 Ω (6 V / 300 mA). Heating is proportional to the square of the current:
+
+- stalled (300 mA) — 1.8 W;
+- operating point (about 68 mA) — 92 mW;
+- starting on the slope (about 177 mA, including efficiency and friction margin) — 0.63 W.
+
+The same motor, heating 20 times apart. Stalling is not "a little slower", it is "heating 20 times higher" — that is why the battery endurance table and the motor temperature table so often contradict each other.
+
+## 4. Figures and interaction
+
+<Figure name="curve" />
+
+<Figure name="gear" />
+
+<Figure name="wheel" />
+
+<Figure name="video" />
+
+## 5. Hands-on
+
+<HandsOn />
+
+## 6. Self-check
+
+<Quiz />
+
+## 7. Common pitfalls and debugging
+
+- **Mixing two shafts** — the test is to derive the winding resistance from the stalled current (6 V / 300 mA ≈ 20 Ω), then check whether the Kt you get is 11.5 or 73. Being 6.4 times apart means you mixed the body with the output shaft.
+- **Ignoring the friction ceiling** — the test is to lift the car and measure in the air. If it reaches 157 rpm but slips once on the ground, the motor gives more than the ground is willing to give.
+- **Counting only average current** — the test is to compare the stalled current with the operating-point current (300 / 68 ≈ 4.4); the heating ratio is the square of it (about 20), not 4.4.
+- **Taking gear efficiency as 1.0** — the test is to measure the operating point under a known load and compare with the ideal curve. The gap is roughly the loss.
+- **Reading the nominal speed as the vehicle speed** — the test is to use the operating point (606 rpm) rather than no-load (784 rpm). The difference is the part the load line cuts off.
+
+## 8. Sources and licenses
+
+External links are jumps and summaries only, the original text is not reproduced; the figures are self-made under CC BY 4.0. The full registry is in `docs/citations.csv`.

@@ -160,7 +160,7 @@ s4 起每个阶段文件末尾增加「本章用的固定数字」小节，正�
 |---|---|---|---|---|
 | s1-power-and-signals | b3-01–03（electronics） | 3/17 | 14 | ■ |
 | s2-sensing | b3-04–06（sensing 2 · electronics 1） | 6/17 | 11 | ■ |
-| s3-driving | b3-07–09（mechanical-design · electronics · electrical-automation） | 9/17 | 8 | □ |
+| s3-driving | b3-07–09（mechanical-design · electronics · electrical-automation） | 9/17 | 8 | ■ |
 | s4-closed-loop | b3-10–12（programming-control 2 · sensing） | 12/17 | 5 | □ |
 | s5-make-board | b3-13–15（electronics 2 · manufacturing） | 15/17 | 2 | □ |
 | s6-assemble-test | b3-16–17（integration） | 17/17 | 0 | □ |

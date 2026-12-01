@@ -1,0 +1,81 @@
+{
+  "lesson": "b3-07-motors-and-torque",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why can the same TT motor give two Kt values (11.5 and 73 mN·m/A)?",
+      "options": [
+        "The datasheet is misprinted",
+        "The two values are read on different shafts — 11.5 on the motor body, 73 on the gearbox output shaft, and the ratio about 6.4 is the gear ratio; torque and speed must be read on the same shaft",
+        "Kt changes with load",
+        "Kt depends on voltage"
+      ],
+      "answer": 1,
+      "explain": "When two conventions are mixed, 5000 rpm (the body) and 22 mN·m (the output shaft) are drawn on the same line, and the prediction is off by 6.4. The test — derive the winding resistance from the stalled current (6 V / 300 mA ≈ 20 Ω) and see which Kt you get.",
+      "focus": "one and the same shaft"
+    },
+    {
+      "id": "q2",
+      "question": "Output shaft no-load 784 rpm, stalled 22 mN·m. After a 5 mN·m friction load, the operating-point speed is about?",
+      "options": ["784 rpm", "700 rpm", "606 rpm", "220 rpm"],
+      "answer": 2,
+      "explain": "Speed falls linearly with torque — 784 × (1 − 5/22) ≈ 606 rpm. The part that drops is not a loss, it is the motor providing torque. Using 784 rpm for the vehicle speed overestimates it by about 30%.",
+      "focus": "the operating point"
+    },
+    {
+      "id": "q3",
+      "question": "Gear ratio G = 5 (efficiency 0.9) gives 99 mN·m and 157 rpm instead of G = 1. What does it trade away?",
+      "options": [
+        "energy",
+        "the distribution of the same power between force and speed — torque is multiplied 4.5 times, and speed and response time become slower by the same factor, while the loss is the efficiency term",
+        "torque and speed cannot change at the same time",
+        "gears only change speed, not torque"
+      ],
+      "answer": 1,
+      "explain": "A gear ratio creates no energy, it redistributes power. At G = 5 the thrust at the wheel is 3.05 N, but the ground is only willing to give 0.98 N — the extra becomes slipping.",
+      "focus": "the gear ratio trades shape"
+    },
+    {
+      "id": "q4",
+      "question": "Friction ceiling per wheel μN ≈ 0.4 × 2.45 N = 0.98 N, vehicle mass 0.5 kg. With G = 5 (thrust 3.05 N per wheel), the actual acceleration is about?",
+      "options": ["7.3 m/s²", "6.1 m/s²", "3.9 m/s²", "1.96 m/s²"],
+      "answer": 2,
+      "explain": "The motor gives 3.05 N, but the ground gives at most 0.98 N per wheel. Actual a = 0.98 × 2 / 0.5 = 3.9 m/s². Calculating from the motor's capability gives 7.3 m/s², and that number corresponds to slipping, not to accelerating.",
+      "focus": "the ground is the final judge"
+    },
+    {
+      "id": "q5",
+      "question": "The winding is about 20 Ω. Stalled at 300 mA it dissipates 1.8 W; at the operating point, about 68 mA, it dissipates 92 mW. Why is the heating about 20 times apart?",
+      "options": [
+        "Stalling is less efficient",
+        "Heating follows I² — the current ratio is about 4.4, and the heating ratio is the square of it (about 20), not 4.4",
+        "The operating point has cooling airflow",
+        "Resistance grows when stalled"
+      ],
+      "answer": 1,
+      "explain": "Doing the thermal design from average current underestimates the cost of stalling by an order of magnitude. This is also why the endurance table (average) and the temperature table (peak) so often contradict each other.",
+      "focus": "heating follows I²"
+    },
+    {
+      "id": "q6",
+      "question": "A 10% slope needs 0.245 N per wheel (wheel radius 32.5 mm). What is the corresponding torque and what does it mean?",
+      "options": [
+        "7.96 mN·m — inside the friction ceiling, but already 36% of the stalled torque, so failing to start on a slope is usually insufficient torque margin",
+        "0.245 N exceeds the friction ceiling, so slipping on a slope is certain",
+        "5 mN·m is enough, the slope does not affect starting",
+        "0.49 N needs 15 mN·m, past what the motor can give"
+      ],
+      "answer": 0,
+      "explain": "0.245 N × 0.0325 m = 7.96 mN·m < 22 mN·m, and < 0.98 N of friction — physically climbable, but the margin left is only friction and efficiency, and the starting current is about 180 mA (about 0.63 W). The test is to check the torque ceiling and the friction ceiling separately.",
+      "focus": "the two ceilings calculated separately"
+    },
+    {
+      "id": "q7",
+      "question": "Single-stage gear efficiency is taken as 0.9; after four stages in series the total efficiency is about?",
+      "options": ["0.9", "0.81", "0.66", "0.55"],
+      "answer": 2,
+      "explain": "A multi-stage gearbox's efficiency is the product of the stages — 0.9 to the fourth power ≈ 0.66. Predicting a multi-stage output with a single-stage efficiency overestimates the torque by about 50%, which shows up as 「it should climb on paper but fails to start」.",
+      "focus": "efficiency multiplies stage by stage"
+    }
+  ]
+}

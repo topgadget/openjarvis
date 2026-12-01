@@ -1,0 +1,81 @@
+{
+  "lesson": "b3-08-h-bridge-and-flyback",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Which combination of the switches shorts the supply directly?",
+      "options": [
+        "Two diagonals (Q1 + Q4)",
+        "The other diagonal pair (Q2 + Q3)",
+        "One high and one low on the same leg (Q1 + Q3 or Q2 + Q4)",
+        "The two low-side switches conducting at the same time"
+      ],
+      "answer": 2,
+      "explain": "A diagonal is control (the current passes through the motor), the same leg is a short circuit (6 V / 20 mΩ gives a theoretical 300 A). The two low-side switches conducting is the brake state — the motor terminals are shorted and the current circulates inside the motor, which is not a supply short circuit.",
+      "focus": "a diagonal is control, the same leg is a short"
+    },
+    {
+      "id": "q2",
+      "question": "Motor winding L ≈ 1 mH, 300 mA before switch-off. If it is interrupted within 1 µs with no flyback path, the voltage is about?",
+      "options": ["0.7 V", "6 V", "300 V", "30 V"],
+      "answer": 2,
+      "explain": "V = L · di/dt = 1 mH × 300000 A/s = 300 V. The 45 µJ does not disappear, it only changes form — it lands on the first thing still there (the MOS gate, the MCU pin). With a path the spike is clamped to about 0.7 V.",
+      "focus": "an inductor does not accept a current step"
+    },
+    {
+      "id": "q3",
+      "question": "What is the flyback diode actually 「absorbing」?",
+      "options": [
+        "It absorbs the extra energy",
+        "It gives the inductor's current a path to keep going; the energy is finally dissipated in the winding resistance and in the diode (τ = L/R = 50 µs)",
+        "It drops the voltage to 0 V",
+        "It prevents current from flowing backwards"
+      ],
+      "answer": 1,
+      "explain": "The diode's role is a path, not a sponge. Judging the direction — first draw the direction the inductor's current wants to keep going, then check whether the diode allows it. Connected backwards it is the same as having no path.",
+      "focus": "a path, not a sponge"
+    },
+    {
+      "id": "q4",
+      "question": "What is the typical time scale of shoot-through, and what handles it?",
+      "options": [
+        "Millisecond scale, so offsetting the writes in software is enough",
+        "A hundred-nanosecond scale overlap (Miller plateau + turn-off delay), which needs a hardware dead time (typically 100 ns – 1 µs)",
+        "It only happens when the supply fails",
+        "It cannot happen as long as the gate resistor is increased"
+      ],
+      "answer": 1,
+      "explain": "Software spaces the two edges apart inside the control period, but between edge and edge there is no hardware protection — the overlap comes from device physics (Miller plateau, turn-off delay, drive asymmetry) and can only be handled by dead time.",
+      "focus": "hardware dead time cannot be replaced by software"
+    },
+    {
+      "id": "q5",
+      "question": "For the same 300 mA, TB6612 dissipates 90 mW and L298N dissipates 0.42 W. With θJA ≈ 70 K/W, what are the two temperature rises?",
+      "options": ["6 K and 30 K", "5 K and 10 K", "30 K and 6 K (L298N lower)", "Both the same, the package decides the rise"],
+      "answer": 0,
+      "explain": "0.09 W × 70 ≈ 6 K; 0.42 W × 70 ≈ 30 K. The difference comes from the structure — a MOS is a resistive drop (30 mV), a Darlington is a fixed about 1.4 V. 「Hot at low speed」 is exactly this line of arithmetic.",
+      "focus": "the drop structure decides the heating"
+    },
+    {
+      "id": "q6",
+      "question": "Among the four numbers for choosing a MOS, which current should Id be chosen by?",
+      "options": ["the average current 120 mA", "the stalled current 300 mA", "the rated gate current", "2 times the PWM average current"],
+      "answer": 1,
+      "explain": "The device is most vulnerable in the fault states (stalled, the shoot-through pulse), so Id is chosen by the worst instantaneous current. Rds(on) decides heating (0.1 Ω × 0.3² = 90 mW), and Qg decides the drive current — wired straight to a GPIO the switch sits in the linear region where it heats most.",
+      "focus": "choose by the worst instantaneous current"
+    },
+    {
+      "id": "q7",
+      "question": "At the operating point the brake state provides about 2.7 mN·m of electromagnetic braking. What is the correct conclusion?",
+      "options": [
+        "Electrical braking can serve as a holding brake and hold the car on a slope",
+        "2.7 mN·m is less than the friction 5 mN·m, so electrical braking cannot hold on a slope; the mechanical 「pushing back」 feeling comes from the circulating current, and the shock lands on the gearbox",
+        "The brake state shorts the supply",
+        "Braking saves more power than coasting"
+      ],
+      "answer": 1,
+      "explain": "Electrical braking exists only while the motor turns (its torque comes from a shorted motor braking itself), and it is zero when standing still. Choosing braking versus coasting is a question of mechanical request — stopping time, shock, holding on a slope.",
+      "focus": "braking is not a holding brake"
+    }
+  ]
+}

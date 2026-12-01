@@ -1,0 +1,161 @@
+---
+id: b3-08-h-bridge-and-flyback
+title:
+  zh: H 桥与续流——电感断电时必须有路可走
+  en: The H-Bridge and Flyback — An Inductor Must Have Somewhere to Go
+level: L1
+discipline: electronics
+build: b3-vehicle
+stage: s3-driving
+prereqs: [b3-07-motors-and-torque, b3-01-limiting-current]
+media:
+  - name: states
+    type: svg
+    src: assets/svg/electronics/h-bridge-four-states.svg
+    caption: Four switches, four combinations — forward, reverse, brake, and the one that shorts the supply.
+    source: self-made
+    license: CC BY 4.0
+  - name: flyback
+    type: svg
+    src: assets/svg/electronics/flyback-path.svg
+    caption: The 45 µJ of stored energy does not disappear, it only changes form — with no path it lands on the weakest thing left.
+    source: self-made
+    license: CC BY 4.0
+  - name: shoot
+    type: svg
+    src: assets/svg/electronics/shoot-through.svg
+    caption: The few hundred nanoseconds in which the two switches of one leg conduct at the same time are where the theoretical 300 A short-circuit current comes from.
+    source: self-made
+    license: CC BY 4.0
+  - name: diode
+    type: svg
+    src: assets/svg/electronics/freewheeling-diode.svg
+    caption: Judging the flyback diode's direction — first draw the direction the current wants to keep going, then check whether the diode allows it.
+    source: self-made
+    license: CC BY 4.0
+  - name: video
+    type: video
+    src: https://www.youtube.com/watch?v=6HUs4ERsVkE
+    caption: External video (jump and summary only, the original text is not reproduced) — a full explanation of how an H-bridge works, the flyback diode and module selection, which matches the four states in this section.
+    source: external
+    license: 引用（未转载原文）
+quiz: en/quizzes/electronics/b3-08-h-bridge-and-flyback.json
+hands_on:
+  materials:
+    - TT motor + H-bridge module (TB6612, or a MOS bridge with an external flyback diode)
+    - oscilloscope (or a logic analyser, with sampling through a series resistor as the alternative to a high-voltage probe)
+    - regulated supply (current limited to 100 mA, to keep the spike inside a measurable range)
+    - 1 × 1N4007 diode (the control for 「with a path / without a path」)
+  steps:
+    - Drive the motor from the current-limited supply (100 mA), let it run steady, then disconnect suddenly. Capture the voltage amplitude at the turn-off instant with the oscilloscope.
+    - Without the flyback diode, record the spike; then bridge the 1N4007 across the motor terminals and capture again, comparing the two amplitudes.
+    - Connect the diode backwards and repeat — this step recreates how 「45 µJ looks for the weakest place」 happens (the current-limited supply keeps it safe).
+    - On the same leg, hold both switches on at the same time for 1 µs (with the current-limited supply) and watch the current waveform and the device heating — this is the measured shape of shoot-through.
+    - Run for 5 minutes and record the module's surface temperature — at low speed the hot place is on the flyback path, at the commutation instant the hot place is on the leg.
+  expected: With no path you see a spike of tens to hundreds of volts (the theoretical 1 µs interruption gives 300 V); once the direction is right the spike is clamped to about 0.7 V plus the loop drop, and with the direction reversed the spike comes back. With one switch conducting the current is the motor's 300 mA; with both switches of one leg conducting it is a supply short circuit — the two heating shapes are completely different.
+pitfalls:
+  - No dead time — at the commutation instant the two switches of a leg overlap, and the supply is shorted. The test is a narrow, tall pulse in the current waveform.
+  - Flyback diode connected backwards — the circuit 「looks normal」 until one switch-off has nowhere for the energy to go, and it breaks through the MOS or the MCU pin.
+  - Forgetting that the gate needs drive current — using the MOS as a switch wired straight to a GPIO charges the gate capacitance slowly, the switch sits in the linear region of half-conduction, and the heat is in the device rather than in the motor.
+  - Using only a software 「dead time」 — between two adjacent writes inside the control period there is no hardware protection, and the Miller plateau plus the turn-off delay eat up the time you set aside.
+  - Blaming low-speed heating on shoot-through — at low speed the heat is usually on the flyback path (body diode + winding resistance); shoot-through's heat is concentrated at the commutation instant.
+citations:
+  - title: Driving a high current DC Motor using an H-bridge（Northwestern Mechatronics Wiki，死区时间与续流路径）
+    url: https://hades.mech.northwestern.edu/index.php/Driving_a_high_current_DC_Motor_using_an_H-bridge
+    license: 引用（未转载原文）
+  - title: How does an H-Bridge work?（CircuitBread EE FAQ，四种状态与电流方向）
+    url: https://www.circuitbread.com/ee-faq/how-does-an-h-bridge-work
+    license: 引用（未转载原文）
+  - title: H-Bridge DC Motor Control with Complementary PWM — Shoot-Through and Dead Time（All About Circuits）
+    url: https://www.allaboutcircuits.com/technical-articles/h-bridge-dc-motor-control-complementary-pulse-width-modulation-pwm-shoot-through-dead-time-pwm
+    license: 引用（未转载原文）
+  - title: H-Bridge Secrets — The Basics（Modular Circuits，桥臂驱动与自举）
+    url: https://www.modularcircuits.com/blog/articles/h-bridge-secrets/h-bridges-the-basics
+    license: 引用（未转载原文）
+status: published
+updated: 2026-12-01
+---
+
+## 1. Concept in one sentence
+
+The H-bridge uses switches to decide the direction of current; when an inductor is switched off it must have a flyback path, otherwise the stored energy breaks down at the weakest place.
+
+## 2. Why learn it
+
+This is the first time in the project we deal with an energy-storing part. In the earlier chapters the capacitor's energy was at the microjoule level and was always refilled slowly by the supply; the motor's inductive energy is only 45 µJ, but it has to find a way out within nanoseconds to microseconds — with no path it forces its 300 mA of current into whatever is still there (air, the MOS gate, the MCU pin).
+
+Also, the switches are not independent buttons. Among their combinations there are three legal states and one short-circuit state, and the short circuit is usually not designed in — it is caused by timing.
+
+## 3. Core concepts
+
+**3.1 The four states**
+
+| State | Switches conducting | Result |
+|---|---|---|
+| forward | Q1 + Q4 (a diagonal) | current flows left to right |
+| reverse | Q2 + Q3 (the other diagonal) | current flows right to left |
+| brake | the two low-side switches (or the two high-side) | the motor terminals are shorted, current circulates inside the motor, mechanically it 「pushes back」 |
+| danger | one high and one low on the same leg (Q1 + Q3 or Q2 + Q4) | shorts the supply directly |
+
+The test is simple — a diagonal is control, the same leg is a short circuit. What every H-bridge driver chip does is essentially to make sure the fourth row never appears.
+
+**3.2 The switch-off instant — an inductor does not accept a current step**
+
+The armature winding L ≈ 1 mH, and before switch-off I = 300 mA (stalled), so the stored energy is ½LI² = 45 µJ. V = L · di/dt — if 300 mA is interrupted within 1 µs, the voltage is 300 V. This 45 µJ does not disappear, it only changes form — it lands on the first thing still standing there.
+
+With a flyback path the spike is clamped to about 0.7 V plus the loop drop, and the decay time is τ = L / R = 1 mH / 20 Ω = 50 µs, with the energy dissipated in the winding resistance and in the diode. What the diode 「absorbs」 is not energy, it is a path for the current to keep going — connecting it backwards is the same as having no path.
+
+Two common connections — bridged across the motor terminals (bidirectional clamp), or each motor terminal to the supply rail (low-side capture, which has to exist in both directions when the bridge commutates). The MOS body diode usually already provides the second path, but its response and its voltage rating are worse than an external diode — the heating at low speed is connected to this.
+
+**3.3 Shoot-through and dead time**
+
+The theoretical value — 6 V / 20 mΩ (the MOS's Rds(on)) = 300 A. In practice the supply limits it, but devices are usually rated for only 300 mA, so the price of shoot-through is not 「it explodes at once」 but that every commutation pushes a pulse tens of times the rated current into the leg.
+
+There are three sources of the overlap — the gate Miller plateau, the turn-off delay, and drive asymmetry. Dead time is 「the interval in which both switches are off」, typically 100 ns – 1 µs (TB6612 has about 1 µs built in, drivers such as IR2109 add about 540 ns). Between two adjacent writes spaced apart inside the control period there is no hardware protection — the two adjacent edges inside a 20 ms control period rely on the chip's internal 1 µs.
+
+**3.4 The four numbers for device selection**
+
+Choosing a MOS or a driver chip needs four numbers, all of them derivable from the currents in this chapter:
+
+- Vds ≥ supply voltage + spike margin (for a 6 V system, usually ≥ 30 V);
+- Id ≥ the stalled current 300 mA (not the average current 120 mA);
+- Rds(on) decides heating — 0.1 Ω × (0.3 A)² = 90 mW;
+- gate charge Qg decides the drive current — wired straight to a GPIO the switching time is measured in microseconds, and during that time the MOS works in the linear region where it heats most.
+
+The difference between L298N and TB6612 is the third number — L298N's internal Darlington structure has a fixed drop of about 1.4 V (0.42 W), while TB6612 is a MOS with a 30 mV drop (90 mW), about 5 times apart. With θJA ≈ 70 K/W, L298N's temperature rise is about 30 K and TB6612's about 6 K. That is the full arithmetic behind 「L298N gets hot at low speed」.
+
+**3.5 A physical consequence of the brake state**
+
+Braking shorts the motor terminals, which is like adding an 「electromagnetic braking」 term to the load line. At the operating point it provides about 2.7 mN·m — only half of the friction (5 mN·m), so electrical braking cannot hold the car on a slope. The mechanical feeling of 「pushing back」 comes from here, but it is not a holding brake.
+
+## 4. Figures and interaction
+
+<Figure name="states" />
+
+<Figure name="flyback" />
+
+<Figure name="shoot" />
+
+<Figure name="diode" />
+
+<Figure name="video" />
+
+## 5. Hands-on
+
+<HandsOn />
+
+## 6. Self-check
+
+<Quiz />
+
+## 7. Common pitfalls and debugging
+
+- **Both switches of one leg conducting** — the test is a narrow and tall pulse in the current waveform (at the commutation instant), or one spot on the module staying hot. Check the dead time, not the software timing.
+- **Flyback direction reversed** — the test is to run with the current-limited supply (100 mA) and watch the turn-off instant on the oscilloscope. With a path you see a 0.7 V step; with no path you see a spike of hundreds of volts.
+- **Gate not driven** — the test is to lower the switching frequency to 1 kHz and try again; if it is normal at low speed and out of control at high speed, the problem is the gate charging time.
+- **Software dead time only** — the test is to pull the gap between two adjacent edges out to 10 µs (far larger than the hardware dead time); if the pulse disappears, the overlap came from hardware delay.
+- **Reading low-speed heating as shoot-through** — the test is where the heat sits. At low speed the heat is on the flyback path; shoot-through's heat is at the commutation instant. If the heating time and the waveform do not agree, the conclusion should not be shoot-through.
+
+## 8. Sources and licenses
+
+External links are jumps and summaries only, the original text is not reproduced; the figures are self-made under CC BY 4.0. The full registry is in `docs/citations.csv`.

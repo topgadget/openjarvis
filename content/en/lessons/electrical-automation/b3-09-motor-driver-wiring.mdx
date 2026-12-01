@@ -1,0 +1,141 @@
+---
+id: b3-09-motor-driver-wiring
+title:
+  zh: 驱动板接线——图表达的是电流路径，不是能不能连通
+  en: Motor Driver Wiring — A Diagram Expresses Current Paths, Not Connectivity
+level: L1
+discipline: electrical-automation
+build: b3-vehicle
+stage: s3-driving
+prereqs: [b3-08-h-bridge-and-flyback, b3-06-power-and-wiring]
+media:
+  - name: wiring
+    type: svg
+    src: assets/svg/electrical-automation/wiring-diagram.svg
+    caption: The full wiring diagram — battery, fuse, driver board, motor and the logic supply kept apart, ground joined at one point, each segment annotated with its current and drop.
+    source: self-made
+    license: CC BY 4.0
+  - name: fuse
+    type: svg
+    src: assets/svg/electrical-automation/fuse-and-coupling.svg
+    caption: The fuse must sit before every branch; the two capacitors live in two different frequency bands and cannot replace each other.
+    source: self-made
+    license: CC BY 4.0
+  - name: video
+    type: video
+    src: https://www.youtube.com/watch?v=JPPTRj0KWbg
+    caption: External video (jump and summary only, the original text is not reproduced) — a measured comparison of the TB6612FNG and L298N modules, which matches the drop and heating numbers in this section.
+    source: external
+    license: 引用（未转载原文）
+quiz: en/quizzes/electrical-automation/b3-09-motor-driver-wiring.json
+hands_on:
+  materials:
+    - battery (single cell 3.7 V) + a 0.5 A or 1 A fast-blow fuse + a fuse holder
+    - TB6612 module + TT motor ×2
+    - ESP32 (the logic side) + 100 µF electrolytic + 0.1 µF ceramic
+    - infrared thermometer or touch comparison (temperature rise over 5 minutes) + multimeter (voltage drop)
+  steps:
+    - Wire it as the diagram shows — the fuse at the battery's positive terminal, before every branch; the logic supply and the power supply kept apart, joined at ground only at one point.
+    - Run for 5 minutes, recording the module temperature and the battery terminal voltage every 30 s.
+    - Move the 0.1 µF from the driver board's input to the chip pin (within 1 cm) and run for 5 minutes again, comparing the shape of the voltage drop at the same moment.
+    - Test coasting (both low-side switches off) and braking (both low-side switches conducting) from software, and record the stopping time and the shock felt in the gearbox.
+    - Lengthen the motor wire from 10 cm to 40 cm and read the neighbouring ADC, comparing the jitter — this is the experimental shape of this chapter's radiated-noise test.
+  expected: Over 5 minutes the temperature rise is about 5–6 K on TB6612 (90 mW) against about 30 K on L298N (0.42 W); the voltage drop is about 84 mV (path 0.28 Ω, when stalled); braking stops faster than coasting but the gearbox gets a felt shock (electrical braking is about 2.7 mN·m, below the friction 5 mN·m, so it cannot hold on a slope); the long motor wire makes the neighbouring ADC jitter more — the problem is the coupling path, not the reading.
+pitfalls:
+  - Grounding logic ground and power ground once each (two ground connections) turns the ground wire into a loop, and the enable pin cannot read the right level. The test is that the reading recovers after joining at a single point.
+  - Putting the fuse only in the motor branch — with nothing limiting the current on a battery-terminal short, the first thing burned is the most expensive one.
+  - Motor wire too long — 40 cm of wire on a PWM edge is both a transmitting and a receiving antenna, and the neighbouring ADC jitters more. The test is to compare two options — shorten the wire, or move the capacitor to the device pin.
+  - Treating the 100 µF as decoupling — at 1 MHz it is mostly inductance already (ESL about 8 nH), and high-frequency charge can only come from the local 0.1 µF.
+  - Choosing the fuse by average current — the floor is the average divided by 0.75 (259 mA), but the ceiling is set by the weakest conductor (24 AWG, about 0.7 A), and both ends have to be satisfied.
+citations:
+  - title: Fuse Fundamentals / Fuseology（Littelfuse 技术文档，额定电流与 25 °C 下 75% 降额）
+    url: https://www.littelfuse.com/assetdocs/littelfuse-fuseology?assetguid=c81c1a21-b903-44b6-b46d-180c48f7c3c5
+    license: 引用（未转载原文）
+  - title: AN5603 Power Supply Decoupling and Layout Considerations（Microchip 应用笔记，旁路电容位置）
+    url: https://ww1.microchip.com/downloads/aemDocuments/documents/TCG/ApplicationNotes/ApplicationNotes/AN5603-Power-Supply-Decoupling-and-Layout-Considerations-DS00005603.pdf
+    license: 引用（未转载原文）
+  - title: Driving a high current DC Motor using an H-bridge（Northwestern Mechatronics Wiki，功率侧与逻辑侧分开的实际接线）
+    url: https://hades.mech.northwestern.edu/index.php/Driving_a_high_current_DC_Motor_using_an_H-bridge
+    license: 引用（未转载原文）
+status: published
+updated: 2026-12-01
+---
+
+## 1. Concept in one sentence
+
+A wiring diagram is not "as long as it connects" — it is the full expression of current paths, protection parts and reference points. Every segment of wire has to answer how much current goes through it, where it is dissipated, and where the current goes when something fails.
+
+## 2. Why learn it
+
+b3-06 handled the path on the signal side, and b3-08 handled the switching and protection principles. This chapter puts both on one real current path — from the battery to the fuse, to the driver board, to the motor, and back to the battery through ground. Every part on this loop has a clear reason for existing — the fuse protects the conductor, flyback gives the inductor a path, decoupling gives high-frequency charge a nearby source, and a single-point ground guarantees that two reference points are the same point.
+
+The test for a wiring diagram is not connectivity but three checkable quantities — the current of each segment, the drop of each segment, and the path when a fault happens.
+
+## 3. Core concepts
+
+**3.1 Separate supplies, ground joined at one point**
+
+The logic supply (ESP32, average 40 mA, peak 240 mA) and the power supply (motor average 120 mA, stalled 300 mA) are fed separately. Grounding at two places turns the ground wire into a loop (b3-02) — the power current produces a drop of tens of millivolts on the shared segment, and both the enable pin and the readings drift with it. The correct form is a single join — logic ground and power ground meet at one point and nowhere else do they cross.
+
+**3.2 The fuse's position and its rating**
+
+Position — it must be before every branch, closest to the battery. Protecting only the motor branch leaves both the logic branch and a battery-terminal short circuit unprotected.
+
+The rating is squeezed out by three constraints:
+
+- the floor — normal operating current ÷ 0.75 (derating at 25 °C) = 194 mA / 0.75 ≈ 259 mA;
+- the ceiling — the current-carrying ability of the weakest conductor (24 AWG, about 0.7 A); a fuse protects the conductor, not the device;
+- peak withstand — the whole vehicle's peak of 574 mA is transient, and a fast-blow fuse must not trip below its rating.
+
+Landed on a choice — with 24 AWG wire take a 0.5 A fast-blow; when the motor wire is rated ≥ 1 A, take 1 A (the shape shown in the wiring diagram). It only means something when both ends hold — above 259 mA, not past 700 mA, and checked against the peak transient.
+
+**3.3 Two capacitors in two frequency bands**
+
+The 100 µF at the entry plays the role of a low-frequency energy pool (the tens of milliseconds of motor start and stall); the 0.1 µF at the device pin plays the role of a local high-frequency charge reservoir. The 100 µF's self-resonance is about 20 kHz — at 1 MHz it is already an inductor with ESL about 8 nH plus an ESR about 0.1 Ω. A 1 MHz switching edge can only be supplied by the local 0.1 µF (1.59 Ω), and that 1.59 Ω does not include the trace inductance. Position decides the role, and the roles cannot be exchanged.
+
+**3.4 Coasting and braking are two different mechanical requests**
+
+- coasting — all switches off, the inductor's current freewheels through the body diodes, the motor decelerates freely;
+- braking — the two low-side switches (or the two high-side) conduct, the motor terminals are shorted, the current circulates inside the motor and produces about 2.7 mN·m of electromagnetic braking, only half of the friction (5 mN·m).
+
+Braking stops faster, but the shock lands on the gearbox; electrical braking is not a holding brake and cannot hold the car on a slope. Which one to pick is not a circuit question, it is a mechanical request.
+
+**3.5 The budget table for the whole loop**
+
+| Segment | Current | Resistance / drop | Power |
+|---|---|---|---|
+| battery internal resistance | peak 574 mA | 0.12 Ω | from the instantaneous value |
+| fuse + contacts | 300 mA (stalled) | about 0.15 Ω | about 50 mV |
+| 24 AWG wire, 10 cm ×2 | 300 mA | 0.017 Ω | 5 mV |
+| TB6612 (Rds(on) 0.1 Ω) | 300 mA | 30 mV | 90 mW |
+| L298N as the control in the same place | 300 mA | 1.4 V | 0.42 W |
+
+Converted with θJA ≈ 70 K/W, the same table gives temperature rises — TB6612 about 6 K, L298N about 30 K. "Hot at low speed" is this line of arithmetic, not folklore.
+
+## 4. Figures and interaction
+
+<Figure name="wiring" />
+
+<Figure name="fuse" />
+
+<Figure name="video" />
+
+## 5. Hands-on
+
+<HandsOn />
+
+## 6. Self-check
+
+<Quiz />
+
+## 7. Common pitfalls and debugging
+
+- **Two ground connections** — the test is to disconnect the second one and keep only the single join. If the enable cannot be read, or the drift recovers, what you had before was a ground loop.
+- **Fuse in the wrong position** — the test is to draw the fault current — on a battery-terminal short, the current must pass through the fuse first. Any drawing in which a branch appears after the fuse does not hold.
+- **Choosing the fuse by average current** — the test is to compute the floor with the 0.75 derating (259 mA) and compare it with the weakest conductor (24 AWG, about 0.7 A). Satisfying only one end is wrong.
+- **Motor wire too long** — the test is to bring the wire back from 40 cm to 10 cm under the same reading conditions; the jitter should shrink. Improvement after shortening means a coupling problem, not a sensor problem.
+- **Using the 100 µF as high-frequency decoupling** — the test is to look at the spikes on the switching node with an oscilloscope — after moving the 0.1 µF to the pin the spikes should fall clearly; no change means the measurement conditions or the ground point are wrong.
+
+## 8. Sources and licenses
+
+External links are jumps and summaries only, the original text is not reproduced; the figures are self-made under CC BY 4.0. The full registry is in `docs/citations.csv`.
