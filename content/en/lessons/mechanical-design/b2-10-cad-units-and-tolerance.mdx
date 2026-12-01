@@ -1,0 +1,104 @@
+---
+id: b2-10-cad-units-and-tolerance
+title:
+  zh: 公差是设计意图·判据的格必须来自量它的那台仪器
+  en: "Tolerance Is Design Intent: The Marks of a Criterion Must Come from the Instrument That Measures It"
+level: L0
+discipline: mechanical-design
+build: b2-motion-linkage
+stage: s4-cad-and-tolerance
+prereqs: [b2-04-gear-ratio-and-torque]
+media:
+  - name: tolerance-chain
+    type: svg
+    src: assets/svg/mechanical-design/tolerance-chain.svg
+    caption: "The caliper's resolution unit is 0.02 mm (the marks of a criterion come from the instrument). The figure draws: the drawing promises ±0.2 mm = 10 marks, the worst-case stack is ±0.6 mm = 30 marks, the assembly clearance requirement is 0.4 mm = 20 marks, and item ④ is an example reading 0.42 = 1 mark (equal to 1 mark cannot be judged). The judgement line is the 0.4 mm clearance; the stack exceeds the requirement by 0.2 mm = 10 marks (can be judged); the statistical convention gives 0.346 = 17.3 marks, and the difference from the worst-case stack is 0.254 = 12.7 marks (attributed to the conventions, not to the instrument). Example readings 0.42, 0.44 and 0.46: against 0.4 they differ by 1, 2 and 3 marks. Bars are drawn to scale of the numbers."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/mechanical-design/b2-10-cad-units-and-tolerance.json
+hands_on:
+  materials:
+    - "Caliper (range 150 mm, resolution unit 0.02 mm)"
+    - "10 printed sample blocks: 5 made at the upper limit of the tolerance and 5 at the lower limit, nominal size 20 mm"
+    - "CAD drawing (nominal value and tolerance marked separately, no 'approximately')"
+    - "Record table: reading, marks, whether it falls inside the promised band, attribution (convention or instrument)"
+    - "Printer layer height 0.2 mm (the machine's floor, written in the table header rather than in the criterion)"
+  steps:
+    - "Write the three kinds in separate columns: the drawing's ±0.2 mm is a promise, the caliper's 0.02 mm is the resolution unit given by the instrument, and a single reading is a measurement. They cannot be written on one row."
+    - "Measure 10 pieces rather than 1: write each reading as its difference from the 0.4 mm judgement line in marks - 0.42 is 1 mark (cannot be judged), 0.44 is 2 marks, 0.46 is 3 marks (can be judged)."
+    - "Walk the tolerance chain: each dimension is ±0.2 mm, so the worst-case stack is ±0.6 mm (30 marks); against the 0.4 mm clearance requirement (20 marks) it exceeds it by 0.2 mm (10 marks, can be judged), so the tolerances cannot hold the 0.4 mm clearance at the same time."
+    - "Write the statistical convention as a separate line: √3 × 0.2 = 0.346 mm (17.3 marks), a difference of 0.254 from the worst-case stack (12.7 marks, can be judged); the attribution is the two conventions, and cannot be written as instrument error."
+    - "Write the acceptance line: every one of the 10 readings falls inside the ±0.2 mm band; writing only 'the 10 pieces passed' without the band removes the criterion."
+    - "Check whether the drawing can be executed: a feature on the drawing must be larger than the instrument's resolution unit - draw a 0.01 mm feature and the caliper cannot read it (0.5 marks), draw a 0.1 mm feature and the printer cannot make it; promise and capability are separate lines."
+  expected: "Every key size on the drawing carries one criterion: which reading, how many times, inside which band. The caliper gives the 0.02 mm mark, so ±0.2 mm is a promise of 10 marks, the worst-case stack ±0.6 mm is 30 marks, the clearance requirement 0.4 mm is 20 marks, and the stack exceeding the requirement by 10 marks can be judged; the statistical convention differs from the worst-case stack by 12.7 marks, attributed to the convention rather than the instrument; a single reading of 0.42 is only 1 mark and cannot be judged."
+pitfalls:
+  - "Treating tolerance as a measurement: ±0.2 mm is a promise (design intent), while a reading is a measurement; writing a promise as a measurement is self-certification (carried from b2-01)."
+  - "Treating the machine's floor as the resolution unit: the 0.2 mm layer height is the machine's floor, not the marks of a criterion; the marks must come from the instrument that measures it (the caliper's 0.02 mm)."
+  - "Marking only the nominal value without the tolerance: if the drawing has no band there is nothing to judge, and the spread of 10 assemblies can only be promised by a band."
+  - "Drawing a feature the printer cannot make: a 0.1 mm feature is smaller than the 0.2 mm layer height, so the drawing and the manufacturing conventions disagree."
+  - "Writing the two stacking conventions as one: the worst-case ±0.6 and the statistical 0.346 differ by 0.254 (12.7 marks), and the attribution is the convention, so they must be written separately."
+citations:
+  - title: "H. C Verma explaining the least count of vernier scale（Wikimedia Commons 文件页 · H. C. Verma · 内容日期 2019-04-30、首次上传 2024-08-29 · 游标卡尺的分辨单位（least count）由尺给：判据的格来自量它的那台仪器）"
+    url: https://commons.wikimedia.org/wiki/File:H._C_Verma_explaining_the_least_count_of_vernier_scale.webm
+    license: CC BY 3.0
+status: published
+updated: 2026-12-01
+---
+
+## 1. One-sentence concept
+
+Tolerance is not 'error', it is design intent: writing ±0.2 mm is a promise that the spread after assembly will not exceed that number. The promise itself is not a criterion - the criterion is that every one of 10 readings falls inside the band; and the marks of a judgement line must be given by the instrument that measures it (the caliper's 0.02 mm), not by the machine that makes it (the 0.2 mm layer height).
+
+## 2. Why learn this
+
+Carried from b2-01 (the resolution of a criterion comes from the instrument, not from the calculation), in its manufacturing version: a number on a drawing that cannot carry 'which reading, how many times, what spread' is only a nominal value. Carried from b2-06 (equal to 1 resolution unit cannot be judged) applies here directly - a caliper reading of 0.42 mm against 0.4 mm is only 1 mark. b2-11 turns this page's tolerance into an assembly clearance, and b2-18 writes 'which size decides which criterion' into the document.
+
+## 3. Core concepts
+
+**3.1 Three kinds cannot be written on one row**
+
+The drawing's ±0.2 mm is a promise (design intent); the caliper's 0.02 mm is the resolution unit given by the instrument; a single reading is a measurement. The 0.2 mm layer height is the machine's floor, not the marks of a criterion - the marks must come from the instrument that measures it. Writing a promise as a measurement is self-certification (carried from b2-01).
+
+**3.2 The tolerance stack exceeds the judgement line**
+
+Each dimension is ±0.2 mm, so the worst-case stack is ±0.6 mm (30 marks). The assembly clearance requirement is 0.4 mm (20 marks). The stack exceeds the requirement by 0.2 mm (10 marks, can be judged), so the ±0.2 mm promises cannot hold a 0.4 mm clearance at the same time - that is a criterion, not an adjective. To keep the clearance one must tighten a tolerance or widen the clearance, and both change design intent, not a reading.
+
+**3.3 Stacking has two conventions**
+
+The worst case (arithmetic sum) gives 0.600; the statistical convention gives √3 × 0.2 = 0.346 (17.3 marks). The difference is 0.254 (12.7 marks, can be judged), attributed to the convention rather than the instrument. The page must carry both lines: the worst-case convention is the upper bound of design intent, the statistical convention is a prediction of the spread, and they are not the same thing.
+
+**3.4 A single reading cannot prove a promise**
+
+A caliper reading of 0.42 mm against the nominal 0.4 mm is 0.02 mm, 1 resolution unit - by the convention carried from b2-06, equal to 1 mark cannot be judged. 0.44 mm is 2 marks and 0.46 mm is 3 marks, and both can be judged. The promise rests on 10 readings each inside the band, not on a single reading; the marks of the reading come from the caliper while the width of the band comes from the drawing, and the two cannot be mixed.
+
+**3.5 The drawing must be executable**
+
+A feature on the drawing must be larger than the instrument's resolution unit: a 0.01 mm feature cannot be read by the caliper (0.5 marks); a 0.1 mm feature cannot be made by the printer (smaller than the 0.2 mm layer height). Promise and capability are separate lines, and the drawing cannot promise less than 1 mark.
+
+## 4. Figures and interaction
+
+<Figure name="tolerance-chain" />
+
+The figure draws the promised ±0.2 mm (10 marks), the worst-case stack ±0.6 mm (30 marks) and the clearance requirement 0.4 mm (20 marks), and the judgement line is the 0.4 mm; item ④ is an example of 1 mark, so the figure can only draw its position and cannot draw 'can be judged'. Bars are drawn to scale of the numbers, and the mark is the 0.02 mm given by the caliper.
+
+## 5. Hands-on experiment
+
+<HandsOn />
+
+Run 10 repeats rather than 1: each time record the reading, the marks, whether it falls inside the band, and the attribution. The same page must show both '1 mark cannot be judged' and '10 marks can be judged' - that contrast is the criterion convention of this chapter.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common pitfalls and troubleshooting
+
+- **Treating tolerance as a measurement**: ±0.2 mm is a promise while a reading is a measurement; writing it as a measurement is self-certification.
+- **Treating the machine's floor as the resolution unit**: the 0.2 mm layer height is the machine's floor, and the marks are given by the caliper (0.02 mm).
+- **Marking only the nominal value without the tolerance**: without a band there is nothing to judge.
+- **Drawing a feature the printer cannot make**: a 0.1 mm feature is smaller than the 0.2 mm layer height.
+- **Writing the two stacking conventions as one**: the worst case 0.600 and the statistical 0.346 differ by 0.254 (12.7 marks), attributed to the convention.
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figure and the experiment on this page are self-made under CC BY 4.0; external links are only pointers plus a summary, the original text is not reproduced.

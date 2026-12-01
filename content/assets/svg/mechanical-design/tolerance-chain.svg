@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 420" role="img" aria-label="卡尺的分辨单位是 0.02 mm（判据的格由仪器给）。图上画：图纸承诺 ±0.2 mm = 10 个格、最坏叠加 ±0.6 mm = 30 个格、装配间隙要求 0.4 mm = 20 个格、④条是读数举例 0.42 = 1 个格（等于 1 个格不算判得出来）。判定线是间隙 0.4 mm；叠加超要求 0.2 mm = 10 个格（判得出来）；统计口径 0.346 = 17.3 个格，与最坏叠加差 0.254 = 12.7 个格（归因是口径而不是仪器）。读数举例 0.42、0.44、0.46：对 0.4 差 1、2、3 个格。条长按数字按比例画。">
+  <style>
+    .axis { fill: none; stroke: var(--c-muted); stroke-width: 1.5; }
+    .line { fill: none; stroke: var(--c-danger); stroke-width: 2; stroke-dasharray: 6 4; }
+    .bar { fill: color-mix(in srgb, var(--c-accent) 20%, transparent); stroke: var(--c-accent); stroke-width: 1.5; }
+    .bar2 { fill: color-mix(in srgb, var(--c-warn) 18%, transparent); stroke: var(--c-warn); stroke-width: 1.5; }
+    .bar3 { fill: color-mix(in srgb, var(--c-muted) 18%, transparent); stroke: var(--c-muted); stroke-width: 1.5; }
+    .bar4 { fill: color-mix(in srgb, var(--c-danger) 16%, transparent); stroke: var(--c-danger); stroke-width: 1.5; }
+    .lbl { font: 13px/1.4 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .accent { fill: var(--c-accent); }
+    .warn { fill: var(--c-warn); }
+    .danger { fill: var(--c-danger); }
+  </style>
+
+  <text class="lbl" x="40" y="26">卡尺的分辨单位是 0.02 mm（判据的格由仪器给）</text>
+
+  <rect class="bar" x="40" y="42" width="120" height="16" />
+  <text class="lbl accent" x="40" y="74">图纸承诺 ±0.2 mm = 10 个格</text>
+
+  <rect class="bar2" x="40" y="90" width="360" height="16" />
+  <text class="lbl warn" x="40" y="122">最坏叠加 ±0.6 mm = 30 个格</text>
+
+  <rect class="bar3" x="40" y="138" width="240" height="16" />
+  <text class="lbl muted" x="40" y="170">装配间隙要求 0.4 mm = 20 个格</text>
+
+  <rect class="bar4" x="40" y="186" width="12" height="16" />
+  <text class="lbl danger" x="60" y="218">④条是读数举例 0.42 = 1 个格（等于 1 个格不算判得出来）</text>
+
+  <path class="line" d="M40 246 H780" />
+  <text class="lbl danger" x="40" y="266">判定线是间隙 0.4 mm</text>
+  <text class="lbl danger" x="40" y="290">叠加超要求 0.2 mm = 10 个格（判得出来）</text>
+
+  <text class="lbl muted" x="40" y="314">统计口径 0.346 = 17.3 个格，与最坏叠加差 0.254 = 12.7 个格（归因是口径而不是仪器）</text>
+  <text class="lbl muted" x="40" y="338">读数举例 0.42、0.44、0.46：对 0.4 差 1、2、3 个格</text>
+  <text class="lbl muted" x="40" y="362">条长按数字按比例画</text>
+</svg>

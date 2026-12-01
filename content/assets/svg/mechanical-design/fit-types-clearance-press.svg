@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 372" role="img" aria-label="卡尺的分辨单位 0.02 mm（判据的格由仪器给）。②条：孔按 2 条判据是 2 个尺寸：间隙 0.4 mm = 20 个格（决定能转）。③条：过盈 0.1 mm = 5 个格（决定不松），差 15 个格（判得出来）。④条：1 个格的基准（比它小就判不出来）。⑤条：热账 20 mm × 70 × 10⁻⁶ /K × 5 K = 0.007 mm = 0.35 个格（判不出来，不能当归因）。⑥条：力的行用弹簧秤（分辨单位 0.1 N）：装配时 4.0 N = 40 个格、静置 24 小时后 2.2 N = 22 个格，差 18 个格（判得出来，归因是时间口径而不是仪器）。条长按数字按比例画。">
+  <style>
+    .line { fill: none; stroke: var(--c-danger); stroke-width: 2; stroke-dasharray: 6 4; }
+    .bar { fill: color-mix(in srgb, var(--c-accent) 20%, transparent); stroke: var(--c-accent); stroke-width: 1.5; }
+    .bar2 { fill: color-mix(in srgb, var(--c-warn) 18%, transparent); stroke: var(--c-warn); stroke-width: 1.5; }
+    .bar3 { fill: color-mix(in srgb, var(--c-muted) 18%, transparent); stroke: var(--c-muted); stroke-width: 1.5; }
+    .bar4 { fill: color-mix(in srgb, var(--c-danger) 16%, transparent); stroke: var(--c-danger); stroke-width: 1.5; }
+    .lbl { font: 13px/1.4 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .accent { fill: var(--c-accent); }
+    .warn { fill: var(--c-warn); }
+    .danger { fill: var(--c-danger); }
+  </style>
+
+  <text class="lbl" x="40" y="26">卡尺的分辨单位 0.02 mm（判据的格由仪器给）</text>
+
+  <rect class="bar" x="40" y="40" width="240" height="16" />
+  <text class="lbl accent" x="40" y="74">②条：孔按 2 条判据是 2 个尺寸：间隙 0.4 mm = 20 个格（决定能转）</text>
+
+  <rect class="bar2" x="40" y="88" width="60" height="16" />
+  <rect class="bar3" x="100" y="110" width="180" height="16" />
+  <text class="lbl warn" x="40" y="142">③条：过盈 0.1 mm = 5 个格（决定不松），差 15 个格（判得出来）</text>
+
+  <rect class="bar4" x="40" y="156" width="12" height="16" />
+  <text class="lbl danger" x="60" y="188">④条：1 个格的基准（比它小就判不出来）</text>
+
+  <rect class="bar4" x="40" y="202" width="4" height="16" />
+  <text class="lbl muted" x="48" y="234">⑤条：热账 20 mm × 70 × 10⁻⁶ /K × 5 K = 0.007 mm = 0.35 个格（判不出来，不能当归因）</text>
+
+  <rect class="bar" x="40" y="248" width="480" height="16" />
+  <rect class="bar3" x="40" y="270" width="264" height="16" />
+  <rect class="bar4" x="40" y="292" width="216" height="16" />
+  <text class="lbl muted" x="40" y="324">⑥条：力的行用弹簧秤（分辨单位 0.1 N）：装配时 4.0 N = 40 个格、静置 24 小时后 2.2 N = 22 个格，差 18 个格（判得出来，归因是时间口径而不是仪器）</text>
+
+  <text class="lbl muted" x="40" y="356">条长按数字按比例画</text>
+</svg>

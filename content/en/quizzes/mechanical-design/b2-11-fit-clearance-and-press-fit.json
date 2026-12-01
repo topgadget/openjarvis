@@ -1,0 +1,83 @@
+{
+  "lesson": "b2-11-fit-clearance-and-press-fit",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "The hole is 2 sizes under 2 criteria: which one decides 'turns'?",
+      "options": [
+        "The press fit 0.1 mm (5 marks) decides turns",
+        "The clearance 0.4 mm (20 marks) decides turns while the press fit 0.1 mm (5 marks) decides 'not loose', a difference of 15 marks",
+        "Both are given by the caliper's 0.02 mm",
+        "By feel"
+      ],
+      "answer": 1,
+      "explain": "The drawing must state which criterion it serves: which reading, how many times, inside which band.",
+      "focus": "One hole is two sizes under two criteria"
+    },
+    {
+      "id": "q2",
+      "question": "Why is 'the assembly is normal' not a criterion?",
+      "options": [
+        "Because 10 pieces are too few",
+        "Because nothing was measured after assembly",
+        "Because the caliper's 0.02 mm cannot read it",
+        "Because it has no reading, no count and no spread: the discrete criterion (turns / jams / loose) and the measured criterion (0.4 mm as 20 marks) must be written in separate rows"
+      ],
+      "answer": 3,
+      "explain": "Carried from b2-02: the two kinds cannot be written as one line.",
+      "focus": "Discrete criteria and measured criteria written separately"
+    },
+    {
+      "id": "q3",
+      "question": "Read the same piece twice and state the moment: how big is the difference?",
+      "options": [
+        "A difference of 0.35 marks",
+        "A difference of 40 marks",
+        "4.0 N at assembly (40 marks) and 2.2 N after 24 hours of standing (22 marks), a difference of 1.8 N (18 marks), can be judged",
+        "No difference"
+      ],
+      "answer": 2,
+      "explain": "The attribution is the time convention (creep), not instrument drift.",
+      "focus": "A time convention cannot be attributed to the instrument"
+    },
+    {
+      "id": "q4",
+      "question": "Can the heat account 20 mm × 70 × 10⁻⁶ /K × 5 K = 0.007 mm be the attribution?",
+      "options": [
+        "No: it is 0.35 marks of 0.02 mm and cannot be judged",
+        "Yes, because 0.007 mm is larger than 1 mark",
+        "Yes, because 5 K is a reading",
+        "No, because the spring balance cannot read 0.1 N"
+      ],
+      "answer": 0,
+      "explain": "If it cannot be judged there is no attribution; what can be attributed is the difference of force readings (18 marks).",
+      "focus": "An account that cannot be judged cannot be the attribution"
+    },
+    {
+      "id": "q5",
+      "question": "Can the marks of the two instruments be written as one mark?",
+      "options": [
+        "Yes, because both are resolution units",
+        "No: the caliper gives the 0.02 mm mark and the spring balance gives the 0.1 N mark, so the marks in the two rows are not the same thing",
+        "No, because 0.1 N is larger than 0.02 mm",
+        "Yes, because the page writes only 1 mark"
+      ],
+      "answer": 1,
+      "explain": "Carried from b2-08: the resolution unit of a derived quantity is given jointly by the instruments that make it up.",
+      "focus": "The marks of two instruments cannot be mixed"
+    },
+    {
+      "id": "q6",
+      "question": "Which are the two lines that must appear on the same page?",
+      "options": [
+        "1 of the 10 pieces must fail",
+        "Because the caliper's mark is smaller than the spring balance's mark",
+        "18 marks (the force difference) can be judged and 0.35 marks (the heat account) cannot, and missing 1 line means the page is not finished",
+        "Because 1 mark is the baseline"
+      ],
+      "answer": 2,
+      "explain": "Can-be-judged and cannot-be-judged are two conventions on the same page, not adjectives.",
+      "focus": "The same page must show both lines"
+    }
+  ]
+}

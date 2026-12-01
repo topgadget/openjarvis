@@ -1,0 +1,83 @@
+{
+  "lesson": "b2-12-materials-and-orientation",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why cannot the datasheet's 20 MPa be used directly as a criterion?",
+      "options": [
+        "Because 20 MPa is too large",
+        "Because stress is a calculated quantity",
+        "Because it is a convention: it states no orientation, fillet, specimen or loading speed, while the criterion is the force reading before fracture (12.0 N against 4.2 N, a difference of 78 marks)",
+        "Because 8 mm² cannot be read"
+      ],
+      "answer": 2,
+      "explain": "A ceiling value given by a datasheet is a convention (carried from b2-08).",
+      "focus": "A datasheet value is a convention"
+    },
+    {
+      "id": "q2",
+      "question": "Why cannot the stress row be written as a criterion?",
+      "options": [
+        "Because no instrument gives the marks of stress: on 8 mm² the 12.0 N gives 1.500 MPa and the 4.2 N gives 0.525 MPa, and both are calculated",
+        "Because 1.500 MPa is below 20 MPa",
+        "Because the spring balance's 0.1 N is too small",
+        "Because stress cannot be calculated"
+      ],
+      "answer": 0,
+      "explain": "A calculated quantity has no instrument behind it, so that row cannot be judged.",
+      "focus": "A calculated quantity has no marks given by an instrument"
+    },
+    {
+      "id": "q3",
+      "question": "Predict once from the convention and compare it with the reading: how big is the difference?",
+      "options": [
+        "A difference of 78 marks",
+        "A difference of 42 marks",
+        "No difference, so the convention is confirmed",
+        "The convention gives 1/3: 12.0 / 3 = 4.000 N, the reading is 4.2 N, a difference of 0.200 N (2 marks), which can be judged"
+      ],
+      "answer": 3,
+      "explain": "Self-certification is not acceptance (carried from b2-01): the convention and the reading are 2 lines.",
+      "focus": "Convention and reading written as separate lines"
+    },
+    {
+      "id": "q4",
+      "question": "Which kind of criterion is 'it broke'?",
+      "options": [
+        "A measured criterion, because the force was read",
+        "A discrete criterion, while the force reading before fracture is the measured criterion, and the two must be written in separate rows",
+        "A convention, because the datasheet's 20 MPa states no orientation",
+        "A calculated quantity, because 1.500 MPa has no instrument behind it"
+      ],
+      "answer": 1,
+      "explain": "On the same page a discrete criterion and a measured criterion cannot be written as one (carried from b2-02).",
+      "focus": "Breaking is a discrete criterion"
+    },
+    {
+      "id": "q5",
+      "question": "Run 10 repeats in each direction: how is the record table written?",
+      "options": [
+        "Write the 10 repeats in one row",
+        "Because the 0.1 N balance cannot read a spread",
+        "For each direction record the force before fracture and where it broke: the spread of the 10 within one direction is written in one row, while the difference between the directions is written in the criterion row (78 marks)",
+        "Write only the average, because 4.2 N is a reading"
+      ],
+      "answer": 2,
+      "explain": "An average changes only the spread and not the width of the step (carried from b2-06).",
+      "focus": "Spread and difference written in separate rows"
+    },
+    {
+      "id": "q6",
+      "question": "Which are the two lines that must appear on the same page?",
+      "options": [
+        "78 marks (the difference between the readings of the two directions) can be judged; no instrument gives the marks of stress, so that row cannot be judged",
+        "2 marks can be judged, so a convention can serve as the judgement line",
+        "78 marks cannot be judged, because no instrument gives the marks of stress",
+        "120 marks and 42 marks can be judged, so the orientation is not the attribution"
+      ],
+      "answer": 0,
+      "explain": "The same page must show both lines: the 78 marks of the reading difference and the marks that no instrument gives (stress).",
+      "focus": "The same page must show both lines"
+    }
+  ]
+}

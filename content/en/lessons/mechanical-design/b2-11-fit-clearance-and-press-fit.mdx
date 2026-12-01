@@ -1,0 +1,104 @@
+---
+id: b2-11-fit-clearance-and-press-fit
+title:
+  zh: 同一个孔按 2 条判据是 2 个尺寸·时间口径不能推给仪器
+  en: "One Hole Is Two Sizes Under Two Criteria: A Time Convention Cannot Be Attributed to the Instrument"
+level: L1
+discipline: mechanical-design
+build: b2-motion-linkage
+stage: s4-cad-and-tolerance
+prereqs: [b2-10-cad-units-and-tolerance]
+media:
+  - name: fit-types-clearance-press
+    type: svg
+    src: assets/svg/mechanical-design/fit-types-clearance-press.svg
+    caption: "The caliper's resolution unit is 0.02 mm (the marks of a criterion come from the instrument). Item ②: the hole is 2 sizes under 2 criteria - clearance 0.4 mm = 20 marks (decides whether it turns). Item ③: press fit 0.1 mm = 5 marks (decides whether it is loose), a difference of 15 marks (can be judged). Item ④ is the 1-mark baseline (smaller than it cannot be judged). Item ⑤: the heat account 20 mm × 70 × 10⁻⁶ /K × 5 K = 0.007 mm = 0.35 marks (cannot be judged, so it cannot be the attribution). Item ⑥: the force row uses the spring balance (resolution unit 0.1 N) - 4.0 N at assembly = 40 marks, 2.2 N after 24 hours = 22 marks, a difference of 18 marks (can be judged, attributed to the time convention and not to the instrument). Bars are drawn to scale of the numbers."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/mechanical-design/b2-11-fit-clearance-and-press-fit.json
+hands_on:
+  materials:
+    - "Caliper (resolution unit 0.02 mm, carried from b2-10)"
+    - "2 sets of printed sample blocks: clearance 0.4 mm and press fit 0.1 mm, 10 pieces each"
+    - "Spring balance (the 0.1 N resolution unit carried from b2-01), the insertion force recorded with the same instrument"
+    - "Record table split into columns: reading (caliper), discrete criterion (turns / jams / loose), force (spring balance), time (at assembly and after 24 hours)"
+    - "Temperature record: room temperature and block temperature, written in the time row and not in the reading row"
+  steps:
+    - "Write first which instrument measures which number: the hole-to-shaft difference uses the caliper (the 0.02 mm mark), the insertion force uses the spring balance (the 0.1 N mark), and the marks of the two instruments cannot be written as one mark."
+    - "Split the discrete criterion and the measured criterion into separate rows (carried from b2-02): turns, jams and loose are discrete criteria; 0.4 mm as 20 marks and 0.1 mm as 5 marks are measured criteria."
+    - "Run 10 pieces rather than 1: record whether each piece jams, and record the spread of 10 readings; writing only 'the assembly is normal' is not a criterion, because it has no reading, no count and no spread."
+    - "Read the same piece twice and state the moment: 4.0 N at assembly (40 marks), 2.2 N after 24 hours of standing (22 marks), a difference of 1.8 N (18 marks, can be judged), attributed to the time convention (creep)."
+    - "Work the heat account once to see whether it can be the attribution: 20 mm × 70 × 10⁻⁶ /K × 5 K = 0.007 mm, which is 0.35 marks and cannot be judged, so the 'loosening' on this page cannot be attributed to thermal expansion."
+    - "Write the first-layer compensation as behaviour rather than as a promise: the printer's first-layer compensation makes the actual size differ from the drawing's nominal value, so readings are written from the actual size and not from the drawing."
+  expected: "The same hole is 2 sizes under 2 criteria: 0.4 mm (20 marks) decides whether it turns and 0.1 mm (5 marks) decides whether it is loose, a difference of 15 marks; the same piece at two moments gives two readings (4.0 N against 2.2 N, a difference of 18 marks), attributed to the time convention rather than to the instrument; the heat account 0.007 mm (0.35 marks) cannot be judged and cannot be the attribution."
+pitfalls:
+  - "Treating 'it feels tight' as a pass on the press fit: without a force reading and a spread it is not a criterion."
+  - "Printing straight from the nominal size: after first-layer compensation the actual size shifts, so readings must be written from the actual size."
+  - "Mixing the marks of the two instruments: the caliper's 0.02 mm mark and the spring balance's 0.1 N mark are not the same mark."
+  - "Writing the attribution of a time convention as instrument error: the 18 marks between 4.0 N and 2.2 N are creep, not spring-balance drift."
+  - "Treating the heat account as the attribution: 0.007 mm is 0.35 marks and cannot be judged, so it cannot be written as 'loose because of heat'."
+citations:
+  - title: "Thermo-Klemm-Versuch（Wikimedia Commons 文件页 · Rhetos · 内容日期 2026-10-06 · 学习作坊桌面实验：微小的热膨胀能感知为夹紧力，可感知但读不出来）"
+    url: https://commons.wikimedia.org/wiki/File:Thermo-Klemm-Versuch.webm
+    license: CC BY-SA 4.0
+status: published
+updated: 2026-12-01
+---
+
+## 1. One-sentence concept
+
+A part that turns needs a clearance (0.4 mm) and a fixed part needs an interference (0.1 mm): the same hole is 2 sizes under 2 criteria. The criterion is written on the judgement line: the caliper gives the 0.02 mm mark, so the clearance is 20 marks and the interference is 5 marks; 'turns' and 'is not loose' are discrete criteria and must be written in a separate row from the measured criteria.
+
+## 2. Why learn this
+
+The convention carried from b2-10 becomes an assembly convention here: a band on the drawing has to be written as 'which reading decides which criterion'. Carried from b2-02 (discrete criteria and measured criteria written separately) applies most directly here - a jam is discrete while 0.4 mm is measured. Carried from b2-08 (the resolution unit of a derived quantity is given jointly by the instruments that make it up) gains a new branch here: a time convention is not given by an instrument, so its attribution must be stated as time. b2-14 writes the fit into the assembly specification, and the acceptance in b2-16 writes 'is not loose' as a spread of 10 repeats.
+
+## 3. Core concepts
+
+**3.1 The same hole is 2 sizes under 2 criteria**
+
+A clearance fit of 0.4 mm (20 marks of 0.02 mm) decides 'turns'; an interference fit of 0.1 mm (5 marks) decides 'is not loose'. The two differ by 15 marks, which can be judged. The same hole is 2 sizes under two criteria, so the drawing must state which criterion it serves.
+
+**3.2 Discrete criteria and measured criteria in separate rows**
+
+Turns, jams and loose are discrete criteria; 0.4 mm as 20 marks and 0.1 mm as 5 marks are measured criteria. Carried from b2-02: the two kinds cannot be written as one. 'The assembly is normal' is neither a discrete nor a measured criterion - it has no reading, no count and no spread, so it is not a criterion.
+
+**3.3 A time convention is a different thing**
+
+The same piece at two moments gives 2 readings: the spring balance reads 4.0 N at assembly (40 marks) and 2.2 N after 24 hours of standing (22 marks), a difference of 1.8 N (18 marks, can be judged). The attribution of this line is the time convention (creep), not instrument drift. Both moments must be recorded, and one cannot write only 'it went loose after 24 hours'.
+
+**3.4 Can the heat account be the attribution**
+
+20 mm × 70 × 10⁻⁶ /K × 5 K = 0.007 mm, which is 0.35 marks of 0.02 mm - it cannot be judged. So the loosening on this page cannot be attributed to thermal expansion; what can be attributed is the difference of force readings (18 marks). If it cannot be judged there is no attribution, and this line follows the convention carried from b2-06 that 'equal to one resolution unit cannot be judged'.
+
+**3.5 The marks of two instruments cannot be mixed**
+
+The caliper gives the 0.02 mm mark and the spring balance gives the 0.1 N mark. The size row uses the caliper's marks and the force row uses the spring balance's marks, and the 'marks' in the two rows are not the same thing; writing them as one mark merges the two instruments (carried from b2-08).
+
+## 4. Figures and interaction
+
+<Figure name="fit-types-clearance-press" />
+
+The figure draws 6 bars: 20 marks, 5 marks, 15 marks, the 1-mark baseline, the heat account of 0.35 marks (which cannot draw 'can be judged') and the force readings with their difference. Bars are drawn to scale of the numbers. The figure carries no number that is not in the caption and no section number.
+
+## 5. Hands-on experiment
+
+<HandsOn />
+
+Run 10 pieces rather than 1: for each set record whether it jams, the spread of 10 readings, the insertion force and the force after 24 hours. The same page must show both 'can be judged' (18 marks) and 'cannot be judged' (0.35 marks) - missing one means the page is not finished.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common pitfalls and troubleshooting
+
+- **Treating 'it feels tight' as a pass on the press fit**: without a force reading and a spread it is not a criterion.
+- **Printing straight from the nominal size**: after first-layer compensation the actual size shifts, so readings are written from the actual size.
+- **Mixing the marks of the two instruments**: the caliper's 0.02 mm and the spring balance's 0.1 N are not the same mark.
+- **Writing the attribution of a time convention as instrument error**: the 18 marks between 4.0 N and 2.2 N are creep, not spring-balance drift.
+- **Treating the heat account as the attribution**: 0.007 mm is 0.35 marks and cannot be judged.
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figure and the experiment on this page are self-made under CC BY 4.0; external links are only pointers plus a summary, the original text is not reproduced.

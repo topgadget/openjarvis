@@ -1,0 +1,103 @@
+---
+id: b2-12-materials-and-orientation
+title:
+  zh: 方向就是强度·算出来的量没有仪器给它，判据要写在读数上
+  en: "Orientation Is Strength: A Calculated Quantity Has No Instrument Behind It, So the Criterion Must Be Written on the Reading"
+level: L1
+discipline: manufacturing
+build: b2-motion-linkage
+stage: s4-cad-and-tolerance
+prereqs: [b2-11-fit-clearance-and-press-fit]
+media:
+  - name: print-orientation-strength
+    type: svg
+    src: assets/svg/manufacturing/print-orientation-strength.svg
+    caption: "The spring balance's resolution unit is 0.1 N (the marks of a criterion come from the instrument). Item ②: the reading before fracture in the XY direction is 12.0 N = 120 marks. Item ③: the reading before fracture in the Z direction is 4.2 N = 42 marks. Item ④: the difference is 7.8 N = 78 marks (can be judged, attributed to the orientation). Item ⑤ is a calculated row: 8 mm² gives 1.500 MPa and 0.525 MPa, and no instrument gives the marks of stress, so this row has no bar length. Item ⑥: the convention gives 1/3 (it states no orientation, fillet or specimen), so it predicts 4.000 N while the reading is 4.2 N, a difference of 0.200 N = 2 marks (can be judged). Bars are drawn to scale of the numbers."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/manufacturing/b2-12-materials-and-orientation.json
+hands_on:
+  materials:
+    - "2 sample blocks from the same gear tooth root: the XY direction and the Z direction, same size (neck 4 mm × 2 mm, area 8 mm²)"
+    - "Spring balance (the 0.1 N resolution unit carried from b2-01), reading the force up to fracture"
+    - "Record table: direction, the force reading before fracture, marks, where it broke (root fillet or neck)"
+    - "One datasheet page (PLA about 20 MPa), written in the table header with the note 'convention: it states no orientation, fillet or specimen'"
+  steps:
+    - "Write the datasheet's 20 MPa as a convention: it states no direction, fillet or specimen size, so it is not a criterion (carried from b2-08, 'a ceiling value given by a datasheet is a convention')."
+    - "Write the criterion on the force reading: the XY block reads 12.0 N before fracture (120 marks) and the Z block reads 4.2 N (42 marks), a difference of 7.8 N (78 marks), which can be judged; the attribution is the orientation."
+    - "The stress row can only carry a calculation, not a criterion: 12.0 N / 8 mm² = 1.500 MPa and 4.2 N / 8 mm² = 0.525 MPa, and neither instrument measures stress, so this row has no marks of stress to write and cannot be judged."
+    - "Predict once from the convention and compare it with the reading: the convention gives 1/3, so 12.0 / 3 = 4.000 N; the reading 4.2 N differs from it by 0.200 N (2 marks) and can be judged - the convention and the reading must be written as 2 separate lines."
+    - "Run 10 repeats rather than 1: for each direction record the force before fracture and where it broke; the spread of 10 within one direction is written in one row, while the difference between the two directions is written in the criterion row."
+    - "Write 'the force reading up to fracture' as the criterion and 'it broke' as a discrete criterion (carried from b2-11), in two separate rows."
+  expected: "Orientation is the source of the criterion: on the same area (8 mm²) the 2 readings 12.0 N and 4.2 N differ by 7.8 N (78 marks), which can be judged, and the attribution is the orientation; the datasheet's 20 MPa is a convention and the stresses 1.500 MPa and 0.525 MPa are calculated quantities, so neither has marks given by an instrument and neither can be a criterion. The convention predicts 4.000 N while the reading 4.2 N differs by 0.200 N (2 marks), and this line can be judged, so the convention and the reading must be written as 2 separate lines."
+pitfalls:
+  - "Treating the datasheet's 20 MPa as a measurement: it is a convention (it states no orientation, fillet or specimen), and the criterion is the force reading before fracture (12.0 N against 4.2 N, a difference of 78 marks)."
+  - "Treating stress as a criterion: no instrument gives stress, so 1.500 MPa against 0.525 MPa can only be written as the value of a calculation and not as a reading."
+  - "Looking only at the drawing size and not at the print direction: on the same area the difference is 78 marks, so the orientation is part of the criterion."
+  - "Treating 'about 1/3' as the judgement line: it is an empirical convention, it predicts 4.000 N and the reading 4.2 N differs by 2 marks, so the two must be written separately."
+  - "Writing 'it broke' as strength: breaking is a discrete criterion, while strength is written on the force reading before fracture, in separate rows (carried from b2-11)."
+citations:
+  - title: "Tensile test on PS（Wikimedia Commons 文件页 · FedeJ12 · 内容日期与首次上传均为 2024-07-09 · 拉伸试验：断裂前的力读数才是判据，数据表值不是）"
+    url: https://commons.wikimedia.org/wiki/File:Tensile_test_on_PS.webm
+    license: CC BY-SA 4.0
+status: published
+updated: 2026-12-01
+---
+
+## 1. One-sentence concept
+
+The direction of a printed part is its strength: the Z direction being about 1/3 of the XY direction is an empirical convention, while the criterion is written on the force reading before fracture - 12.0 N against 4.2 N, a difference of 7.8 N (78 marks of 0.1 N), which can be judged. A calculated quantity (stress) has no instrument giving it a resolution unit, so that row cannot be judged.
+
+## 2. Why learn this
+
+Carried from b2-01 (the resolution of a criterion comes from the instrument and not from the calculation) is clearest here: the spring balance gives the 0.1 N mark and no instrument gives the marks of MPa. Carried from b2-08 (a ceiling value given by a datasheet is a convention) becomes a material convention here - the 20 MPa states no orientation, fillet or specimen. Carried from b2-11 (the same page must show both can-be-judged and cannot-be-judged) becomes here the contrast of convention and reading: 4.000 N against 4.2 N, a difference of 2 marks. b2-13 writes the orientation parameters into the printing specification, and the stiffness account in B4 is the same convention at a larger scale.
+
+## 3. Core concepts
+
+**3.1 The datasheet's 20 MPa is a convention**
+
+It states no orientation, fillet, specimen size or loading speed, so it is a convention rather than a criterion (carried from b2-08). A page cannot write "this part has a strength of 20 MPa" - the strength of a part is given by the reading before fracture.
+
+**3.2 The criterion is written on the force**
+
+On the same area (8 mm²) there are 2 readings: XY at 12.0 N (120 marks) and Z at 4.2 N (42 marks), a difference of 7.8 N (78 marks), which can be judged, and the attribution is the orientation. These two are criteria because they are readings of the same instrument (the spring balance, 0.1 N) in two directions.
+
+**3.3 Stress has no instrument**
+
+12.0 N / 8 mm² = 1.500 MPa and 4.2 N / 8 mm² = 0.525 MPa. Both numbers are far below 20 MPa, so the break is not the material reaching its limit but the fillet and the orientation taking a discount. Stress is a calculated quantity with no instrument giving it a resolution unit, so this row can only carry a calculation and cannot be written as a criterion (carried from b2-01).
+
+**3.4 Convention and reading written as 2 separate lines**
+
+Predicted from the empirical convention "the Z direction is about 1/3 of the XY direction": 12.0 / 3 = 4.000 N. The reading 4.2 N differs from the prediction by 0.200 N, which is 2 marks and can be judged. This line must be written as the difference between a convention and a reading, and not as "the experiment confirmed the convention" (carried from b2-01, self-certification is not acceptance).
+
+**3.5 Breaking is a discrete criterion, strength is written on the force**
+
+"Breaking" is a discrete criterion (the turns / jams / loose of b2-11), while the force reading before fracture is the measured criterion. The two are separate rows; where it broke (root fillet or neck) is written in a third row.
+
+## 4. Figures and interaction
+
+<Figure name="print-orientation-strength" />
+
+The figure draws 6 items: the 2 readings (12.0 N and 4.2 N), their difference (7.8 N), the stress row (8 mm² gives 1.500 MPa and 0.525 MPa, and this row has no bar length because no instrument gives it), and the contrast of convention and reading (1/3 gives 4.000 N, the reading is 4.2 N, the difference is 2 marks). Bars are drawn to scale of the numbers. The figure carries no number that is not in the caption and no section number.
+
+## 5. Hands-on experiment
+
+<HandsOn />
+
+Run 10 repeats rather than 1: for each direction record the force before fracture, the marks and where it broke. The same page must show both "78 marks can be judged" and "no instrument gives the marks of stress, so that row cannot be judged" - that contrast is the criterion convention of this chapter.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common pitfalls and troubleshooting
+
+- **Treating the datasheet's 20 MPa as a measurement**: it is a convention, and the criterion is the force reading before fracture (a difference of 78 marks).
+- **Treating stress as a criterion**: no instrument gives stress, so it can only be written as the value of a calculation.
+- **Looking only at the drawing size and not at the print direction**: on the same area the difference is 78 marks, so the orientation is part of the criterion.
+- **Treating "about 1/3" as the judgement line**: it is a convention, it predicts 4.000 N and the reading 4.2 N differs by 2 marks.
+- **Writing "it broke" as strength**: breaking is a discrete criterion, while strength is written on the force reading before fracture.
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figure and the experiment on this page are self-made under CC BY 4.0; external links are only pointers plus a summary, the original text is not reproduced.
