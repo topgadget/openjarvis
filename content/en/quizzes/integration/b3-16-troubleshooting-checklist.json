@@ -1,0 +1,96 @@
+{
+  "lesson": "b3-16-troubleshooting-checklist",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why is the order of the six-layer checklist power → reference point → sensor → actuator → controller → mechanical?",
+      "options": [
+        "from easiest to hardest",
+        "by the signal flow — an abnormality upstream disguises itself as an abnormality downstream; measuring the signals first misjudges an abnormal reference point (a whole shift of 119 steps) as a broken sensor",
+        "because power is the easiest to measure",
+        "from cheapest to most expensive"
+      ],
+      "answer": 1,
+      "explain": "The order is not habit, it is the premise of attribution — 96 mV on the reference point (119 steps) shifts the whole sensing reading, while the noise floor itself is only 9 steps. Confirm the upstream before you can explain the reading downstream.",
+      "focus": "the order follows the signal flow, not difficulty"
+    },
+    {
+      "id": "q2",
+      "question": "Why verify the actuator before tuning the PID?",
+      "options": [
+        "the PID does not matter",
+        "the controller's test (inject 5 mm → 900 PWM) only holds if the output really becomes the wheels turning; when the difference between the two wheels is 5% the PID compensates for the mechanical asymmetry as though it were an error — the parameters look tuned and the problem is still there",
+        "an actuator cannot fail",
+        "because the PID computes slowly"
+      ],
+      "answer": 1,
+      "explain": "The test is the two wheels within 2% of each other. This test must use a 100 ms counting window (a quantisation error of 2.1%) and not a 20 ms one (10.3%) — the resolution of the test must be better than the quantity being judged.",
+      "focus": "first confirm the output really acts on the physical world"
+    },
+    {
+      "id": "q3",
+      "question": "Which layer does an 「intermittent」 fault usually belong to, and what is the test?",
+      "options": [
+        "the controller — unstable parameters",
+        "the physical layer (a joint and contact resistance) — the test is that the number changes when touched or when the temperature changes; a cold joint measures tens of ohms at rest and passes a single measurement, but the reading changes when it is shaken gently or heated",
+        "the sensor — because of noise",
+        "the mechanical — because of slipping"
+      ],
+      "answer": 1,
+      "explain": "A controller does not change when touched, so whatever changes must be in the physical layer. So the test for something intermittent is not a single reading but a reproducible action (a gentle shake, heating, a second measurement).",
+      "focus": "intermittent = the number changes when touched or with temperature"
+    },
+    {
+      "id": "q4",
+      "question": "Why is bisection faster than walking the layers in order?",
+      "options": [
+        "because each test in bisection is cheaper",
+        "each judgement halves the range (log₂ 6 ≈ 2.6) — on average 2.3 tests (4.7 minutes) against 3.5 tests (7.0 minutes) for the layer-by-layer route, each test still taking 2 minutes",
+        "bisection needs no test",
+        "because the mechanical layer can be skipped"
+      ],
+      "answer": 1,
+      "explain": "The advantage is the number of tests, not the cost of one. When the costs are unequal the cut point is chosen by weight — the mechanical layer needs the whole chain rerun (3 minutes), so put it as the last cut rather than the first.",
+      "focus": "each judgement halves the possible range"
+    },
+    {
+      "id": "q5",
+      "question": "Where should the cut point of bisection be?",
+      "options": [
+        "any component in the middle",
+        "the two numbers printed over the serial link — the ADC reading (the black line at 178 steps) proves the whole upstream section is healthy, and the output value (5 mm injected should give 900 PWM) proves the controller itself is healthy",
+        "the point closest to the fault",
+        "wherever the multimeter is most convenient"
+      ],
+      "answer": 1,
+      "explain": "The test must cover a whole section — a reading that can only say 「this point is healthy」 cannot cut the chain. This is what the minimal reproducible example is for: feed the controller a single fixed input (5 mm) on its own and it should give 900 PWM, without the whole vehicle being present.",
+      "focus": "the cut point must prove a whole section is healthy"
+    },
+    {
+      "id": "q6",
+      "question": "Why cannot the mechanical layer's test be done with the serial reading?",
+      "options": [
+        "because the encoder reading is inaccurate",
+        "the encoder sees neither slipping of 6% (about 12 mm in 200 mm) nor a wheel diameter difference of 2.3% (11° per metre) — it reports the pulses it counted, so the test must change to a tape measure and pushing by hand for 1 m with the reading unchanged",
+        "because the mechanical layer has no electrical signal",
+        "because a 20 ms window is too slow"
+      ],
+      "answer": 1,
+      "explain": "Treating a mechanical problem as a control problem is the most common misjudgement — the PID goes to compensate for a difference the encoder cannot see. The test is a wheel diameter difference below 0.5 mm (65.0 against 66.5 mm) and pushing by hand for 1 m with the reading unchanged.",
+      "focus": "the encoder's test cannot see slipping or a wheel diameter difference"
+    },
+    {
+      "id": "q7",
+      "question": "Why can a delay problem (for example the spread of the stopping distance) only be seen through timestamps?",
+      "options": [
+        "because a delay is too small to measure",
+        "delay appears in no single reading — 130 ms (filter 10 + cycle 20 + decision and braking 100) is a displacement of 65 mm at 0.5 m/s, and only a record with timestamps can match it to a reading",
+        "because the filter removes delay",
+        "because the PID's I term compensates for delay"
+      ],
+      "answer": 1,
+      "explain": "The filter's 10 ms plus the control cycle's 20 ms is 15 mm at 0.5 m/s. Those 15 mm are not an error, they are the position the controller based its decision on; without a record there is no such layer, and the spread cannot be attributed to the moment of decision rather than to quantisation.",
+      "focus": "delay exists only in the timestamps"
+    }
+  ]
+}

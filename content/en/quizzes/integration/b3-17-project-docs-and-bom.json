@@ -1,0 +1,96 @@
+{
+  "lesson": "b3-17-project-docs-and-bom",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Of the four things a document must have (the BOM, the wiring diagram, the parameters, the failure record), which one is most often left out and causes the reproduction to fail?",
+      "options": [
+        "the wiring diagram",
+        "the parameters — they are usually written only in the code and not in the document; a second person uses a 20 ms counting window (a quantisation error of 10.3%) rather than 100 ms (2.1%), and their 「different result」 comes from this item",
+        "the unit price in the BOM",
+        "the video link"
+      ],
+      "answer": 1,
+      "explain": "The five items of reproducibility are the code version, the parameters (Kp 40 / Ki 200 / control cycle 20 ms / filter delay 10 ms / counting window 100 ms), the hardware version, the test conditions, and the acceptance numbers with the number of runs. Whatever is missing becomes a different result in the second person's hands, and the parameters are the most hidden.",
+      "focus": "write the parameters in the document, not only in the code"
+    },
+    {
+      "id": "q2",
+      "question": "What must be recorded in the BOM for an alternative part?",
+      "options": [
+        "the supplier's name",
+        "the quantities that enter the calculation — 12 pulses per revolution becomes 30 pulses per revolution, and each count goes from 0.665 mm to 0.266 mm, so Kp = 40 PWM/mm no longer corresponds to the same physical quantity",
+        "whether the appearance is the same",
+        "the difference in price"
+      ],
+      "answer": 1,
+      "explain": "Names change with the supplier, quantities do not. What is recorded are measurable quantities (pulse counts, tolerance, threshold). The same number, a different machine — that is why reproduction fails when an alternative part does not record its difference.",
+      "focus": "record the quantity rather than the name"
+    },
+    {
+      "id": "q3",
+      "question": "Why is the line 「10 kΩ」 not enough in the BOM?",
+      "options": [
+        "because the power must be written",
+        "the package (0805) and the tolerance must be written — 5% is 9.5–10.5 kΩ, so the test 「reads 10 kΩ」 cannot hold (b3-15)",
+        "because 10 kΩ is too expensive",
+        "because it is an SMD part"
+      ],
+      "answer": 1,
+      "explain": "Tolerance is part of the test — in the checks before power, the test 「agrees with the BOM」 requires the value the document gives to be comparable with the measured value. Without tolerance the test is only an adjective.",
+      "focus": "tolerance is data too"
+    },
+    {
+      "id": "q4",
+      "question": "Why is writing the acceptance standard as 「it runs stably」 not acceptable?",
+      "options": [
+        "because being unstable is the normal state",
+        "adjectives are not reproducible — it must be written as measurable quantities and a number of runs — on a 3 m track it wobbles no more than 2 times, it stops 20 ± 3 cm before the obstacle, and each item is run 10 times with the spread recorded",
+        "because a video is needed as proof",
+        "because two people must test it"
+      ],
+      "answer": 1,
+      "explain": "Only 「in 10 runs it wobbles no more than 2 times」 can be compared by a second person; writing a single result cannot tell 「a different result」 apart from 「a different spread」.",
+      "focus": "acceptance = number + number of runs + spread"
+    },
+    {
+      "id": "q5",
+      "question": "In this failure record (a stopping distance of 26 cm against the standard 20 ± 3 cm), why cannot the spread of 60 mm be attributed to quantisation or to slipping?",
+      "options": [
+        "because neither quantisation nor slipping exists",
+        "quantisation is only 2.1% (about 4 mm in 200 mm) and slipping only 6% (about 12 mm), and neither explains 60 mm; 60 mm is the equivalent of a spread of 120 ms in the moment of decision (a hysteresis window of 1 V accounts for 63% of the difference of 1.6 V, at a mounting height of 10 mm)",
+        "because the PID parameters are wrong",
+        "because the battery voltage is unstable"
+      ],
+      "answer": 1,
+      "explain": "The reading that is the test — a delay of 130 ms (filter 10 + cycle 20 + decision and braking 100); the decision must be triggered 135 mm from the obstacle to stop at 200 mm. Only a reading with a timestamp can tell the three explanations apart: quantisation, slipping, the moment of decision.",
+      "focus": "one symptom has three tests across three layers"
+    },
+    {
+      "id": "q6",
+      "question": "Why is the action for this failure record 「changing the mounting height back from 10 mm to 5 mm」?",
+      "options": [
+        "because 5 mm is cheaper",
+        "one variable at a time — at 5 mm the black to white difference is 4.1 V and the 1 V hysteresis window accounts for only 24% (at 10 mm it accounts for 63%); rerun 10 times and the spread falls from ±60 mm to ±20 mm",
+        "because the threshold has to be chosen again",
+        "because the higher the height the larger the noise"
+      ],
+      "answer": 1,
+      "explain": "The action must be written as the result of a rerun (10 runs, ±20 mm), not as 「it is fixed」. A failure record must be rerunnable by a second person, with the number of runs and the spread written down.",
+      "focus": "change one variable + rerun and record the spread"
+    },
+    {
+      "id": "q7",
+      "question": "Why is the registry of citations and licenses on the same level as the BOM?",
+      "options": [
+        "because the law requires every web page to be registered",
+        "because whether a document can be passed on depends on whether each piece of external content has a license — external resources are linked and summarised only, not scraped, and the source, license and status are recorded (docs/citations.csv), while self-made figures are registered as CC BY 4.0",
+        "because a video cannot be screenshotted",
+        "because the BOM needs to cite datasheets"
+      ],
+      "answer": 1,
+      "explain": "The BOM lets another person reproduce the machine, the license registry lets another person reproduce the document itself. Both are the precondition of 「can this document be handed to someone else」.",
+      "focus": "a reproducible machine + sources that can be passed on"
+    }
+  ]
+}

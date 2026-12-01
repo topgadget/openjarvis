@@ -1,0 +1,152 @@
+---
+id: b3-16-troubleshooting-checklist
+title:
+  zh: 排错检查表·六层判据与二分定位
+  en: Troubleshooting Checklist — Six Layers and Bisection
+level: L1
+discipline: integration
+build: b3-vehicle
+stage: s6-assemble-test
+prereqs: [b3-11-pid-from-first-principles, b3-12-encoders-and-odometry, b3-14-power-traces-and-gnd, b3-15-soldering-and-checks]
+media:
+  - name: layers
+    type: svg
+    src: assets/svg/integration/debug-layers.svg
+    caption: The order of the six layers — power, reference point, sensor, actuator, controller, mechanical; one reading as the test for each layer (power 5.90 V and 55 mA, the reference point at rest with a span of 10 steps, the sensor 4.1 V against 7.3 mV, the actuator driven by a fixed PWM directly, the controller given 5 mm and expected to give 900 PWM, pushing the car by hand for 1 m leaves the encoder reading unchanged).
+    source: self-made
+    license: CC BY 4.0
+  - name: bisection
+    type: svg
+    src: assets/svg/integration/bisection.svg
+    caption: Bisection — the cut point is the two numbers printed over the serial link (the black line at 178 steps proves the whole upstream section is healthy, and 5 mm injected giving 900 PWM proves the controller itself is healthy); each test takes 2 minutes, so the layer-by-layer route averages 3.5 tests (7.0 minutes) and bisection averages 2.3 tests (4.7 minutes).
+    source: self-made
+    license: CC BY 4.0
+  - name: tree
+    type: svg
+    src: assets/svg/integration/failure-tree.svg
+    caption: The failure tree for "the car does not move" — each of the six branches answers one symptom with one chapter (power, reference point, sensor, actuator, controller, mechanical); the test is which reading disagrees with which prediction.
+    source: self-made
+    license: CC BY 4.0
+  - name: video
+    type: video
+    src: https://www.youtube.com/watch?v=3vP0YEsBeE4
+    caption: External video (jump and summary only, the original text is not reproduced) — The Art Of Methodical Fault Finding (2022-09-10), which sets out a process of first understanding what the circuit should do and then using each measurement to shrink the possible region; the same logic as this chapter's six layers.
+    source: external
+    license: 引用（未转载原文）
+lab: null
+quiz: en/quizzes/integration/b3-16-troubleshooting-checklist.json
+hands_on:
+  materials:
+    - a vehicle that has passed acceptance (on a 3 m track it wobbles no more than 2 times, stops 20 ± 3 cm before the obstacle)
+    - 5 known faults that can be injected (see the steps), each one reversible
+    - serial printing (each cycle prints the ADC reading and the output value with a timestamp)
+    - a multimeter, a stopwatch, a recording sheet (layer, the reading that is the test, number of tests)
+  steps:
+    - First write the tests of the six layers as measurable quantities — power 5.90 V and 55 mA, the reference point at rest with a span of no more than 10 steps, the black to white difference at the sensor 4.1 V (noise 7.3 mV, the test being a ratio of at least 6), the two wheels turning within 2% of each other, the controller given 5 mm and outputting 900 PWM, pushing by hand for 1 m leaving the reading unchanged. A layer whose test cannot be written as a reading has not entered a verifiable state.
+    - Inject fault 1 (the reference point) — let the sensing ground share the 100 mm section (0.3 mm) of the motor's return path; the test is that the whole reading shifts by 119 steps while the noise floor stays at 9 steps.
+    - Inject fault 2 (sensor geometry) — change the mounting height from 5 mm to 10 mm; the span is unchanged (10 steps), but the difference shrinks from 4.1 V to 1.6 V.
+    - Inject fault 3 (the actuator) — let one side of the drivetrain spin freely; there is PWM at the output while the current is 0, or the current stays above 574 mA.
+    - Inject fault 4 (the controller) — change Kp from 40 to 320; the output oscillates with constant amplitude on a 62 ms cycle (the critical value is about 338).
+    - Inject fault 5 (mechanical) — change one wheel diameter from 65.0 to 66.5 mm; the encoder reports straight driving while in reality the car drifts by 11° per metre.
+    - Locate each fault two ways — layer by layer (the tests in order) and by bisection (the two printed numbers cut the chain into sections), and record the number of tests and the time (2 minutes each — read the test plus one rerun).
+  expected: All five faults are located, and each can be reproduced before power or offline. The layer-by-layer route averages 3.5 tests (7.0 minutes, worst case 12 minutes), bisection averages 2.3 tests (4.7 minutes, worst case 6 minutes) — the difference is in the number of tests, not in the cost of one. Fault 5 always looks "normal" under the controller's test, because the encoder cannot see slipping or a difference in wheel diameter; that is why the mechanical layer must be verified first.
+pitfalls:
+  - Changing several parameters at once — the test is that with three variables changing together no reading can be attributed; the premise of bisection is one cut at a time.
+  - A test whose resolution is coarser than the quantity being judged — to judge a 2% difference between the wheels you cannot use a 20 ms counting window (a quantisation error of 10.3%), you must use 100 ms (2.1%).
+  - Treating a mechanical problem as a control problem — the encoder sees neither slipping of 6% (12 mm) nor a wheel diameter difference of 2.3% (11° per metre); verify this layer with a tape measure rather than with the serial reading.
+  - A cut point can only prove that this point is healthy — it must prove the whole section is healthy; a reading that cannot prove the section upstream cannot cut the chain.
+  - Treating something "intermittent" as a controller problem — the test is that the number changes when touched or when the temperature changes (a cold joint, contact resistance); a controller does not change when touched, so whatever changes must be in the physical layer.
+  - Delay is invisible without a record — 130 ms (filter 10 + cycle 20 + decision and braking 100) exists in no single reading, only in the timestamps.
+citations:
+  - title: Electronics Fault Finding·Where to Begin（先目视、再对照已知正常的单元、用每个测量缩小区域；找根因而不是找症状）
+    url: https://electronicsgroup.co.uk/electronics-fault-finding-where-to-begin
+    license: 引用（未转载原文）
+  - title: The Art Of Methodical Fault Finding — A Practical Example（2022-09-10）
+    url: https://www.youtube.com/watch?v=3vP0YEsBeE4
+    license: 引用（未转载原文）
+status: published
+updated: 2026-12-01
+---
+
+## 1. Concept in one sentence
+
+Troubleshooting is not guessing from experience, it is verifying layer by layer — power, then the reference point, then the sensor, then the actuator, then the controller, then the mechanical. Each layer needs one test of the form "this reading shows this layer is healthy"; if you cannot write a measurable reading, that layer has not yet entered a verifiable state.
+
+## 2. Why learn it
+
+The earlier chapters each established a set of assumptions (the reference point must be continuous, the quantisation step decides the smallest distinguishable quantity, delay enters the loop, a joint must be verifiable). This stage introduces no new concept, it tests those assumptions: the same symptom has six different tests across the six layers, and only a reading can tell them apart.
+
+Troubleshooting has a cost — each test takes 2 minutes (read the test plus one rerun). Walking the layers takes on average 3.5 tests (7.0 minutes, worst case 12 minutes), bisection on average 2.3 tests (4.7 minutes, worst case 6 minutes). The value of the method is not being "cleverer", it is bringing the average number of tests down from 3.5 to 2.3.
+
+## 3. Core concepts
+
+**3.1 The six layers and their tests**
+
+| Layer | The test (a measurable quantity) | What a disagreeing reading says |
+|---|---|---|
+| ① power | limited to 100 mA, 5.90 V at the load end, 55 mA | voltage collapsed to 0 = a short; voltage near the set value = only the current is not enough |
+| ② reference point | at rest a span of no more than 10 steps (7.3 mV) and no whole shift | a whole shift of 119 steps = the drop on that segment of ground (b3-14) |
+| ③ sensor | at 5 mm the black to white difference is 4.1 V against 7.3 mV of noise (the test being a ratio of at least 6) | the difference is only 1.6 V (height 10 mm) = a geometry problem, not a threshold problem |
+| ④ actuator | a fixed PWM straight to the driver, bypassing the PID, the two wheels within 2% of each other | PWM at the output but current 0 (an open circuit), or current staying above 574 mA (a stall) |
+| ⑤ controller | a known error of 5 mm is injected (within 8 mm it does not saturate), the output should be 700 + 40 × 5 = 900 PWM | the output oscillates with constant amplitude on a 62 ms cycle (Kp 320, the critical value about 338), or the I term accumulates to 1327 PWM |
+| ⑥ mechanical | push the car by hand for 1 m, the encoder reading does not change | it drifts by 11° per metre (a wheel diameter difference of 2.3%); slipping of 6% it can never see |
+
+The order follows the signal flow — an abnormality upstream disguises itself as an abnormality downstream. Measuring the signals first misjudges an abnormal reference point as a broken sensor (the same conclusion as b3-15).
+
+**3.2 Why the actuator is verified before the PID is tuned**
+
+The controller's test is "inject 5 mm, the output should be 900 PWM". That test only holds if the output really becomes the wheels turning. If the difference between the two wheels is 5%, the PID will compensate for that difference as though it were an error, and you get a set of parameters forever chasing a mechanical asymmetry — the PID looks tuned and the problem is still there. The resolution of the test must be better than the quantity being judged — to judge a 2% difference between the wheels you cannot use a 20 ms counting window (a quantisation error of 10.3%), you must use 100 ms (2.1%).
+
+**3.3 A cut point must prove the whole section**
+
+The cut point of bisection is the two numbers printed over the serial link — the printed ADC reading (the black line at 178 steps) proves that power, the reference point and the sensor together are healthy; the printed output value (which should be 900 PWM) proves the controller itself is healthy. A reading that can only say "this point is healthy" cannot cut the chain.
+
+When the costs are unequal the cut point is chosen by weight — the mechanical layer needs the whole chain rerun (3 minutes), so put it as the last cut rather than the first.
+
+**3.4 The minimal reproducible example**
+
+Feed the controller a single fixed input (5 mm) on its own, and it should give 900 PWM — the whole vehicle need not be present. Verifying a module offline means compressing "which reading disagrees with which prediction" into one section; that section can be verified on its own, the fault can be reproduced in the smallest version, and a second person can rerun it.
+
+**3.5 Something "intermittent" usually belongs to the physical layer**
+
+The test is that the number changes when touched or when the temperature changes — a cold joint measures tens of ohms at rest and passes a single measurement (b3-15), but the reading changes when it is shaken gently or heated. A controller does not change when touched, so whatever changes must be in the physical layer (a joint, contact resistance, a connector).
+
+**3.6 Delay exists only in the timestamps**
+
+The filter's 10 ms plus the control cycle's 20 ms, at 0.5 m/s, is 15 mm. Those 15 mm appear in no reading, only a record with timestamps can see them. The 130 ms in the failure record of section 7 (filter 10 + cycle 20 + decision and braking 100) became a layer only because of the timestamps.
+
+```c
+// the two numbers printed over the serial link: a cut point must prove the whole section is healthy
+// printed once every 20 ms control cycle, with a timestamp in ms
+printf("%lu adc=%d out=%d\n", millis(), adc_filtered, pwm_out);
+// when 5 mm is injected adc_filtered should correspond to the black line at 178 steps (the upstream section is healthy)
+// in the same cycle pwm_out should be 700 + 40 * 5 = 900 (the controller itself is healthy)
+```
+
+## 4. Figures and interaction
+
+<Figure name="layers" />
+
+<Figure name="bisection" />
+
+<Figure name="tree" />
+
+<Figure name="video" />
+
+## 5. Hands-on
+
+<HandsOn />
+
+## 6. Self-check
+
+<Quiz />
+
+## 7. Common pitfalls and debugging
+
+See the `pitfalls` in the frontmatter — the three most important — the resolution of the test must be better than the quantity being judged (a test for 2% cannot use a window with a resolution of 10.3%); a cut point must prove a whole section rather than a single point; something "intermittent" belongs to the physical layer (the test is that it changes when touched).
+
+One test that covers all of it — each layer needs a test that can be written as a number (volts, steps, turns, millimetres). If you cannot write it, that layer has not entered a verifiable state and you can only guess.
+
+## 8. Sources and licenses
+
+External links are jumps and summaries only, the original text is not reproduced; the figures are self-made under CC BY 4.0. The full registry is in `docs/citations.csv`.

@@ -1,0 +1,156 @@
+---
+id: b3-17-project-docs-and-bom
+title:
+  zh: 项目文档与 BOM·让另一个人得到同一个数
+  en: Project Docs and BOM — So Someone Else Gets the Same Number
+level: L1
+discipline: integration
+build: b3-vehicle
+stage: s6-assemble-test
+prereqs: [b3-16-troubleshooting-checklist]
+media:
+  - name: bom
+    type: svg
+    src: assets/svg/integration/bom-structure.svg
+    caption: The four kinds of information in a BOM — identification (part + package + model), quantity and unit price, the alternative part and the quantities it enters into the calculation, source and batch; 12 pulses per revolution becomes 30 pulses per revolution, and 0.665 mm per count becomes 0.266 mm per count, while the 5% of a 10 kΩ resistor makes the test 「reads 10 kΩ」 fail to hold.
+    source: self-made
+    license: CC BY 4.0
+  - name: repro
+    type: svg
+    src: assets/svg/integration/reproducibility-checklist.svg
+    caption: The five items of reproducibility — the code version, the parameters (Kp 40 / Ki 200 / control cycle 20 ms / filter delay 10 ms / counting window 100 ms), the hardware version, the test conditions (the ground material, the light, the battery SOC, a mounting height of 5 mm), the acceptance numbers and the number of runs (on a 3 m track it wobbles no more than 2 times, it stops 20 ± 3 cm, and each item is run 10 times with the spread recorded).
+    source: self-made
+    license: CC BY 4.0
+  - name: record
+    type: svg
+    src: assets/svg/integration/failure-record-template.svg
+    caption: The five columns of a failure record — the symptom, the conditions for reproducing it, the reading that is the test, the conclusion (which layer), the action and the rerun; the example is stopping at 26 cm against the standard of 20 ± 3 cm, a spread of ±60 mm over 10 runs, and only the timestamp can attribute it to the moment of decision.
+    source: self-made
+    license: CC BY 4.0
+  - name: video
+    type: video
+    src: https://www.youtube.com/watch?v=7Y-uR43SL9I
+    caption: External video (jump and summary only, the original text is not reproduced) — The Engineering Design Process for VEX Robotics (2023-09-06), which sets out a reusable process of defining the problem → the requirements → the solution → testing and redesign → communicating the result; communicating the result is exactly this chapter's four things.
+    source: external
+    license: 引用（未转载原文）
+lab: null
+quiz: en/quizzes/integration/b3-17-project-docs-and-bom.json
+hands_on:
+  materials:
+    - a vehicle that has passed acceptance (on a 3 m track it wobbles no more than 2 times, it stops 20 ± 3 cm before the obstacle)
+    - a blank document template — the four kinds of BOM information, the wiring diagram, the parameters, the acceptance numbers, the five columns of a failure record
+    - a second person (or you after three days) + a separate set of hardware
+    - a stopwatch and a tape measure (rerun the acceptance numbers, record the spread over 10 runs)
+  steps:
+    - Write the BOM as four kinds of information — identification (part + package + model, not just writing 「10 kΩ」), quantity including an allowance for losses, an alternative part recorded by the quantities it enters into the calculation, source and batch (channel + date + batch).
+    - Write the parameters in the document and not only in the code — Kp 40, Ki 200, the control cycle 20 ms, the filter delay 10 ms, the counting window 100 ms; write the commit as well.
+    - Write the test conditions — the ground material, the light, the battery SOC, the mounting height 5 mm; without this item the black to white difference changes from 4.1 V to 1.6 V and the same threshold means something different.
+    - Write the acceptance numbers and the method of measuring them — on a 3 m track it wobbles no more than 2 times, it stops 20 ± 3 cm before the obstacle, each item run 10 times with the spread recorded; "it ran" is not a standard.
+    - Write one real failure record in five columns — the symptom (26 cm), the conditions for reproducing it (0.5 m/s, the same track, height 10 mm, 10 runs), the reading that is the test (a delay of 130 ms), the conclusion (the spread of the moment of decision), the action and the rerun (back to 5 mm, the spread ±20 mm).
+    - Let a second person rerun it from the document — they do not ask you, they follow the document; record every reading where they differ from you, and say which item of the document the difference comes from.
+  expected: The difference between the second person's result and yours should be attributable to some item of the document (usually a counting window of 20 ms rather than 100 ms, or the mounting height was not written). The four kinds of BOM information answer four kinds of failure — without identification the part does not fit or is read wrongly; without quantity the losses do not add up; without the alternative part the parameters and the hardware no longer correspond; without the batch the same document gives two results.
+pitfalls:
+  - Writing only the successful path — the test is that without a failure record what another person reproduces is your conditions, not your result; the failure record describes the boundaries of those conditions.
+  - Parameters written only in the code — the test is that the document does not state the parameters (Kp 40 / Ki 200 / cycle 20 ms / filter 10 ms / window 100 ms), so a second person uses a 20 ms window (a quantisation error of 10.3%) rather than 100 ms (2.1%), and their "different result" comes from this item.
+  - Recording an alternative part by name only — the test is that what must be recorded are the quantities that enter the calculation — 12 pulses per revolution becomes 30 pulses per revolution, 0.665 mm per count becomes 0.266 mm per count, and Kp = 40 PWM/mm no longer corresponds to the same physical quantity.
+  - Not writing the tolerance into the test — the 5% of a 10 kΩ resistor is 9.5–10.5 kΩ, so the test 「reads 10 kΩ」 cannot hold (b3-15).
+  - Writing the acceptance standard as adjectives — "stable" and "reliable" are not reproducible; "in 10 runs it wobbles no more than 2 times" is a standard.
+  - Citations and licenses are not on the same level as the BOM — external figures and datasheets must have their source and license registered (`docs/citations.csv`), otherwise the document cannot be passed on.
+citations:
+  - title: Robot Design Project Report Guidelines（SJSU E10·写作目标明确写成「让同行能复现你的设计」）
+    url: https://www.sjsu.edu/e10/docs/RobotProjectReportGuideline_S15.pdf
+    license: 引用（未转载原文）
+  - title: Final Project Documentation Checklist（CMU 16-480·目标、结果与失败、代码与 CAD 原件、引用；CC-BY-4.0）
+    url: https://courses.ideate.cmu.edu/16-480/s2023/ref/text/assignments/documentation.html
+    license: 引用（未转载原文）
+  - title: The Engineering Design Process for VEX Robotics（2023-09-06）
+    url: https://www.youtube.com/watch?v=7Y-uR43SL9I
+    license: 引用（未转载原文）
+status: published
+updated: 2026-12-01
+---
+
+## 1. Concept in one sentence
+
+The purpose of a document is not "to explain", it is to let another person (or you at a later date) get the same number — the BOM, the wiring diagram, the parameters, the failure record, none of the four can be missing. The item that is missing is usually not the most expensive one, but the one that decides whether a test can hold.
+
+## 2. Why learn it
+
+Every test in b3-16 depends on one premise — you and another person are talking about the same machine and the same conditions. A document is the written version of that premise — it breaks "the same machine" into the code version and the hardware version and the test conditions, and it breaks "the same result" into the acceptance numbers and the number of measurements.
+
+This is also why this chapter and troubleshooting share one structure — the failure record is both an output of troubleshooting and part of the document. A document that writes only the successful path cannot be reproduced: it describes your conditions, while the failure record describes the boundaries of those conditions.
+
+## 3. Core concepts
+
+**3.1 The four kinds of information in a BOM (answering four kinds of failure)**
+
+1. identification — part + package + model. Writing only 「10 kΩ」 is not enough, you must write 0805, the tolerance, the polarity direction; if the package is wrong the test of the annular ring in b3-13 (0.125 mm against the IPC Class 2 floor of 0.15 mm) cannot even be raised.
+2. quantity and unit price — the quantity includes an allowance for losses (if you spoil 2 parts that is 2 parts). Three budget tiers — 120–180 / 350–500 / 1200–2000 yuan; the difference is not the price but which layer is made explicit (a board you drew yourself, the encoders).
+3. the alternative part — what is recorded is "the quantity that enters the calculation", not the name. 12 pulses per revolution becomes 30 pulses per revolution, the counts per revolution change from 307.2 (48 × 6.4) to 768 (120 × 6.4), and the distance per count changes from 0.665 mm to 0.266 mm:
+
+   $$d=\frac{\pi \times 65}{30 \times 4 \times 6.4}=\frac{204.2\ \text{mm}}{768}=0.266\ \text{mm per count}$$
+
+   Kp = 40 PWM/mm no longer corresponds to the same physical quantity — the same number, a different machine.
+4. source and batch — channel + date + batch. The thresholds of Hall and photoelectric parts change with the batch; the same model from a different batch makes the hysteresis window (1 V) disagree with the measured difference.
+
+Tolerance is data too — the 5% of a 10 kΩ resistor is 9.5–10.5 kΩ, so in the checks before power the test 「reads 10 kΩ」 cannot hold (b3-15).
+
+**3.2 The five items of reproducibility**
+
+| Item | What to write | What it becomes in a second person's hands if it is missing |
+|---|---|---|
+| ① the code version | the commit | another implementation of the same algorithm, a different number of wobbles, but nobody suspects the code |
+| ② the parameters | Kp 40 · Ki 200 · control cycle 20 ms · filter delay 10 ms · counting window 100 ms | they use a 20 ms window (a quantisation error of 10.3%) rather than 100 ms (2.1%) |
+| ③ the hardware version | the board revision, the package, the alternative part | after changing the motor, 0.665 mm per count becomes 0.266 mm per count |
+| ④ the test conditions | the ground material, the light, the battery SOC, the mounting height 5 mm | the black to white difference changes from 4.1 V to 1.6 V and the same threshold means something different |
+| ⑤ the acceptance numbers and the method | on a 3 m track it wobbles no more than 2 times · it stops 20 ± 3 cm · each item run 10 times with the spread recorded | "it ran" is not a standard and cannot be compared |
+
+Items ① and ③ together are "the same machine", item ④ is "the same conditions", item ⑤ is "the same result".
+
+**3.3 The six contents of a README**
+
+The goal, the materials (the BOM), the wiring diagram, the parameters, the acceptance standard, the failure record. The first four describe the machine, the fifth describes what success means, the sixth describes the boundary of success.
+
+**3.4 The five columns of a failure record (the third column must be a reading)**
+
+Look at how it works through one real record —
+
+1. the symptom — the stopping distance is 26 cm, the standard is 20 ± 3 cm (not "sometimes it does not stop").
+2. the conditions for reproducing it — 0.5 m/s, the same track, the same battery (the same SOC), a mounting height of 10 mm, 10 runs.
+3. the reading that is the test — a delay of 130 ms (filter 10 + control cycle 20 + decision and braking 100). To stop at 200 mm the decision must be triggered 135 mm from the obstacle, so the predicted stopping distance is 200 mm; the measured spread is 60 mm, which is the equivalent of a spread of 120 ms in the moment of decision.
+4. the conclusion (which layer) — quantisation is only 2.1% (about 4 mm in 200 mm) and slipping only 6% (about 12 mm), and neither explains 60 mm → the spread of the moment of decision (the sensor layer) — a hysteresis window of 1 V accounts for 63% of the difference of 1.6 V (a mounting height of 10 mm).
+5. the action and the rerun — change one variable only — the height back from 10 mm to 5 mm (the difference is 4.1 V, the window accounts for 24%), rerun 10 times, the spread falls to ±20 mm.
+
+The same symptom has three tests across three layers (quantisation in steps, slipping by encoder against tape measure, the moment of decision by timestamp) — only a reading can tell them apart.
+
+**3.5 Licenses and citations are on the same level as the BOM**
+
+External resources are linked and summarised only, not scraped; every citation registers its source, license and status. That is the reason `docs/citations.csv` exists — whether a document can be passed on depends on whether each piece of its external content has a license. Self-made figures are registered as CC BY 4.0, external links as 「引用（未转载原文）」.
+
+## 4. Figures and interaction
+
+<Figure name="bom" />
+
+<Figure name="repro" />
+
+<Figure name="record" />
+
+<Figure name="video" />
+
+## 5. Hands-on
+
+<HandsOn />
+
+## 6. Self-check
+
+<Quiz />
+
+## 7. Common pitfalls and debugging
+
+See the `pitfalls` in the frontmatter — the three most important — the parameters written only in the code (a second person uses a 20 ms window, so their "different result" comes from this item); an alternative part recorded by name rather than by the quantities that enter the calculation; writing only the successful path and no failure record.
+
+One test that covers all of it — every line of a document must be verifiable by a second person — each line of the BOM has a measurable quantity (pulse counts, tolerance, threshold), and the acceptance standard has a number of runs and a spread (10 runs, ±20 mm). If you cannot write a method of verification, that line is only a description.
+
+## 8. Sources and licenses
+
+External links are jumps and summaries only, the original text is not reproduced; the figures are self-made under CC BY 4.0. The full registry is in `docs/citations.csv`.

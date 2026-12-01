@@ -163,7 +163,7 @@ s4 起每个阶段文件末尾增加「本章用的固定数字」小节，正�
 | s3-driving | b3-07–09（mechanical-design · electronics · electrical-automation） | 9/17 | 8 | ■ |
 | s4-closed-loop | b3-10–12（programming-control 2 · sensing） | 12/17 | 5 | ■ |
 | s5-make-board | b3-13–15（electronics 2 · manufacturing） | 15/17 | 2 | ■ |
-| s6-assemble-test | b3-16–17（integration） | 17/17 | 0 | □ |
+| s6-assemble-test | b3-16–17（integration） | 17/17 | 0 | ■ |
 
 **验收**：≥120 章、≥150 SVG、8 条建造线项目页齐全、术语表 200+、搜索可命中全部内容、引用登记表无缺项。
 
