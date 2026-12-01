@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" role="img" aria-label="10 MΩ 表的负载误差随源阻抗走：10 kΩ 是 0.1%、100 kΩ 是 1%、1 MΩ 是 9.1%；源阻抗 5 kΩ 时误差 0.08 mV，小于一个台阶（0.806 mV），判不出来">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" role="img" aria-label="10 MΩ 表的负载误差随源阻抗走：10 kΩ 是 0.1%、100 kΩ 是 1%、1 MΩ 是 9.1%；1 kΩ 时 0.165 mV 小于一个台阶（0.806 mV），判不出来；曲线与一个台阶线相交于 4.9 kΩ（0.808 mV），按口径相等不算判得出">
   <style>
     .axis { fill: none; stroke: var(--c-muted); stroke-width: 1.5; }
     .bar { fill: color-mix(in srgb, var(--c-signal) 18%, transparent); stroke: var(--c-signal); stroke-width: 1.5; }
@@ -11,36 +11,37 @@
     .danger { fill: var(--c-danger); }
   </style>
 
-  <text class="lbl" x="40" y="28">误差 = 源阻抗 ÷ (源阻抗 + 10 MΩ)</text>
+  <text class="lbl" x="40" y="28">误差 = 源阻抗 ÷ (源阻抗 + 10 MΩ)，在 1.65 V 上换算成 mV</text>
+  <text class="lbl muted" x="40" y="46">刻度为对数（每十倍 40 px）；虚线是一个台阶（0.806 mV）</text>
 
   <!-- one step reference -->
-  <path class="line" d="M40 210 H520" />
-  <text class="lbl danger" x="360" y="202">一个 ADC 台阶 = 0.806 mV（判得出来的下限）</text>
+  <path class="line" d="M40 264 H520" />
+  <text class="lbl danger" x="396" y="258">一个台阶 0.806 mV</text>
+  <text class="lbl" x="40" y="248">曲线与台阶线相交于 4.9 kΩ（0.808 mV）：相等不算判得出</text>
 
   <g>
-    <rect class="below" x="60" y="186" width="60" height="24" />
-    <text class="lbl warn" x="60" y="176">0.08 mV</text>
-    <text class="lbl" x="60" y="234">源 5 kΩ</text>
-    <text class="lbl muted" x="60" y="252">判不出来</text>
+    <rect class="below" x="60" y="291" width="60" height="49" />
+    <text class="lbl warn" x="60" y="283">0.165 mV</text>
+    <text class="lbl" x="60" y="364">源 1 kΩ</text>
+    <text class="lbl warn" x="60" y="382">柱顶在台阶线之下：判不出来</text>
   </g>
   <g>
-    <rect class="bar" x="150" y="182" width="60" height="28" />
-    <text class="lbl signal" x="150" y="172">1.7 mV</text>
-    <text class="lbl" x="150" y="234">源 10 kΩ（0.1%）</text>
+    <rect class="bar" x="150" y="251" width="60" height="89" />
+    <text class="lbl signal" x="150" y="243">1.7 mV</text>
+    <text class="lbl" x="150" y="364">源 10 kΩ（0.1%）</text>
   </g>
   <g>
-    <rect class="bar" x="240" y="148" width="60" height="62" />
-    <text class="lbl signal" x="240" y="138">17 mV</text>
-    <text class="lbl" x="240" y="234">源 100 kΩ（1%）</text>
+    <rect class="bar" x="240" y="211" width="60" height="129" />
+    <text class="lbl signal" x="240" y="203">17 mV</text>
+    <text class="lbl" x="240" y="364">源 100 kΩ（1%）</text>
   </g>
   <g>
-    <rect class="bar" x="330" y="96" width="60" height="114" />
-    <text class="lbl signal" x="330" y="86">150 mV</text>
-    <text class="lbl" x="330" y="234">源 1 MΩ（9.1%）</text>
+    <rect class="bar" x="330" y="173" width="60" height="167" />
+    <text class="lbl signal" x="330" y="165">150 mV</text>
+    <text class="lbl" x="330" y="364">源 1 MΩ（9.1%）</text>
   </g>
 
-  <path class="axis" d="M40 300 H520" />
-  <text class="lbl" x="40" y="326">同一个表、同一个 1.65 V，误差只由源阻抗决定。</text>
-  <text class="lbl muted" x="40" y="350">条件：DC 电压档、输入阻抗 10 MΩ、读数在 1.65 V 上换算成台阶。</text>
-  <text class="lbl" x="40" y="380">判据：写「误差 + 条件」，不写「表很准」。</text>
+  <path class="axis" d="M40 340 H520" />
+  <text class="lbl" x="40" y="404">同一个表、同一个 1.65 V，误差只由源阻抗决定；同一个数在两个源阻抗上给出两个结论。</text>
+  <text class="lbl muted" x="40" y="424">条件：DC 电压档、输入阻抗 10 MΩ、读数在 1.65 V 上换算成台阶。</text>
 </svg>

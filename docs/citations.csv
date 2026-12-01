@@ -12,7 +12,7 @@ c093,自制图示：功率是电流的平方乘以电阻：220 Ω 上 31.8 mA �
 c094,Resistors（SparkFun Learn）,https://learn.sparkfun.com/tutorials/resistors,引用（未转载原文）,b1-03-resistor-power-rating,外链+摘要,2026-12-01,active
 c095,"Pick the Wrong Resistor Power Rating?（TheElectroBench, 2021-02-07）",https://www.youtube.com/watch?v=NtJGvyIYUGY,引用（未转载原文）,b1-03-resistor-power-rating,外链+摘要,2026-12-01,active
 c096,自制图示：100 kΩ 上 100 kΩ 的分压，中点算出 1.65 V；表并在下臂上把它变成 99.01 kΩ，读数 1.642 V，差 8 mV，约 10 个 ADC 台阶（0.806 mV）。,content/assets/svg/electronics/meter-loading.svg,CC BY 4.0,b1-04-measuring-voltage,自制 svg,2026-12-01,active
-c097,自制图示：误差随源阻抗走：10 kΩ 是 0.1%、100 kΩ 是 1%、1 MΩ 是 9.1%；源阻抗低于 5 kΩ 时误差 0.08 mV，小于一个台阶（0.806 mV），判不出来。,content/assets/svg/electronics/source-impedance-error.svg,CC BY 4.0,b1-04-measuring-voltage,自制 svg,2026-12-01,active
+c097,自制图示：误差随源阻抗走：10 kΩ 是 0.1%、100 kΩ 是 1%、1 MΩ 是 9.1%；1 kΩ 时 0.165 mV 小于一个台阶（0.806 mV），判不出来；曲线与一个台阶线相交于 4.9 kΩ（0.808 mV），按口径相等不算判得出。,content/assets/svg/electronics/source-impedance-error.svg,CC BY 4.0,b1-04-measuring-voltage,自制 svg,2026-12-01,active
 c098,"Measurement Errors-Meter Loading（Darryl Morrell, 2012-01-11）",https://www.youtube.com/watch?v=ULcrfjn-GHc,引用（未转载原文）,b1-04-measuring-voltage,外链+摘要,2026-12-01,active
 c099,自制图示：电流档必须串进回路，串进去的是约 3.2 Ω 的 shunt（burden 约 0.1 V）。理想 31.8 mA，实测 31.4 mA，差 1.4%——差值归给 shunt。,content/assets/svg/electronics/ammeter-shunt.svg,CC BY 4.0,b1-05-measuring-current-and-continuity,自制 svg,2026-12-01,active
 c100,自制图示：蜂鸣只证明导通（阈值约 30 Ω），不证明有压降与电流：220 Ω 不响，却流过 31.8 mA、分到 7.0 V；表笔短接约 0.1 Ω 才响。,content/assets/svg/electronics/continuity-vs-power.svg,CC BY 4.0,b1-05-measuring-current-and-continuity,自制 svg,2026-12-01,active

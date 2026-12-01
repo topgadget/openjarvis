@@ -25,16 +25,16 @@
     {
       "id": "q4",
       "question": "The divider branch carries 16.5 µA and the meter draws 0.16 µA at 1.642 V. What is the reading error?",
-      "options": ["about 0.5%", "about 1%", "about 2%", "about 0.08%"],
+      "options": ["about 0.5%", "about 1%", "about 2%", "about 0.1%"],
       "answer": 0,
       "explain": "The current ratio is about 1%; the divider ratio goes from 0.5 to 0.4975, so the reading error is about 0.5% — the two numbers are not the same quantity."
     },
     {
       "id": "q5",
       "question": "At which source impedance is the meter's loading error smaller than one ADC step (0.806 mV)?",
-      "options": ["100 kΩ", "10 kΩ", "5 kΩ", "1 MΩ"],
+      "options": ["100 kΩ", "10 kΩ", "1 kΩ", "1 MΩ"],
       "answer": 2,
-      "explain": "At 5 kΩ the error is 0.08 mV, below one step; you cannot say there is no error, only that it cannot be judged."
+      "explain": "At 1 kΩ the error is 0.165 mV, below one step (0.806 mV), so it cannot be judged; the curve crosses the one-step line at 4.9 kΩ (0.808 mV), and equality does not count as judgeable — the E12 value 5.1 kΩ (0.841 mV) is what can be judged."
     },
     {
       "id": "q6",

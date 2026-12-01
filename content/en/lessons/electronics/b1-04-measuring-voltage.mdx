@@ -18,7 +18,7 @@ media:
   - name: source-impedance-error
     type: svg
     src: assets/svg/electronics/source-impedance-error.svg
-    caption: "Error follows source impedance: 10 kΩ gives 0.1%, 100 kΩ gives 1%, 1 MΩ gives 9.1%; below 5 kΩ the error is 0.08 mV, smaller than one step (0.806 mV), so it cannot be judged."
+    caption: "Error follows source impedance: 10 kΩ gives 0.1%, 100 kΩ gives 1%, 1 MΩ gives 9.1%; at 1 kΩ the error is 0.165 mV, below one step (0.806 mV), so it cannot be judged; the curve crosses the one-step line at 4.9 kΩ (0.808 mV), and equality does not count as judgeable."
     source: self-made
     license: CC BY 4.0
 quiz: en/quizzes/electronics/b1-04-measuring-voltage.json
@@ -28,17 +28,19 @@ hands_on:
     - breadboard
     - "two 100 kΩ resistors (forming a divider on 3.3 V)"
     - "one 10 kΩ resistor (as the high-impedance source)"
+    - "one 1 kΩ resistor (as the low-impedance comparison)"
     - "3.3 V supply (the ESP32's 3.3 V rail, or a regulated output)"
   steps:
     - "Calculate first: the midpoint of 100 kΩ on top and 100 kΩ on the bottom on 3.3 V is 1.65 V."
     - "Read the midpoint with the meter and write the reading next to the calculated number, stating that the meter's input impedance is 10 MΩ."
     - "Back-calculate the error with 10 MΩ: 100 kΩ becomes 99.01 kΩ under the meter, the reading is 1.642 V, 8 mV lower, about 10 steps."
     - "Read once more with the 10 kΩ source; the error is about 0.1% and the reading 1.648 V (1.7 mV lower, about 2 steps)."
+    - "Read once more with the 1 kΩ source: the error is 0.165 mV, smaller than one step (0.806 mV), so this one cannot be judged; to be judgeable the source impedance must be above the crossing point of 4.9 kΩ (the E12 value you can buy is 5.1 kΩ, error 0.841 mV)."
   expected: "On a high-impedance source the reading is lower than the calculated number, and the difference must be explained away by 10 MΩ. Calculation, meter and back-calculation must give the same number at the same reference point under the same conditions; if they do not agree, the reference point or the source impedance was not written out."
 pitfalls:
   - "Treating the meter reading as 'the voltage the circuit had before': the moment the meter is connected across the circuit it is a load (10 MΩ is still a load)."
   - "Judging a threshold on a high-impedance node: at 100 kΩ source impedance the error is 1%, and this is the origin of the hysteresis-window problem in b3-11."
-  - "Criterion resolution below the quantity judged: at 5 kΩ source impedance the error is 0.08 mV, below one step (0.806 mV), so you cannot claim 'no error', only 'cannot be judged'."
+  - "Criterion resolution below the quantity judged: at 1 kΩ source impedance the error is 0.165 mV, below one step (0.806 mV), so you cannot claim 'no error', only 'cannot be judged'."
   - "Writing two numbers as one: the current the meter draws is about 1% of the branch current, while the reading error is 0.5% — two ways of writing the same fact, not the same quantity."
 citations:
   - title: "Measurement Errors-Meter Loading（Darryl Morrell, 2012-01-11）"
@@ -67,7 +69,7 @@ The numbers in stage one were calculated; this stage checks them with a meter. B
 
 **Two ways of writing the same fact**: the meter draws 1.642 V ÷ 10 MΩ = 0.16 µA, while the divider branch carries 16.5 µA, a ratio of about 1%. The lower arm therefore falls from 100 kΩ to 99.01 kΩ, the divider ratio from 0.5 to 0.4975, and the reading error is 0.5%. These two numbers (the current ratio of about 1% and the reading error of 0.5%) are not the same quantity and must be written separately.
 
-**The resolution of a criterion must be finer than the quantity it judges**: at 5 kΩ source impedance the error is 0.08 mV, smaller than one step (0.806 mV) — here you cannot say "there is no error", only "it cannot be judged". Not being able to judge is not a failure; writing out the boundary of what cannot be judged is the criterion.
+**The resolution of a criterion must be finer than the quantity it judges**: at 1 kΩ source impedance the error is 0.165 mV, smaller than one step (0.806 mV) — here you cannot say "there is no error", only "it cannot be judged". The curve crosses the one-step line at 4.9 kΩ (0.808 mV): by the rule that resolution must be finer than the quantity judged, equality does not count as judgeable, and the E12 value you can buy, 5.1 kΩ (error 0.841 mV, 1.04 steps), is what can be judged. What is judged here is whether the error itself can be seen; b1-09 judges whether three sources fall inside the same step — the two quantities are not the same. Not being able to judge is not a failure; writing out the boundary of what cannot be judged is the criterion.
 
 ## 4. Figures and interaction
 
@@ -91,7 +93,7 @@ Four columns in the record table: the calculated number, the number the meter re
 
 - **Treating the reading as the original value**: the meter changes the circuit as soon as it is connected; on a high-impedance node the error can reach 1% (a 100 kΩ source).
 - **Judging thresholds on a high-impedance node**: this is the origin of the hysteresis window in b3-11 — a threshold must carry its source impedance.
-- **Resolution below the quantity judged**: 0.08 mV is smaller than one step (0.806 mV); if it cannot be judged, say that it cannot be judged.
+- **Resolution below the quantity judged**: at 1 kΩ the 0.165 mV is smaller than one step (0.806 mV); if it cannot be judged, say that it cannot be judged — the boundary is 4.9 kΩ (0.808 mV), where equality does not count as judgeable.
 - **Mixing the current ratio with the reading error**: about 1% and 0.5% are two quantities, and when they are written on the same row it must be stated which is which.
 
 ## 8. Sources and licenses

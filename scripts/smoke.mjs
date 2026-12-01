@@ -464,7 +464,7 @@ for (const id of b1s2Ids) b1s2Pages[id] = await (await fetch(BASE + `/zh/lesson/
 const b1s2Checks = [
   ['b1-04 表也是负载（算 1.65 V、读 1.642 V、下臂被并成 99.01 kΩ）', b1s2Pages[b1s2Ids[0]].includes('1.65 V') && b1s2Pages[b1s2Ids[0]].includes('1.642 V') && b1s2Pages[b1s2Ids[0]].includes('99.01 kΩ')],
   ['b1-04 误差随源阻抗走（10 kΩ 0.1% 对 100 kΩ 1% 对 1 MΩ 9.1%）', b1s2Pages[b1s2Ids[0]].includes('0.1%') && b1s2Pages[b1s2Ids[0]].includes('1%') && b1s2Pages[b1s2Ids[0]].includes('9.1%')],
-  ['b1-04 判不出的边界（5 kΩ 上 0.08 mV 小于一个台阶 0.806 mV）', b1s2Pages[b1s2Ids[0]].includes('0.08 mV') && b1s2Pages[b1s2Ids[0]].includes('0.806 mV') && b1s2Pages[b1s2Ids[0]].includes('判不出来')],
+  ['b1-04 判不出的边界（1 kΩ 上 0.165 mV 小于一个台阶 0.806 mV、相交点 4.9 kΩ 上 0.808 mV，相等不算判得出）', b1s2Pages[b1s2Ids[0]].includes('0.165 mV') && b1s2Pages[b1s2Ids[0]].includes('0.806 mV') && b1s2Pages[b1s2Ids[0]].includes('4.9 kΩ') && b1s2Pages[b1s2Ids[0]].includes('判不出来') && b1s2Pages[b1s2Ids[0]].includes('相等不算判得出')],
   ['b1-04 同一个事实的两种写法分开（电流比约 1% 对读数误差 0.5%）', b1s2Pages[b1s2Ids[0]].includes('0.16 µA') && b1s2Pages[b1s2Ids[0]].includes('16.5 µA') && b1s2Pages[b1s2Ids[0]].includes('0.5%')],
   ['b1-05 差值归给具体元件（31.8 mA 对 31.4 mA、1.4%、shunt 3.2 Ω）', b1s2Pages[b1s2Ids[1]].includes('31.8 mA') && b1s2Pages[b1s2Ids[1]].includes('31.4 mA') && b1s2Pages[b1s2Ids[1]].includes('1.4%') && b1s2Pages[b1s2Ids[1]].includes('3.2 Ω')],
   ['b1-05 蜂鸣是阈值判据不是电流判据（约 30 Ω 对 220 Ω 上的 7.0 V）', b1s2Pages[b1s2Ids[1]].includes('30 Ω') && b1s2Pages[b1s2Ids[1]].includes('220 Ω') && b1s2Pages[b1s2Ids[1]].includes('7.0 V')],
