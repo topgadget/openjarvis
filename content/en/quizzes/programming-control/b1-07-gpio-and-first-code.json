@@ -1,0 +1,72 @@
+{
+  "lesson": "b1-07-gpio-and-first-code",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "In this criterion, what are '40 mA' and '20 mA' respectively?",
+      "options": [
+        "Two ways of writing the same quantity",
+        "40 mA is the absolute maximum per pin, 20 mA is the working point",
+        "40 mA is the average, 20 mA is the peak",
+        "20 mA is the absolute maximum, 40 mA is the working point"
+      ],
+      "answer": 1,
+      "explain": "The criterion writes the working point 20 mA; the limit 40 mA appears only when it is exceeded."
+    },
+    {
+      "id": "q2",
+      "question": "A 3.3 V system, Vf 2.0 V, a buyable 68 Ω: what is the current?",
+      "options": ["20 mA", "21.0 mA", "40 mA", "19.1 mA"],
+      "answer": 3,
+      "explain": "1.3 V ÷ 68 Ω = 19.1 mA, which is 4.5% below the demanded 20 mA."
+    },
+    {
+      "id": "q3",
+      "question": "Where does the lower limit resistor 32.5 Ω come from?",
+      "options": [
+        "1.3 V ÷ 40 mA",
+        "3.3 V ÷ 40 mA",
+        "2.0 V ÷ 20 mA",
+        "1.3 V ÷ 20 mA"
+      ],
+      "answer": 0,
+      "explain": "Below 32.5 Ω you are already at the per-pin limit 40 mA before selecting a value."
+    },
+    {
+      "id": "q4",
+      "question": "The same 20 mA gives 26 mW on the 65 Ω and 40 mW on the LED: why two powers?",
+      "options": [
+        "Because one of them is written as a peak",
+        "Because the meter is also a load",
+        "Because 2.0 V and 1.3 V are two different drops",
+        "Because the basis was written wrong"
+      ],
+      "answer": 2,
+      "explain": "1.3 V × 20 mA = 26 mW, 2.0 V × 20 mA = 40 mW; the same current landing on two components."
+    },
+    {
+      "id": "q5",
+      "question": "The code uploads fine but the reading drifts: what do you check first?",
+      "options": [
+        "The constants in the code",
+        "How many ground connections there are (b1-06)",
+        "The resistor tolerance",
+        "The meter accuracy"
+      ],
+      "answer": 1,
+      "explain": "When the reference point does not hold, the reading has no meaning; the criterion must state which point it is read against."
+    },
+    {
+      "id": "q6",
+      "question": "With 68 Ω you read 19.1 mA (a difference of 4.5%). Is that a mistake in arithmetic?",
+      "options": [
+        "Yes, it should be exactly 20 mA",
+        "No, but the criterion can only write the measured value",
+        "No, because 68 Ω is an ideal value",
+        "No, it is a value-selection error written into the document: 68 Ω → 19.1 mA is an E12 value, 65 Ω is the demand"
+      ],
+      "answer": 3,
+      "explain": "The value-selection error is written into the document (E12), not counted as a mistake; the criterion writes whether the reading lands back on the formula."
+    }
+  ]
+}

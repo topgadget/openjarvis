@@ -1,0 +1,62 @@
+{
+  "lesson": "b1-08-pwm-duty-and-average",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "At 1 kHz (period 1 ms), what is the average of a 50% duty cycle?",
+      "options": ["0.825 V", "1.65 V", "3.3 V", "0 V"],
+      "answer": 1,
+      "explain": "50% × 3.3 V = 1.65 V; when the instrument window covers 100 cycles (a whole number), what is read is the average."
+    },
+    {
+      "id": "q2",
+      "question": "The same 100 ms window covers only 0.1 of a cycle at 1 Hz: what do you read then?",
+      "options": [
+        "The average of 1.65 V",
+        "The ripple of 8.25 mV",
+        "100 cycles",
+        "The landing point, 3.3 V or 0 V"
+      ],
+      "answer": 3,
+      "explain": "The instrument window must cover a whole number of cycles (here it must be at least 1 s), otherwise you read the landing point rather than the average."
+    },
+    {
+      "id": "q3",
+      "question": "What are the cutoff frequency and the time constant of 1 kΩ + 100 µF?",
+      "options": [
+        "1.59 Hz and 0.1 s",
+        "0.1 Hz and 1.59 s",
+        "1.59 Hz and 1 s",
+        "10 Hz and 0.1 s"
+      ],
+      "answer": 0,
+      "explain": "The time constant τ = RC = 0.1 s; the cutoff frequency fc = 1 ÷ (2π × 0.1 s) ≈ 1.59 Hz."
+    },
+    {
+      "id": "q4",
+      "question": "At 1 kHz the ripple is 8.25 mV (about 10 steps); what does the same formula give at 100 Hz (period 10 ms)?",
+      "options": ["8.25 mV", "82 mV", "82.5 mV", "0.806 mV"],
+      "answer": 2,
+      "explain": "3.3 × 50% × 50% × 10 ms ÷ 0.1 s = 82.5 mV, about 102 steps (step 0.806 mV)."
+    },
+    {
+      "id": "q5",
+      "question": "Why is the same 82 mV two quantities?",
+      "options": [
+        "The ripple at 100 Hz and the settling error at 3τ are the same number",
+        "The ripple at 100 Hz and the settling error at 3τ are two quantities",
+        "The ripple at 1 kHz and the settling error at 3τ are two quantities",
+        "82 mV and 82.5 mV are the same quantity"
+      ],
+      "answer": 1,
+      "explain": "The same number falling on two quantities must be written separately: the ripple at 100 Hz, the settling error at 3τ."
+    },
+    {
+      "id": "q6",
+      "question": "How long do you have to wait to decide to 1 step (0.806 mV)?",
+      "options": ["0.3 s", "0.1 s", "1 s", "7.6τ ≈ 0.76 s"],
+      "answer": 3,
+      "explain": "At 3τ = 0.3 s the error is still 82 mV (about 102 steps); deciding to 1 step needs 7.6τ ≈ 0.76 s."
+    }
+  ]
+}

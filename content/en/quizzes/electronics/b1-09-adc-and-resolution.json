@@ -1,0 +1,62 @@
+{
+  "lesson": "b1-09-adc-and-resolution",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "At 12 bit on a 3.3 V reference, which step does 1.65 V land on?",
+      "options": ["4096", "2047", "2048", "0.806"],
+      "answer": 2,
+      "explain": "The step width is 0.806 mV: 1.65 ÷ 0.806 = 2047.1, so dividing by the rounded step writes 2047; computed as 3.3 V ÷ 4096 it is 2048, and the value-selection error is written into the document."
+    },
+    {
+      "id": "q2",
+      "question": "The same reading 2048 on a 3.2 V reference corresponds to which voltage?",
+      "options": ["1.60 V", "1.65 V", "50 mV", "62 steps"],
+      "answer": 0,
+      "explain": "2048 × 0.781 mV = 1.60 V, which is 50 mV away from the 1.65 V under the 3.3 V reference, about 62 steps."
+    },
+    {
+      "id": "q3",
+      "question": "Why cannot the quantisation error of ±0.403 mV be read?",
+      "options": [
+        "Because it is below 0.4 mV",
+        "Because it is half a step (0.806 ÷ 2 = 0.403)",
+        "Because the noise floor is 7.3 mV",
+        "Because the meter is also a load"
+      ],
+      "answer": 1,
+      "explain": "Half a step cannot be decided: the criterion writes a reading, not an adjective; to write 'resolved to 0.4 mV' you must first state the step width."
+    },
+    {
+      "id": "q4",
+      "question": "At 10 bit the step is 3.22 mV, 4 times the 12 bit one; can the scatter criterion of ≤3 steps be decided?",
+      "options": [
+        "Yes, it can be decided",
+        "Yes, because after averaging it is 2.3 mV",
+        "No, because the reference is 3.2 V",
+        "No, because the quantity being judged is smaller than the step width"
+      ],
+      "answer": 3,
+      "explain": "The 10 bit step width of 3.22 mV is wider than the scatter criterion of 2.42 mV (3 steps × 0.806 mV), so it cannot be decided."
+    },
+    {
+      "id": "q5",
+      "question": "With a noise floor of 7.3 mV (about 9 steps), what is it after averaging 10 readings?",
+      "options": ["0.806 mV", "0.403 mV", "2.3 mV", "3.22 mV"],
+      "answer": 2,
+      "explain": "7.3 ÷ √10 = 2.3 mV, about 3 steps (carried from b3-05); averaging changes the scatter, not the step width."
+    },
+    {
+      "id": "q6",
+      "question": "On a 1 kΩ source impedance a 10 MΩ meter introduces 0.165 mV and can be decided; what happens at 4.9 kΩ?",
+      "options": [
+        "It introduces 0.808 mV, exactly 1 step, so it cannot be decided",
+        "It introduces 0.165 mV, and it can be decided",
+        "It introduces 50 mV, and it cannot be decided",
+        "It introduces 2.42 mV, and it can be decided"
+      ],
+      "answer": 0,
+      "explain": "The criterion has to write the source impedance: a 10 MΩ meter on 4.9 kΩ is exactly 1 step (0.806 mV), which is the boundary at which it cannot be decided."
+    }
+  ]
+}

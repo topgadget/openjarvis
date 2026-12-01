@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 430" role="img" aria-label="50% 占空比没有中间电压：只有快慢开关；平均 = 50% × 3.3 V = 1.65 V，但仪器读数取决于积分窗口——1 kHz 时 100 ms 窗口覆盖 100 个周期（整数），1 Hz 时同一个窗口只覆盖 0.1 个周期">
+  <style>
+    .w { fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; }
+    .avg { fill: none; stroke: var(--c-accent); stroke-width: 2; stroke-dasharray: 6 5; }
+    .axis { fill: none; stroke: var(--c-muted); stroke-width: 1.5; }
+    .win { fill: color-mix(in srgb, var(--c-warn) 20%, transparent); stroke: var(--c-warn); stroke-width: 1.5; }
+    .lbl { font: 13px/1.35 ui-monospace, monospace; fill: var(--c-ink); }
+    .accent { fill: var(--c-accent); }
+    .muted { fill: var(--c-muted); }
+    .warn { fill: var(--c-warn); }
+  </style>
+
+  <text class="lbl" x="40" y="26">A · 1 kHz（周期 1 ms）：窗口覆盖整数个周期</text>
+  <path class="axis" d="M60 170 H460" />
+  <text class="lbl muted" x="466" y="174">0 V</text>
+  <text class="lbl muted" x="466" y="94">3.3 V</text>
+  <path class="w" d="M60 90 H110 V170 H160 V90 H210 V170 H260 V90 H310 V170 H360 V90 H410 V170 H460" />
+  <path class="win" d="M60 78 H460 V182 H60 Z" />
+  <path class="avg" d="M60 130 H460" />
+  <text class="lbl accent" x="366" y="124">平均 1.65 V = 50% × 3.3 V</text>
+  <text class="lbl warn" x="66" y="204">100 ms 慢档窗口 = 100 个周期（整数）→ 读到 1.65 V</text>
+
+  <text class="lbl" x="40" y="248">B · 1 Hz（周期 1 s）：同一个 100 ms 窗口只覆盖 0.1 个周期</text>
+  <path class="axis" d="M60 370 H460" />
+  <path class="w" d="M60 290 H260 V370 H460" />
+  <path class="win" d="M60 278 H100 V382 H60 Z" />
+  <text class="lbl warn" x="106" y="296">100 ms 窗口（0.1 个周期）</text>
+  <text class="lbl" x="106" y="314">读的是落点：3.3 V 或 0 V，不是 1.65 V</text>
+  <text class="lbl muted" x="66" y="402">窗口必须覆盖整数个周期（这里要 ≥ 1 s），否则「平均」是仪器的口径而不是信号的口径</text>
+</svg>

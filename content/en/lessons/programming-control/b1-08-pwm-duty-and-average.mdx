@@ -1,0 +1,98 @@
+---
+id: b1-08-pwm-duty-and-average
+title:
+  zh: 占空比与平均值：开关没有中间电压
+  en: "Duty Cycle and the Average: A Switch Has No Middle Voltage"
+level: L0
+discipline: programming-control
+build: b1-board-lights
+stage: s3-the-microcontroller
+prereqs: [b1-07-gpio-and-first-code]
+media:
+  - name: duty-cycle-50-percent
+    type: svg
+    src: assets/svg/programming-control/duty-cycle-50-percent.svg
+    caption: "50% duty cycle has no middle voltage, only two landing points (high and low); the average is 50% × 3.3 V = 1.65 V, but the reading depends on the integrating window: at 1 kHz a 100 ms window covers 100 cycles (a whole number), at 1 Hz the same window covers only 0.1 of a cycle."
+    source: self-made
+    license: CC BY 4.0
+  - name: rc-filter-1k-100uf
+    type: svg
+    src: assets/svg/programming-control/rc-filter-1k-100uf.svg
+    caption: "1 kΩ + 100 µF: cutoff frequency 1.59 Hz, time constant 0.1 s; the ripple grows with the period — 8.25 mV at 1 kHz (about 10 steps), 82.5 mV at 100 Hz (about 102 steps)."
+    source: 自制
+    license: CC BY 4.0
+quiz: en/quizzes/programming-control/b1-08-pwm-duty-and-average.json
+hands_on:
+  materials:
+    - ESP32 board (powered over USB)
+    - 1 kΩ resistor
+    - 100 µF electrolytic capacitor
+    - Multimeter (DC voltage range, slow range with a 100 ms integrating window)
+  steps:
+    - "Output a 50% duty cycle and read the average on the slow range: 1.65 V (the 100 ms window covers 100 cycles at 1 kHz, a whole number)."
+    - "Drop the frequency to 1 Hz: the same window covers only 0.1 of a cycle, and the reading becomes the landing point, 3.3 V or 0 V."
+    - "Connect 1 kΩ + 100 µF and read after 3τ = 0.3 s: the error is still 82 mV (about 102 steps)."
+    - "Wait 7.6τ ≈ 0.76 s, the error falls to 0.825 mV, which is 1 step, and only then can the criterion be decided."
+    - "Read the PWM directly without filtering and plot 100 readings as a histogram: two peaks at 0 V and 3.3 V, with no 1.65 V."
+  expected: "Three sources agree: the calculated 1.65 V, the 1.65 V read back after filtering, and the histogram that has no 1.65 V — the first two are averages, the third is an instantaneous quantity. The criterion writes the ratio of window to period (100 ms against 1 ms is 100 cycles; against 1 s it is 0.1 of a cycle), not the word 'stable'."
+pitfalls:
+  - "Treating duty cycle as a voltage: on a 3.3 V system 50% is not a 1.65 V source, it is an average, and you only read it when the instrument window covers a whole number of cycles."
+  - "The instrument's integrating window does not match the period of the measured signal: a 100 ms window reads an average at 1 kHz and a landing point at 1 Hz."
+  - "The same 82 mV is two quantities: the ripple at 100 Hz and the settling error at 3τ have to be written separately."
+  - "Reading unfiltered PWM gives two peaks (0 V and 3.3 V); calling that an 'average of 1.65 V' is a basis error."
+citations:
+  - title: "PWM Outputs | Raspberry Pi Pico Workshop Ch 2.7（Core Electronics, 2024-02-06）"
+    url: https://www.youtube.com/watch?v=prLQYFB2jP4
+    license: 引用（未转载原文）
+status: published
+updated: 2026-12-01
+---
+
+## 1. One-sentence concept
+
+Duty cycle is not a voltage: 50% has only two landing points (high and low), 1.65 V is an average, and whether you can read it depends on whether the instrument's integrating window covers a whole number of cycles.
+
+## 2. Why learn it
+
+The code in b1-07 can only flip; this chapter turns the flip into a measurable quantity. The PID output in b3-11 and the potentiometer reading in b1-11 both rest on the basis of "the average", and the average belongs to the instrument, not to the signal — write the window wrong and the reading is no longer the same quantity.
+
+## 3. Core concepts
+
+**The average**: 50% × 3.3 V = 1.65 V; 25% → 0.825 V, 75% → 2.475 V. The same formula with a different duty cycle, the same basis.
+
+**Window against period**: the meter's slow range integrates over 100 ms. At 1 kHz (period 1 ms) it covers 100 cycles (a whole number), so it reads the average; at 1 Hz (period 1 s) the same window covers only 0.1 of a cycle, so it reads the landing point. This criterion requires a window of at least 1 s, or the signal must be raised to a frequency the window can cover with a whole number of cycles.
+
+**The RC filter**: 1 kΩ + 100 µF, so τ = RC = 0.1 s and the cutoff frequency fc = 1.59 Hz. Ripple ≈ V · d(1−d) · T ÷ τ: at 1 kHz, 3.3 × 50% × 50% × 1 ms ÷ 0.1 s = 8.25 mV (about 10 steps); at 100 Hz (period 10 ms) the same formula gives 82.5 mV (about 102 steps), and the filter is not keeping up.
+
+**Settling time**: at 3τ = 0.3 s the settling error is still 82 mV (about 102 steps); to decide it to 1 step (0.806 mV) you need 7.6τ ≈ 0.76 s. The same 82 mV falls on two quantities (the ripple at 100 Hz, the settling error at 3τ) and has to be written separately.
+
+**The histogram**: read the PWM directly without filtering and plot 100 readings, and you get two peaks at 0 V and 3.3 V with no 1.65 V in between — the distribution of an instantaneous quantity is not the average.
+
+## 4. Figures and interaction
+
+<Figure name="duty-cycle-50-percent" />
+
+<Figure name="rc-filter-1k-100uf" />
+
+The left figure separates "the average" from "the window": with the same 50%, you read 1.65 V when the window covers a whole number of cycles and the landing point when it covers 0.1 of a cycle. The right figure shows the filtered ripple growing with the period (8.25 mV at 1 kHz, 82.5 mV at 100 Hz), and writes the settling error and the ripple separately. `duty-cycle-average.svg` belongs to the 20%/60% set in b3-03, and `rc-filter-pwm.svg` to the 10 kΩ + 10 µF in b3-03; the same figure name cannot draw two sets of numbers, so new names are used here.
+
+## 5. Hands-on experiment
+
+<HandsOn />
+
+A criterion row must write out the conditions in full (duty cycle + frequency + window + measurement method). The same number is recorded on two bases separately: the ripple of 82.5 mV at 100 Hz and the settling error of 82 mV at 3τ cannot be merged into one row.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common pitfalls and troubleshooting
+
+- **Treating duty cycle as a voltage**: 1.65 V is an average, readable only when the window covers a whole number of cycles.
+- **Window not matching the period**: a 100 ms window reads an average at 1 kHz and a landing point at 1 Hz.
+- **Mixing the two 82 mV**: the ripple at 100 Hz and the settling error at 3τ are two quantities.
+- **Reading the two histogram peaks as an average**: the distribution of an instantaneous quantity cannot stand in for the average.
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figures and the experiment on this page are self-made under CC BY 4.0; external links are only linked and summarised, the original text is not reproduced.

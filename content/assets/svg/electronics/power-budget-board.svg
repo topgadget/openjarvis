@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" role="img" aria-label="板的电源预算：USB 5 V、上限 500 mA；LDO 从 5 V 降到 3.3 V；ESP32 平均 40 mA、峰值 240 mA；加 LED 后平均 60 mA、峰值 260 mA，余量 240 mA；平均决定容量，峰值决定电源与热">
+  <style>
+    .w { fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; }
+    .axis { fill: none; stroke: var(--c-muted); stroke-width: 1.5; }
+    .avg { fill: color-mix(in srgb, var(--c-accent) 20%, transparent); stroke: var(--c-accent); stroke-width: 1.5; }
+    .pk { fill: none; stroke: var(--c-danger); stroke-width: 1.5; }
+    .limit { fill: none; stroke: var(--c-warn); stroke-width: 1.5; stroke-dasharray: 6 5; }
+    .lbl { font: 13px/1.35 ui-monospace, monospace; fill: var(--c-ink); }
+    .accent { fill: var(--c-accent); }
+    .muted { fill: var(--c-muted); }
+    .warn { fill: var(--c-warn); }
+    .danger { fill: var(--c-danger); }
+  </style>
+
+  <text class="lbl" x="40" y="26">5 V 进 · 3.3 V 出（LDO）· 上限 500 mA</text>
+  <text class="lbl muted" x="40" y="44">实心 = 平均（决定容量）· 外框 = 峰值（决定电源与热）</text>
+
+  <!-- ESP32 -->
+  <text class="lbl" x="40" y="80">ESP32</text>
+  <rect class="avg" x="120" y="70" width="32" height="22" />
+  <rect class="pk" x="120" y="70" width="192" height="22" />
+  <text class="lbl accent" x="158" y="86">40 mA</text>
+  <text class="lbl danger" x="320" y="86">240 mA</text>
+
+  <!-- LED -->
+  <text class="lbl" x="40" y="140">LED（65 Ω）</text>
+  <rect class="avg" x="120" y="130" width="16" height="22" />
+  <text class="lbl accent" x="144" y="146">20 mA（稳态，不另立峰值）</text>
+
+  <!-- total -->
+  <text class="lbl" x="40" y="200">合计</text>
+  <rect class="avg" x="120" y="190" width="48" height="22" />
+  <rect class="pk" x="120" y="190" width="208" height="22" />
+  <text class="lbl accent" x="176" y="206">60 mA</text>
+  <text class="lbl danger" x="336" y="206">260 mA</text>
+
+  <!-- limit -->
+  <path class="limit" d="M460 60 V240" />
+  <text class="lbl warn" x="466" y="70">500 mA</text>
+  <text class="lbl warn" x="340" y="252">余量 240 mA</text>
+
+  <path class="w" d="M40 280 H520" />
+  <text class="lbl" x="40" y="306">LDO 上的压降 1.7 V：60 mA → 102 mW（平均）· 260 mA → 442 mW（峰值）</text>
+  <text class="lbl warn" x="40" y="324">输入必须 ≥ 3.5 V（3.3 V + dropout 0.2 V）；低于它，输出跟着输入走，3.3 V 不再成立</text>
+  <text class="lbl muted" x="40" y="342">同一个「40 mA」在两个量上：GPIO 单脚上限（b1-07）与整机平均电流——这里指的是后者</text>
+</svg>

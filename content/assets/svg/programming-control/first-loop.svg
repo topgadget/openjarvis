@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 340" role="img" aria-label="blink 的完整信号链：代码只选通，不供电；GPIO → 65 Ω → LED → 参考点，回路必须闭合；20 mA 时电阻上 26 mW、LED 上 40 mW">
+  <style>
+    .w { fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; }
+    .block { fill: color-mix(in srgb, var(--c-accent) 14%, transparent); stroke: var(--c-accent); stroke-width: 2; }
+    .box { fill: none; stroke: var(--c-warn); stroke-width: 2; }
+    .led { fill: none; stroke: var(--c-signal); stroke-width: 2; stroke-linejoin: round; }
+    .gnd { fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; }
+    .lbl { font: 13px/1.35 ui-monospace, monospace; fill: var(--c-ink); }
+    .accent { fill: var(--c-accent); }
+    .muted { fill: var(--c-muted); }
+    .warn { fill: var(--c-warn); }
+    .danger { fill: var(--c-danger); }
+  </style>
+
+  <text class="lbl" x="40" y="26">同一条链：代码选通，电阻限流，LED 发光，回路闭合</text>
+  <text class="lbl muted" x="40" y="44">代码不供电——它只决定这一段通不通</text>
+
+  <!-- code -->
+  <rect class="block" x="40" y="70" width="120" height="60" />
+  <text class="lbl" x="52" y="95">代码（翻转）</text>
+  <text class="lbl muted" x="52" y="113">不供电 · 只选通</text>
+
+  <!-- GPIO -->
+  <rect class="block" x="200" y="70" width="110" height="60" />
+  <text class="lbl" x="212" y="95">GPIO</text>
+  <text class="lbl accent" x="212" y="113">高 = 3.3 V · 低 = 约 0 V</text>
+
+  <!-- resistor -->
+  <path class="w" d="M310 100 H340" />
+  <rect class="box" x="340" y="86" width="70" height="28" />
+  <text class="lbl warn" x="418" y="104">65 Ω</text>
+  <text class="lbl muted" x="418" y="120">1.3 V · 26 mW</text>
+
+  <!-- LED -->
+  <path class="w" d="M410 100 H450" />
+  <path class="led" d="M450 86 H510 M450 114 L480 86 L510 114 Z M450 114 H510" />
+  <text class="lbl" x="452" y="132">Vf 2.0 V · 40 mW</text>
+
+  <!-- return path -->
+  <path class="w" d="M480 114 V196" />
+  <path class="gnd" d="M464 196 H496 M472 204 H488 M478 212 H482" />
+  <path class="w" d="M480 196 H160" />
+  <path class="w" d="M160 196 V130" />
+  <path class="w" d="M160 130 V70" stroke-dasharray="6 5" />
+  <text class="lbl danger" x="240" y="188">20 mA（同一个电流，处处相同）</text>
+  <text class="lbl" x="166" y="152">回到代码依据的参考点（b1-06）</text>
+
+  <text class="lbl muted" x="40" y="252">判据：链上每一段都要能说出「谁承担多少压降、多少功率」</text>
+  <text class="lbl muted" x="40" y="270">3.3 V = 1.3 V（电阻）+ 2.0 V（LED）；缺一段就说不清读数从哪来</text>
+</svg>

@@ -1,0 +1,100 @@
+---
+id: b1-07-gpio-and-first-code
+title:
+  zh: GPIO 与第一行代码：它选通，不供电
+  en: "GPIO and the First Line of Code: It Switches, It Does Not Supply Power"
+level: L0
+discipline: programming-control
+build: b1-board-lights
+stage: s3-the-microcontroller
+prereqs: [b1-02-ohms-law-with-led, b1-05-measuring-current-and-continuity]
+media:
+  - name: gpio-source-sink
+    type: svg
+    src: assets/svg/programming-control/gpio-source-sink.svg
+    caption: 同一个脚的两条路径：拉电流（电流从脚流出）与灌电流（电流流入脚）；工作点 20 mA、单脚绝对最大 40 mA、下限电阻 32.5 Ω（1.3 V ÷ 40 mA）。
+    source: 自制
+    license: CC BY 4.0
+  - name: first-loop
+    type: svg
+    src: assets/svg/programming-control/first-loop.svg
+    caption: blink 的完整链：代码只选通、不供电；GPIO → 65 Ω → LED → 参考点，回路必须闭合。20 mA 时电阻上 26 mW，LED 上 40 mW。
+    source: 自制
+    license: CC BY 4.0
+quiz: quizzes/programming-control/b1-07-gpio-and-first-code.json
+hands_on:
+  materials:
+    - ESP32 开发板（USB 供电）
+    - 面包板
+    - 65 Ω 电阻（算出的需求）
+    - E12 可买档（68 Ω 与 62 Ω）
+    - 1 个红色 LED（Vf 2.0 V）
+    - 万用表（电流档，mA 量程）
+  steps:
+    - "先算：3.3 − 2.0 = 1.3 V，1.3 ÷ 65 = 20 mA。"
+    - "用 68 Ω 跑一次，电流档读回：必须落回 19.1 mA（差 4.5%）。"
+    - "用 62 Ω 再跑一次：21.0 mA（差 4.8%），同一个式子换档不换口径。"
+    - "把下限算出来：1.3 ÷ 40 = 32.5 Ω，说明低于它为什么不行。"
+    - "让代码每 1 s 翻转一次，用表读平均电压（这是 b1-08 的前测）。"
+  expected: "每个读数都要能落回一个式子（68 Ω → 19.1 mA、62 Ω → 21.0 mA），偏差写为取档误差（4.5% 与 4.8%），不算算错。判据是电流落回工作点 20 mA 的 5% 以内，条件写全（工作点 + 次数 + 测量方法）。"
+pitfalls:
+  - "把 GPIO 当电源：40 mA 是单脚绝对最大值，20 mA 才是工作点（b1-02 已埋）。"
+  - "需求与可买档不分开写：65 Ω 是算出来的，68 Ω 与 62 Ω 是能买到的，差 4.5% 与 4.8%。"
+  - "只写电流不写方向：拉与灌是同一个 20 mA 的两条路径，判据必须写方向。"
+  - "代码下载正常不等于测量正确：参考点漂移就是 b1-06 的坑。"
+citations:
+  - title: "Sourcing vs Sinking（Columbia Gorge Community College, 2011-04-14）"
+    url: https://www.youtube.com/watch?v=2xHnx_IOduc
+    license: 引用（未转载原文）
+status: published
+updated: 2026-12-01
+---
+
+## 1. 一句话概念
+
+GPIO 是开关，不是电源：它给 3.3 V 的逻辑电平，但只给 40 mA 以内的电流。
+
+## 2. 为什么要学
+
+第一行代码改变的是电平，不是能量。b1-02 用同一个式子算出 65 Ω（20 mA），那一章说的是"逻辑电平的量"；这一章把它变成判据：脚上写的是能力上限，链上每个元件都要能说出自己承担多少压降与功率。b3-11 的 PID 输出就是这里的开关台阶，口径从这一章开始。
+
+## 3. 核心概念
+
+**电平与能力是两个量**：3.3 V 是电平，40 mA 是单脚绝对最大值，20 mA 是设计工作点。判据写工作点，上限只在超限时出现。
+
+**同一个式子的三组数**：3.3 − 2.0 = 1.3 V，65 Ω → 20 mA；E12 取档 68 Ω → 19.1 mA（差 4.5%），62 Ω → 21.0 mA（差 4.8%）。取档误差写进文档，不算算错（与 b1-02 的 330 Ω 口径相同）。
+
+**下限电阻**：1.3 V ÷ 40 mA = 32.5 Ω。低于它，取档前就已经顶到单脚上限。
+
+**功率落点**：20 mA 时 65 Ω 上 26 mW、LED 上 40 mW；同一个电流，两处不同的量（b1-03 的 125 mW 档从这里接过来）。
+
+**方向**：拉电流（电流从脚流出）与灌电流（电流流入脚）是同一个 20 mA 的两条路径。灌电流一侧脚处在低电平，它是回路的一部分，不是电源。
+
+## 4. 图示与交互
+
+<Figure name="gpio-source-sink" />
+
+<Figure name="first-loop" />
+
+左图把方向与上限分开（20 mA 是工作点、40 mA 是单脚绝对最大值、32.5 Ω 是下限）；右图把链写全：代码只选通，电流必须回到代码所依据的参考点（b1-06）。两张图连起来是一条判据：每个数都要说明它是电平、电流还是功率，以及落在哪个元件上。
+
+## 5. 动手实验
+
+<HandsOn />
+
+记录表四列：元件、承担的压降、电流、功率；判据行必须写全条件（工作点 + 次数 + 测量方法）。同一档电阻读两次，两次一致才算判据；68 Ω 与 62 Ω 各读一次，读数必须能落回 19.1 mA 与 21.0 mA。
+
+## 6. 自测
+
+<Quiz />
+
+## 7. 常见坑与排错
+
+- **把 GPIO 当电源**：40 mA 是单脚绝对最大值，20 mA 才是工作点。
+- **需求与可买档混写**：65 Ω 是算出来的，68 Ω 与 62 Ω 是能买到的，差 4.5% 与 4.8%。
+- **不写方向**：拉与灌是同一个 20 mA 的两条路径。
+- **只认代码下载**：下载正常不代表测量正确，参考点漂移会一起改变读数。
+
+## 8. 来源与许可
+
+见 frontmatter 的 `citations`。本页图示与实验为自制，许可 CC BY 4.0；外部链接只做跳转与摘要，不转载原文。

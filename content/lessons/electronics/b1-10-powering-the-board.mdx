@@ -1,0 +1,100 @@
+---
+id: b1-10-powering-the-board
+title:
+  zh: 给板供电：平均决定容量，峰值决定电源与热
+  en: "Powering the Board: the Average Sets Capacity, the Peak Sets the Supply and the Heat"
+level: L0
+discipline: electronics
+build: b1-board-lights
+stage: s3-the-microcontroller
+prereqs: [b1-07-gpio-and-first-code]
+media:
+  - name: power-budget-board
+    type: svg
+    src: assets/svg/electronics/power-budget-board.svg
+    caption: "USB 5 V、上限 500 mA；LDO 从 5 V 降到 3.3 V；ESP32 平均 40 mA、峰值 240 mA，加 LED（20 mA）后平均 60 mA、峰值 260 mA，余量 240 mA。"
+    source: 自制
+    license: CC BY 4.0
+  - name: usb-current-limit
+    type: svg
+    src: assets/svg/electronics/usb-current-limit.svg
+    caption: "两本账：电流上限与 brownout 边界。峰值 260 mA 时余量 240 mA；电池 3.7 V 经 0.12 Ω 内阻在 240 mA 时掉 29 mV 到端子 3.671 V，LDO 需要输入 ≥ 3.5 V（3.3 + 0.2），判据余量 171 mV。"
+    source: 自制
+    license: CC BY 4.0
+quiz: quizzes/electronics/b1-10-powering-the-board.json
+hands_on:
+  materials:
+    - ESP32 开发板（USB 供电）
+    - USB 电源（上限 500 mA）
+    - 万用表（电流档，mA 量程）
+    - 3.7 V 锂电（内阻约 0.12 Ω）
+    - 面包板回路（65 Ω + LED，20 mA）
+  steps:
+    - "USB 供电，读整机电流的平均值：40 mA。"
+    - "让 WiFi 启动，读同一个回路的峰值：240 mA。"
+    - "加 LED（65 Ω，20 mA），平均值读到 60 mA。"
+    - "算 LDO 上的功率：1.7 V × 60 mA = 102 mW（平均），1.7 V × 260 mA = 442 mW（峰值）。"
+    - "换 3.7 V 锂电（内阻 0.12 Ω），在峰值 240 mA 时读端子电压：3.671 V，对判据 3.5 V 的余量是 171 mV。"
+    - "把两个 240 mA 分开写在记录表上：一个在余量上（500 − 260），一个在内阻压降上（0.12 Ω × 240 mA）。"
+  expected: "判据写的是端子电压 3.671 V 对 3.5 V 的余量 171 mV，而不是「电池够大」。条件写全：电流是平均还是峰值 + 次数 + 测量方法；两个 240 mA 不能合并成一行。"
+pitfalls:
+  - "把平均当峰值：平均决定容量，峰值决定电源与热（40 mA 与 240 mA）。"
+  - "把两个 240 mA 当同一个量：500 − 260 = 240 mA 是余量，0.12 Ω × 240 mA = 29 mV 是内阻压降，是两个量。"
+  - "把 40 mA 当同一个量：b1-07 的 40 mA 是单脚绝对最大值，这里的 40 mA 是整机平均电流。"
+  - "把电池电压当端子电压：3.7 V 是电动势，240 mA 时端子是 3.671 V（承 b1-01）。"
+citations:
+  - title: "LDO basics: Dropout voltage（Texas Instruments, 2018-11-27）"
+    url: https://www.youtube.com/watch?v=iw4z07oJGq0
+    license: 引用（未转载原文）
+status: published
+updated: 2026-12-01
+---
+
+## 1. 一句话概念
+
+供电有两本账：电流上限决定能不能供，电压余量决定供出来的还是不是 3.3 V；平均值决定容量，峰值决定电源与热。
+
+## 2. 为什么要学
+
+b1-07 的 40 mA 是单脚上限，这一章把它放到整机电流上：同一个数字在两个量上。b3-06 的 40 mA（平均）与 240 mA（峰值）从这里接过来，B8 的电源预算与热判据是同一口径的放大版。判据写"端子电压对门槛的余量"，不写"电源够大"。
+
+## 3. 核心概念
+
+**电流账**：USB 5 V，上限 500 mA。ESP32 平均 40 mA、峰值 240 mA（承 b3-06）；加上 LED（20 mA，稳态，不另立峰值）后平均 60 mA、峰值 260 mA，余量 240 mA。
+
+**热账**：LDO 的压降 1.7 V（5 − 3.3）。平均 40 mA → 68 mW，峰值 240 mA → 408 mW；加 LED 后 60 mA → 102 mW、260 mA → 442 mW。峰值决定的是热，不是容量。
+
+**电压账**：3.7 V 锂电、内阻 0.12 Ω，240 mA 时压降 29 mV，端子 3.671 V。LDO 需要输入 ≥ 3.5 V（3.3 + dropout 0.2），判据余量 171 mV。低于它，输出跟着输入走，3.3 V 不再成立。
+
+**两个 240 mA**：余量（500 − 260 = 240 mA）与内阻压降（0.12 Ω × 240 mA = 29 mV）是两个量，一本在电流上，一本在电压上。
+
+**两个 40 mA**：b1-07 的单脚绝对最大值与这里的整机平均电流不是同一个量；判据必须说明读的是哪一个。
+
+## 4. 图示与交互
+
+<Figure name="power-budget-board" />
+
+<Figure name="usb-current-limit" />
+
+左图把平均与峰值画在同一排上（40 mA 与 240 mA、60 mA 与 260 mA），并写出 LDO 上的 102 mW 与 442 mW；右图把两本账分开：电流余量 240 mA，与内阻压降 29 mV 后的端子 3.671 V 对 3.5 V 的 171 mV。`power-budget.svg` 是 b3-06 的整机电流预算（3.7 V），同名不能画两组数，所以这里另立文件名。
+
+## 5. 动手实验
+
+<HandsOn />
+
+判据行必须写全条件（平均或峰值 + 次数 + 测量方法）。同一个 240 mA 在两个量上分开记录；端子电压要写"对哪一点读"，并说明有几处共地（b1-06）。
+
+## 6. 自测
+
+<Quiz />
+
+## 7. 常见坑与排错
+
+- **把平均当峰值**：40 mA 决定容量，240 mA 决定电源与热。
+- **两个 240 mA 混写**：余量与内阻压降是两个量，不能合并成一行。
+- **两个 40 mA 混写**：单脚绝对最大值与整机平均电流不是同一个量。
+- **把电动势当端子电压**：3.7 V 在 240 mA 时是 3.671 V，判据写在余量 171 mV 上。
+
+## 8. 来源与许可
+
+见 frontmatter 的 `citations`。本页图示与实验为自制，许可 CC BY 4.0；外部链接只做跳转与摘要，不转载原文。

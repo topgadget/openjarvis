@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="ADC 的台阶：12 bit、3.3 V 参考下每台阶 0.806 mV，1.65 V 落在第 2048 个台阶（共 4096 个）；量化误差 ±0.403 mV，半个台阶读不到；10 bit 时台阶是 3.22 mV，宽 4 倍">
+  <style>
+    .w { fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; }
+    .axis { fill: none; stroke: var(--c-muted); stroke-width: 1.5; }
+    .step { fill: color-mix(in srgb, var(--c-accent) 18%, transparent); stroke: var(--c-accent); stroke-width: 1.5; }
+    .dot { fill: var(--c-danger); }
+    .lbl { font: 13px/1.35 ui-monospace, monospace; fill: var(--c-ink); }
+    .accent { fill: var(--c-accent); }
+    .muted { fill: var(--c-muted); }
+    .danger { fill: var(--c-danger); }
+  </style>
+
+  <text class="lbl" x="40" y="26">12 bit · 3.3 V 参考：一个台阶 0.806 mV（共 4096 个）</text>
+  <text class="lbl muted" x="40" y="44">读数是台阶编号；把编号当绝对电压，就必须说明参考电压与量化误差</text>
+
+  <path class="axis" d="M60 340 H520" />
+  <path class="axis" d="M60 340 V100" />
+  <path class="w" d="M60 340 V310 H115 V280 H170 V250 H225 V220 H280 V190 H335 V160 H390 V130 H445 V100 H520" />
+
+  <rect class="step" x="225" y="190" width="55" height="30" />
+  <text class="lbl accent" x="232" y="242">第 2048 个台阶 = 1.65 V</text>
+  <circle class="dot" cx="252" cy="205" r="4" />
+  <text class="lbl danger" x="262" y="209">真值落在这一步里 → 读 2048</text>
+
+  <path class="axis" d="M252 190 V175" stroke-dasharray="4 4" />
+  <text class="lbl muted" x="300" y="176">量化误差 ±0.403 mV（半个台阶）</text>
+  <path class="axis" d="M225 155 H355" stroke-dasharray="4 4" />
+
+  <text class="lbl" x="66" y="368">同一个台阶宽度对照：10 bit = 3.22 mV，是 12 bit 的 4 倍——判据分辨率低于判定量时判不出来</text>
+  <text class="lbl muted" x="66" y="388">半量程（1.65 V ÷ 0.806 mV）= 2048 个台阶；除以四舍五入后的 0.806 会写成 2047，这是取档误差，不是算错</text>
+</svg>

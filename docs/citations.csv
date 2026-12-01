@@ -21,6 +21,18 @@ c102,自制图示：两处共地形成地回路：0.1 Ω 的杜邦线上流过 1
 c105,自制图示：同一个节点在两个参考下给两个读数：对 ESP32 GND 是 1.650 V，对电池负端是 1.653 V，差 3.2 mV（约 4 个台阶，台阶 0.806 mV）。,content/assets/svg/electronics/reference-point-two-readings.svg,CC BY 4.0,b1-06-reference-point,自制 svg,2026-12-01,active
 c103,Ground and Other Reference Points（All About Circuits）,https://allaboutcircuits.com/video-lectures/ground-reference-points,引用（未转载原文）,b1-06-reference-point,外链+摘要,2026-12-01,active
 c104,"The Danger of Using Ground as a Reference（HVAC School, 2018-05-04）",https://www.youtube.com/watch?v=QwwSWQFM2ZY,引用（未转载原文）,b1-06-reference-point,外链+摘要,2026-12-01,active
+c106,自制图示：blink 的完整链：代码只选通、不供电；GPIO → 65 Ω → LED → 参考点，回路必须闭合。20 mA 时电阻上 26 mW，LED 上 40 mW。,content/assets/svg/programming-control/first-loop.svg,CC BY 4.0,b1-07-gpio-and-first-code,自制 svg,2026-12-01,active
+c107,自制图示：同一个脚的两条路径：拉电流（电流从脚流出）与灌电流（电流流入脚）；工作点 20 mA、单脚绝对最大 40 mA、下限电阻 32.5 Ω（1.3 V ÷ 40 mA）。,content/assets/svg/programming-control/gpio-source-sink.svg,CC BY 4.0,b1-07-gpio-and-first-code,自制 svg,2026-12-01,active
+c108,"Sourcing vs Sinking（Columbia Gorge Community College, 2011-04-14）",https://www.youtube.com/watch?v=2xHnx_IOduc,引用（未转载原文）,b1-07-gpio-and-first-code,外链+摘要,2026-12-01,active
+c109,自制图示：50% 占空比没有中间电压，只有快慢开关；平均 = 50% × 3.3 V = 1.65 V，但读数取决于积分窗口：1 kHz 时 100 ms 窗口覆盖 100 个周期（整数），1 Hz 时同一个窗口只覆盖 0.1 个周期。,content/assets/svg/programming-control/duty-cycle-50-percent.svg,CC BY 4.0,b1-08-pwm-duty-and-average,自制 svg,2026-12-01,active
+c110,自制图示：1 kΩ + 100 µF：截止频率 1.59 Hz、时间常数 0.1 s；纹波随周期变大——1 kHz 时 8.25 mV（约 10 个台阶），100 Hz 时 82.5 mV（约 102 个台阶）。,content/assets/svg/programming-control/rc-filter-1k-100uf.svg,CC BY 4.0,b1-08-pwm-duty-and-average,自制 svg,2026-12-01,active
+c111,"PWM Outputs | Raspberry Pi Pico Workshop Ch 2.7（Core Electronics, 2024-02-06）",https://www.youtube.com/watch?v=prLQYFB2jP4,引用（未转载原文）,b1-08-pwm-duty-and-average,外链+摘要,2026-12-01,active
+c112,自制图示：同一个读数 2048 在两个参考下对应两个电压：参考 3.3 V 时 1.65 V（台阶 0.806 mV），参考 3.2 V 时 1.60 V（台阶 0.781 mV），差 50 mV（约 62 个台阶，按 0.806 mV）。,content/assets/svg/electronics/adc-reference-mismatch.svg,CC BY 4.0,b1-09-adc-and-resolution,自制 svg,2026-12-01,active
+c113,自制图示：12 bit、3.3 V 参考下每台阶 0.806 mV：1.65 V 落在第 2048 个台阶（共 4096 个）；量化误差 ±0.403 mV；10 bit 时台阶 3.22 mV，宽 4 倍。,content/assets/svg/electronics/adc-steps.svg,CC BY 4.0,b1-09-adc-and-resolution,自制 svg,2026-12-01,active
+c114,"Analog-to-Digital Converters (ADC) - Basics（iMooX at, 2019-11-10）",https://www.youtube.com/watch?v=0y8AD8maAHo,引用（未转载原文）,b1-09-adc-and-resolution,外链+摘要,2026-12-01,active
+c115,自制图示：USB 5 V、上限 500 mA；LDO 从 5 V 降到 3.3 V；ESP32 平均 40 mA、峰值 240 mA，加 LED（20 mA）后平均 60 mA、峰值 260 mA，余量 240 mA。,content/assets/svg/electronics/power-budget-board.svg,CC BY 4.0,b1-10-powering-the-board,自制 svg,2026-12-01,active
+c116,自制图示：两本账：电流上限与 brownout 边界。峰值 260 mA 时余量 240 mA；电池 3.7 V 经 0.12 Ω 内阻在 240 mA 时掉 29 mV 到端子 3.671 V，LDO 需要输入 ≥ 3.5 V（3.3 + 0.2），判据余量 171 mV。,content/assets/svg/electronics/usb-current-limit.svg,CC BY 4.0,b1-10-powering-the-board,自制 svg,2026-12-01,active
+c117,"LDO basics: Dropout voltage（Texas Instruments, 2018-11-27）",https://www.youtube.com/watch?v=iw4z07oJGq0,引用（未转载原文）,b1-10-powering-the-board,外链+摘要,2026-12-01,active
 c001,自制图示：电源、电阻与 LED 的串联回路。电流只有一条路径，电阻决定它的大小。,content/assets/svg/electronics/current-loop.svg,CC BY 4.0,b3-01-limiting-current,自制 svg,2026-11-30,active
 c005,"自制图示：两块板各有一个""地""，用导线连起来时，它们是两个点，不是一点。环路里的地电流让参考点本身漂移。",content/assets/svg/electronics/ground-loop.svg,CC BY 4.0,b3-02-voltage-and-ground,自制 svg,2026-11-30,active
 c006,自制图示：同一个中间点，相对底轨读 +3.3 V，相对顶轨读 −1.7 V。数值本身没有意义，差才有意义。,content/assets/svg/electronics/reference-point.svg,CC BY 4.0,b3-02-voltage-and-ground,自制 svg,2026-11-30,active

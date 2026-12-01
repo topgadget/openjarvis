@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 430" role="img" aria-label="PWM 经 1 kΩ + 100 µF 的 RC 滤波变成可测量的模拟量：截止频率 1.59 Hz、时间常数 0.1 s；纹波随周期变大——1 kHz 时 8.25 mV（约 10 个台阶），100 Hz 时 82.5 mV（约 102 个台阶）">
+  <style>
+    .w { fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; }
+    .res { fill: none; stroke: var(--c-warn); stroke-width: 2; stroke-linecap: round; }
+    .cap { fill: none; stroke: var(--c-warn); stroke-width: 2; }
+    .out { fill: none; stroke: var(--c-signal); stroke-width: 2; }
+    .avg { fill: none; stroke: var(--c-accent); stroke-width: 1.5; stroke-dasharray: 6 5; }
+    .gnd { fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; }
+    .axis { fill: none; stroke: var(--c-muted); stroke-width: 1.5; }
+    .lbl { font: 13px/1.35 ui-monospace, monospace; fill: var(--c-ink); }
+    .accent { fill: var(--c-accent); }
+    .muted { fill: var(--c-muted); }
+    .warn { fill: var(--c-warn); }
+  </style>
+
+  <text class="lbl" x="40" y="26">1 kΩ + 100 µF：把开关变成平均量（τ = RC = 0.1 s · fc = 1.59 Hz）</text>
+
+  <!-- circuit -->
+  <text class="lbl accent" x="40" y="62">GPIO（50%）</text>
+  <path class="w" d="M40 72 H100" />
+  <path class="res" d="M100 72 l10 -14 l14 14 l-14 14 l14 -14 l-14 14 l14 -14 H240" />
+  <text class="lbl warn" x="140" y="58">1 kΩ</text>
+  <circle cx="240" cy="72" r="4" fill="var(--c-ink)" />
+  <path class="w" d="M240 72 V120" />
+  <path class="cap" d="M222 120 H258 M222 132 H258" />
+  <text class="lbl warn" x="266" y="122">100 µF</text>
+  <path class="w" d="M240 132 V160" />
+  <path class="gnd" d="M222 160 H258 M228 168 H252 M236 176 H244" />
+  <path class="out" d="M240 72 H420" />
+  <text class="lbl" x="426" y="76">ADC / 表读这一点</text>
+
+  <!-- ripple at 1 kHz -->
+  <text class="lbl" x="40" y="212">1 kHz（周期 1 ms）：纹波 ≈ 3.3 × 50% × 50% × 1 ms ÷ 0.1 s = 8.25 mV（约 10 个台阶）</text>
+  <path class="axis" d="M40 250 H520" />
+  <path class="avg" d="M40 236 H520" />
+  <path class="out" d="M40 238 H60 V234 H80 V238 H100 V234 H120 V238 H140 V234 H160 V238 H180 V234 H200 V238 H220 V234 H240 V238 H260 V234 H280 V238 H300 V234 H320 V238 H340 V234 H360 V238 H380 V234 H400 V238 H420 V234 H440 V238 H460 V234 H480 V238 H500 V234 H520" />
+  <text class="lbl accent" x="426" y="232">平均 1.65 V（按台阶放大绘制）</text>
+
+  <!-- ripple at 100 Hz -->
+  <text class="lbl" x="40" y="300">100 Hz（周期 10 ms）：同一个式子给 82.5 mV（约 102 个台阶）——滤波没跟上</text>
+  <path class="axis" d="M40 360 H520" />
+  <path class="avg" d="M40 344 H520" />
+  <path class="out" d="M40 350 H100 V338 H160 V350 H220 V338 H280 V350 H340 V338 H400 V350 H460 V338 H520" />
+
+  <text class="lbl muted" x="40" y="396">建立：3τ = 0.3 s 时误差还有 82 mV（约 102 个台阶）；判到 1 个台阶要 7.6τ ≈ 0.76 s</text>
+  <text class="lbl muted" x="40" y="414">同一个 82 mV 在两个量上：100 Hz 的纹波与 3τ 时的建立误差，必须分开写</text>
+</svg>

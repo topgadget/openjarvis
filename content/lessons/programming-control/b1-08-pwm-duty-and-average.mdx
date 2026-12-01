@@ -1,0 +1,98 @@
+---
+id: b1-08-pwm-duty-and-average
+title:
+  zh: 占空比与平均值：开关没有中间电压
+  en: "Duty Cycle and the Average: A Switch Has No Middle Voltage"
+level: L0
+discipline: programming-control
+build: b1-board-lights
+stage: s3-the-microcontroller
+prereqs: [b1-07-gpio-and-first-code]
+media:
+  - name: duty-cycle-50-percent
+    type: svg
+    src: assets/svg/programming-control/duty-cycle-50-percent.svg
+    caption: "50% 占空比没有中间电压，只有快慢开关；平均 = 50% × 3.3 V = 1.65 V，但读数取决于积分窗口：1 kHz 时 100 ms 窗口覆盖 100 个周期（整数），1 Hz 时同一个窗口只覆盖 0.1 个周期。"
+    source: 自制
+    license: CC BY 4.0
+  - name: rc-filter-1k-100uf
+    type: svg
+    src: assets/svg/programming-control/rc-filter-1k-100uf.svg
+    caption: "1 kΩ + 100 µF：截止频率 1.59 Hz、时间常数 0.1 s；纹波随周期变大——1 kHz 时 8.25 mV（约 10 个台阶），100 Hz 时 82.5 mV（约 102 个台阶）。"
+    source: 自制
+    license: CC BY 4.0
+quiz: quizzes/programming-control/b1-08-pwm-duty-and-average.json
+hands_on:
+  materials:
+    - ESP32 开发板（USB 供电）
+    - 1 kΩ 电阻
+    - 100 µF 电解电容
+    - 万用表（直流电压档，慢档积分窗口 100 ms）
+  steps:
+    - "输出 50% 占空比，用表的慢档读平均：1.65 V（100 ms 窗口在 1 kHz 上覆盖 100 个周期，整数）。"
+    - "把频率降到 1 Hz，同一个窗口只覆盖 0.1 个周期，读数变成落点 3.3 V 或 0 V。"
+    - "接 1 kΩ + 100 µF，等 3τ = 0.3 s 再读：误差还有 82 mV（约 102 个台阶）。"
+    - "等 7.6τ ≈ 0.76 s，误差降到 0.825 mV，即 1 个台阶，这时判据才判得出来。"
+    - "不接滤波直读 PWM，把 100 个读数画成直方图：双峰 0 V 与 3.3 V，没有 1.65 V。"
+  expected: "三个来源互相印证：算出的 1.65 V、滤波后读回的 1.65 V、直方图没有 1.65 V——前两个是平均量，第三个是瞬时量。判据写窗口与周期之比（100 ms 对 1 ms 是 100 个周期；对 1 s 是 0.1 个周期），不写「稳定」。"
+pitfalls:
+  - "把占空比当电压：3.3 V 系统上 50% 不是 1.65 V 的源，它是平均量，只有仪器窗口覆盖整数个周期时才读得到。"
+  - "仪器的积分窗口与被测信号周期不匹配：100 ms 窗口在 1 kHz 上读平均，在 1 Hz 上读落点。"
+  - "同一个 82 mV 是两个量：100 Hz 的纹波与 3τ 时的建立误差，必须分开写。"
+  - "未滤波直读 PWM 得到双峰（0 V 与 3.3 V），把它当「平均 1.65 V」是口径错误。"
+citations:
+  - title: "PWM Outputs | Raspberry Pi Pico Workshop Ch 2.7（Core Electronics, 2024-02-06）"
+    url: https://www.youtube.com/watch?v=prLQYFB2jP4
+    license: 引用（未转载原文）
+status: published
+updated: 2026-12-01
+---
+
+## 1. 一句话概念
+
+占空比不是电压：50% 只有两个落点（高与低），1.65 V 是平均量，能不能读到它取决于仪器的积分窗口是否覆盖整数个周期。
+
+## 2. 为什么要学
+
+b1-07 的代码只能翻转，这一章把翻转变成可测量的量。b3-11 的 PID 输出、b1-11 的电位器读数都建立在"平均"这一口径上；而平均属于仪器，不属于信号——窗口写错，读数就不是同一个量。
+
+## 3. 核心概念
+
+**平均量**：50% × 3.3 V = 1.65 V；25% → 0.825 V，75% → 2.475 V。同一个式子换占空比不换口径。
+
+**窗口与周期之比**：表的慢档积分窗口 100 ms。1 kHz（周期 1 ms）时它覆盖 100 个周期（整数），读的是平均；1 Hz（周期 1 s）时同一个窗口只覆盖 0.1 个周期，读的是落点。这条判据要求窗口 ≥ 1 s，或者把信号提到窗口能覆盖整数个周期的频率。
+
+**RC 滤波**：1 kΩ + 100 µF，τ = RC = 0.1 s，截止频率 fc = 1.59 Hz。纹波 ≈ V · d(1−d) · T ÷ τ：1 kHz 时 3.3 × 50% × 50% × 1 ms ÷ 0.1 s = 8.25 mV（约 10 个台阶）；100 Hz（周期 10 ms）时同一个式子给 82.5 mV（约 102 个台阶），滤波没跟上。
+
+**建立时间**：3τ = 0.3 s 时建立误差还有 82 mV（约 102 个台阶）；要判到 1 个台阶（0.806 mV）需要 7.6τ ≈ 0.76 s。同一个 82 mV 落在两个量上（100 Hz 的纹波、3τ 的建立误差），必须分开写。
+
+**直方图**：不滤波直读 PWM，100 个读数画出来是双峰 0 V 与 3.3 V，中间没有 1.65 V——瞬时量与平均量不是同一个读数。
+
+## 4. 图示与交互
+
+<Figure name="duty-cycle-50-percent" />
+
+<Figure name="rc-filter-1k-100uf" />
+
+左图把"平均"和"窗口"分开：同一组 50%，窗口覆盖整数个周期时读到 1.65 V，覆盖 0.1 个周期时读到落点。右图给出滤波后的纹波随周期变大（1 kHz 时 8.25 mV，100 Hz 时 82.5 mV），并把建立误差与纹波分开写。`duty-cycle-average.svg` 是 b3-03 的 20%/60% 那组数，`rc-filter-pwm.svg` 是 b3-03 的 10 kΩ + 10 µF；同名图不能画两组数，所以这里另立文件名。
+
+## 5. 动手实验
+
+<HandsOn />
+
+判据行必须写全条件（占空比 + 频率 + 窗口 + 测量方法）。同一个数在两个口径上分开记录：100 Hz 的纹波 82.5 mV 与 3τ 的建立误差 82 mV，不能合并成一行。
+
+## 6. 自测
+
+<Quiz />
+
+## 7. 常见坑与排错
+
+- **把占空比当电压**：1.65 V 是平均量，只在窗口覆盖整数个周期时读得到。
+- **窗口与周期不匹配**：100 ms 窗口在 1 kHz 上读平均，在 1 Hz 上读落点。
+- **两个 82 mV 混写**：100 Hz 的纹波与 3τ 的建立误差是两个量。
+- **直方图双峰被当成平均值**：瞬时量的分布不能替代平均量。
+
+## 8. 来源与许可
+
+见 frontmatter 的 `citations`。本页图示与实验为自制，许可 CC BY 4.0；外部链接只做跳转与摘要，不转载原文。

@@ -1,0 +1,100 @@
+---
+id: b1-09-adc-and-resolution
+title:
+  zh: ADC 与分辨率：读数先是台阶编号
+  en: "The ADC and Resolution: A Reading Is a Step Number First"
+level: L0
+discipline: electronics
+build: b1-board-lights
+stage: s3-the-microcontroller
+prereqs: [b1-07-gpio-and-first-code, b1-06-reference-point]
+media:
+  - name: adc-steps
+    type: svg
+    src: assets/svg/electronics/adc-steps.svg
+    caption: "12 bit on a 3.3 V reference: each step is 0.806 mV; 1.65 V lands on step 2048 (of 4096); quantisation error ±0.403 mV; at 10 bit the step is 3.22 mV, 4 times as wide."
+    source: self-made
+    license: CC BY 4.0
+  - name: adc-reference-mismatch
+    type: svg
+    src: assets/svg/electronics/adc-reference-mismatch.svg
+    caption: "The same reading 2048 corresponds to two voltages under two references: 1.65 V on a 3.3 V reference (step 0.806 mV) and 1.60 V on a 3.2 V reference (step 0.781 mV), a difference of 50 mV (about 62 steps, at 0.806 mV)."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/electronics/b1-09-adc-and-resolution.json
+hands_on:
+  materials:
+    - ESP32 board (powered over USB)
+    - PWM output (50% duty cycle, carried from b1-08)
+    - 1 kΩ series resistor + 100 µF capacitor (RC filter)
+    - Multimeter (10 MΩ input impedance, DC voltage range)
+  steps:
+    - "Set the ADC reference to 3.3 V and read the filtered node: the reading is 2048."
+    - "Work back with 0.806 mV: 2048 × 0.806 = 1.650 V; dividing by the rounded 0.806 writes it as 2047, and this value-selection error is written into the document."
+    - "Change the reference to 3.2 V: the same reading 2048 → 1.60 V, a difference of 50 mV (about 62 steps)."
+    - "Read 10 times and work out the scatter: the noise floor is 7.3 mV (about 9 steps), and after averaging 10 readings it is about 2.3 mV (about 3 steps)."
+    - "Raise the source impedance to 4.9 kΩ and read with a 10 MΩ meter: it introduces 0.808 mV, which is exactly 1 step, so this criterion cannot be decided."
+  expected: "Three sources agree: the calculated 1.65 V, the reading back of 2048 steps, and the meter at 1.650 V (the meter looks in through a 1 kΩ series resistor, and a 10 MΩ meter introduces an error of 0.165 mV, less than 1 step, so it can be decided). The criterion must state which reference it is read against and how large the source impedance is."
+pitfalls:
+  - "Treating a step number as an absolute voltage: the same reading 2048 is two different voltages under the 3.3 V and 3.2 V references (1.65 V and 1.60 V)."
+  - "Writing the criterion as 'resolved to 0.4 mV': the quantisation error is ±0.403 mV, which is half a step, and half a step cannot be read."
+  - "Not comparing the word width with the quantity being judged: the 10 bit step of 3.22 mV is wider than the scatter criterion of 3 steps (0.806 mV × 3 = 2.42 mV), so it cannot be decided."
+  - "The instrument is also a load: a 10 MΩ meter on a 4.9 kΩ source introduces exactly 1 step, so the criterion has to write the source impedance."
+citations:
+  - title: "Analog-to-Digital Converters (ADC) - Basics（iMooX at, 2019-11-10）"
+    url: https://www.youtube.com/watch?v=0y8AD8maAHo
+    license: 引用（未转载原文）
+status: published
+updated: 2026-12-01
+---
+
+## 1. One-sentence concept
+
+An ADC reading is a step number first: to treat it as a voltage you have to write the reference voltage, the step width and the quantisation error at the same time.
+
+## 2. Why learn it
+
+The average from b1-08 has to be read by something, and the way it is read is by steps. The step width sets the resolution of the criterion: when the criterion's resolution is coarser than the quantity being judged, it cannot be decided (the scatter of ≤3 steps in b3-05 does not hold at 10 bit). This chapter separates "the reading" from "the voltage", and the potentiometer criterion in b1-11 and the averaging criterion in b1-12 are carried from here.
+
+## 3. Core concepts
+
+**Step width**: at 12 bit on a 3.3 V reference, 3.3 V ÷ 4096 = 0.806 mV. The reading 2048 is a step number, and multiplying it back to a voltage requires writing the reference: 2048 × 0.806 mV = 1.650 V. Dividing by the rounded 0.806 gives 2047; this value-selection error is written into the document rather than counted as a mistake (the same basis as the 330 Ω in b1-02).
+
+**Quantisation error**: ±0.403 mV, which is half a step (0.806 ÷ 2 = 0.403). Half a step cannot be read, so the criterion cannot be written as "resolved to 0.4 mV".
+
+**References that do not agree**: on a 3.2 V reference the step is 0.781 mV, and the same reading 2048 → 1.60 V, a difference of 50 mV (about 62 steps). The same number under two references is not the same quantity, so the criterion has to state which reference it is read against.
+
+**Word width against the quantity being judged**: at 10 bit the step is 3.22 mV, which is 4 times the 12 bit one. The scatter criterion of ≤3 steps (carried from b3-05) cannot be decided at 10 bit: the quantity being judged is smaller than the step width.
+
+**Noise and averaging**: the noise floor is 7.3 mV (about 9 steps), and after averaging 10 readings it is about 2.3 mV (about 3 steps). Averaging changes only the scatter, not the step width.
+
+**The instrument is also a load**: on a 1 kΩ source impedance a 10 MΩ meter introduces 0.165 mV on 1.65 V, which is less than 1 step, so it can be decided; on a 4.9 kΩ source it introduces 0.808 mV, which is exactly 1 step, and the same criterion cannot be decided. An input above 3.3 V has to be divided first (carried from b1-04), and once the divider carries a load the reference and the reading move together.
+
+## 4. Figures and interaction
+
+<Figure name="adc-steps" />
+
+<Figure name="adc-reference-mismatch" />
+
+The left figure draws the step numbers: 1.65 V lands on step 2048 (of 4096), the quantisation error ±0.403 mV is half a step, and the 10 bit step of 3.22 mV is 4 times as wide. The right figure puts the same reading under two references: 1.65 V at 3.3 V and 1.60 V at 3.2 V, a difference of 50 mV (about 62 steps). Together the two figures give one criterion: a reading has to be written as "step number + reference + source impedance".
+
+## 5. Hands-on experiment
+
+<HandsOn />
+
+A criterion row must write out the conditions in full (reference + step width + number of readings + measurement method). The same reading is recorded separately under the two references; the source impedances of 1 kΩ and 4.9 kΩ are recorded separately, the first can be decided and the second cannot, and that has to be written as "the boundary at which it cannot be decided".
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common pitfalls and troubleshooting
+
+- **Treating a step number as an absolute voltage**: the same 2048 is two voltages under two references (1.65 V and 1.60 V).
+- **Writing the criterion as "resolved to 0.4 mV"**: the quantisation error ±0.403 mV is half a step and cannot be read.
+- **Not comparing word width with the quantity being judged**: the 10 bit step of 3.22 mV is wider than the scatter criterion of 2.42 mV (3 steps).
+- **Forgetting that the meter is also a load**: a 10 MΩ meter on a 4.9 kΩ source introduces exactly 1 step.
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figures and the experiment on this page are self-made under CC BY 4.0; external links are only linked and summarised, the original text is not reproduced.

@@ -1,0 +1,100 @@
+---
+id: b1-07-gpio-and-first-code
+title:
+  zh: GPIO 与第一行代码：它选通，不供电
+  en: "GPIO and the First Line of Code: It Switches, It Does Not Supply Power"
+level: L0
+discipline: programming-control
+build: b1-board-lights
+stage: s3-the-microcontroller
+prereqs: [b1-02-ohms-law-with-led, b1-05-measuring-current-and-continuity]
+media:
+  - name: gpio-source-sink
+    type: svg
+    src: assets/svg/programming-control/gpio-source-sink.svg
+    caption: "The two paths on the same pin: sourcing (current leaves the pin) and sinking (current enters it); working point 20 mA, absolute maximum per pin 40 mA, lower limit resistor 32.5 Ω (1.3 V ÷ 40 mA)."
+    source: self-made
+    license: CC BY 4.0
+  - name: first-loop
+    type: svg
+    src: assets/svg/programming-control/first-loop.svg
+    caption: "The full chain of a blink: code only selects, it does not supply power; GPIO → 65 Ω → LED → the reference point, and the loop must close. At 20 mA the resistor takes 26 mW and the LED 40 mW."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/programming-control/b1-07-gpio-and-first-code.json
+hands_on:
+  materials:
+    - ESP32 board (powered over USB)
+    - Breadboard
+    - 65 Ω resistor (the calculated demand)
+    - E12 values you can buy (68 Ω and 62 Ω)
+    - 1 red LED (Vf 2.0 V)
+    - Multimeter (current range, mA scale)
+  steps:
+    - "Calculate first: 3.3 − 2.0 = 1.3 V, 1.3 ÷ 65 = 20 mA."
+    - "Run it once with 68 Ω and read back on the current range: it must land on 19.1 mA (a difference of 4.5%)."
+    - "Run it again with 62 Ω: 21.0 mA (a difference of 4.8%), the same formula with a different value, the same reading basis."
+    - "Work out the lower limit: 1.3 ÷ 40 = 32.5 Ω, and say why going below it does not work."
+    - "Make the code flip once every 1 s and read the average voltage with the meter (this is the pre-test for b1-08)."
+  expected: "Every reading has to land back on a formula (68 Ω → 19.1 mA, 62 Ω → 21.0 mA); the deviation is written as a value-selection error (4.5% and 4.8%), not as a mistake in the arithmetic. The criterion is that the current lands within 5% of the working point 20 mA, with the conditions written out in full (working point + number of readings + measurement method)."
+pitfalls:
+  - "Treating GPIO as a power supply: 40 mA is the absolute maximum per pin, 20 mA is the working point (already planted in b1-02)."
+  - "Not writing the demand and the buyable value separately: 65 Ω is calculated, 68 Ω and 62 Ω are what you can buy, a difference of 4.5% and 4.8%."
+  - "Writing the current without the direction: sourcing and sinking are two paths for the same 20 mA, and the criterion has to state the direction."
+  - "Assuming that a working upload means a working measurement: reference-point drift is the pitfall from b1-06."
+citations:
+  - title: "Sourcing vs Sinking（Columbia Gorge Community College, 2011-04-14）"
+    url: https://www.youtube.com/watch?v=2xHnx_IOduc
+    license: 引用（未转载原文）
+status: published
+updated: 2026-12-01
+---
+
+## 1. One-sentence concept
+
+GPIO is a switch, not a power supply: it gives the 3.3 V logic level, but only up to 40 mA of current.
+
+## 2. Why learn it
+
+The first line of code changes a level, not an amount of energy. b1-02 used the same formula to get 65 Ω (20 mA), and that chapter called it a quantity of the logic level; this one turns it into a criterion: what is written on the pin is a capability limit, and every component on the chain has to say how much drop and how much power it carries. The PID output in b3-11 is the switching step defined here, and that basis starts in this chapter.
+
+## 3. Core concepts
+
+**Level and capability are two quantities**: 3.3 V is the level, 40 mA is the absolute maximum per pin, 20 mA is the designed working point. The criterion writes the working point; the limit appears only when it is exceeded.
+
+**Three sets of numbers from the same formula**: 3.3 − 2.0 = 1.3 V, 65 Ω → 20 mA; the E12 value 68 Ω → 19.1 mA (a difference of 4.5%), 62 Ω → 21.0 mA (a difference of 4.8%). The value-selection error is written into the document rather than counted as a mistake in arithmetic (the same basis as the 330 Ω in b1-02).
+
+**The lower limit resistor**: 1.3 V ÷ 40 mA = 32.5 Ω. Below it, you are already at the per-pin limit before you pick a value.
+
+**Where the power lands**: at 20 mA the 65 Ω takes 26 mW and the LED 40 mW; the same current, two different quantities in two places (the 125 mW rating from b1-03 is carried over from there).
+
+**Direction**: sourcing (current leaves the pin) and sinking (current enters the pin) are two paths for the same 20 mA. On the sinking side the pin sits at the low level, so it is part of the loop, not a supply.
+
+## 4. Figures and interaction
+
+<Figure name="gpio-source-sink" />
+
+<Figure name="first-loop" />
+
+The left figure separates direction from the limit (20 mA is the working point, 40 mA the absolute maximum per pin, 32.5 Ω the lower limit); the right figure writes the whole chain: code only selects, and the current has to return to the reference point the code relies on (b1-06). Read together the two figures give one criterion: every number has to say whether it is a level, a current or a power, and which component it lands on.
+
+## 5. Hands-on experiment
+
+<HandsOn />
+
+The record table has four columns: component, drop it carries, current, power; a criterion row must write out the conditions in full (working point + number of readings + measurement method). Read the same resistor value twice, and only two matching readings make a criterion; read 68 Ω and 62 Ω once each, and the readings must land back on 19.1 mA and 21.0 mA.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common pitfalls and troubleshooting
+
+- **Treating GPIO as a power supply**: 40 mA is the absolute maximum per pin, 20 mA is the working point.
+- **Mixing the demand with the buyable value**: 65 Ω is calculated, 68 Ω and 62 Ω are what you can buy, a difference of 4.5% and 4.8%.
+- **Not writing the direction**: sourcing and sinking are two paths for the same 20 mA.
+- **Trusting only that the code uploads**: a working upload does not mean a working measurement, because reference-point drift changes the reading as well.
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figures and the experiment on this page are self-made under CC BY 4.0; external links are only linked and summarised, the original text is not reproduced.

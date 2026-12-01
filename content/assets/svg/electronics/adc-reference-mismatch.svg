@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 380" role="img" aria-label="同一个读数 2048 在两个参考下对应两个电压：参考 3.3 V 时 1.65 V（台阶 0.806 mV），参考 3.2 V 时 1.60 V（台阶 0.781 mV），差 50 mV，约 62 个台阶">
+  <style>
+    .w { fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; }
+    .axis { fill: none; stroke: var(--c-muted); stroke-width: 1.5; }
+    .a { fill: color-mix(in srgb, var(--c-accent) 18%, transparent); stroke: var(--c-accent); stroke-width: 1.5; }
+    .b { fill: color-mix(in srgb, var(--c-warn) 18%, transparent); stroke: var(--c-warn); stroke-width: 1.5; }
+    .lbl { font: 13px/1.35 ui-monospace, monospace; fill: var(--c-ink); }
+    .accent { fill: var(--c-accent); }
+    .muted { fill: var(--c-muted); }
+    .warn { fill: var(--c-warn); }
+    .danger { fill: var(--c-danger); }
+  </style>
+
+  <text class="lbl" x="40" y="26">同一个读数，两个参考，两个电压（读数都是 2048）</text>
+
+  <!-- reference 3.3 V -->
+  <text class="lbl accent" x="60" y="66">参考 3.3 V（台阶 0.806 mV）</text>
+  <rect class="a" x="60" y="86" width="180" height="120" />
+  <path class="axis" d="M60 206 H240" />
+  <text class="lbl" x="66" y="120">读数 2048 → 1.65 V</text>
+  <text class="lbl muted" x="66" y="142">2048 × 0.806 mV = 1.650 V</text>
+
+  <!-- reference 3.2 V -->
+  <text class="lbl warn" x="320" y="66">参考 3.2 V（台阶 0.781 mV）</text>
+  <rect class="b" x="320" y="86" width="180" height="120" />
+  <path class="axis" d="M320 206 H500" />
+  <text class="lbl" x="326" y="120">读数 2048 → 1.60 V</text>
+  <text class="lbl muted" x="326" y="142">2048 × 0.781 mV = 1.600 V</text>
+
+  <!-- difference -->
+  <path class="axis" d="M240 240 H320" stroke-dasharray="4 4" />
+  <text class="lbl danger" x="244" y="262">差 50 mV = 62 个台阶（按 0.806 mV）</text>
+  <text class="lbl muted" x="40" y="292">判据必须写「对哪个参考读」：同一个数在两个参考下不是同一个量</text>
+  <text class="lbl muted" x="40" y="312">超过 3.3 V 的输入要先分压；分压比一旦带负载，参考与读数会一起走（b1-04 的口径）</text>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" role="img" aria-label="同一个 GPIO 的两条电流路径：拉电流（电流从脚流出）与灌电流（电流流入脚）；工作点 20 mA、单脚绝对最大 40 mA、下限电阻 32.5 Ω">
+  <style>
+    .w { fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; }
+    .box { fill: none; stroke: var(--c-warn); stroke-width: 2; }
+    .led { fill: none; stroke: var(--c-signal); stroke-width: 2; stroke-linejoin: round; }
+    .pin { fill: color-mix(in srgb, var(--c-accent) 18%, transparent); stroke: var(--c-accent); stroke-width: 2; }
+    .gnd { fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; }
+    .arr { fill: none; stroke: var(--c-danger); stroke-width: 2; stroke-linecap: round; }
+    .lbl { font: 13px/1.35 ui-monospace, monospace; fill: var(--c-ink); }
+    .accent { fill: var(--c-accent); }
+    .muted { fill: var(--c-muted); }
+    .warn { fill: var(--c-warn); }
+    .danger { fill: var(--c-danger); }
+  </style>
+
+  <text class="lbl" x="40" y="26">同一个脚的两条路径（65 Ω · 工作点 20 mA）</text>
+  <text class="lbl muted" x="40" y="44">方向决定电流往哪走；40 mA 是单脚绝对最大值，不是设计工作点</text>
+
+  <!-- A: source (current flows out of the pin) -->
+  <text class="lbl accent" x="40" y="74">A · 拉电流：电流从脚流出</text>
+  <rect class="pin" x="40" y="86" width="80" height="24" />
+  <text class="lbl" x="128" y="103">GPIO = 3.3 V</text>
+  <path class="w" d="M80 110 V136" />
+  <rect class="box" x="64" y="136" width="32" height="22" />
+  <text class="lbl warn" x="104" y="152">65 Ω</text>
+  <path class="w" d="M80 158 V178" />
+  <path class="led" d="M64 178 H96 M64 200 L80 178 L96 200 Z M64 200 H96" />
+  <text class="lbl" x="110" y="194">LED（Vf 2.0 V）</text>
+  <path class="w" d="M80 200 V250" />
+  <path class="gnd" d="M64 250 H96 M72 258 H88 M78 266 H82" />
+  <path class="arr" d="M30 112 V196" />
+  <path class="arr" d="M26 188 L30 196 L34 188" />
+  <text class="lbl danger" x="24" y="216">20 mA</text>
+
+  <!-- B: sink (current flows into the pin) -->
+  <text class="lbl accent" x="356" y="74">B · 灌电流：电流流入脚</text>
+  <path class="w" d="M356 88 H480" />
+  <text class="lbl" x="356" y="82">3.3 V 轨（板的 3.3 V）</text>
+  <path class="w" d="M420 88 V114" />
+  <rect class="box" x="404" y="114" width="32" height="22" />
+  <text class="lbl warn" x="444" y="130">65 Ω（同一个数）</text>
+  <path class="w" d="M420 136 V156" />
+  <path class="led" d="M404 156 H436 M404 178 L420 156 L436 178 Z M404 178 H436" />
+  <text class="lbl" x="450" y="172">LED（Vf 2.0 V）</text>
+  <path class="w" d="M420 178 V204" />
+  <rect class="pin" x="380" y="204" width="80" height="24" />
+  <text class="lbl" x="468" y="221">GPIO = 约 0 V</text>
+  <path class="w" d="M420 228 V250" />
+  <path class="gnd" d="M404 250 H436 M412 258 H428 M418 266 H422" />
+  <path class="arr" d="M344 112 V196" />
+  <path class="arr" d="M340 188 L344 196 L348 188" />
+  <text class="lbl danger" x="338" y="216">20 mA</text>
+
+  <!-- the two numbers on different quantities -->
+  <path class="w" d="M40 300 H520" />
+  <text class="lbl" x="40" y="326">同一个 1.3 V（3.3 − 2.0 = 1.3 V）落在电阻上：65 Ω → 20 mA（工作点）</text>
+  <text class="lbl warn" x="40" y="344">下限电阻 = 1.3 V ÷ 40 mA = 32.5 Ω：低于它，取档前就已经顶到单脚上限</text>
+  <text class="lbl muted" x="40" y="362">灌电流一侧通常留更多余量：脚在低电平时是回路的一部分，不是电源</text>
+</svg>

@@ -1,0 +1,100 @@
+---
+id: b1-10-powering-the-board
+title:
+  zh: 给板供电：平均决定容量，峰值决定电源与热
+  en: "Powering the Board: the Average Sets Capacity, the Peak Sets the Supply and the Heat"
+level: L0
+discipline: electronics
+build: b1-board-lights
+stage: s3-the-microcontroller
+prereqs: [b1-07-gpio-and-first-code]
+media:
+  - name: power-budget-board
+    type: svg
+    src: assets/svg/electronics/power-budget-board.svg
+    caption: "USB 5 V, limit 500 mA; the LDO steps 5 V down to 3.3 V; ESP32 averages 40 mA and peaks at 240 mA, and with the LED (20 mA) the average is 60 mA and the peak 260 mA, leaving a margin of 240 mA."
+    source: self-made
+    license: CC BY 4.0
+  - name: usb-current-limit
+    type: svg
+    src: assets/svg/electronics/usb-current-limit.svg
+    caption: "Two accounts: the current limit and the brownout boundary. At a peak of 260 mA the margin is 240 mA; a 3.7 V cell through 0.12 Ω of internal resistance drops 29 mV at 240 mA to a terminal of 3.671 V, and the LDO needs an input of at least 3.5 V (3.3 + 0.2), so the criterion margin is 171 mV."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/electronics/b1-10-powering-the-board.json
+hands_on:
+  materials:
+    - ESP32 board (powered over USB)
+    - USB supply (limit 500 mA)
+    - Multimeter (current range, mA scale)
+    - 3.7 V lithium cell (internal resistance about 0.12 Ω)
+    - Breadboard circuit (65 Ω + LED, 20 mA)
+  steps:
+    - "Powered over USB, read the average board current: 40 mA."
+    - "Start WiFi and read the peak on the same circuit: 240 mA."
+    - "Add the LED (65 Ω, 20 mA) and read the average as 60 mA."
+    - "Work out the power on the LDO: 1.7 V × 60 mA = 102 mW (average), 1.7 V × 260 mA = 442 mW (peak)."
+    - "Switch to a 3.7 V lithium cell (internal resistance 0.12 Ω) and read the terminal voltage at the peak of 240 mA: 3.671 V, a margin of 171 mV against the criterion of 3.5 V."
+    - "Write the two 240 mA separately in the record table: one on the margin (500 − 260), one on the internal-resistance drop (0.12 Ω × 240 mA)."
+  expected: "The criterion is the terminal voltage 3.671 V against 3.5 V, a margin of 171 mV, not the phrase 'the battery is big enough'. The conditions are written out in full: average or peak + number of readings + measurement method; the two 240 mA cannot be merged into one row."
+pitfalls:
+  - "Taking the average for the peak: the average sets capacity, the peak sets the supply and the heat (40 mA and 240 mA)."
+  - "Treating the two 240 mA as the same quantity: 500 − 260 = 240 mA is the margin, 0.12 Ω × 240 mA = 29 mV is the internal-resistance drop, and they are two quantities."
+  - "Treating 40 mA as the same quantity: the 40 mA in b1-07 is the absolute maximum per pin, the 40 mA here is the average board current."
+  - "Taking the battery voltage for the terminal voltage: 3.7 V is the emf, and at 240 mA the terminal is 3.671 V (carried from b1-01)."
+citations:
+  - title: "LDO basics: Dropout voltage（Texas Instruments, 2018-11-27）"
+    url: https://www.youtube.com/watch?v=iw4z07oJGq0
+    license: 引用（未转载原文）
+status: published
+updated: 2026-12-01
+---
+
+## 1. One-sentence concept
+
+Powering has two accounts: the current limit decides whether you can supply, and the voltage margin decides whether what comes out is still 3.3 V; the average sets capacity, the peak sets the supply and the heat.
+
+## 2. Why learn it
+
+The 40 mA in b1-07 is a per-pin limit; this chapter puts it on the board current: the same number on two quantities. The 40 mA (average) and 240 mA (peak) of b3-06 are carried from here, and the power budget and the thermal criterion in B8 are the same basis at a larger scale. The criterion writes "the terminal voltage against the threshold", not "the supply is big enough".
+
+## 3. Core concepts
+
+**The current account**: USB at 5 V, limit 500 mA. The ESP32 averages 40 mA and peaks at 240 mA (carried from b3-06); with the LED added (20 mA, steady state, no separate peak) the average is 60 mA and the peak 260 mA, leaving a margin of 240 mA.
+
+**The thermal account**: the LDO drop is 1.7 V (5 − 3.3). At the average 40 mA it is 68 mW, at the peak 240 mA it is 408 mW; with the LED added, 60 mA → 102 mW and 260 mA → 442 mW. The peak decides the heat, not the capacity.
+
+**The voltage account**: a 3.7 V lithium cell with 0.12 Ω of internal resistance, so at 240 mA the drop is 29 mV and the terminal is 3.671 V. The LDO needs an input of at least 3.5 V (3.3 + dropout 0.2), so the criterion margin is 171 mV. Below it the output follows the input and 3.3 V no longer holds.
+
+**The two 240 mA**: the margin (500 − 260 = 240 mA) and the internal-resistance drop (0.12 Ω × 240 mA = 29 mV) are two quantities, one on the current account and one on the voltage account.
+
+**The two 40 mA**: the absolute maximum per pin in b1-07 and the average board current here are not the same quantity; the criterion has to say which one it reads.
+
+## 4. Figures and interaction
+
+<Figure name="power-budget-board" />
+
+<Figure name="usb-current-limit" />
+
+The left figure draws the average and the peak on the same row (40 mA and 240 mA, 60 mA and 260 mA), and writes 102 mW and 442 mW on the LDO; the right figure separates the two accounts: the current margin of 240 mA, and the terminal at 3.671 V after the 29 mV internal-resistance drop against 3.5 V, which is 171 mV. `power-budget.svg` belongs to the whole-board current budget in b3-06 (3.7 V), and the same name cannot draw two sets of numbers, so a new name is used here.
+
+## 5. Hands-on experiment
+
+<HandsOn />
+
+A criterion row must write out the conditions in full (average or peak + number of readings + measurement method). The same 240 mA is recorded separately on the two quantities; the terminal voltage has to say which point it is read against, and how many ground connections there are (b1-06).
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common pitfalls and troubleshooting
+
+- **Taking the average for the peak**: 40 mA sets capacity, 240 mA sets the supply and the heat.
+- **Mixing the two 240 mA**: the margin and the internal-resistance drop are two quantities and cannot be merged into one row.
+- **Mixing the two 40 mA**: the absolute maximum per pin and the average board current are not the same quantity.
+- **Taking the emf for the terminal voltage**: 3.7 V is 3.671 V at 240 mA, and the criterion is written on the margin of 171 mV.
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figures and the experiment on this page are self-made under CC BY 4.0; external links are only linked and summarised, the original text is not reproduced.

@@ -47,6 +47,24 @@ const PAGES = [
   ['/zh/lesson/b1-05-measuring-current-and-continuity', [200]],
   ['/zh/lesson/b1-06-reference-point', [200]],
   ['/assets/svg/electronics/reference-point-two-readings.svg', [200]],
+  ['/zh/builds/b1-board-lights/s3-the-microcontroller', [200]],
+  ['/en/builds/b1-board-lights/s3-the-microcontroller', [200]],
+  ['/zh/lesson/b1-07-gpio-and-first-code', [200]],
+  ['/en/lesson/b1-07-gpio-and-first-code', [200]],
+  ['/zh/lesson/b1-08-pwm-duty-and-average', [200]],
+  ['/en/lesson/b1-08-pwm-duty-and-average', [200]],
+  ['/zh/lesson/b1-09-adc-and-resolution', [200]],
+  ['/en/lesson/b1-09-adc-and-resolution', [200]],
+  ['/zh/lesson/b1-10-powering-the-board', [200]],
+  ['/en/lesson/b1-10-powering-the-board', [200]],
+  ['/assets/svg/programming-control/gpio-source-sink.svg', [200]],
+  ['/assets/svg/programming-control/first-loop.svg', [200]],
+  ['/assets/svg/programming-control/duty-cycle-50-percent.svg', [200]],
+  ['/assets/svg/programming-control/rc-filter-1k-100uf.svg', [200]],
+  ['/assets/svg/electronics/adc-steps.svg', [200]],
+  ['/assets/svg/electronics/adc-reference-mismatch.svg', [200]],
+  ['/assets/svg/electronics/power-budget-board.svg', [200]],
+  ['/assets/svg/electronics/usb-current-limit.svg', [200]],
   ['/zh/glossary', [200]],
   ['/zh/labs', [200]],
   ['/zh/labs/pid-sandbox', [200]],
@@ -463,6 +481,64 @@ const b1s2Checks = [
 for (const [name, ok] of b1s2Checks) {
   if (!ok) fail++;
   console.log(`${ok ? '✓' : '✗'} ${name}`);
+}
+
+// T2.2 第三批（B1 s3）：代码只选通、不供电；平均属于仪器的窗口，台阶属于仪器的参考。
+// 断言的是渲染结果里的数仍然对得上：同一个数字落在哪本账上必须写在页面上。
+const b1s3Ids = ['b1-07-gpio-and-first-code', 'b1-08-pwm-duty-and-average', 'b1-09-adc-and-resolution', 'b1-10-powering-the-board'];
+const b1s3Pages = {};
+for (const id of b1s3Ids) b1s3Pages[id] = await (await fetch(BASE + `/zh/lesson/${id}`)).text();
+const b1s3Checks = [
+  ['b1-07 图示（拉与灌是同一个 20 mA 的两条路径）', b1s3Pages[b1s3Ids[0]].includes('同一个 GPIO 的两条电流路径')],
+  ['b1-07 工作点与单脚上限分开（20 mA 工作点对 40 mA 绝对最大、下限 32.5 Ω）', b1s3Pages[b1s3Ids[0]].includes('20 mA') && b1s3Pages[b1s3Ids[0]].includes('40 mA') && b1s3Pages[b1s3Ids[0]].includes('32.5 Ω')],
+  ['b1-07 需求与可买档分开（65 Ω 算出来对 68 Ω → 19.1 mA、62 Ω → 21.0 mA）', b1s3Pages[b1s3Ids[0]].includes('65 Ω') && b1s3Pages[b1s3Ids[0]].includes('19.1 mA') && b1s3Pages[b1s3Ids[0]].includes('21.0 mA')],
+  ['b1-07 同一个电流的两个功率落点（26 mW 对 40 mW）', b1s3Pages[b1s3Ids[0]].includes('26 mW') && b1s3Pages[b1s3Ids[0]].includes('40 mW')],
+  ['b1-08 平均与窗口分开（1 kHz 覆盖 100 个周期对 1 Hz 覆盖 0.1 个周期）', b1s3Pages[b1s3Ids[1]].includes('1.65 V') && b1s3Pages[b1s3Ids[1]].includes('100 个周期') && b1s3Pages[b1s3Ids[1]].includes('0.1 个周期')],
+  ['b1-08 纹波随周期变大（1 kHz 的 8.25 mV 对 100 Hz 的 82.5 mV）', b1s3Pages[b1s3Ids[1]].includes('8.25 mV') && b1s3Pages[b1s3Ids[1]].includes('82.5 mV')],
+  ['b1-08 建立误差与纹波是两个量（3τ = 0.3 s 仍差 82 mV，判到 1 个台阶要 7.6τ ≈ 0.76 s）', b1s3Pages[b1s3Ids[1]].includes('3τ = 0.3 s') && b1s3Pages[b1s3Ids[1]].includes('7.6τ ≈ 0.76 s')],
+  ['b1-08 直方图双峰不是平均（0 V 与 3.3 V，没有 1.65 V）', b1s3Pages[b1s3Ids[1]].includes('双峰')],
+  ['b1-09 台阶编号与电压分开（12 bit 台阶 0.806 mV、1.65 V 落在 2048）', b1s3Pages[b1s3Ids[2]].includes('0.806 mV') && b1s3Pages[b1s3Ids[2]].includes('2048')],
+  ['b1-09 取档误差写进文档（除以四舍五入的 0.806 得 2047）', b1s3Pages[b1s3Ids[2]].includes('2047')],
+  ['b1-09 同一个读数在两个参考下是两个电压（3.3 V 的 1.65 V 对 3.2 V 的 1.60 V，差 50 mV 约 62 个台阶）', b1s3Pages[b1s3Ids[2]].includes('1.60 V') && b1s3Pages[b1s3Ids[2]].includes('50 mV') && b1s3Pages[b1s3Ids[2]].includes('62')],
+  ['b1-09 位宽与判定量比较（10 bit 台阶 3.22 mV 宽于 2.42 mV 的散布判据）', b1s3Pages[b1s3Ids[2]].includes('3.22 mV') && b1s3Pages[b1s3Ids[2]].includes('2.42 mV')],
+  ['b1-09 表也是负载的边界（1 kΩ 上 0.165 mV 判得出、4.9 kΩ 上 0.808 mV 正好 1 个台阶判不出来）', b1s3Pages[b1s3Ids[2]].includes('0.165 mV') && b1s3Pages[b1s3Ids[2]].includes('0.808 mV') && b1s3Pages[b1s3Ids[2]].includes('判不出来')],
+  ['b1-10 平均与峰值分开（40 mA 决定容量、240 mA 决定电源与热；102 mW 对 442 mW）', b1s3Pages[b1s3Ids[3]].includes('102 mW') && b1s3Pages[b1s3Ids[3]].includes('442 mW')],
+  ['b1-10 两个 240 mA 是两个量（余量 500 − 260 对 内阻压降 0.12 Ω × 240 mA = 29 mV）', b1s3Pages[b1s3Ids[3]].includes('500 − 260') && b1s3Pages[b1s3Ids[3]].includes('29 mV')],
+  ['b1-10 判据是端子电压对门槛的余量（3.671 V 对 3.5 V，余量 171 mV）', b1s3Pages[b1s3Ids[3]].includes('3.671 V') && b1s3Pages[b1s3Ids[3]].includes('171 mV')],
+  ['四章的自测题库都渲染（题面出现在页面上）', b1s3Ids.every((id) => {
+    const disc = { 'b1-07-gpio-and-first-code': 'programming-control', 'b1-08-pwm-duty-and-average': 'programming-control', 'b1-09-adc-and-resolution': 'electronics', 'b1-10-powering-the-board': 'electronics' }[id];
+    const qz = JSON.parse(fs.readFileSync(path.join(CONTENT, 'quizzes', disc, `${id}.json`), 'utf8'));
+    return b1s3Pages[id].includes(qz.questions[0].question);
+  })],
+  ['四章都写全判据的条件列（条件 + 次数 + 测量方法）', b1s3Ids.every((id) => b1s3Pages[id].includes('条件'))],
+  ['B1 s3 外链视频只做跳转（四个视频 ID 出现在页面上）', b1s3Pages[b1s3Ids[0]].includes('2xHnx_IOduc') && b1s3Pages[b1s3Ids[1]].includes('prLQYFB2jP4') && b1s3Pages[b1s3Ids[2]].includes('0y8AD8maAHo') && b1s3Pages[b1s3Ids[3]].includes('iw4z07oJGq0')],
+];
+for (const [name, ok] of b1s3Checks) {
+  if (!ok) fail++;
+  console.log(`${ok ? '✓' : '✗'} ${name}`);
+}
+
+// 图示文件名是单一来源：同名不能画两组数。这一条守的是第三批改名的三个文件
+// （duty-cycle-50-percent / rc-filter-1k-100uf / power-budget-board 分别让给 b3-03 与 b3-06）。
+const s3Names = ['gpio-source-sink', 'first-loop', 'duty-cycle-50-percent', 'rc-filter-1k-100uf', 'adc-steps', 'adc-reference-mismatch', 'power-budget-board', 'usb-current-limit'];
+function walk(dir) {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory() ? walk(path.join(dir, e.name)) : (e.name.endsWith('.mdx') ? [path.join(dir, e.name)] : []));
+}
+const nameUsers = {};
+for (const file of walk(path.join(CONTENT, 'lessons'))) {
+  const src = fs.readFileSync(file, 'utf8');
+  const owner = path.basename(path.dirname(file));
+  for (const m of src.matchAll(/<Figure name="([^"]+)"/g)) {
+    (nameUsers[m[1]] ??= new Set()).add(owner);
+  }
+}
+const nameProblems = s3Names.filter((n) => (nameUsers[n]?.size ?? 0) > 1);
+if (nameProblems.length) {
+  fail += nameProblems.length;
+  nameProblems.forEach((n) => console.log(`✗ 图示文件名被两个章共用：${n}`));
+} else {
+  console.log(`✓ 8 张图示文件名各自只有一个主人（同名不画两组数）`);
 }
 
 process.exit(fail ? 1 : 0);

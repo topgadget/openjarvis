@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" role="img" aria-label="电流上限与 brownout 边界：USB 5 V 上限 500 mA，峰值 260 mA 时余量 240 mA；电池 3.7 V 经 0.12 Ω 内阻在 240 mA 时掉 29 mV 到 3.671 V，LDO 需要输入 ≥ 3.5 V（3.3 + 0.2），判据余量 171 mV">
+  <style>
+    .w { fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; }
+    .axis { fill: none; stroke: var(--c-muted); stroke-width: 1.5; }
+    .src { fill: color-mix(in srgb, var(--c-accent) 16%, transparent); stroke: var(--c-accent); stroke-width: 2; }
+    .res { fill: none; stroke: var(--c-warn); stroke-width: 2; stroke-linecap: round; }
+    .node { fill: var(--c-ink); }
+    .bad { fill: none; stroke: var(--c-danger); stroke-width: 1.5; stroke-dasharray: 6 5; }
+    .lbl { font: 13px/1.35 ui-monospace, monospace; fill: var(--c-ink); }
+    .accent { fill: var(--c-accent); }
+    .muted { fill: var(--c-muted); }
+    .warn { fill: var(--c-warn); }
+    .danger { fill: var(--c-danger); }
+  </style>
+
+  <text class="lbl" x="40" y="26">两本账：电流上限（容量与保险）· 电压余量（brownout 边界）</text>
+
+  <!-- USB side -->
+  <text class="lbl accent" x="40" y="62">USB 5 V</text>
+  <rect class="src" x="40" y="72" width="100" height="36" />
+  <text class="lbl" x="52" y="98">上限 500 mA</text>
+  <path class="w" d="M140 90 H300" />
+  <text class="lbl danger" x="200" y="84">峰值 260 mA</text>
+  <path class="bad" d="M300 60 V120" />
+  <text class="lbl warn" x="312" y="82">余量 240 mA</text>
+  <text class="lbl muted" x="312" y="100">峰值顶到上限才换电源；平均值不在这本账上</text>
+
+  <!-- battery side -->
+  <path class="w" d="M40 170 H520" />
+  <text class="lbl" x="40" y="196">电池 3.7 V · 内阻 0.12 Ω</text>
+  <rect class="src" x="40" y="206" width="100" height="36" />
+  <text class="lbl" x="52" y="232">3.7 V</text>
+  <path class="w" d="M140 224 H180" />
+  <path class="res" d="M180 224 l10 -14 l14 14 l-14 14 l14 -14 l-14 14 l14 -14 H300" />
+  <text class="lbl warn" x="222" y="210">0.12 Ω</text>
+  <text class="lbl danger" x="180" y="248">240 mA × 0.12 Ω = 29 mV</text>
+  <circle class="node" cx="300" cy="224" r="4" />
+  <text class="lbl" x="312" y="228">端子 3.671 V</text>
+
+  <path class="bad" d="M400 224 H520" />
+  <text class="lbl warn" x="404" y="216">LDO 需要输入 ≥ 3.5 V（3.3 + 0.2）</text>
+  <text class="lbl danger" x="404" y="240">判据余量 171 mV</text>
+  <text class="lbl muted" x="40" y="286">「换电池」解决不了这一条：判据写在内阻与电流上，不写在容量上</text>
+  <text class="lbl muted" x="40" y="304">同一个 240 mA 在两个量上：余量（500 − 260）与内阻压降（0.12 Ω × 240）——分开写</text>
+</svg>

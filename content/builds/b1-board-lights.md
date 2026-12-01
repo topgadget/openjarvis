@@ -23,7 +23,7 @@ stages:
     materials: [万用表, 面包板回路, 杜邦线]
   - slug: s3-the-microcontroller
     title: { zh: 主控与第一行代码, en: The Microcontroller and First Code }
-    deliverable: ESP32 用 PWM 输出一个平均电压、用 ADC 读回它（50% 占空比 = 1.65 V = 2047 台阶）
+    deliverable: ESP32 用 PWM 输出一个平均电压、用 ADC 读回它（50% 占空比 = 1.65 V = 2048 台阶）
     learn: [b1-07-gpio-and-first-code, b1-08-pwm-duty-and-average, b1-09-adc-and-resolution, b1-10-powering-the-board]
     materials: [ESP32 开发板, USB 数据线, RC 滤波（1 kΩ + 100 µF）]
   - slug: s4-getting-a-stable-reading
