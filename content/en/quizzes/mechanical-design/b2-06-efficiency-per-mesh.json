@@ -1,0 +1,83 @@
+{
+  "lesson": "b2-06-efficiency-per-mesh",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why is 'an overall efficiency of 90%' the wrong convention?",
+      "options": [
+        "Because 0.9 × 3 = 2.7",
+        "Because 0.729 is smaller than 0.81",
+        "Because efficiency multiplies per mesh: each mesh gives 0.9 × 0.9 × 0.9 = 0.729, while two meshes give 0.81; on the same total ratio of 8 (4 × 2) the output is 1.271 against 1.144, a difference of 0.127 (12.7 marks of the 0.010 N·m unit), which can be judged",
+        "Because 12.7 marks can be judged"
+      ],
+      "answer": 2,
+      "explain": "The overall efficiency is the product of the per-mesh efficiencies, not the single value of one mesh.",
+      "focus": "Efficiency counted per mesh rather than by the total ratio"
+    },
+    {
+      "id": "q2",
+      "question": "How much is lost when 0.9 is used as the overall efficiency?",
+      "options": [
+        "Keeping four places in the intermediates gives 1.5696 × 0.9 = 1.41264, which differs from 1.14424 by 0.26840; by the displayed values it is 0.269, which is 26.8 / 26.9 marks, and it can be judged",
+        "The difference is 0.268 (26.8 marks), so this line can be treated as a measurement",
+        "The difference is 12.7 marks",
+        "There is no difference"
+      ],
+      "answer": 0,
+      "explain": "Keeping four places in the intermediates and subtracting the displayed values differ in the 3rd place, which is rounding order; both conclusions can be judged.",
+      "focus": "Rounding order and the judgement line written separately"
+    },
+    {
+      "id": "q3",
+      "question": "Of the three back-calculations in the static method, which one can be written as a measurement?",
+      "options": [
+        "The 0.245 against 0.336 for 200 g, a difference of 0.091 N (0.91 marks)",
+        "The 0.368 against 0.505 for 300 g, a difference of 0.137 N (1.37 marks, just past the judgement line)",
+        "All three fall on 0.729, so all three can be written as measurements",
+        "Only the 0.613 against 0.841 for 500 g, a difference of 0.228 N (2.3 marks of the 0.1 N unit), can be judged; 1.37 marks is just past the judgement line and 0.91 marks cannot be judged, so the first two can only be written as consistent with 0.729"
+      ],
+      "answer": 3,
+      "explain": "The criterion is a difference greater than one resolution unit; 0.91, 1.37 and 2.3 are three different conclusions.",
+      "focus": "Can be judged and cannot be judged written separately"
+    },
+    {
+      "id": "q4",
+      "question": "Why cannot efficiency be calculated at no load?",
+      "options": [
+        "Because the no-load current is too large",
+        "Because at no load the output work is 0 and the denominator of the efficiency is 0, so it cannot be calculated; the no-load current is a different criterion (carried from the power budget in b3-06)",
+        "Because 0.729 is an assumption",
+        "Because the 0.1 N scale cannot read it"
+      ],
+      "answer": 1,
+      "explain": "When the denominator is 0 the calculation has no definition; this is a convention problem rather than an instrument problem.",
+      "focus": "Efficiency cannot be calculated at no load"
+    },
+    {
+      "id": "q5",
+      "question": "How is the difference between the energy account at 7.190 and the torque account at 7.189 written?",
+      "options": [
+        "7.190 is a measurement",
+        "The difference of 0.001 J is the loss per mesh",
+        "8 turns × 1.2328 J per turn = 9.8624 J, times 0.729 gives 7.190 J (multiply first, then round); the torque account is 1.1442 × 6.2832 = 7.189 J; multiplying back from the displayed values gives 1.144 × 6.283 = 7.188 J; the difference in the 3rd place is the order of calculation, not a loss",
+        "The difference of 0.002 between 7.188 and 7.190 is efficiency"
+      ],
+      "answer": 2,
+      "explain": "Multiplying first and then rounding, and multiplying back from the displayed values, give two displayed values; when the accounts do not match, check first whether a mesh was left out of the efficiency, then check the rounding order.",
+      "focus": "The energy account and the torque account must match"
+    },
+    {
+      "id": "q6",
+      "question": "Why is the temperature rise of 8 turns not counted as judgable?",
+      "options": [
+        "Because 26 J/K is too small",
+        "Because each turn's 0.334 J gives 0.013 K (0.13 marks of the 0.1 K unit), which cannot be judged",
+        "Because the 0.129 K of 10 turns is 1.3 marks, just past the judgement line",
+        "Because the 2.672 J of 8 turns gives 0.103 K, which is exactly 1.0 resolution unit, and by the convention equal to one resolution unit does not count as judgable"
+      ],
+      "answer": 3,
+      "explain": "The 33.41 J of 100 turns gives 1.285 K (12.9 marks), and only that can be judged; the document convention's 34.05 J gives 1.31 K (13.1 marks).",
+      "focus": "Equal to one resolution unit does not count as judgable"
+    }
+  ]
+}

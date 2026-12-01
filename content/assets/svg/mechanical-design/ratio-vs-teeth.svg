@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 380" role="img" aria-label="齿数比是计数（20/40 = 2）。同一个输入 0.196 N·m 的输出值有三条取整路径：1.570（中间量保留四位）、1.568（按展示值反乘）、1.600（文档口径）。判定线是 0.010 N·m 的分辨单位；前两条的差 0.002 是 0.2 个格（判不出来），文档口径与第一条的差 0.030 是 3 个格（判得出来）。条长按数字按比例画。">
+  <style>
+    .axis { fill: none; stroke: var(--c-muted); stroke-width: 1.5; }
+    .line { fill: none; stroke: var(--c-danger); stroke-width: 2; stroke-dasharray: 6 4; }
+    .bar { fill: color-mix(in srgb, var(--c-accent) 20%, transparent); stroke: var(--c-accent); stroke-width: 1.5; }
+    .bar2 { fill: color-mix(in srgb, var(--c-warn) 18%, transparent); stroke: var(--c-warn); stroke-width: 1.5; }
+    .bar3 { fill: color-mix(in srgb, var(--c-muted) 18%, transparent); stroke: var(--c-muted); stroke-width: 1.5; }
+    .lbl { font: 13px/1.4 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .accent { fill: var(--c-accent); }
+    .warn { fill: var(--c-warn); }
+    .danger { fill: var(--c-danger); }
+  </style>
+
+  <text class="lbl" x="40" y="26">齿数比是计数：20/40 = 2（这一行不需要仪器分辨率）</text>
+  <text class="lbl muted" x="40" y="48">同一个输入 0.196 N·m，输出的展示值有三条路径（条长按数字的比例画）</text>
+
+  <path class="axis" d="M40 60 H520" />
+
+  <rect class="bar" x="40" y="72" width="157" height="16" />
+  <text class="lbl accent" x="205" y="86">中间量保留四位：1.570</text>
+
+  <rect class="bar2" x="40" y="94" width="156.8" height="16" />
+  <text class="lbl warn" x="205" y="108">按展示值反乘：1.568</text>
+
+  <rect class="bar3" x="40" y="116" width="160" height="16" />
+  <text class="lbl muted" x="205" y="130">文档口径（只能写成口径，不是实测）：1.600</text>
+
+  <path class="line" d="M40 146 H520" />
+  <text class="lbl danger" x="40" y="166">判定线：0.010 N·m 的分辨单位（差大于一个格才算判得出来）</text>
+
+  <text class="lbl muted" x="40" y="192">两条路径的差与判定线</text>
+  <rect class="bar2" x="40" y="202" width="0.4" height="14" />
+  <text class="lbl warn" x="52" y="214">差 0.002，是 0.2 个格，判不出来（取整顺序的差）</text>
+  <rect class="bar3" x="40" y="222" width="3" height="14" />
+  <text class="lbl muted" x="52" y="234">差 0.030，是 3 个格，判得出来（文档口径的差）</text>
+
+  <text class="lbl muted" x="40" y="258">前两条的条长差小于一个分辨单位，所以图上只能画出位置，不能画出「判得出来」</text>
+  <text class="lbl muted" x="40" y="280">同一个页面上的三个数来自三条路径，不能写成三次实测</text>
+</svg>

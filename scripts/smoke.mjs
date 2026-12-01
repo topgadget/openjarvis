@@ -97,6 +97,18 @@ const PAGES = [
   ['/assets/svg/mechanical-design/lever-moment.svg', [200]],
   ['/assets/svg/mechanical-design/torque-speed-tradeoff.svg', [200]],
   ['/assets/svg/mechanical-design/work-conservation.svg', [200]],
+  ['/zh/builds/b2-motion-linkage/s2-gears-and-backlash', [200]],
+  ['/en/builds/b2-motion-linkage/s2-gears-and-backlash', [200]],
+  ['/zh/lesson/b2-04-gear-ratio-and-torque', [200]],
+  ['/en/lesson/b2-04-gear-ratio-and-torque', [200]],
+  ['/zh/lesson/b2-05-backlash-and-gear-types', [200]],
+  ['/en/lesson/b2-05-backlash-and-gear-types', [200]],
+  ['/zh/lesson/b2-06-efficiency-per-mesh', [200]],
+  ['/en/lesson/b2-06-efficiency-per-mesh', [200]],
+  ['/assets/svg/mechanical-design/gear-train-three-stage.svg', [200]],
+  ['/assets/svg/mechanical-design/ratio-vs-teeth.svg', [200]],
+  ['/assets/svg/mechanical-design/backlash-deadband.svg', [200]],
+  ['/assets/svg/mechanical-design/efficiency-per-mesh.svg', [200]],
   ['/zh/glossary', [200]],
   ['/zh/labs', [200]],
   ['/zh/labs/pid-sandbox', [200]],
@@ -667,11 +679,87 @@ for (const [name, ok] of b2s1Checks) {
   console.log(`${ok ? '✓' : '✗'} ${name}`);
 }
 
+// 批次 7（B2 s2 传动比与间隙）：齿数比是计数、间隙是弧长且必须带半径、效率按级计
+const b2s2Ids = ['b2-04-gear-ratio-and-torque', 'b2-05-backlash-and-gear-types', 'b2-06-efficiency-per-mesh'];
+const b2s2Pages = {};
+for (const id of b2s2Ids) b2s2Pages[id] = await (await fetch(BASE + `/zh/lesson/${id}`)).text();
+const b2s2EnPages = {};
+for (const id of b2s2Ids) b2s2EnPages[id] = await (await fetch(BASE + `/en/lesson/${id}`)).text();
+const b2s2Stage = await (await fetch(BASE + '/zh/builds/b2-motion-linkage/s2-gears-and-backlash')).text();
+const b2s2Svg = {};
+const b2s2Files = ['mechanical-design/gear-train-three-stage', 'mechanical-design/ratio-vs-teeth', 'mechanical-design/backlash-deadband', 'mechanical-design/efficiency-per-mesh'];
+for (const f of b2s2Files) b2s2Svg[f] = await (await fetch(BASE + `/assets/svg/${f}.svg`)).text();
+const numSet = (s) => (s.match(/\d+(?:\.\d+)?/g) ?? []).sort();
+const extraNums = (a, b) => { const c = [...b]; return a.filter((n) => { const i = c.indexOf(n); if (i === -1) return true; c.splice(i, 1); return false; }); };
+const b2s2Captions = {};
+for (const id of b2s2Ids) {
+  const raw = fs.readFileSync(path.join(CONTENT, 'lessons', 'mechanical-design', `${id}.mdx`), 'utf8');
+  const fm = raw.slice(0, raw.indexOf('---', 3));
+  for (const m of fm.matchAll(/name: (\S+)\n[\s\S]*?src: (assets\/svg\/\S+\.svg)\n[\s\S]*?caption: "([^"]*)"/g))
+    b2s2Captions[m[2].replace('assets/svg/', '').replace(/\.svg$/, '')] = m[3];
+}
+const b2s2Checks = [
+  ['阶段页渲染三章的 h3（大纲层与正文层同口径）', b2s2Ids.every((id) => b2s2Stage.includes(`id="${id}"`))],
+  ['b2-04 齿数比是计数、圈数是计数、转速是读数（三条写在不同的行）', b2s2Pages[b2s2Ids[0]].includes('20/40 = 2') && b2s2Pages[b2s2Ids[0]].includes('2 × 2 × 2 = 8') && b2s2Pages[b2s2Ids[0]].includes('输入摇 8 圈、输出转 1 圈') && b2s2Pages[b2s2Ids[0]].includes('是读数之比，必须写在另一行')],
+  ['b2-04 同一个输入值的三条取整路径写全（1.570 / 1.568 / 1.600）', b2s2Pages[b2s2Ids[0]].includes('1.570（中间量保留四位）') && b2s2Pages[b2s2Ids[0]].includes('1.568（按展示值反乘）') && b2s2Pages[b2s2Ids[0]].includes('1.600（文档口径）')],
+  ['b2-04 判定线上哪条判得出来、哪条判不出来（0.2 个单位判不出来、3 个单位判得出来）', b2s2Pages[b2s2Ids[0]].includes('0.2 个单位，判不出来') && b2s2Pages[b2s2Ids[0]].includes('3 个单位，判得出来')],
+  ['b2-04 文档口径不能写成实测（1.600 只能写成口径）', b2s2Pages[b2s2Ids[0]].includes('这一行只能写成口径，不能写成实测')],
+  ['b2-04 线性放大与平方折算不能写在同一行（扭矩 8、惯量 64）', b2s2Pages[b2s2Ids[0]].includes('8 的平方给 64') && b2s2Pages[b2s2Ids[0]].includes('惯量按平方折算，两条不能写在同一行')],
+  ['b2-05 侧隙是弧长、弧长判据不需要半径（0.05 mm 塞尺、0.3 mm 是 6.0 个格）', b2s2Pages[b2s2Ids[1]].includes('塞尺的 0.05 mm 是弧长的分辨单位') && b2s2Pages[b2s2Ids[1]].includes('0.3 mm 是 6.0 个格，判得出来')],
+  ['b2-05 同一根弧在两个半径上给两个读数（20 mm 是 1.7 个格判得出来、40 mm 是 0.9 个格判不出来）', b2s2Pages[b2s2Ids[1]].includes('20 mm 上 0.859° 是 1.7 个 0.5° 的格（判得出来）') && b2s2Pages[b2s2Ids[1]].includes('40 mm 上 0.430° 是 0.9 个格（判不出来）')],
+  ['b2-05 死区的三个折算端分别写（直接相加 2.578°、摇动端 6.016°、固定端 1.290°）', b2s2Pages[b2s2Ids[1]].includes('直接相加是 2.578°') && b2s2Pages[b2s2Ids[1]].includes('6.016°') && b2s2Pages[b2s2Ids[1]].includes('1.290°')],
+  ['b2-05 两种口径的分账（文档口径与直接相加差 0.422° 是取整口径、与折算口径差 3.016° 是折算端）', b2s2Pages[b2s2Ids[1]].includes('3 − 2.578 = 0.422°，是 0.84 个格，判不出来') && b2s2Pages[b2s2Ids[1]].includes('6.016 − 3 = 3.016°（6.0 个格），判得出来，归因是折算端不同')],
+  ['b2-05 蜗杆自锁、换向法失效（0.4 mm 是 1.146°、2.29 个格）', b2s2Pages[b2s2Ids[1]].includes('蜗杆 0.4 mm 给 1.146°（2.29 个格，判得出来）') && b2s2Pages[b2s2Ids[1]].includes('蜗杆的死区不能用换向法测')],
+  ['b2-05 单向散布与换向散布分开记录（0.4° 是 0.8 格判不出来、3.2° 是 6.4 格判得出来、差 2.8°）', b2s2Pages[b2s2Ids[1]].includes('正向 10 次的散布 0.4° 是 0.8 个格，判不出来') && b2s2Pages[b2s2Ids[1]].includes('换向 10 次的散布 3.2° 是 6.4 个格，判得出来') && b2s2Pages[b2s2Ids[1]].includes('两者差 2.8°（5.6 个格）')],
+  ['b2-05 100 次循环的验收是口径而不是单次读数（≤ 3° 是 6.0 个格，承 b2-17）', b2s2Pages[b2s2Ids[1]].includes('100 次循环的验收写成 ≤ 3°（6.0 个格）') && b2s2Pages[b2s2Ids[1]].includes('承 b2-17')],
+  ['b2-06 效率按级计（0.9³ = 0.729、两级 0.81，同一个总传动比 8 上差 0.127 N·m 即 12.7 个格）', b2s2Pages[b2s2Ids[2]].includes('0.9 × 0.9 × 0.9 = 0.729、两级是 0.81') && b2s2Pages[b2s2Ids[2]].includes('差 0.127 N·m（12.7 个 0.010 N·m 的格）')],
+  ['b2-06 误用总效率 0.9 给 1.413，与 1.144 差 26.8 / 26.9 个格', b2s2Pages[b2s2Ids[2]].includes('误用总效率 0.9 给 1.413') && b2s2Pages[b2s2Ids[2]].includes('26.8 / 26.9 个格')],
+  ['b2-06 静态反推三条里只有 500 g 那条判得出来（0.91 / 1.37 / 2.3 个格）', b2s2Pages[b2s2Ids[2]].includes('差 0.091 N（0.91 个格，判不出来）') && b2s2Pages[b2s2Ids[2]].includes('差 0.137 N（1.37 个格，刚过判定线）') && b2s2Pages[b2s2Ids[2]].includes('差 0.228 N（2.3 个格，判得出来）')],
+  ['b2-06 空载不能算效率（输出功 0、分母为 0；空载电流是另一条判据，承 b3-06）', b2s2Pages[b2s2Ids[2]].includes('效率的分母是 0，不能算') && b2s2Pages[b2s2Ids[2]].includes('承 b3-06')],
+  ['b2-06 能量账与扭矩账对得上、差第 3 位写成计算顺序（7.190 / 7.189 / 7.188）', b2s2Pages[b2s2Ids[2]].includes('9.8624 J，乘 0.729 给 7.190 J') && b2s2Pages[b2s2Ids[2]].includes('1.1442 × 6.2832 = 7.189 J') && b2s2Pages[b2s2Ids[2]].includes('1.144 × 6.283 = 7.188 J')],
+  ['b2-06 等于一个分辨单位不算判得出来（8 圈温升 1.0 个格）', b2s2Pages[b2s2Ids[2]].includes('2.672 J 给 0.103 K（1.0 个格，等于一个分辨单位，按口径不算判得出来）')],
+  ['四张图示的图注、aria-label、图上文字三处数字集合一致（按计数比对）', b2s2Files.every((f) => {
+    const cap = numSet(b2s2Captions[f]);
+    const aria = numSet(b2s2Svg[f].match(/aria-label="([^"]+)"/)[1]);
+    const drawn = numSet([...b2s2Svg[f].replace(/<style>[\s\S]*?<\/style>/, '').matchAll(/>([^<]*)</g)].map((x) => x[1]).join(' '));
+    return JSON.stringify(cap) === JSON.stringify(aria) && extraNums(drawn, cap).length === 0 && extraNums(cap, drawn).length === 0;
+  })],
+  ['四张图示的比例尺写成散文而不是像素数（图上不出现 px 数）', b2s2Files.every((f) => b2s2Svg[f].includes('按比例画') && !/(px|像素)/.test(b2s2Svg[f].replace(/<style>[\s\S]*?<\/style>/, '')))],
+  ['四张图示不出现章节编号（图上只画数字不画归属）', b2s2Files.every((f) => !/b\d-\d\d/.test(b2s2Svg[f]))],
+  ['三章的自测题库都渲染（题面出现在页面上）', b2s2Ids.every((id) => {
+    const qz = JSON.parse(fs.readFileSync(path.join(CONTENT, 'quizzes', 'mechanical-design', `${id}.json`), 'utf8'));
+    return b2s2Pages[id].includes(qz.questions[0].question);
+  })],
+  ['三章题库答案下标与批次 7 锁定的那组一致（1,3,2,0,1,3 / 1,3,2,0,1,3 / 2,0,3,1,2,3）', ['1,3,2,0,1,3', '1,3,2,0,1,3', '2,0,3,1,2,3'].every((set, i) => {
+    const qz = JSON.parse(fs.readFileSync(path.join(CONTENT, 'quizzes', 'mechanical-design', `${b2s2Ids[i]}.json`), 'utf8'));
+    const enqz = JSON.parse(fs.readFileSync(path.join(CONTENT, 'en', 'quizzes', 'mechanical-design', `${b2s2Ids[i]}.json`), 'utf8'));
+    return qz.questions.map((q) => q.answer).join(',') === set && enqz.questions.map((q) => q.answer).join(',') === set;
+  })],
+  ['三章的英文对照页都渲染（八段英文标题 + 同一组数字）', b2s2Ids.every((id) => b2s2EnPages[id].includes('One-sentence concept') && b2s2EnPages[id].includes('Sources and licence'))],
+  // 整文件的数字按集合比对（与 validate 第 6 节同口径）：中文数字与 ³ 不是数字记号，
+  // 所以英文用词形表达同一个数，计数比对会误报；逐条（pitfalls / expected / 每题）才按计数比对。
+  ['英文对照页的数字与母版同集合（按集合比对，缺项与多项都算不一致）', b2s2Ids.every((id) => {
+    const raw = fs.readFileSync(path.join(CONTENT, 'lessons', 'mechanical-design', `${id}.mdx`), 'utf8');
+    const en = fs.readFileSync(path.join(CONTENT, 'en', 'lessons', 'mechanical-design', `${id}.mdx`), 'utf8');
+    const a = [...new Set(numSet(raw))].sort(), b = [...new Set(numSet(en))].sort();
+    const miss = a.filter((n) => !b.includes(n)), extra = b.filter((n) => !a.includes(n));
+    if (miss.length || extra.length) console.log(`  ${id}: 缺 ${miss.join(' ')} · 多 ${extra.join(' ')}`);
+    return miss.length === 0 && extra.length === 0;
+  })],
+  ['B2 s2 外链只做跳转（三个引用页出现在页面上）', b2s2Pages[b2s2Ids[0]].includes('Getriebemodell_3achsig_3dDruck') && b2s2Pages[b2s2Ids[1]].includes('Gear_bearing.webm') && b2s2Pages[b2s2Ids[2]].includes('Heat_by_friction.webm')],
+  ['归因分工：0.147 N·m 属于 s3 的舵机堵转账，不算 s2 的手摇输入', b2s2Stage.includes('属于 s3 的舵机堵转账') && !b2s2Pages[b2s2Ids[0]].includes('0.147')],
+];
+for (const [name, ok] of b2s2Checks) {
+  if (!ok) fail++;
+  console.log(`${ok ? '✓' : '✗'} ${name}`);
+}
+
 // 图示文件名是单一来源：同名不能画两组数。这一条守的是第三批改名的三个文件
 // （duty-cycle-50-percent / rc-filter-1k-100uf / power-budget-board 分别让给 b3-03 与 b3-06），
-// 第四批的四张新图、第五批的三张新图（12 + 3 = 15），以及第六批的三张新图（15 + 3 = 18）。
-// 这 18 个名字都先与已有的 svg 文件比对过，无冲突。
-const figureNames = ['gpio-source-sink', 'first-loop', 'duty-cycle-50-percent', 'rc-filter-1k-100uf', 'adc-steps', 'adc-reference-mismatch', 'power-budget-board', 'usb-current-limit', 'voltage-divider-meter-loading', 'potentiometer-wiper', 'averaging-histogram', 'first-signal-chain', 'breadboard-reference', 'b1-bom-template', 'acceptance-rerun', 'lever-moment', 'torque-speed-tradeoff', 'work-conservation'];
+// 第四批的四张新图、第五批的三张新图（12 + 3 = 15），第六批的三张新图（15 + 3 = 18），
+// 以及第七批的四张新图（18 + 4 = 22）。
+// 这 22 个名字都先与已有的 svg 文件比对过，无冲突。
+const figureNames = ['gpio-source-sink', 'first-loop', 'duty-cycle-50-percent', 'rc-filter-1k-100uf', 'adc-steps', 'adc-reference-mismatch', 'power-budget-board', 'usb-current-limit', 'voltage-divider-meter-loading', 'potentiometer-wiper', 'averaging-histogram', 'first-signal-chain', 'breadboard-reference', 'b1-bom-template', 'acceptance-rerun', 'lever-moment', 'torque-speed-tradeoff', 'work-conservation', 'gear-train-three-stage', 'ratio-vs-teeth', 'backlash-deadband', 'efficiency-per-mesh'];
 function walk(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
     e.isDirectory() ? walk(path.join(dir, e.name)) : (e.name.endsWith('.mdx') ? [path.join(dir, e.name)] : []));

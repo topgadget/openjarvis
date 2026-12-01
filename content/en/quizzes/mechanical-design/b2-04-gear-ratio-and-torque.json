@@ -1,0 +1,83 @@
+{
+  "lesson": "b2-04-gear-ratio-and-torque",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "For the tooth ratio and the rpm readings, which line needs no instrument resolution?",
+      "options": [
+        "Both need resolution: the tooth count and the rpm are both measurements",
+        "The tooth ratio is a count (20/40 = 2, 2 × 2 × 2 = 8, 8 turns against 1 turn), so this kind needs no resolution; 60 / 30 / 15 / 7.5 rpm are readings",
+        "7.5 rpm is an integer count",
+        "8 is a reading given by an instrument"
+      ],
+      "answer": 1,
+      "explain": "Counts give integers, instruments give the resolution unit; 7.5 is a reading, so this line is not a count.",
+      "focus": "Count criterion and measurement criterion written separately"
+    },
+    {
+      "id": "q2",
+      "question": "The same input of 0.196 N·m has three rounding paths for its output value; how is this written on the page?",
+      "options": [
+        "1.570 is written as a measurement",
+        "All three paths are measurements",
+        "1.600 is the path that keeps four places in the intermediates",
+        "1.570 comes from keeping four places in the intermediates, 1.568 from multiplying back from the displayed values, 1.600 from the document convention; the difference between the first two is 0.002, which is 0.2 marks (cannot be judged), and the document convention differs from the first by 0.030, which is 3 marks (can be judged)"
+      ],
+      "answer": 3,
+      "explain": "The two attributions are rounding order and document convention, so they cannot be written as the same kind; the three numbers on one page are three paths, not three measurements.",
+      "focus": "Three rounding paths from one calculation"
+    },
+    {
+      "id": "q3",
+      "question": "Why cannot the inertia conversion and the torque multiplication be written on the same line?",
+      "options": [
+        "Because the inertia conversion gives 64",
+        "Because the gear ratio is 2 × 2 × 2 = 8",
+        "Because torque is multiplied linearly to give 8 while inertia is converted by the square to give 64 (each stage is the square of 2, giving 4), and the two have different dimensions",
+        "Because 64 is the square of the speed"
+      ],
+      "answer": 2,
+      "explain": "Linear multiplication and square conversion are two accounts: 8 and 64 are not the same multiple, and the 64 term only appears when accelerating.",
+      "focus": "Linear and squared must not be mixed"
+    },
+    {
+      "id": "q4",
+      "question": "The power on both sides is 1.233 W, why cannot this be written as 'the power is multiplied'?",
+      "options": [
+        "Because 1.233 W is the same number on both sides (carried from b2-02); what is multiplied is the reading 0.196 → 1.570",
+        "Because 1.233 W belongs only to the input side",
+        "Because the output side is 1.570 W",
+        "Because 8 turns give 9.862 J"
+      ],
+      "answer": 0,
+      "explain": "Equal power on both sides is the same account; what is multiplied is the reading, and the same effort acts on different arms.",
+      "focus": "Power is equal on both sides"
+    },
+    {
+      "id": "q5",
+      "question": "How is the work of 8 input turns written?",
+      "options": [
+        "8 × 1.233 = 9.864 J, so the difference from 9.862 is an energy loss",
+        "Keeping four places in the intermediates gives 8 × 1.2328 = 9.8624 J, displayed to three places as 9.862 J; multiplying back from the displayed values gives 9.864 J, and the difference is in the 3rd place, which is rounding order",
+        "9.862 J is a measurement",
+        "8 turns is a reading rather than a count"
+      ],
+      "answer": 1,
+      "explain": "Multiplying first and then rounding, and multiplying back from the displayed values, are two paths (carried from the energy account in b2-03); the difference is rounding order, not energy loss.",
+      "focus": "Rounding order written into the document"
+    },
+    {
+      "id": "q6",
+      "question": "Why cannot the page say 'measured 1.600 N·m'?",
+      "options": [
+        "Because 1.600 is larger than 1.570",
+        "Because 0.030 is 3 marks",
+        "Because 0.196 is the resolution unit",
+        "Because 1.600 comes from the document convention (carried from the 2 N against 1.962 N in b2-01), the true-value convention gives 1.570, and the difference of 0.030 N·m is 3 marks of the 0.010 N·m unit, so it can only be written as a difference of convention"
+      ],
+      "answer": 3,
+      "explain": "Convention and measurement are two criteria; 1.570, 1.568 and 1.600 are three paths.",
+      "focus": "A document convention cannot be written as a measurement"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+---
+id: b2-04-gear-ratio-and-torque
+title:
+  zh: 齿数比是计数·同一个输入值有三个取整路径
+  en: "The Tooth Ratio Is a Count: One Input Value Has Three Rounding Paths"
+level: L0
+discipline: mechanical-design
+build: b2-motion-linkage
+stage: s2-gears-and-backlash
+prereqs: [b2-02-torque-as-transmission]
+media:
+  - name: gear-train-three-stage
+    type: svg
+    src: assets/svg/mechanical-design/gear-train-three-stage.svg
+    caption: "The tooth ratio is a count (each mesh 20T against 40T gives 2, 2, 2, and the product is 8). The torque chain read from the displayed values is 0.196 → 0.392 → 0.785 → 1.570 N·m, and the speed is 60 → 30 → 15 → 7.5 rpm; 8 input turns against 1 output turn; the power on both sides is 1.233 W. Bars are drawn to scale of the numbers, with the torque and the speed each using their own scale."
+    source: self-made
+    license: CC BY 4.0
+  - name: ratio-vs-teeth
+    type: svg
+    src: assets/svg/mechanical-design/ratio-vs-teeth.svg
+    caption: "The tooth ratio is a count (20/40 = 2). The same input of 0.196 N·m has three rounding paths for its output value: 1.570 (intermediates kept to four places), 1.568 (multiplied back from the displayed values), 1.600 (the document convention). The judgement line is the 0.010 N·m resolution unit; the difference between the first two, 0.002, is 0.2 marks (cannot be judged), and the document convention differs from the first by 0.030, which is 3 marks (can be judged). Bars are drawn to scale of the numbers."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/mechanical-design/b2-04-gear-ratio-and-torque.json
+hands_on:
+  materials:
+    - Three pairs of printed gears (each pair 20T and 40T), assembled as three stages in series
+    - A hand-cranked input shaft and turn counting (turns are integers)
+    - Spring scale with a resolution of 0.1 N and a 100 mm arm (carried from b2-01, the resolution unit 0.010 N·m)
+    - Speed readings (a steady cranking speed of 60 rpm against 7.5 rpm) and a stopwatch
+    - Record table (teeth, turns, speed readings, the three rounding paths, and how many resolution units the difference makes)
+  steps:
+    - "Count the teeth rather than trusting the label: count 20 and 40 pair by pair, and write the count criterion as 20/40 = 2; the product over three stages is 2 × 2 × 2 = 8, and this kind is an integer, needing no instrument resolution."
+    - "Reconcile the turns: 8 input turns against 1 output turn; write this line separately from the speed readings (60 / 30 / 15 / 7.5 rpm), because readings are measurements while counts are integers."
+    - "At the input, a 200 g counterweight on the 100 mm arm gives 0.196 N·m (carried from b2-01); walk the chain keeping intermediates to four places: 0.1962 → 0.3924 → 0.7848 → 1.5696, displayed as 0.196 / 0.392 / 0.785 / 1.570."
+    - "On the same page, multiply stage by stage from the displayed values: 0.196 → 0.392 → 0.784 → 1.568; the difference from the previous step is in the 3rd place (0.785 against 0.784), and this line is written in the document as a difference of rounding order."
+    - "Write the document separately as the third path: 0.2 × 8 = 1.600 (carried from the 2 N in b2-01, which is a convention rather than a measurement); the page cannot say 'measured 1.600'."
+    - "Write the differences between the three paths as a criterion on the judgement line: by the displayed values they are 0.002 (0.2 marks of the 0.010 N·m unit, cannot be judged) and 0.030 (3 marks, can be judged); the attributions are rounding order and document convention, and cannot be written as the same kind."
+  expected: "Teeth and turns are counts (20/40 = 2, 2 × 2 × 2 = 8, 8 turns against 1 turn), while the speed is a reading (60 / 30 / 15 / 7.5 rpm); the same input of 0.196 N·m gives three displayed values under one calculation, 1.570, 1.568 and 1.600; on the 0.010 N·m judgement line the difference between the first two is 0.2 marks and cannot be judged, while the document convention's difference is 3 marks and can be judged, and the two attributions are written separately."
+pitfalls:
+  - "Counting only the first stage: three stages give 2 × 2 × 2 = 8, and counting only the first stage writes the output as 0.392 instead of 1.570."
+  - "Treating 1.600 as a measurement: it is the document convention (carried from the 2 N against 1.962 N in b2-01), the true-value convention gives 1.570, and the difference of 0.030 is 3 marks, so it must be written as a difference of convention."
+  - "Not writing the rounding order into the document: keeping intermediates to four places gives 1.570, multiplying back from the displayed values gives 1.568, and the difference of 0.002 is 0.2 marks, which cannot be judged."
+  - "Treating the square of the gear ratio as the gear ratio: the inertia conversion is the square of 8, giving 64, while torque is multiplied linearly to give 8, so these two cannot be written on the same line."
+  - "Treating speed readings as tooth counts: 60 / 30 / 15 / 7.5 rpm are readings, while 20/40 = 2 and 8 turns against 1 turn are counts, so the criteria come from different sources."
+citations:
+  - title: "Getriebemodell 3achsig 3dDruck, TU Wien, BEST25（Wikimedia Commons 文件页 · Best Tech Nick 25 · 内容日期 2025-03-06 · 首次上传 2025-03-20 · 共轴齿轮系：2 个直齿 + 2 个斜齿）"
+    url: https://commons.wikimedia.org/wiki/File:Getriebemodell_3achsig_3dDruck,_TU_Wien,_BEST25.webm
+    license: CC BY 4.0
+  - title: "Cycloidal Gear Animation WEBM（Wikimedia Commons 文件页 · Plushvoxel · 内容日期与首次上传均为 2021-05-24 · 摆线齿轮动画，传动比 1:7）"
+    url: https://commons.wikimedia.org/wiki/File:Cycloidal_Gear_Animation_WEBM.webm
+    license: CC BY-SA 4.0
+status: published
+updated: 2026-12-01
+---
+
+## 1. One-sentence concept
+
+The gear ratio is the tooth ratio, and this kind is a count rather than a reading: 20T against 40T gives 2, and three stages in series give 2 × 2 × 2 = 8. The same input of 0.196 N·m has three rounding paths for its output value — 1.570 (intermediates kept to four places), 1.568 (multiplied back from the displayed values), 1.600 (the document convention) — and the differences between them must be written as a difference of rounding order and a difference of convention, not as three measurements.
+
+## 2. Why learn this
+
+This chapter joins the first two conventions of B2: the resolution of a criterion comes from the instrument (carried from the 0.1 N scale that gives 0.010 N·m in b2-01), and a discrete count needs no instrument resolution (carried from 20/40 = 2 in b2-02). Counts give integers and instruments give the resolution unit, while a displayed value from a calculation has three sources; if this is not written clearly, one page shows three different output values and the reader cannot tell which one can serve as a criterion. b2-06 applies a discount to the ideal value on the same shaft, and the torque budget in b2-16 uses the three paths of this page.
+
+## 3. Core concepts
+
+**3.1 The tooth ratio is a count**
+
+Count the teeth rather than trusting the label: count 20 and 40 pair by pair, giving 20/40 = 2; the product over three stages is 2 × 2 × 2 = 8. This kind of criterion is an integer and needs no instrument resolution. Turns are also a count — 8 input turns against 1 output turn. The speed is a reading: 60 / 30 / 15 / 7.5 rpm, and 60 / 7.5 = 8 matches the tooth count, but this line is a ratio of readings and must be written on another line.
+
+**3.2 Two rounding paths for the torque chain**
+
+Under the convention 'multiply first then round, keep intermediate values to four places, display three places' (carried from b2-02), the chain is 0.1962 → 0.3924 → 0.7848 → 1.5696, displayed as 0.196 / 0.392 / 0.785 / 1.570. Multiplying stage by stage from the displayed values gives 0.196 → 0.392 → 0.784 → 1.568. The two fork at the 3rd place (0.785 against 0.784) and give 1.570 against 1.568 at the end, a difference of 0.002 — that is a difference of rounding order, not a physical quantity.
+
+**3.3 The document convention is the third path**
+
+Carried from b2-01: 2 N is the document convention and 1.962 N is the true-value convention, a difference of 0.038 N (0.38 marks of the 0.1 N unit, cannot be judged). By the document convention the output is 0.2 × 8 = 1.600 N·m. This line can only be written as a convention, not as a measurement.
+
+**3.4 The differences between the three paths are written on the judgement line**
+
+The judgement line is the 0.010 N·m given by the instrument (carried from b2-01). Subtracting the displayed values: 1.570 − 1.568 = 0.002, which is 0.2 marks and cannot be judged; keeping intermediates to four places gives 1.5696 − 1.568 = 0.0016, which is 0.16 marks, and that also cannot be judged. The document convention's difference from the first path is 0.030 by the displayed values (3 marks, can be judged) and 1.600 − 1.5696 = 0.0304 by the intermediates (3.04 marks). Both conclusions must be written together: one is a difference of rounding order, the other a difference of convention.
+
+**3.5 Linear and squared must not be mixed**
+
+The power on both sides is still 1.233 W (carried from b2-02). One output turn corresponds to 8 input turns, so the energy is 8 × 1.2328 = 9.862 J. The inertia conversion uses the square of the ratio: 8 squared gives 64, and each stage is 2 squared, giving 4; torque is multiplied linearly while inertia is converted by the square, so these two cannot be written on the same line. The 64 term only appears when accelerating, and at low speed the weight of the large gear can be ignored.
+
+## 4. Figures and interaction
+
+<Figure name="gear-train-three-stage" />
+<Figure name="ratio-vs-teeth" />
+
+The first figure draws the counts (teeth, turns) and the readings (torque, speed, power) as separate rows, with bars drawn to scale of the numbers and the torque and the speed each using their own scale. The second figure draws the three rounding paths on the same judgement line, which is the 0.010 N·m; the difference between the first two bars is smaller than one resolution unit, so the figure can only draw the position and cannot draw 'can be judged'. The figure shows no numbers that do not appear in its caption.
+
+## 5. Hands-on experiment
+
+<HandsOn />
+
+Run 10 repeats rather than 1: each time record the teeth, the turns, the speed readings, the values of the three paths, and how many resolution units the difference makes. The same page must show both '0.2 marks cannot be judged' and '3 marks can be judged' — that contrast is the criterion convention of this chapter, and if one is missing the page is not complete.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common pitfalls and troubleshooting
+
+- **Counting only the first stage**: three stages give 2 × 2 × 2 = 8, and counting only the first stage writes the output as 0.392 instead of 1.570.
+- **Treating 1.600 as a measurement**: it is the document convention (carried from the 2 N against 1.962 N in b2-01), the true-value convention gives 1.570, and the difference of 0.030 (3 marks) must be written as a difference of convention.
+- **Not writing the rounding order into the document**: keeping intermediates to four places gives 1.570, multiplying back from the displayed values gives 1.568, and the difference of 0.002 (0.2 marks) cannot be judged.
+- **Treating the square of the gear ratio as the gear ratio**: the inertia conversion is the square of 8, giving 64, while torque is multiplied linearly to give 8.
+- **Treating speed readings as tooth counts**: 60 / 30 / 15 / 7.5 rpm are readings, while 20/40 = 2 and 8 turns against 1 turn are counts.
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figure and the experiment on this page are self-made under CC BY 4.0; external links are only pointers plus a summary, the original text is not reproduced.

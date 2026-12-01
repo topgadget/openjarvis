@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 430" role="img" aria-label="侧隙写成弧长（每级 0.3 mm）。同一个弧长在 20 mm 节圆半径上是 0.859°、在 40 mm 半径上是 0.430°，所以判据必须带半径。三级串联的弧长合计 0.9 mm：直接相加是 2.578°、折算到摇动的输入端是 6.016°、折算到固定的输出端是 1.290°；判定线是 0.5° 的刻度盘，分别合 5.2、12.0、2.6 个格。条长按数字按比例画，同一个弧长在两个半径上画成两个角度。">
+  <style>
+    .axis { fill: none; stroke: var(--c-muted); stroke-width: 1.5; }
+    .line { fill: none; stroke: var(--c-danger); stroke-width: 2; stroke-dasharray: 6 4; }
+    .arc { fill: none; stroke: var(--c-accent); stroke-width: 4; stroke-linecap: round; }
+    .circle { fill: none; stroke: var(--c-ink); stroke-width: 2; }
+    .bar { fill: color-mix(in srgb, var(--c-accent) 20%, transparent); stroke: var(--c-accent); stroke-width: 1.5; }
+    .bar2 { fill: color-mix(in srgb, var(--c-warn) 18%, transparent); stroke: var(--c-warn); stroke-width: 1.5; }
+    .lbl { font: 13px/1.4 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .accent { fill: var(--c-accent); }
+    .warn { fill: var(--c-warn); }
+    .danger { fill: var(--c-danger); }
+  </style>
+
+  <text class="lbl" x="40" y="26">侧隙是弧长：每级 0.3 mm（塞尺读的是弧长，角度是弧长除以半径）</text>
+
+  <circle class="circle" cx="70" cy="90" r="40" />
+  <path class="arc" d="M110 90 A40 40 0 0 1 106 104" />
+  <text class="lbl accent" x="120" y="90">20 mm 半径上 0.859°</text>
+
+  <circle class="circle" cx="70" cy="190" r="80" />
+  <path class="arc" d="M150 190 A80 80 0 0 1 145 203" />
+  <text class="lbl warn" x="160" y="190">40 mm 半径上 0.430°</text>
+
+  <path class="axis" d="M40 240 H520" />
+  <text class="lbl muted" x="40" y="256">三级串联的弧长合计 0.9 mm，三个数必须写明折算到哪一端（条长按数字的比例画）</text>
+
+  <path class="line" d="M60 262 V412" />
+  <text class="lbl danger" x="66" y="278">判定线：0.5° 的刻度盘（差大于一个格才算判得出来）</text>
+
+  <rect class="bar" x="40" y="292" width="103" height="14" />
+  <text class="lbl" x="150" y="304">直接相加 2.578°，是 5.2 个格（判得出来）</text>
+
+  <rect class="bar" x="40" y="312" width="241" height="14" />
+  <text class="lbl" x="288" y="324">折算到摇动的输入端 6.016°，是 12.0 个格（判得出来）</text>
+
+  <rect class="bar2" x="40" y="332" width="52" height="14" />
+  <text class="lbl warn" x="99" y="344">折算到固定的输出端 1.290°，是 2.6 个格（判得出来）</text>
+
+  <text class="lbl muted" x="40" y="368">三个条是同一组弧长的三个端，不是三个死区；写成一个数就是口径缺失</text>
+  <text class="lbl muted" x="40" y="390">同一个弧长在弧长判据上判得出来，除以较大的半径给出的角度就判不出来</text>
+</svg>

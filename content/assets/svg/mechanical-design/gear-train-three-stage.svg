@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="齿数比是计数（每级 20T 对 40T 给 2、2、2，连乘是 8）。按展示值走链的扭矩 0.196 → 0.392 → 0.785 → 1.570 N·m，转速 60 → 30 → 15 → 7.5 rpm；输入摇 8 圈对输出 1 圈；两侧功率都是 1.233 W。条长按数字按比例画，扭矩与转速各用自己的比例。">
+  <style>
+    .axis { fill: none; stroke: var(--c-muted); stroke-width: 1.5; }
+    .wire { fill: none; stroke: var(--c-ink); stroke-width: 2; stroke-linecap: round; }
+    .gear { fill: color-mix(in srgb, var(--c-accent) 14%, transparent); stroke: var(--c-accent); stroke-width: 1.5; }
+    .gear2 { fill: color-mix(in srgb, var(--c-warn) 14%, transparent); stroke: var(--c-warn); stroke-width: 1.5; }
+    .bar { fill: color-mix(in srgb, var(--c-accent) 20%, transparent); stroke: var(--c-accent); stroke-width: 1.5; }
+    .bar2 { fill: color-mix(in srgb, var(--c-warn) 18%, transparent); stroke: var(--c-warn); stroke-width: 1.5; }
+    .lbl { font: 13px/1.4 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .accent { fill: var(--c-accent); }
+    .warn { fill: var(--c-warn); }
+    .chip { fill: color-mix(in srgb, var(--c-ink) 8%, transparent); stroke: var(--c-muted); stroke-width: 1; }
+  </style>
+
+  <text class="lbl" x="40" y="26">齿数比是计数：每级 20T 对 40T（条长按数字的比例画，扭矩与转速各用自己的比例）</text>
+
+  <!-- 三级啮合：每级画一个主动轮与一个从动轮，直径按齿数画 -->
+  <g>
+    <circle class="gear" cx="70" cy="70" r="16" />
+    <circle class="gear2" cx="102" cy="70" r="32" />
+    <circle class="gear" cx="162" cy="70" r="16" />
+    <circle class="gear2" cx="194" cy="70" r="32" />
+    <circle class="gear" cx="254" cy="70" r="16" />
+    <circle class="gear2" cx="286" cy="70" r="32" />
+  </g>
+  <g>
+    <rect class="chip" x="78" y="112" width="26" height="18" />
+    <text class="lbl accent" x="88" y="126">2</text>
+    <rect class="chip" x="170" y="112" width="26" height="18" />
+    <text class="lbl accent" x="180" y="126">2</text>
+    <rect class="chip" x="262" y="112" width="26" height="18" />
+    <text class="lbl accent" x="272" y="126">2</text>
+    <text class="lbl" x="320" y="126">连乘是 8（这一行是计数，不需要仪器分辨率）</text>
+  </g>
+
+  <path class="axis" d="M40 150 H520" />
+
+  <!-- 扭矩行：条长按数字的比例画 -->
+  <text class="lbl muted" x="40" y="170">扭矩（按展示值走链）</text>
+  <rect class="bar" x="40" y="180" width="20" height="14" />
+  <text class="lbl" x="70" y="192">输入 0.196</text>
+  <rect class="bar" x="40" y="200" width="39" height="14" />
+  <text class="lbl" x="89" y="212">一级后 0.392</text>
+  <rect class="bar" x="40" y="220" width="78" height="14" />
+  <text class="lbl" x="128" y="232">二级后 0.785</text>
+  <rect class="bar" x="40" y="240" width="157" height="14" />
+  <text class="lbl" x="207" y="252">三级后 1.570</text>
+
+  <!-- 转速行：条长按数字的比例画 -->
+  <text class="lbl muted" x="40" y="278">转速（读数，不是计数）</text>
+  <rect class="bar2" x="40" y="288" width="60" height="12" />
+  <text class="lbl warn" x="110" y="300">输入 60</text>
+  <rect class="bar2" x="40" y="304" width="30" height="12" />
+  <text class="lbl warn" x="80" y="316">30</text>
+  <rect class="bar2" x="40" y="320" width="15" height="12" />
+  <text class="lbl warn" x="65" y="332">15</text>
+  <rect class="bar2" x="40" y="336" width="7.5" height="12" />
+  <text class="lbl warn" x="57" y="348">7.5</text>
+
+  <text class="lbl" x="40" y="372">圈数也是计数：输入摇 8 圈对输出 1 圈</text>
+  <text class="lbl muted" x="40" y="394">两侧功率都是 1.233 W，所以这一条不写在传动比那一行</text>
+</svg>

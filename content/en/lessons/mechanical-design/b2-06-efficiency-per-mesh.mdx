@@ -1,0 +1,103 @@
+---
+id: b2-06-efficiency-per-mesh
+title:
+  zh: 效率按级计·同一个总传动比上两级与三级差 12.7 个格
+  en: "Efficiency Is Counted Per Mesh: Two Stages and Three Stages Differ by 12.7 Units on the Same Total Ratio"
+level: L1
+discipline: mechanical-design
+build: b2-motion-linkage
+stage: s2-gears-and-backlash
+prereqs: [b2-04-gear-ratio-and-torque]
+media:
+  - name: efficiency-per-mesh
+    type: svg
+    src: assets/svg/mechanical-design/efficiency-per-mesh.svg
+    caption: "Efficiency is counted per mesh rather than by the total ratio: the discount of each mesh is 0.9, 0.9, 0.9, and the product is 0.729; two meshes give 0.81. On the same total ratio of 8 (4 × 2) the output is 1.271 against 1.144, a difference of 0.127, which is 12.7 marks of the 0.010 N·m unit. Misusing the overall efficiency 0.9 gives 1.413, a difference of 0.268 from 1.144, which is 26.8 marks. Bars are drawn to scale of the numbers, with the efficiency bars and the torque bars each using their own scale."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/mechanical-design/b2-06-efficiency-per-mesh.json
+hands_on:
+  materials:
+    - Three meshes in series (20T against 40T at each mesh, carried from the count 2 × 2 × 2 = 8 in b2-04)
+    - Spring scale with a resolution of 0.1 N and a 100 mm arm (carried from b2-01, which gives the 0.010 N·m judgement line)
+    - Counterweights of 200 g, 300 g and 500 g (hung on the 100 mm arm at the output end)
+    - Digital thermometer with a resolution of 0.1 K (attached to the gear side, carried from the 20 g PLA and the 26 J/K in b2-03)
+  steps:
+    - "The static method: hang 200 g on the 100 mm arm at the output and read how much force is needed at the input. The ideal value, ignoring efficiency, is 0.245 N, and the back-calculation by 0.729 gives 0.336 N, a difference of 0.091 N (0.91 marks of the 0.1 N unit, which cannot be judged)."
+    - "Switch to 300 g: the ideal is 0.368 N and the back-calculation gives 0.505 N, a difference of 0.137 N (1.37 marks, just past the judgement line); switch to 500 g: the ideal is 0.613 N and the back-calculation gives 0.841 N, a difference of 0.228 N (2.3 marks, can be judged)."
+    - "Write each back-calculation as an efficiency: 0.245 against 0.336, 0.368 against 0.505, 0.613 against 0.841; all three fall on 0.729, but the criterion holds only on the 500 g line, and the two that cannot be judged cannot be written as a measured efficiency."
+    - "Cross-check the energy account: 8 input turns × 1.2328 J per turn = 9.8624 J, and times 0.729 gives 7.190 J (multiply first, then round); the torque account is 1.1442 × 6.2832 = 7.189 J, and the difference is in the 3rd place, which is the order of calculation; multiplying back from the displayed values gives 1.144 × 6.283 = 7.188 J."
+    - "Run once at no load: the output work is 0 and the denominator of the efficiency is 0, so it cannot be calculated; treating the no-load current as the loaded efficiency is a convention error."
+    - "Run 10 times rather than 1: record each time the input force, the back-calculated efficiency, the marks and the attribution (can be judged or cannot be judged)."
+  expected: "Two meshes give 0.81 and three give 0.729, and on the same total ratio of 8 (4 × 2) the outputs differ by 0.127 N·m (12.7 marks of the 0.010 N·m unit, can be judged); misusing the overall efficiency 0.9 gives 1.413, a difference of 0.268 from 1.144 (0.269 by the displayed values), which is 26.8 / 26.9 marks; the three back-calculations of the static method (0.245 against 0.336, 0.368 against 0.505, 0.613 against 0.841) make 0.91, 1.37 and 2.3 marks respectively, and only the last one can be judged; at no load the output work is 0 and the denominator is 0, so it cannot be calculated."
+pitfalls:
+  - "Applying a datasheet's overall efficiency to your own number of meshes: two meshes give 0.81 and three give 0.729, a difference of 0.127 N·m (12.7 marks) on the same total ratio of 8 (4 × 2)."
+  - "Treating 0.9 as the overall efficiency: it gives 1.413, a difference of 0.268 from 1.144 (0.2684 when keeping intermediates to four places, 0.269 by the displayed values), which is 26.8 / 26.9 marks and can be judged."
+  - "Treating a back-calculation that cannot be judged as a measured efficiency: the difference for 200 g is 0.091 N (0.91 marks) and for 300 g it is 0.137 N (1.37 marks, just past the judgement line), and only the 500 g one, 0.228 N (2.3 marks), can be judged."
+  - "Treating the no-load current as the loaded efficiency: at no load the output work is 0 and the denominator of the efficiency is 0, so it cannot be calculated."
+  - "Treating a rounding-order difference as a loss: 7.190 against 7.189 against the 7.188 obtained by multiplying back from the displayed values differ in the 3rd place."
+citations:
+  - title: "Heat by friction（Wikimedia Commons 文件页 · Laserlicht · 内容日期与首次上传均为 2024-03-29 · 热像仪 TOPDON TC001 拍木条摩擦的温升）"
+    url: https://commons.wikimedia.org/wiki/File:Heat_by_friction.webm
+    license: CC BY-SA 4.0
+status: published
+updated: 2026-12-01
+---
+
+## 1. One-sentence concept
+
+Efficiency is counted per mesh rather than by the total ratio: 0.9 per mesh, so three meshes give 0.9 × 0.9 × 0.9 = 0.729 and two give 0.81, and the overall efficiency is always the product of the per-mesh efficiencies. On the same total ratio of 8 (4 × 2), two meshes give 1.271 N·m and three give 1.144 N·m, a difference of 0.127 N·m (12.7 marks of the 0.010 N·m unit), which can be judged; misusing 0.9 as the overall efficiency gives 1.413, a difference of 0.268 from 1.144 (26.8 marks).
+
+## 2. Why learn this
+
+Carried from 'the energy account and the torque account must match' in b2-03 and from the three rounding paths in b2-04. The torque budget in b2-16 uses the same product convention, and the transmission efficiency in B8 is the industrial version of it. This chapter turns the assumption '0.9 per mesh' into a measurable account: the static back-calculation, the cross-check of the energy account, and the temperature rise as corroborating evidence — and it states which lines can be judged and which cannot.
+
+## 3. Core concepts
+
+**3.1 The product convention rather than an overall efficiency**
+
+The discount of each mesh is 0.9, so three meshes give 0.9 × 0.9 × 0.9 = 0.729 and two give 0.81. The same total ratio of 8 can be reached by two routes: 4 × 2 (two meshes, efficiency 0.81) or 2 × 2 × 2 (three meshes, efficiency 0.729). Carried from the input of 0.196 N·m in b2-04, the ideal output is 1.570; by 0.81 it is 1.271 and by 0.729 it is 1.144, a difference of 0.127 N·m (12.7 marks of the 0.010 N·m unit, can be judged). Misusing the overall efficiency 0.9 gives 1.413 (1.5696 × 0.9 = 1.41264), a difference of 0.268 from 1.144 (0.26840 when keeping intermediates to four places, 1.41264 − 1.14424 = 0.26840), and 0.269 by the displayed values, which is 26.8 / 26.9 marks.
+
+**3.2 The static method: back-calculating the force at the input**
+
+Hang the counterweight on the 100 mm arm at the output and read how much force is needed at the input (the judgement line is the 0.010 N·m given by the 0.1 N scale, carried from b2-01). 200 g gives 1.962 N: the ideal input is 0.245 N and the back-calculation by 0.729 gives 0.336 N, a difference of 0.091 N (0.91 marks, cannot be judged). 300 g gives 2.943 N: the ideal is 0.368 N and the back-calculation gives 0.505 N, a difference of 0.137 N (1.37 marks, just past the judgement line). 500 g gives 4.905 N: the ideal is 0.613 N and the back-calculation gives 0.841 N, a difference of 0.228 N (2.3 marks, can be judged). All three back-calculations fall on 0.729 (0.245 against 0.336, 0.368 against 0.505, 0.613 against 0.841), but the criterion holds only on the last one; the first two can only be written as consistent with 0.729, not as a measurement.
+
+**3.3 Efficiency cannot be calculated at no load**
+
+At no load the output work is 0 and the denominator of the efficiency is 0, so it cannot be calculated. The no-load current is a different criterion (carried from the power budget in b3-06) and cannot serve as the loaded efficiency.
+
+**3.4 The energy account and the torque account must match**
+
+Carried from the convention in b2-03 (multiply first then round, keep intermediates to four places, display three places): 8 input turns × 1.2328 J per turn = 9.8624 J, and times 0.729 gives 7.190 J. The torque account is 1.1442 × 6.2832 = 7.189 J. The two differ in the 3rd place, which is a difference of the order of calculation; multiplying back from the displayed values gives 1.144 × 6.283 = 7.188 J. When the two accounts do not match, check first whether one mesh was left out of the efficiency, then check the rounding order.
+
+**3.5 The temperature rise is corroborating evidence of the loss**
+
+Carried from the 20 g PLA, the specific heat of 1.3 kJ/(kg·K) and the heat capacity of 26 J/K in b2-03. The loss of 0.334 J per input turn gives 0.013 K, which is 0.13 marks of the 0.1 K unit and cannot be judged. The loss of 2.672 J over 8 turns gives 0.103 K, which is 1.0 marks — equal to one resolution unit, so by the convention it is not counted as judgable. The 3.341 J of 10 turns gives 0.129 K (1.3 marks, just past the judgement line). The 33.41 J of 100 turns gives 1.285 K (12.9 marks, can be judged); the document convention's 34.05 J gives 1.31 K (13.1 marks).
+
+## 4. Figures and interaction
+
+<Figure name="efficiency-per-mesh" />
+
+The figure draws three bars for the discount of each mesh (0.9, 0.9, 0.9) and the product 0.729, and two more bars for the two outputs on the same total ratio of 8 (4 × 2), 1.271 against 1.144, plus the line that misuses the overall efficiency 0.9 and gives 1.413. The judgement line is the 0.010 N·m. Bars are drawn to scale of the numbers, and the figure shows no numbers that do not appear in its caption.
+
+## 5. Hands-on experiment
+
+<HandsOn />
+
+Run 10 repeats rather than 1: each back-calculation must state three things — the judgement line (0.010 N·m or 0.1 N), the expected value (0.729), and how many marks the difference makes. Write 'can be judged' and 'cannot be judged' on the same page, and write the line of 1.0 marks (the temperature rise of 8 turns) as 'not counted as judgable' by the convention.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common pitfalls and troubleshooting
+
+- **Applying an overall efficiency to the number of meshes**: 0.81 for two meshes against 0.729 for three, a difference of 0.127 N·m (12.7 marks) on the same total ratio of 8 (4 × 2).
+- **Treating 0.9 as the overall efficiency**: 1.413 against 1.144, a difference of 0.268 (0.269 by the displayed values), which is 26.8 / 26.9 marks.
+- **Treating a back-calculation that cannot be judged as a measurement**: 0.091 N (0.91 marks) and 0.137 N (1.37 marks) are the differences for 200 g and 300 g, and only the 500 g one, 0.228 N (2.3 marks), can be judged.
+- **Calculating efficiency at no load**: the output work is 0 and the denominator is 0, so it cannot be calculated.
+- **Treating a rounding-order difference as a loss**: 7.190 against 7.189 against the 7.188 obtained by multiplying back from the displayed values, a difference in the 3rd place.
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figure and the experiment on this page are self-made under CC BY 4.0; external links are only pointers plus a summary, the original text is not reproduced.

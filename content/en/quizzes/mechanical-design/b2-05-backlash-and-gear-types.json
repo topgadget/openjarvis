@@ -1,0 +1,83 @@
+{
+  "lesson": "b2-05-backlash-and-gear-types",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why is backlash written as an arc length rather than as an angle?",
+      "options": [
+        "Because an angle cannot be measured",
+        "Because the same 0.3 mm is 0.859° on a 20 mm radius (1.7 marks, can be judged) and 0.430° on a 40 mm radius (0.9 marks, cannot be judged), while the arc criterion's resolution unit is the 0.05 mm given by the feeler gauge (6.0 marks)",
+        "Because the 0.5° dial is more accurate than the feeler gauge",
+        "Because 0.3 mm is 6.0 marks, so the angle line need not be written"
+      ],
+      "answer": 1,
+      "explain": "The angle is a reading of the arc length divided by the radius, so the angle criterion must carry the radius; the arc criterion does not need a radius.",
+      "focus": "Backlash is an arc length, and the angle criterion must carry the radius"
+    },
+    {
+      "id": "q2",
+      "question": "Why cannot the three deadband numbers be written as one and the same 3°?",
+      "options": [
+        "Because 3° is the document convention",
+        "Because 2.578° is 5.2 marks",
+        "Because 12.0 marks is the largest of the three numbers",
+        "Because the three numbers are folded to different ends: adding directly gives 2.578° (5.2 marks), folding to the shaken end gives 6.016° (12.0 marks), folding to the fixed end gives 1.290° (2.6 marks), and they are comparable only when folded to the same end"
+      ],
+      "answer": 3,
+      "explain": "They are three ends of the same set of arcs; the document convention 3° (6.0 marks) differs from direct addition by 0.422° (0.84 marks), which is a rounding convention, and differs from the folding convention by 3.016° (6.0 marks), which is a difference of end.",
+      "focus": "Deadband sums must state which end they are folded to"
+    },
+    {
+      "id": "q3",
+      "question": "With the judgement line at 0.5°, can the single-mesh backlash of a helical gear at 0.1 mm be judged?",
+      "options": [
+        "Yes, because 0.1 mm is 2.0 marks of the 0.05 mm unit",
+        "No, because 0.286° is smaller than 0.5°",
+        "Not on the angle criterion (0.286° is 0.57 marks), yes on the arc criterion (0.1 mm is 2.0 marks of the 0.05 mm unit); adding the three meshes by keeping four places in the intermediates gives 0.2865 × 3 = 0.8595, displayed as 0.859° (1.7 marks), which can be judged",
+        "Yes, because adding the three meshes gives 0.859°"
+      ],
+      "answer": 2,
+      "explain": "The two criteria are written separately: marks of the arc and marks of the angle are not the same judgement line; multiplying the displayed value directly gives 0.286 × 3 = 0.858°, and the difference is in the 3rd place, which is rounding order.",
+      "focus": "Arc criterion and angle criterion written separately"
+    },
+    {
+      "id": "q4",
+      "question": "Why cannot data from 10 runs in one direction be used to report repeatability?",
+      "options": [
+        "Because the one-direction scatter of 0.4° is 0.8 marks (cannot be judged) while the reversal scatter of 3.2° is 6.4 marks (can be judged), a difference of 2.8° (5.6 marks), and because on reversal the deadband is consumed before the force appears",
+        "Because 10 runs are too few",
+        "Because 3.2° is smaller than 0.5°",
+        "Because 6.4 marks is larger than 0.8 marks"
+      ],
+      "answer": 0,
+      "explain": "The repeatability criterion must state the reversal; the acceptance for 100 cycles is written as ≤ 3° (6.0 marks), and that is a 100-cycle convention rather than a single reading (carried from b2-17).",
+      "focus": "One-direction scatter and reversal scatter recorded separately"
+    },
+    {
+      "id": "q5",
+      "question": "Why cannot the reversal method measure the 0.4 mm backlash of a worm?",
+      "options": [
+        "Because 0.4 mm is 8.0 marks of the 0.05 mm unit",
+        "Because a worm cannot be driven in reverse (self-locking), so there is no reversal reading; on the angle, 1.146° is 2.29 marks, which can be judged",
+        "Because 1.146° cannot be judged",
+        "Because 2.29 marks is smaller than 6.0 marks"
+      ],
+      "answer": 1,
+      "explain": "Self-locking and backlash are two criteria: self-locking invalidates the reversal method, while the arc criterion and the angle criterion still hold.",
+      "focus": "Self-locking and backlash written separately"
+    },
+    {
+      "id": "q6",
+      "question": "Where is the missing convention in the document line '1° per mesh × 3 meshes = 3°'?",
+      "options": [
+        "Because 1° is the rounded per-mesh value",
+        "Because 3° is 6.0 marks, so it can be judged",
+        "Because 0.422° is 0.84 marks, so it cannot be judged",
+        "Because this line does not state which end it is folded to: subtracting the displayed values gives 0.422° (0.84 marks, attributable only to the rounding convention), while the folding convention gives 3.016° (6.0 marks, can be judged), and the two attributions must be written separately"
+      ],
+      "answer": 3,
+      "explain": "An inconsistency must be attributed to some part of the document; here the attribution is that the folded end was not written.",
+      "focus": "Attribution written into the document"
+    }
+  ]
+}

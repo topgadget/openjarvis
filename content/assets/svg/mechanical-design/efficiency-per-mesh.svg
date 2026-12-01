@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" role="img" aria-label="效率按级计而不是按总传动比计：每级的折扣是 0.9、0.9、0.9，乘积 0.729；两级是 0.81。在同一个总传动比 8（4 × 2）上，输出是 1.271 对 1.144，差 0.127（12.7 个 0.010 N·m 的格）。误用总效率 0.9 给 1.413，与 1.144 差 0.268（26.8 个格）。条长按数字按比例画，效率条与扭矩条各用自己的比例。">
+  <style>
+    .axis { fill: none; stroke: var(--c-muted); stroke-width: 1.5; }
+    .line { fill: none; stroke: var(--c-danger); stroke-width: 2; stroke-dasharray: 6 4; }
+    .bar { fill: color-mix(in srgb, var(--c-accent) 20%, transparent); stroke: var(--c-accent); stroke-width: 1.5; }
+    .bar2 { fill: color-mix(in srgb, var(--c-warn) 18%, transparent); stroke: var(--c-warn); stroke-width: 1.5; }
+    .bar3 { fill: color-mix(in srgb, var(--c-muted) 18%, transparent); stroke: var(--c-muted); stroke-width: 1.5; }
+    .lbl { font: 13px/1.4 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .accent { fill: var(--c-accent); }
+    .warn { fill: var(--c-warn); }
+    .danger { fill: var(--c-danger); }
+  </style>
+
+  <text class="lbl" x="40" y="26">效率按级计而不是按总传动比计（效率条与扭矩条各用自己的比例画）</text>
+
+  <path class="axis" d="M40 52 H520" />
+
+  <rect class="bar" x="40" y="64" width="90" height="14" />
+  <text class="lbl" x="140" y="76">每级 0.9</text>
+  <rect class="bar" x="40" y="82" width="90" height="14" />
+  <text class="lbl" x="140" y="94">每级 0.9</text>
+  <rect class="bar" x="40" y="100" width="90" height="14" />
+  <text class="lbl" x="140" y="112">每级 0.9</text>
+  <rect class="bar2" x="40" y="118" width="73" height="14" />
+  <text class="lbl warn" x="140" y="130">乘积 0.729（三级）</text>
+  <rect class="bar2" x="40" y="136" width="81" height="14" />
+  <text class="lbl warn" x="140" y="148">乘积 0.81（两级）</text>
+
+  <path class="axis" d="M40 166 H520" />
+  <text class="lbl muted" x="40" y="182">同一个总传动比 8（左边走 4 × 2，右边走三级）</text>
+
+  <rect class="bar2" x="40" y="194" width="127" height="14" />
+  <text class="lbl warn" x="175" y="206">两级输出 1.271</text>
+  <rect class="bar" x="40" y="212" width="114" height="14" />
+  <text class="lbl accent" x="162" y="224">三级输出 1.144</text>
+  <rect class="bar3" x="40" y="230" width="13" height="14" />
+  <text class="lbl muted" x="61" y="242">与 1.144 差 0.127（12.7 个格，判得出来）</text>
+
+  <path class="line" d="M41 250 H520" />
+  <text class="lbl danger" x="44" y="266">判定线：0.010 N·m 的分辨单位（承同一把秤给的格）</text>
+
+  <rect class="bar3" x="40" y="278" width="141" height="14" />
+  <text class="lbl muted" x="189" y="290">误用总效率 0.9 给 1.413</text>
+  <rect class="bar2" x="40" y="296" width="27" height="14" />
+  <text class="lbl warn" x="75" y="308">差 0.268（26.8 个格，判得出来）</text>
+
+  <text class="lbl muted" x="40" y="332">空载时输出功为零、效率的分母为零，不能算</text>
+  <text class="lbl muted" x="40" y="354">能量账与扭矩账必须对得上，对不上先查有没有一级没算效率</text>
+</svg>

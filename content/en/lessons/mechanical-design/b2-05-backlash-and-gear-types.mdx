@@ -1,0 +1,103 @@
+---
+id: b2-05-backlash-and-gear-types
+title:
+  zh: 间隙是弧长不是角度·死区的相加必须写明折算到哪一端
+  en: "Backlash Is an Arc Length, Not an Angle: Deadband Sums Must State Which End They Are Folded To"
+level: L1
+discipline: mechanical-design
+build: b2-motion-linkage
+stage: s2-gears-and-backlash
+prereqs: [b2-04-gear-ratio-and-torque]
+media:
+  - name: backlash-deadband
+    type: svg
+    src: assets/svg/mechanical-design/backlash-deadband.svg
+    caption: "Backlash written as an arc length (0.3 mm per mesh). The same arc is 0.859° on a 20 mm pitch radius and 0.430° on a 40 mm radius, so the criterion must carry the radius. The arcs of three meshes add to 0.9 mm: adding directly gives 2.578°, folding to the shaken input end gives 6.016°, folding to the fixed output end gives 1.290°; the judgement line is the 0.5° dial, which makes 5.2, 12.0 and 2.6 marks. Bars are drawn to scale of the numbers, and the same arc is drawn as two angles on two radii."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/mechanical-design/b2-05-backlash-and-gear-types.json
+hands_on:
+  materials:
+    - Three gears in series (20T against 40T at each mesh, pitch radii 20 mm and 40 mm)
+    - An angle dial with a resolution of 0.5° and a feeler gauge with a resolution of 0.05 mm
+    - Clamping at the output end (fix the output, shake the input) and a record table
+    - "Record table split into two columns: arc length (feeler gauge) and angle (dial)"
+  steps:
+    - "Fix the output end and shake the input end; the angle over which the reading does not change is the deadband. State first which end is shaken, otherwise the deadband has no comparable value."
+    - "Read each mesh's backlash as an arc length with the feeler gauge: the typical spur gear is 0.3 mm, and the feeler gauge's resolution unit is 0.05 mm, so this line is 6.0 marks (can be judged)."
+    - "Divide the same set of arcs by the radius to get the angle: 0.859° on 20 mm (1.7 marks, can be judged) and 0.430° on 40 mm (0.9 marks, cannot be judged)."
+    - "Fold the three arcs: adding directly gives 2.578° (5.2 marks), folding to the shaken end gives 6.016° (12.0 marks), folding to the fixed end gives 1.290° (2.6 marks), and the three are written separately, not as one number."
+    - "Run 10 times forward and 10 times on reversal: the forward scatter is 0.4° (0.8 marks, cannot be judged) and the reversal scatter is 3.2° (6.4 marks, can be judged), a difference of 2.8° (5.6 marks)."
+    - "Write the acceptance for 100 cycles as ≤ 3° (6.0 marks), and note that this is a 100-cycle convention (carried from b2-17), not a single reading."
+  expected: "Backlash is an arc length (0.3 mm per mesh, and the 0.05 mm feeler gauge gives 6.0 marks), while the angle is a reading of the arc length divided by the radius (0.859° on 20 mm is 1.7 marks, 0.430° on 40 mm is 0.9 marks); the three deadband numbers must state which end they are folded to: adding directly gives 2.578° (5.2 marks), the shaken end gives 6.016° (12.0 marks), the fixed end gives 1.290° (2.6 marks); the document convention of 3° (6.0 marks) differs from direct addition by 0.422° (0.84 marks), which is a rounding convention, and differs from the folding convention by 3.016° (6.0 marks), which is a difference of end."
+pitfalls:
+  - "Writing backlash as 0.859° without the radius: the same 0.3 mm on a 40 mm radius is 0.430°, which is 0.9 marks and cannot be judged."
+  - "Adding 3 meshes at 0.3 mm directly and treating the result as 3°: direct addition gives 2.578° (5.2 marks), the document convention is 3° (6.0 marks), and the difference of 0.422° (0.84 marks) is a rounding convention rather than a physical quantity."
+  - "Not stating which end the values are folded to: the same set of arcs folded to the shaken end is 6.016° (12.0 marks) and folded to the fixed end is 1.290° (2.6 marks), and these two numbers cannot be treated as one deadband."
+  - "Reporting repeatability from 10 runs in one direction: the forward scatter of 0.4° is 0.8 marks (cannot be judged) while the reversal scatter of 3.2° is 6.4 marks (can be judged), a difference of 2.8° (5.6 marks)."
+  - "Treating backlash as a fault: intentional preload is a separate account; a helical gear's 0.1 mm (0.286°, 0.57 marks) is already smaller than a spur gear's 0.3 mm (0.859°, 1.7 marks)."
+citations:
+  - title: "Gear bearing（Wikimedia Commons 文件页 · Sergiy Sheyko · 内容日期 2014-08-02 · 首次上传 2014-08-01 · 四个卫星齿轮的轴承，齿与滚子的接触面）"
+    url: https://commons.wikimedia.org/wiki/File:Gear_bearing.webm
+    license: CC BY-SA 4.0
+status: published
+updated: 2026-12-01
+---
+
+## 1. One-sentence concept
+
+Backlash is an arc length rather than an angle: a backlash of 0.3 mm per mesh gives 0.859° on a 20 mm pitch radius and 0.430° on a 40 mm radius, because the same physical quantity divided by different radii gives two readings. A deadband sum must state which end it is folded to — adding directly gives 2.578°, folding to the shaken input end gives 6.016°, and folding to the fixed output end gives 1.290°, and these numbers cannot be written as one and the same '3°'.
+
+## 2. Why learn this
+
+Carried from the gear train in b2-04: the tooth ratio is a count (20/40 = 2), but backlash is not a count, it is an arc length, and it needs an instrument (the 0.05 mm feeler gauge) and a radius to become an angle. The acceptance item 'repeatability ≤ 3°' in b2-17 uses the convention of this page, and the repeatability in B4 follows the same measurement method. The convention of this chapter is that a criterion must state the judgement line, the expected value, and the relation between the difference and the step (carried from b2-01), with one more condition here — the criterion must carry the radius, and it must state which end it is folded to.
+
+## 3. Core concepts
+
+**3.1 Backlash is an arc length, and the angle is the arc length divided by the radius**
+
+The feeler gauge's 0.05 mm is the resolution unit of the arc length: the typical spur-gear backlash of 0.3 mm is 6.0 marks, can be judged; a helical gear's 0.1 mm is 2.0 marks and a worm's 0.4 mm is 8.0 marks. The arc criterion needs no radius. Written as an angle it must be divided by the radius: on 20 mm, 0.859° is 1.7 marks of the 0.5° dial (can be judged), and on 40 mm, 0.430° is 0.9 marks (cannot be judged). The same 0.3 mm can be judged on the arc criterion and cannot be judged on the angle criterion, so the angle criterion must carry the radius.
+
+**3.2 The folded end decides the value of the deadband**
+
+The arcs of three meshes add to 0.9 mm. Adding directly (each mesh taken as the driving-side angle at a 20 mm radius) gives 0.859 × 3 = 2.578°, which is 5.2 marks. Folding to the shaken input end means multiplying by the ratio before each mesh: 0.859 × (1 + 2 + 4) = 6.016°, which is 12.0 marks. Folding to the fixed output end divides 0.9 mm by 40 mm, giving 1.290°, which is 2.6 marks. All three are correct, but they are values at three different ends; writing them as one number is a missing convention.
+
+**3.3 The document convention and the difference between the two conventions**
+
+The document convention writes 1° per mesh × 3 meshes = 3° (6.0 marks). Subtracting the displayed values: 3 − 2.578 = 0.422°, which is 0.84 marks and cannot be judged — this can only be attributed to the rounding convention, because 1° is the rounded per-mesh value. Keeping intermediates to four places: 1 − 0.8594 = 0.1406, and three times 0.1406 adds to 0.4218, which displays as 0.422°, the same displayed value as the subtraction of displayed values. The difference between the document convention and the folding convention is 6.016 − 3 = 3.016° (6.0 marks), which can be judged, and the attribution is a different folded end rather than rounding.
+
+**3.4 Gear forms give different magnitudes**
+
+Spur 0.3 mm, helical 0.1 mm and worm 0.4 mm are the three typical magnitudes (carried from the tooth counts in b2-04 and the arc criterion here). A helical gear's 0.1 mm on a 20 mm radius is 0.286° (0.57 marks, cannot be judged); adding three meshes by keeping intermediates to four places gives 0.2865 × 3 = 0.8595, displayed as 0.859° (1.7 marks, can be judged), while multiplying the displayed value directly gives 0.286 × 3 = 0.858°, and the difference is in the 3rd place, which is rounding order. A worm's 0.4 mm gives 1.146° (2.29 marks, can be judged), and it cannot be driven in reverse (self-locking, see the glossary entry gear-self-locking), so the worm's deadband cannot be measured by the reversal method.
+
+**3.5 One-direction scatter and reversal scatter are recorded separately**
+
+The scatter of 10 runs forward is 0.4°, which is 0.8 marks and cannot be judged; the scatter of 10 runs on reversal is 3.2°, which is 6.4 marks and can be judged; the two differ by 2.8° (5.6 marks). Data from one direction cannot report repeatability, because on reversal the deadband is consumed before the force appears. The acceptance for 100 cycles is written as ≤ 3° (6.0 marks), and that is a 100-cycle convention rather than a single reading (carried from b2-17).
+
+## 4. Figures and interaction
+
+<Figure name="backlash-deadband" />
+
+The left of the figure is the same arc of 0.3 mm drawn as two angles on two radii, 20 mm and 40 mm; the right draws the three folded ends (direct addition, shaken end, fixed end) as bars and marks. The judgement line is the 0.5° dial. The numbers on the figure are only those that appear in the caption, and the scale is written as 'drawn to scale of the numbers' rather than as a number of pixels.
+
+## 5. Hands-on experiment
+
+<HandsOn />
+
+The same set of arcs must give the values at three ends on the same page (2.578°, 6.016°, 1.290°), together with the judgement line 0.5°, the expected value (0.859° per mesh) and how many marks the difference makes. Without one folded end the page is not complete: the three numbers are not three deadbands but three ends of the same set of arcs.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common pitfalls and troubleshooting
+
+- **Without the radius**: 0.859° is 1.7 marks (can be judged), while the same 0.3 mm on 40 mm is 0.430° (0.9 marks, cannot be judged).
+- **Treating direct addition as the document convention**: 2.578° (5.2 marks) and 3° (6.0 marks) differ by 0.422° (0.84 marks), which can only be attributed to the rounding convention.
+- **Not stating the folded end**: the shaken end gives 6.016° (12.0 marks) and the fixed end gives 1.290° (2.6 marks), which are two ends of the same set of arcs.
+- **Reporting repeatability from 10 runs in one direction**: the forward scatter of 0.4° (0.8 marks) cannot be judged, the reversal scatter of 3.2° (6.4 marks) can be judged, and the difference is 2.8° (5.6 marks).
+- **Treating backlash as a fault**: preload is a separate design intention; a helical gear's 0.1 mm (0.286°, 0.57 marks) is already smaller than a spur gear's 0.3 mm (0.859°, 1.7 marks).
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figure and the experiment on this page are self-made under CC BY 4.0; external links are only pointers plus a summary, the original text is not reproduced.
