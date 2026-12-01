@@ -1,0 +1,25 @@
+{
+  "build": "b4-gripper-arm",
+  "nodes": [
+    { "id": "b4-01-joint-servos-and-duty", "stage": "s1-joints-and-encoders", "level": "L1", "discipline": "electrical-automation", "prereqs": [] },
+    { "id": "b4-02-absolute-encoder-resolution", "stage": "s1-joints-and-encoders", "level": "L2", "discipline": "sensing", "prereqs": ["b4-01-joint-servos-and-duty"] },
+    { "id": "b4-03-position-error-budget", "stage": "s1-joints-and-encoders", "level": "L2", "discipline": "integration", "prereqs": ["b4-02-absolute-encoder-resolution", "b4-01-joint-servos-and-duty"] },
+    { "id": "b4-04-frames-and-transforms", "stage": "s2-frames-and-forward-kinematics", "level": "L2", "discipline": "programming-control", "prereqs": [] },
+    { "id": "b4-05-dh-convention", "stage": "s2-frames-and-forward-kinematics", "level": "L2", "discipline": "mechanical-design", "prereqs": ["b4-04-frames-and-transforms"] },
+    { "id": "b4-06-forward-kinematics-check", "stage": "s2-frames-and-forward-kinematics", "level": "L2", "discipline": "mechanical-design", "prereqs": ["b4-04-frames-and-transforms", "b4-05-dh-convention"] },
+    { "id": "b4-07-two-link-ik", "stage": "s3-inverse-kinematics", "level": "L2", "discipline": "mechanical-design", "prereqs": ["b4-06-forward-kinematics-check"] },
+    { "id": "b4-08-ik-branch-choice", "stage": "s3-inverse-kinematics", "level": "L2", "discipline": "programming-control", "prereqs": ["b4-07-two-link-ik"] },
+    { "id": "b4-09-workspace-singularity", "stage": "s3-inverse-kinematics", "level": "L2", "discipline": "mechanical-design", "prereqs": ["b4-06-forward-kinematics-check", "b4-08-ik-branch-choice"] },
+    { "id": "b4-10-deflection-and-stiffness", "stage": "s4-stiffness-and-bearings", "level": "L2", "discipline": "mechanical-design", "prereqs": ["b4-03-position-error-budget"] },
+    { "id": "b4-11-bearings-preload", "stage": "s4-stiffness-and-bearings", "level": "L2", "discipline": "manufacturing", "prereqs": ["b4-10-deflection-and-stiffness", "b4-01-joint-servos-and-duty"] },
+    { "id": "b4-12-backlash-verify", "stage": "s4-stiffness-and-bearings", "level": "L2", "discipline": "integration", "prereqs": ["b4-11-bearings-preload", "b4-03-position-error-budget"] },
+    { "id": "b4-13-serial-frame-and-baud", "stage": "s5-serial-protocol", "level": "L2", "discipline": "programming-control", "prereqs": ["b4-02-absolute-encoder-resolution"] },
+    { "id": "b4-14-checksum-and-retry", "stage": "s5-serial-protocol", "level": "L2", "discipline": "programming-control", "prereqs": ["b4-13-serial-frame-and-baud"] },
+    { "id": "b4-15-power-for-six-servos", "stage": "s5-serial-protocol", "level": "L2", "discipline": "electrical-automation", "prereqs": ["b4-01-joint-servos-and-duty", "b4-13-serial-frame-and-baud"] },
+    { "id": "b4-16-loop-rate-and-latency", "stage": "s5-serial-protocol", "level": "L2", "discipline": "programming-control", "prereqs": ["b4-13-serial-frame-and-baud", "b4-14-checksum-and-retry"] },
+    { "id": "b4-17-calibration-grid", "stage": "s6-calibration-and-acceptance", "level": "L2", "discipline": "integration", "prereqs": ["b4-06-forward-kinematics-check", "b4-02-absolute-encoder-resolution"] },
+    { "id": "b4-18-grasp-force", "stage": "s6-calibration-and-acceptance", "level": "L2", "discipline": "integration", "prereqs": ["b4-08-ik-branch-choice", "b4-12-backlash-verify"] },
+    { "id": "b4-19-teleoperation-mapping", "stage": "s6-calibration-and-acceptance", "level": "L2", "discipline": "programming-control", "prereqs": ["b4-08-ik-branch-choice", "b4-16-loop-rate-and-latency"] },
+    { "id": "b4-20-acceptance-and-docs", "stage": "s6-calibration-and-acceptance", "level": "L2", "discipline": "integration", "prereqs": ["b4-17-calibration-grid", "b4-18-grasp-force", "b4-19-teleoperation-mapping"] }
+  ]
+}
