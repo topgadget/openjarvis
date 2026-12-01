@@ -1,0 +1,23 @@
+{
+  "build": "b5-robot-vision",
+  "nodes": [
+    { "id": "b5-01-sensor-size-fov-resolution", "stage": "s1-sensor-optics-and-light", "level": "L2", "discipline": "sensing", "prereqs": [] },
+    { "id": "b5-02-depth-of-field", "stage": "s1-sensor-optics-and-light", "level": "L2", "discipline": "sensing", "prereqs": ["b5-01-sensor-size-fov-resolution"] },
+    { "id": "b5-03-exposure-and-motion-blur", "stage": "s1-sensor-optics-and-light", "level": "L2", "discipline": "sensing", "prereqs": ["b5-01-sensor-size-fov-resolution", "b5-02-depth-of-field"] },
+    { "id": "b5-04-lighting-and-filters", "stage": "s1-sensor-optics-and-light", "level": "L2", "discipline": "sensing", "prereqs": ["b5-03-exposure-and-motion-blur"] },
+    { "id": "b5-05-threshold-and-hysteresis", "stage": "s2-image-processing", "level": "L2", "discipline": "programming-control", "prereqs": ["b5-03-exposure-and-motion-blur", "b5-04-lighting-and-filters"] },
+    { "id": "b5-06-blob-criteria", "stage": "s2-image-processing", "level": "L2", "discipline": "programming-control", "prereqs": ["b5-05-threshold-and-hysteresis"] },
+    { "id": "b5-07-pixels-to-mm-checkerboard", "stage": "s2-image-processing", "level": "L2", "discipline": "programming-control", "prereqs": ["b5-01-sensor-size-fov-resolution", "b5-06-blob-criteria"] },
+    { "id": "b5-08-template-vs-feature-detection", "stage": "s3-detection", "level": "L2", "discipline": "ai", "prereqs": ["b5-06-blob-criteria"] },
+    { "id": "b5-09-dataset-and-splits", "stage": "s3-detection", "level": "L3", "discipline": "ai", "prereqs": ["b5-08-template-vs-feature-detection"] },
+    { "id": "b5-10-precision-recall", "stage": "s3-detection", "level": "L3", "discipline": "ai", "prereqs": ["b5-09-dataset-and-splits"] },
+    { "id": "b5-11-inference-budget", "stage": "s3-detection", "level": "L3", "discipline": "ai", "prereqs": ["b5-10-precision-recall"] },
+    { "id": "b5-12-eye-to-hand-hand-eye", "stage": "s4-hand-eye-calibration", "level": "L3", "discipline": "integration", "prereqs": ["b5-07-pixels-to-mm-checkerboard"] },
+    { "id": "b5-13-ax-xb-solve", "stage": "s4-hand-eye-calibration", "level": "L3", "discipline": "integration", "prereqs": ["b5-12-eye-to-hand-hand-eye"] },
+    { "id": "b5-14-hand-eye-residual-test", "stage": "s4-hand-eye-calibration", "level": "L3", "discipline": "integration", "prereqs": ["b5-13-ax-xb-solve"] },
+    { "id": "b5-15-grasp-pose-accuracy", "stage": "s4-hand-eye-calibration", "level": "L3", "discipline": "integration", "prereqs": ["b5-14-hand-eye-residual-test", "b5-08-template-vs-feature-detection"] },
+    { "id": "b5-16-stereo-depth-resolution", "stage": "s5-depth-and-accuracy", "level": "L3", "discipline": "sensing", "prereqs": ["b5-07-pixels-to-mm-checkerboard", "b5-12-eye-to-hand-hand-eye"] },
+    { "id": "b5-17-point-cloud-filtering", "stage": "s5-depth-and-accuracy", "level": "L3", "discipline": "sensing", "prereqs": ["b5-16-stereo-depth-resolution"] },
+    { "id": "b5-18-vision-acceptance", "stage": "s5-depth-and-accuracy", "level": "L3", "discipline": "integration", "prereqs": ["b5-10-precision-recall", "b5-14-hand-eye-residual-test", "b5-17-point-cloud-filtering"] }
+  ]
+}
