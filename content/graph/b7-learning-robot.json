@@ -1,0 +1,21 @@
+{
+  "build": "b7-learning-robot",
+  "nodes": [
+    { "id": "b7-01-behaviour-cloning-and-shift", "stage": "s1-learning-methods-and-evidence", "level": "L4", "discipline": "ai", "prereqs": [] },
+    { "id": "b7-02-baselines-and-rewards", "stage": "s1-learning-methods-and-evidence", "level": "L4", "discipline": "ai", "prereqs": ["b7-01-behaviour-cloning-and-shift"] },
+    { "id": "b7-03-success-rate-with-interval", "stage": "s1-learning-methods-and-evidence", "level": "L4", "discipline": "ai", "prereqs": ["b7-01-behaviour-cloning-and-shift", "b7-02-baselines-and-rewards"] },
+    { "id": "b7-04-demonstration-dataset", "stage": "s2-data-collection", "level": "L4", "discipline": "ai", "prereqs": ["b7-03-success-rate-with-interval"] },
+    { "id": "b7-05-collection-splits", "stage": "s2-data-collection", "level": "L4", "discipline": "ai", "prereqs": ["b7-04-demonstration-dataset"] },
+    { "id": "b7-06-action-chunking", "stage": "s2-data-collection", "level": "L4", "discipline": "ai", "prereqs": ["b7-05-collection-splits", "b7-02-baselines-and-rewards"] },
+    { "id": "b7-07-vla-and-language-grounding", "stage": "s3-generalisation-and-inference", "level": "L4", "discipline": "ai", "prereqs": ["b7-04-demonstration-dataset"] },
+    { "id": "b7-08-inference-latency", "stage": "s3-generalisation-and-inference", "level": "L4", "discipline": "ai", "prereqs": ["b7-06-action-chunking"] },
+    { "id": "b7-09-seen-and-unseen-sets", "stage": "s3-generalisation-and-inference", "level": "L4", "discipline": "ai", "prereqs": ["b7-05-collection-splits", "b7-03-success-rate-with-interval"] },
+    { "id": "b7-10-sim2real-attribution", "stage": "s4-sim2real-and-safety", "level": "L4", "discipline": "integration", "prereqs": ["b7-09-seen-and-unseen-sets", "b7-08-inference-latency"] },
+    { "id": "b7-11-safety-envelope", "stage": "s4-sim2real-and-safety", "level": "L4", "discipline": "integration", "prereqs": ["b7-10-sim2real-attribution"] },
+    { "id": "b7-12-failsafe-and-override", "stage": "s4-sim2real-and-safety", "level": "L4", "discipline": "integration", "prereqs": ["b7-11-safety-envelope"] },
+    { "id": "b7-13-actuator-delay", "stage": "s4-sim2real-and-safety", "level": "L4", "discipline": "integration", "prereqs": ["b7-08-inference-latency", "b7-11-safety-envelope"] },
+    { "id": "b7-14-evaluation-report", "stage": "s5-evaluation-and-acceptance", "level": "L4", "discipline": "integration", "prereqs": ["b7-03-success-rate-with-interval", "b7-09-seen-and-unseen-sets", "b7-10-sim2real-attribution"] },
+    { "id": "b7-15-failure-classification", "stage": "s5-evaluation-and-acceptance", "level": "L4", "discipline": "integration", "prereqs": ["b7-14-evaluation-report", "b7-12-failsafe-and-override"] },
+    { "id": "b7-16-learning-robot-docs", "stage": "s5-evaluation-and-acceptance", "level": "L4", "discipline": "integration", "prereqs": ["b7-14-evaluation-report", "b7-15-failure-classification"] }
+  ]
+}
