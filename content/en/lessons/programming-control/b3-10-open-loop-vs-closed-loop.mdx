@@ -1,0 +1,161 @@
+---
+id: b3-10-open-loop-vs-closed-loop
+title:
+  zh: 开环与闭环——控制器看见的是误差，不是输出
+  en: Open Loop vs Closed Loop — the Controller Sees Error, Not Output
+level: L1
+discipline: programming-control
+build: b3-vehicle
+stage: s4-closed-loop
+prereqs: [b3-05-reading-noisy-sensors, b3-09-motor-driver-wiring]
+media:
+  - name: blocks
+    type: svg
+    src: assets/svg/programming-control/open-vs-closed-block.svg
+    caption: The only difference between the two structures is the line that sends the actual value back to the summing point; once that line carries a 15.5 ms delay, the same Kp is no longer equivalent.
+    source: self-made
+    license: CC BY 4.0
+  - name: delay
+    type: svg
+    src: assets/svg/programming-control/delay-instability.svg
+    caption: The same plant and the same 15.5 ms delay, three Kp values — Kp=40 stable, Kp≈320 marginal (period 62 ms), Kp=420 doubles the amplitude every period.
+    source: self-made
+    license: CC BY 4.0
+  - name: sse
+    type: svg
+    src: assets/svg/programming-control/steady-state-error.svg
+    caption: With P only the error stops at 17.5 mm (700 PWM / Kp 40); after adding I the error walks to 0, and the price is the settling time.
+    source: self-made
+    license: CC BY 4.0
+  - name: video
+    type: video
+    src: https://www.youtube.com/watch?v=r-V_XSPOIsw
+    caption: External video (jump and summary only, the original text is not reproduced) — where the line between open loop and closed loop lies — whether behaviour comes from a preset command or from feedback of the output.
+    source: external
+    license: 引用（未转载原文）
+  - name: lab
+    type: lab
+    src: pid-sandbox
+    caption: Zero Ki and Kd in the sandbox and look only at P — it stops below the target, and that is P's steady-state error.
+lab: null
+quiz: en/quizzes/programming-control/b3-10-open-loop-vs-closed-loop.json
+hands_on:
+  materials:
+    - line-following car (the same battery, the same load)
+    - 3 m black line + tape measure
+    - stopwatch or phone slow-motion video (120 fps)
+    - a recording sheet — for each run record the deviation, the time, and whether it left the line
+  steps:
+    - Open-loop control group — write the left and right PWM as fixed values (for example 700 / 700), run 10 times, always starting from the same position, and measure the maximum lateral offset from the black line.
+    - Closed-loop control group — the same car, the same control period (10 ms), P only (Kp = 40 PWM/mm), run 10 times, measuring the same maximum offset and the constant offset.
+    - Compute the average and the worst value for each group; note that the closed loop's 「average」 contains a constant offset that cannot be removed (about 17.5 mm in this case).
+    - Raise Kp step by step from 40 to 300–400 PWM/mm, run 3 times at each value, record the value at which the car begins to snake, and count the oscillation period from the slow-motion video.
+    - Change the measurement delay once (replace the filter with a first-order low-pass of α=0.1, so the delay goes from 4.5 ms to 10 ms), rerun the Kp=300 group, and see whether the behaviour worsens.
+  expected: The spread of 10 open-loop runs is clearly larger than the closed loop (in this case average 42 mm and worst 60 mm, against closed loop average 9 mm and worst 15 mm), but the closed loop has one fixed constant offset — it does not shrink with the number of runs. After Kp is raised the car starts to oscillate at some value, with an oscillation period of about 62 ms (16 Hz); after the filter delay is changed from 4.5 ms to 10 ms, the same Kp oscillates earlier.
+pitfalls:
+  - Treating 「closed loop」 as 「a smarter algorithm」 — the test is that closed loop adds only the loop of the error; if the error is not read back (for example the sensor outputs only a switch signal when it passes a threshold), it is still open loop.
+  - Comparing open loop and closed loop with the same set of parameters — the test is that it must be the same control period, the same battery, the same load; changing the battery is the same as changing the disturbance, and the comparison becomes invalid.
+  - Treating the steady-state error as noise — the test is that noise's deviation is symmetric above and below and shrinks with averaging, while the steady-state error has a fixed direction and the average never removes it. If after 10 runs the average still leaves 17.5 mm, that is the steady-state error.
+  - Tuning only Kp until it 「responds fast」 — the test is that fast response and marginal stability are separated by a single delay. When Kp·k·L ≈ π/2 the loop enters the marginal case, and at that point any extra delay makes it diverge.
+  - Counting a 16 Hz oscillation on 30 fps video — the test is that 30 fps aliases the 62 ms period into a false period of 47 ms; use 120 fps or record directly with a light gate or an encoder.
+citations:
+  - title: PID Control（Åström & Murray, Feedback Control Systems, Ch.11——基本控制律、执行器饱和与实现）
+    url: https://fbswiki.org/wiki/index.php/PID_Control
+    license: 引用（未转载原文）
+  - title: Feedback Control Systems, Chapter 11 PDF（同一章的可下载版本）
+    url: https://cds.caltech.edu/~murray/books/AM08/pdf/fbs-pid_24Jul2020.pdf
+    license: 引用（未转载原文）
+  - title: PID Theory（NI，闭环回路的组成与延迟）
+    url: https://www.ni.com/docs/en-US/bundle/learn-measurement/page/pid-theory.html
+    license: 引用（未转载原文）
+status: published
+updated: 2026-12-01
+---
+
+## 1. Concept in one sentence
+
+Open loop only executes a command; closed loop corrects an error. The boundary is not whether a sensor exists, but whether the controller reads the output back and forms an error. The extra path in the closed loop carries a 15.5 ms delay, and that delay decides whether the same gain can still be stable.
+
+## 2. Why learn it
+
+The earlier chapters solved 「how to measure」 (s1, s2) and 「how to actuate」 (s3). This chapter joins the two into one loop, and from here the nature of the problem changes — the car drifting off the line is no longer 「the code is wrong」 but a loop-dynamics problem. The same line of code, the same sensor, the same motor can go from 「stable」 to 「swinging once every 62 ms」 only because the delay differs.
+
+The choice of this build line (the car that moves) follows from this — a line-follower must be closed loop, because 「where the car is relative to the line」 cannot be obtained from a table written in advance; while odometry (b3-12) is precisely open loop — it only executes 「how much I turned」, it does not correct 「how far I actually went」.
+
+## 3. Core concepts
+
+**3.1 The test that draws the boundary**
+
+Open loop — the output does not return to the input. The controller acts on preset values, and the disturbances (the chassis biased right, slipping, the battery's drop) stay inside the output, with nothing reading them back.
+Closed loop — the controller computes e = target − actual, then acts. A disturbance must first 「show itself on the output」 before it can be corrected.
+
+The comparison over 10 starts under the same conditions (the same car, the same battery) —
+
+| | average maximum deviation | worst single run | constant offset |
+|---|---|---|---|
+| open loop (PWM fixed at 700/700) | 42 mm | 60 mm | — |
+| closed loop (P only, Kp = 40 PWM/mm) | 9 mm | 15 mm | 17.5 mm |
+
+The open loop's spread comes from disturbances; the closed loop's spread is smaller but it gains a fixed constant offset (see 3.3).
+
+**3.2 Actuator headroom — the closed loop is not unlimited**
+
+This car's correction ceiling is 1023 (PWM), and it needs a constant input of 700 PWM just to keep going straight (the chassis biased right plus rolling resistance). So the headroom the closed loop can use is only 1023 − 700 = 323 PWM. With Kp = 40 PWM/mm, once the error exceeds 8 mm the output hits the ceiling and the loop enters the state of 「correcting only at maximum capability」 — this is the premise of integral windup later (b3-11).
+
+**3.3 Where P's steady-state error comes from**
+
+The P term outputs 0 when the error is 0, but the plant needs 700 PWM to hold the target. So the loop has to 「keep a little error」 in order to produce that 700 PWM — e_ss = 700 / 40 = 17.5 mm (see steady-state-error.svg). This offset does not shrink with the number of runs and cannot be averaged away — it is not noise, it is decided by the controller's structure. To remove it, either add a constant feedforward (write the 700 into the controller) or add I (earn that constant out of past error).
+
+**3.4 The delay chain — 15.5 ms**
+
+| Stage | Delay |
+|---|---|
+| sensor + ADC (b3-02, b3-03) | 1.0 ms |
+| moving average N=10 (b3-05) | 4.5 ms |
+| control period (computed once every 10 ms) | 10.0 ms |
+| total | 15.5 ms |
+
+The controller corrects the world as it was 15.5 ms ago. When the error comes from a disturbance that keeps changing, it makes a correction every 10 ms that is 「1.55 periods late」 — the correction itself becomes the disturbance for the next period.
+
+**3.5 Oscillation and the marginal gain**
+
+A pure delay contributes −360°·f·L of phase at frequency f. The plant (here k = 0.3 mm/s per PWM, i.e. a first-order inertia/integrator) contributes about −90°, and when the two together reach −180° the loop begins to oscillate:
+
+- the test — Kp·k·L ≈ π/2 → marginal Kp ≈ 1.5708 / (0.3 × 0.0155) ≈ 338 PWM/mm;
+- oscillation period ≈ 4 × L = 62 ms (16 Hz);
+- Kp = 40 (the working value) has about 8 times margin to the marginal value, time constant 1/(Kp·k) = 83 ms;
+- Kp = 320 is near equal-amplitude, Kp = 420 doubles the amplitude every period.
+
+Open loop cannot oscillate, because it has no closed loop — with no loop there is no phase condition that can be satisfied.
+
+## 4. Figures and interaction
+
+<Figure name="blocks" />
+
+<Figure name="delay" />
+
+<Figure name="sse" />
+
+<Figure name="lab" />
+
+<Figure name="video" />
+
+## 5. Hands-on
+
+<HandsOn />
+
+## 6. Self-check
+
+<Quiz />
+
+## 7. Common pitfalls and debugging
+
+- **Treating 「closed loop」 as 「having a sensor」** — the test is that the IR pair outputs only a switch signal above a threshold (b3-04); if the code reads only 「on the line / not on the line」, the error is never quantified and read back, and this is still open loop.
+- **Changing conditions when comparing open loop and closed loop** — the test is the same control period, the same battery, the same load. Changing the battery is the same as changing the disturbance, so the two sets of data are not comparable.
+- **Treating the steady-state error as noise** — the test is that noise is symmetric above and below and shrinks after averaging 10 runs; the steady-state error has a fixed direction and is still there after averaging (in this case 17.5 mm, and 10 runs still give 17.5 mm).
+- **Treating 「fast response」 as 「well tuned」** — the test is that Kp·k·L ≈ π/2 is the marginal case. In this example Kp ≈ 338 PWM/mm already gives equal amplitude, and any extra delay makes it diverge.
+- **Counting a 16 Hz oscillation with 30 fps video** — the test is that 30 fps aliases the 62 ms period into a false period of 47 ms; use 120 fps or record directly with the encoder.
+
+## 8. Sources and licenses
+
+External links are jumps and summaries only, the original text is not reproduced; the figures are self-made under CC BY 4.0. The full registry is in `docs/citations.csv`.

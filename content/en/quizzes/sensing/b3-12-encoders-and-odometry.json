@@ -1,0 +1,96 @@
+{
+  "lesson": "b3-12-encoders-and-odometry",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Pushing the cart by hand (motor not turning) for 1 m, what happens to the encoder's reading?",
+      "options": [
+        "it counts as usual, because the wheel is turning",
+        "it does not change — the encoder measures 「what the wheel turned」, and a wheel being dragged has no rotation relative to the ground; this is exactly why odometry cannot discover its own slipping",
+        "it counts backwards, because the motor becomes a generator",
+        "the counting slows down but does not become 0"
+      ],
+      "answer": 1,
+      "explain": "The encoder answers 「how much was turned」, not 「how far was walked」. When slipping, the two diverge — in this case the encoder's estimate is 1000 mm while the tape measure says 940 mm (a slip rate of about 6%). This deviation has a fixed direction and does not average out over 10 runs, so it can only converge through external measurement (the black line, a ground-reference encoder, vision).",
+      "focus": "the encoder cannot detect slipping, because odometry is open loop"
+    },
+    {
+      "id": "q2",
+      "question": "What decides the lowest measurable speed?",
+      "options": [
+        "the number of teeth on the encoder, nothing to do with software",
+        "the size of Kp",
+        "the window length — the reading can only be an integer count, and 1 count / 20 ms = 50 counts/s = 62.5 rpm at the motor (about 9.8 rpm at the wheel); below this speed the reading is 0",
+        "the battery voltage"
+      ],
+      "answer": 2,
+      "explain": "12 pulses per motor revolution × 4× quadrature decoding = 48 counts per revolution. With a 20 ms window the smallest non-zero reading is 1 count, which is 50 counts/s, or 62.5 rpm converted. The lower bound of resolution is 「1 count」, and the shorter the window, the higher this speed threshold.",
+      "focus": "lowest measurable speed = 1 count / window length"
+    },
+    {
+      "id": "q3",
+      "question": "For the same speed (606 rpm, the operating point in s3), lengthening the counting window from 20 ms to 100 ms lowers the relative error from 10.3% to 2.1%. What is the price of this improvement?",
+      "options": [
+        "no price, sampling is simply denser",
+        "the price is delay — the window length is itself part of the delay account (originally 1.0 + 4.5 + 10.0 = 15.5 ms), and once the window becomes 100 ms the delay increases by 80 ms, bringing the same Kp closer to the marginal case Kp·k·L ≈ π/2",
+        "the price is lower resolution",
+        "the price is having to switch to an absolute encoder"
+      ],
+      "answer": 1,
+      "explain": "Accuracy and delay are two sides of the same bill. With a 20 ms window there are 9.7 counts, and ±1 count is 10.3%; with a 100 ms window there are 48.5 counts and ±2.1%, but the controller is reading the world as it was 100 ms ago. At the working point Kp = 40 PWM/mm there is about 8 times margin over the marginal 338, and a longer delay eats part of that margin.",
+      "focus": "the window length is delay, not an optional parameter"
+    },
+    {
+      "id": "q4",
+      "question": "How many millimetres does 1 count correspond to?",
+      "options": [
+        "2.66 mm (per pulse) and 0.665 mm per count — 12 pulses per revolution × 4× × 6.4 drive = 307.2 counts per wheel revolution, wheel circumference 204.2 mm",
+        "0.665 mm per pulse, which becomes 2.66 mm after 4× decoding",
+        "204.2 mm",
+        "307.2 mm"
+      ],
+      "answer": 0,
+      "explain": "The three multipliers in order are — 4× quadrature decoding (12 → 48 counts per motor revolution), the gear ratio 6.4 (48 → 307.2 counts per wheel revolution), the wheel circumference 204.2 mm (307.2 → 0.665 mm per count). The 4× decoding acts on pulses, so 「2.66 mm per pulse, 0.665 mm per count」 is the same fact written two ways.",
+      "focus": "from counts to distance the value passes through three multipliers — decoding factor, gear ratio, wheel circumference"
+    },
+    {
+      "id": "q5",
+      "question": "Left wheel 65.0 mm, right wheel 66.5 mm, and after 1 m walked the heading deviation is about 11°. What is the nature of this deviation?",
+      "options": [
+        "random error, which disappears after averaging 10 runs",
+        "noise, which filtering will push down",
+        "a structural deviation — a circumference difference of 2.3% → 23 mm per metre, with a fixed direction, accumulating once per metre, not shrinking with the number of runs",
+        "quantization error, which a 100 ms window can remove"
+      ],
+      "answer": 2,
+      "explain": "A 65.0 mm wheel has a circumference of 204.2 mm and a 66.5 mm wheel 208.9 mm, a difference of 4.7 mm (2.3%). Walking 1 m accumulates 23 mm of difference, and with a wheelbase of 120 mm, atan(23/120) ≈ 11°. Its direction is fixed and averaging does not remove it — the same nature as the steady-state error in b3-10.",
+      "focus": "the heading deviation from the wheel diameter difference is structural and cannot be averaged away"
+    },
+    {
+      "id": "q6",
+      "question": "Which of the following belongs to an incremental encoder rather than an absolute encoder?",
+      "options": [
+        "the position is still preserved after power is lost",
+        "a multi-line Gray-code disc, reading out 「where it is now」 directly",
+        "it gives only 「how much was turned」, direction judged by the A/B phase, and the power-on origin must be established separately",
+        "it is not afraid of dust and oil"
+      ],
+      "answer": 2,
+      "explain": "Treating counts as absolute position is a common trap — counts are increments and direction relies on the A/B phase; at power-on the origin must be established separately (finding the line, hitting a stop). When it does not match, check the phase first rather than the value. The absolute type gives position, at the price of a Gray-code disc and cost; hall is not afraid of dirt but its resolution is decided by the number of teeth (in this case 12 pulses per revolution), and optical has higher resolution but is afraid of dust.",
+      "focus": "counts are increments, not position; the origin must be established separately"
+    },
+    {
+      "id": "q7",
+      "question": "Left wheel 322 mm/s, right wheel 250 mm/s, wheelbase 120 mm. How should odometry integrate?",
+      "options": [
+        "position += the average of the two wheels' counts × dt, heading unchanged",
+        "heading += ω·dt (ω = 72/120 = 0.6 rad/s ≈ 34°/s), position += v_mean·dt (v_mean = 286 mm/s, R ≈ 477 mm) — the two wheels must be integrated separately",
+        "heading += (v_right + v_left) / L · dt",
+        "both position and heading are decided by the left wheel's counts alone"
+      ],
+      "answer": 1,
+      "explain": "The differential-drive model — ω = (v_right − v_left) / L = 0.6 rad/s, turning radius R = v_mean/ω ≈ 477 mm. With pure differential drive (the two wheels in opposite directions) v_mean = 0, so the position does not advance and only the heading changes. Whether it can turn is decided by traction (s3 · μN = 0.98 N per wheel); when slipping, the computed ω is 「the difference of the two wheels' speeds」 rather than the angle actually turned, and it diverges from the vehicle's real heading.",
+      "focus": "odometry must integrate along the arc, each wheel integrated separately"
+    }
+  ]
+}

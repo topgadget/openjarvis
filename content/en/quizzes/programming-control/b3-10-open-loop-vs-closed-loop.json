@@ -1,0 +1,96 @@
+{
+  "lesson": "b3-10-open-loop-vs-closed-loop",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "What is the most reliable test for deciding whether a piece of code is open loop or closed loop?",
+      "options": [
+        "whether the code reads a sensor",
+        "whether the controller reads the output back, forms an error and acts on it",
+        "whether the three letters PID are used",
+        "whether the running time exceeds 1 second"
+      ],
+      "answer": 1,
+      "explain": "Reading a sensor is not the same as closed loop. If it reads only a switch signal such as 「on the line / not on the line」 (the IR pair in b3-04), the error is not quantified and read back, and the program executes a fixed action — it is still open loop. The boundary is whether the error forms a loop, not whether a sensor exists.",
+      "focus": "the boundary is whether the error is read back, not whether there is a sensor"
+    },
+    {
+      "id": "q2",
+      "question": "The same plant, the same 15.5 ms delay: stable at Kp = 40, and equal-amplitude oscillation begins when Kp is raised to 320. Why do 「faster response」 and 「stable」 conflict?",
+      "options": [
+        "because there is not enough memory and the computation slows down",
+        "because the larger the gain, the earlier the phase lag from the delay reaches −180°, and once the test Kp·k·L ≈ π/2 is satisfied the loop enters the marginal case",
+        "because the battery voltage drops as Kp increases",
+        "because the sensor resolution changes with the gain"
+      ],
+      "answer": 1,
+      "explain": "The delay contributes −360°·f·L of phase at frequency f, and the plant contributes about −90°. Increasing Kp is the same as raising the gain curve, and at the frequency where the phase reaches −180° the gain is exactly 1 — that is the marginal case. Here L = 15.5 ms and k = 0.3 mm/s per PWM, so the marginal Kp ≈ 338 PWM/mm and the oscillation period is about 4L = 62 ms.",
+      "focus": "the conflict comes from the phase that the delay adds, not from how clever the algorithm is"
+    },
+    {
+      "id": "q3",
+      "question": "With P only (Kp = 40 PWM/mm), the average maximum deviation over 10 starts under the same conditions falls from 42 mm in open loop to 9 mm, but after 10 runs the average still leaves a fixed offset of about 17.5 mm. What is this offset most likely?",
+      "options": [
+        "measurement noise, averaged away by running more times",
+        "random error, which disappears with another car",
+        "steady-state error — the P term outputs 0 when the error is 0, but the plant needs 700 PWM of constant input to hold the target, so the error must be kept",
+        "a code bug, an array out of bounds"
+      ],
+      "answer": 2,
+      "explain": "700 / 40 = 17.5 mm. This offset has a fixed direction and does not shrink with the number of runs — it is not noise (noise is symmetric and shrinks after averaging). To remove it, either write the 700 PWM as a feedforward or add I and earn it out of past error.",
+      "focus": "the steady-state error is decided by the controller's structure, not by measurement uncertainty"
+    },
+    {
+      "id": "q4",
+      "question": "The closed loop's correction ceiling is 1023 PWM, and keeping straight needs 700 PWM, so the headroom is only 323 PWM. With Kp = 40 PWM/mm, above which error does the loop enter the state of 「correcting only at maximum capability」?",
+      "options": [
+        "about 8 mm",
+        "about 40 mm",
+        "about 17.5 mm",
+        "about 200 mm"
+      ],
+      "answer": 0,
+      "explain": "323 / 40 ≈ 8 mm. Above this value the output hits the ceiling and the loop changes from 「correcting proportionally」 to 「correcting at maximum capability」 — this is the premise of integral windup later (b3-11). Actuator headroom is part of what the closed loop can do, not an outside limitation.",
+      "focus": "actuator headroom decides the range of the linear region"
+    },
+    {
+      "id": "q5",
+      "question": "The premise of a closed loop is 「the measurement is trustworthy」. That premise comes from s2 — what does it mean concretely?",
+      "options": [
+        "the more expensive the sensor, the more trustworthy",
+        "the filtered data is the real-time data",
+        "noise, the quantization step and the filter delay must be quantified first — with noise of about 9 ADC steps the effective resolution is about 8.8 bit, and the N=10 moving average adds 4.5 ms of delay; these two are directly part of the error signal",
+        "as long as debouncing is added, the measurement is completely accurate"
+      ],
+      "answer": 2,
+      "explain": "The closed loop treats the measured value as the error directly. If the noise is close to 9 steps (about 7 mV, which converts to about 0.2 mm at Kp = 40 PWM/mm), Kp amplifies it into output jitter; if the filter delay is 4.5 ms, the controller is correcting the world as it was 15.5 ms ago. When the measurement is not trustworthy, the discussion of loop stability has no meaning.",
+      "focus": "the closed loop's premise is a trustworthy measurement (noise and delay quantified first)"
+    },
+    {
+      "id": "q6",
+      "question": "The delay chain of 15.5 ms is made of three parts. Which split and attribution is correct?",
+      "options": [
+        "1.0 (control period) + 4.5 (ADC) + 10.0 (filter)",
+        "1.0 (sensor/ADC) + 4.5 (N=10 moving average, s2) + 10.0 (control period) = 15.5 ms",
+        "all 15.5 ms comes from the motor's inertia",
+        "1.55 ms + 14 ms"
+      ],
+      "answer": 1,
+      "explain": "1.0 (sensor + ADC, b3-02/b3-03) + 4.5 (N=10 moving average, b3-05) + 10.0 (computed once every 10 ms) = 15.5 ms. Replacing the moving average with a first-order low-pass of α=0.1 changes the delay from 4.5 ms to 10 ms, the total delay becomes 21 ms, and the same Kp oscillates earlier (the marginal Kp falls from about 338 to about 250).",
+      "focus": "the delay is added stage by stage, and changing any stage changes stability"
+    },
+    {
+      "id": "q7",
+      "question": "Counting the oscillation period with 30 fps phone video gives 47 ms; recording directly with the encoder gives 62 ms. Which conclusion is correct?",
+      "options": [
+        "47 ms is right, video is more direct",
+        "62 ms is right — 30 fps aliases a 16 Hz (62 ms) oscillation, and the false period sampled is 47 ms; use 120 fps or record directly",
+        "both are right, take the average",
+        "neither can be determined, a high-speed camera is required"
+      ],
+      "answer": 1,
+      "explain": "The oscillation period is 4L = 62 ms (about 16 Hz), above the Nyquist frequency of 30 fps (15 Hz), so after sampling it aliases into a false period of 47 ms. The sampling rate of the measurement chain itself must be higher than the frequency of the phenomenon being observed, otherwise the 「data」 is an artefact (the aliasing conclusion from s2 reappears here).",
+      "focus": "an insufficient sampling rate in the observation method invents a false period"
+    }
+  ]
+}

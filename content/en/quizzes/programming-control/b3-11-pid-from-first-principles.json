@@ -1,0 +1,96 @@
+{
+  "lesson": "b3-11-pid-from-first-principles",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Which of the three terms hands the noise out after dividing it by the sampling time?",
+      "options": [
+        "the P term, because it has the largest gain",
+        "the I term, because it accumulates area",
+        "the D term, which reads the difference between two adjacent samples and divides it by Δt",
+        "all three are the same, they all amplify noise"
+      ],
+      "answer": 2,
+      "explain": "The D term = Kd · Δe / Δt. With noise of 9 steps and Δt = 10 ms that is 900 steps/s, and with Kd = 1.3 the output is 1170 PWM, past the 1023 full scale. The P term scales only by the error itself (9 steps is about 7 mV, which converts to a very small error), and the I term accumulates area — neither divides the noise by time.",
+      "focus": "D amplifies noise because it divides by Δt inside the difference"
+    },
+    {
+      "id": "q2",
+      "question": "Why can the tuning order P → I → D not be reversed?",
+      "options": [
+        "because by habit the letters are in that order",
+        "because adding D first amplifies the noise by dividing it by Δt, and adding I first masks P's oscillation as a slower response; P must first establish the stability boundary and the time constant (in this case 83 ms)",
+        "because the I term needs the D term to settle first",
+        "because the sampling period can only be set in that order"
+      ],
+      "answer": 1,
+      "explain": "The order itself is part of the test — P decides the stability boundary (the marginal Kp ≈ 338 PWM/mm), I has one function only (removing the 17.5 mm steady-state error), and D must be added after the noise is pushed down to about 1 step. Reversed, the phenomenon cannot be attributed to one parameter.",
+      "focus": "the point of the order is that each parameter corresponds to one observable phenomenon"
+    },
+    {
+      "id": "q3",
+      "question": "For the same 30 mm error and the same parameters (Kp = 40, Ki = 200), what is the difference between no anti-windup and conditional integration?",
+      "options": [
+        "only the implementation differs, the result is the same",
+        "without anti-windup the I term peaks at 1327 PWM (130%), overshoot 5.3 mm, settling 560 ms; with conditional integration 718 PWM (71%), overshoot 0.5 mm, settling 320 ms",
+        "conditional integration changes the time constant from 83 ms to 200 ms",
+        "no anti-windup removes the steady-state error, conditional integration cannot"
+      ],
+      "answer": 1,
+      "explain": "The only variable is 「whether the integral keeps accumulating when the output hits the ceiling」. At +60 PWM per sample (about 6% of full scale), the 30 saturated samples keep accumulating, and when the error returns to 0 the integral still holds its value, so overshoot necessarily appears.",
+      "focus": "anti-windup changes one variable only — whether integration continues while saturated"
+    },
+    {
+      "id": "q4",
+      "question": "Where should the anti-windup check sit?",
+      "options": [
+        "limiting each term separately",
+        "deciding whether the limit is hit after the three terms are summed",
+        "reading the current at the actuator output and feeding it back",
+        "before the sensor reading"
+      ],
+      "answer": 1,
+      "explain": "Limiting term by term is the same as having no anti-windup — while the P term is large the I term is still accumulating, only the final output is trimmed. The check must sit after the sum — 「this frame's demand does not fit inside 0..1023」, so this frame does not accumulate.",
+      "focus": "anti-windup sits after the sum, not per term"
+    },
+    {
+      "id": "q5",
+      "question": "Changing the sampling period from 10 ms to 5 ms, what is the effect of the same noise (9 steps) on the D term?",
+      "options": [
+        "no change, because the number of noise steps did not change",
+        "it doubles — 1170 PWM becomes 2340 PWM, long past the limit",
+        "it halves, because the sampling is denser",
+        "it depends on the size of Kp"
+      ],
+      "answer": 1,
+      "explain": "The D term = Kd · Δe / Δt, and halving Δt means dividing by a smaller number — the same number of steps becomes 1800 steps/s. This is also why 「using an unnormalised error directly multiplied by coefficients」 makes Kd change with the sampling period.",
+      "focus": "when the sampling period changes, only the D term doubles at once"
+    },
+    {
+      "id": "q6",
+      "question": "Why is 「using an unnormalised error directly multiplied by coefficients」 a trap?",
+      "options": [
+        "because floating-point precision is not enough",
+        "because the error unit (ADC steps, mm, proportional value) is absorbed into the coefficient, so when the resolution or the sampling period changes the coefficient behaves mysteriously and cannot be reproduced",
+        "because PID requires the error to be an integer",
+        "because the coefficient must be a whole multiple of 10"
+      ],
+      "answer": 1,
+      "explain": "Changing the resolution from 12 bit to 10 bit (where the effective resolution in s2 is about 8.8 bit), if what the coefficient absorbed was steps rather than a physical quantity, the behaviour of the same Kd changes at once. Fix the error unit and the time base first, and only then does the coefficient have physical meaning.",
+      "focus": "the coefficient must be bound to a unit and a time base"
+    },
+    {
+      "id": "q7",
+      "question": "In the code, 「accumulate e·dt per sample」 and 「divide the adjacent difference by dt」 — how does their sensitivity to the sampling period differ?",
+      "options": [
+        "both have the same sensitivity",
+        "the integral term accumulates by e·dt, so the same error grows more only while it lasts longer; the derivative term divides by dt, so with denser sampling the same noise contributes more — the two have opposite sensitivity to Δt",
+        "the integral term divides by dt and the derivative term multiplies by dt",
+        "only the integral term is affected by the sampling period"
+      ],
+      "answer": 1,
+      "explain": "In the discrete implementation integration is accumulation (the larger Δt, the larger each frame's contribution, but the growth rate is unchanged) and differentiation is a difference divided by Δt (the smaller Δt, the larger the same noise contributes). These two opposite sensitivities are the reason 「sampling consistency」 has to be written out clearly.",
+      "focus": "integration and differentiation have opposite sensitivity to the sampling period"
+    }
+  ]
+}

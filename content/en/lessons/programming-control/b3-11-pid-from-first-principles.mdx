@@ -1,0 +1,170 @@
+---
+id: b3-11-pid-from-first-principles
+title:
+  zh: PID 从第一性原理·三项对应三种时间视角
+  en: PID from First Principles — Three Terms, Three Time Views
+level: L1
+discipline: programming-control
+build: b3-vehicle
+stage: s4-closed-loop
+prereqs: [b3-10-open-loop-vs-closed-loop, b3-03-pwm-and-adc]
+media:
+  - name: terms
+    type: svg
+    src: assets/svg/programming-control/pid-three-terms.svg
+    caption: P looks at the error now, I looks at the area accumulated over the past, D looks at the slope; the three terms added together must fit inside the same 0..1023.
+    source: self-made
+    license: CC BY 4.0
+  - name: step
+    type: svg
+    src: assets/svg/programming-control/step-response-annotated.svg
+    caption: The same 30 mm error — with P only it stops at 17.5 mm, and after adding I the overshoot is 5.3 mm and it settles to ±3 mm within 560 ms.
+    source: self-made
+    license: CC BY 4.0
+  - name: windup
+    type: svg
+    src: assets/svg/programming-control/integral-windup.svg
+    caption: The only difference is 「whether the integral keeps accumulating when the output hits the ceiling」 — 1327 PWM (130%) against 718 PWM (71%).
+    source: self-made
+    license: CC BY 4.0
+  - name: noise
+    type: svg
+    src: assets/svg/programming-control/noise-vs-derivative.svg
+    caption: The same Kd — noise of 9 steps gives 1170 PWM, and after filtering, 1 step gives 130 PWM.
+    source: self-made
+    license: CC BY 4.0
+  - name: video
+    type: video
+    src: https://www.youtube.com/watch?v=wkfEZmsQqiA
+    caption: External video (jump and summary only, the original text is not reproduced) — an intuitive explanation of the three PID terms, to read against this chapter's 「time views」.
+    source: external
+    license: 引用（未转载原文）
+  - name: lab
+    type: lab
+    src: pid-sandbox
+    caption: Complete one reproducible tuning run in the sandbox — first P up to near the marginal value, then let I in, and finally filtered derivative.
+lab: null
+quiz: en/quizzes/programming-control/b3-11-pid-from-first-principles.json
+hands_on:
+  materials:
+    - line-following car (the same battery, the same load, control period 10 ms)
+    - the PID sandbox (a browser is enough, no hardware needed)
+    - 3 m black line + tape measure
+    - a recording sheet — for each run record overshoot, steady-state error, settling time, and whether the output hit the limit
+  steps:
+    - In the sandbox set Ki and Kd to zero and look only at P — raise Kp from 1.0 to near the marginal value, record the value at which the oscillation is equal-amplitude, then take about 1/8 of it as the working value (which corresponds to the real car's Kp = 40 PWM/mm).
+    - Add I — on the real car use Ki = 200, run 10 times, record the overshoot (about 5.3 mm) and the settling time (about 560 ms), and count how many samples hit 1023 (in this case 30).
+    - Turn on conditional integration (no accumulation while saturated) and run 10 times the same way — overshoot falls to about 0.5 mm, settling time about 320 ms, and the saturated samples fall from 30 to 6.
+    - Add D — raise Kd slowly from 0 and watch how the output jitter changes with Δt — change the sampling period from 10 ms to 5 ms and the contribution of the same noise doubles (at 1170 PWM it is already past the limit).
+    - Add filtering to the derivative (a median window of 5 or a first-order filter) and rerun — the noise falls to about 1 step and the D term's contribution becomes 130 PWM.
+    - Finally write out a 「parameter — phenomenon」 table — each parameter corresponds to one observable phenomenon only, and nothing is written as 「it is tuned」.
+  expected: The side effects of the three terms can be reproduced separately — P's steady-state error of 17.5 mm (which averaging does not remove), I's overshoot and the duration of saturation, and D's jitter changing with the sampling period. Before and after conditional integration it is the same plant, with only one variable — whether integration continues while saturated.
+pitfalls:
+  - Using an unnormalised error directly multiplied by coefficients — the test is mixing ADC steps, mm and proportional values inside the same formula, which makes Kd grow 「mysteriously」 with the sampling period and the resolution. Fix the error unit and the time base first.
+  - Inconsistent sampling period — the test is that the control period 10 ms, the filter delay 4.5 ms and the sensor 1 ms are three different times; treating the filtered value as the real-time value means the derivative term computes the difference from 「three periods ago」.
+  - The integral keeps accumulating after the output hits the limit — the test is to count the saturated samples (in this case 30). Without anti-windup, the integral still holds its value after the error returns to 0, so overshoot necessarily appears.
+  - Reversing the tuning order — the test is that adding D first amplifies the noise by dividing it by Δt; adding I first lets the integral mask P's oscillation. The order is P → I → D, and D must come with filtering.
+  - Confusing 「limit the sum」 with 「limit each term」 — the test is that anti-windup sits after the sum. Limiting term by term lets the I term keep accumulating while the P term is large, which is the same as having no anti-windup.
+citations:
+  - title: PID Control（Åström & Murray, Feedback Control Systems, Ch.11——基本控制律、执行器饱和与实现）
+    url: https://fbswiki.org/wiki/index.php/PID_Control
+    license: 引用（未转载原文）
+  - title: Feedback Control Systems, Chapter 11 PDF（同一章的可下载版本）
+    url: https://cds.caltech.edu/~murray/books/AM08/pdf/fbs-pid_24Jul2020.pdf
+    license: 引用（未转载原文）
+  - title: Improving the Beginner's PID（Brett Beauregard——采样时间、积分饱和、微分滤波）
+    url: http://brettbeauregard.com/blog/2011/04/improving-the-beginners-pid-introduction
+    license: 引用（未转载原文）
+status: published
+updated: 2026-12-01
+---
+
+## 1. Concept in one sentence
+
+PID is not three 「algorithms」, it is three time views — P looks at the error now, I looks at the area accumulated over the past, D looks at the slope. The three terms share the same output of 0..1023, so each term's side effect can be derived from 「whether it fits inside this headroom」.
+
+## 2. Why learn it
+
+The question b3-10 left behind is this — with P only the car stops at 17.5 mm, and that offset cannot be averaged away. There are only two ways to remove it — write a feedforward, or let past error earn that constant (which is I). And I and D each bring a new side effect — I keeps accumulating while the actuator is at its ceiling; D hands the noise out after dividing it by Δt.
+
+The purpose of this chapter is to replace phrasings such as 「the parameters are tuned」 with a 「parameter — phenomenon」 table — each parameter corresponds to one observable, reproducible phenomenon. This is also the whole premise needed later when b3-12 uses encoders for a speed loop.
+
+## 3. Core concepts
+
+**3.1 The inputs, outputs and side effects of the three terms**
+
+| Term | Time view | The value in this case | Side effect |
+|---|---|---|---|
+| P | the error now | Kp·e = 40 × 30 mm = 1200 PWM | too large enters the marginal case (Kp ≈ 338 PWM/mm, period 62 ms); it has a steady-state error of 17.5 mm |
+| I | the accumulated past | +60 PWM per sample (Ki = 200, dt = 10 ms, about 6% of full scale) | keeps accumulating when the output is at the ceiling → overshoot |
+| D | the trend (the slope) | noise of 9 steps → 1.3 × 9 / 0.01 = 1170 PWM | amplifies noise; it must come with filtered derivative |
+
+The sum of the three terms must fit inside 0..1023. When it does not, the loop changes from 「correcting proportionally」 to 「correcting at maximum capability」 — that is the source of every phenomenon in this chapter.
+
+**3.2 The tuning order and the test for it**
+
+The order is P → I → D, and the order itself is part of the test:
+
+1. **P first** — raise Kp to the value at which equal-amplitude oscillation appears (in this case about 320–338 PWM/mm), take about 1/8 of it as the working value (40), and at that point the time constant 1/(Kp·k) = 83 ms. What this step determines is the stability boundary, not the accuracy.
+2. **Then I** — it has one purpose only — removing the 17.5 mm steady-state error. Understand the size of Ki as 「how many PWM it earns per sample」 rather than as an abstract 「integral gain」. In this case 60 PWM per sample, and from an error of 30 mm to full scale needs about 17 samples.
+3. **Last D** — add it only after the noise has been pushed down to about 1 step. The test is to change the sampling period once and see whether the phenomenon changes with it.
+
+**3.3 Anti-integral-windup**
+
+The same 30 mm error, the same set of parameters (Kp = 40, Ki = 200), two groups compared:
+
+| | peak of the I term | overshoot | settling time (±3 mm) | saturated samples |
+|---|---|---|---|---|
+| no anti-windup | 1327 PWM (130% of full scale) | 5.3 mm | 560 ms | 30 (0.3 s) |
+| conditional integration (no accumulation while saturated) | 718 PWM (71%) | 0.5 mm | 320 ms | 6 |
+
+The implementation of conditional integration is one line — after the sum, check whether the limit is hit, and if it is, do not accumulate. The position must be after the sum — limiting term by term is the same as having no anti-windup, because the I term is still accumulating while the P term is large.
+
+**3.4 The D term and noise**
+
+The D term reads 「the difference between two adjacent samples」. The noise measured in s2 is about 9 ADC steps (RMS 6.6), and dividing by 10 ms gives 900 steps/s. With the same Kd = 1.3, the output is 1170 PWM, past full scale; after filtering, about 1 step, the output is 130 PWM.
+
+Halving the sampling period (10 ms → 5 ms) doubles the contribution of the same noise. So D must come with filtered derivative — reduce the noise first, then talk about the gain.
+
+**3.5 Sampling consistency in the discrete implementation**
+
+Three conventions, fixed before writing the code:
+
+- the error unit — use mm (not ADC steps); once the coefficient is bound to the unit, Kd has physical meaning;
+- the time base — the control period 10 ms, but the measured value itself comes from 1 ms (sensor/ADC) + 4.5 ms (the N=10 average) earlier;
+- the forms of integration and differentiation — integration is accumulating `e * dt` per sample, differentiation is the adjacent difference divided by `dt`; the two have entirely different sensitivity to the sampling period.
+
+## 4. Figures and interaction
+
+<Figure name="terms" />
+
+<Figure name="step" />
+
+<Figure name="windup" />
+
+<Figure name="noise" />
+
+<Figure name="lab" />
+
+<Figure name="video" />
+
+## 5. Hands-on
+
+<HandsOn />
+
+## 6. Self-check
+
+<Quiz />
+
+## 7. Common pitfalls and debugging
+
+- **The error is not normalised** — the test is mixing steps, mm and proportional values in the same formula; changing the resolution from 12 bit to 10 bit changes how Kd behaves at once, which shows that the coefficient has absorbed units rather than a physical quantity.
+- **Treating the filtered value as the real-time value** — the test is that the derivative term computes the difference of three samples earlier (the 4.5 ms filter delay + the 10 ms control period). Computing D from the unfiltered value makes the jitter larger; computing D from the filtered value makes D blunter — both must report their delay.
+- **The integral keeps accumulating after hitting the limit** — the test is to count the saturated samples. In this case 30 samples (0.3 s) are enough for the integral to peak at 130% of full scale.
+- **Reversing the tuning order** — the test is that with D added first the noise is divided by Δt; with I added first, P's oscillation is masked by the integral and looks 「more stable」 while the response has actually become slower.
+- **Per-term limiting passing off as anti-windup** — the test is that anti-windup must be decided after the sum. With each term limited separately the I term is still growing.
+- **Treating the settling time as accuracy** — the test is to report three numbers separately — overshoot, steady-state error, settling time; reporting only one phrase, 「it is tuned」, cannot be reproduced.
+
+## 8. Sources and licenses
+
+External links are jumps and summaries only, the original text is not reproduced; the figures are self-made under CC BY 4.0. The full registry is in `docs/citations.csv`.
