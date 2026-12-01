@@ -1,0 +1,52 @@
+{
+  "lesson": "b1-04-measuring-voltage",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "On 3.3 V, a 100 kΩ top and 100 kΩ bottom divider gives a calculated midpoint of 1.65 V. Reading that midpoint with a 10 MΩ meter, which number is closest?",
+      "options": ["1.642 V", "1.650 V", "1.633 V", "1.648 V"],
+      "answer": 0,
+      "explain": "The meter turns the lower 100 kΩ into 99.01 kΩ, so the reading is 1.642 V; the calculated 1.65 V only holds when no meter is present."
+    },
+    {
+      "id": "q2",
+      "question": "With a source impedance of 10 kΩ, what error does a 10 MΩ meter introduce?",
+      "options": ["1%", "0.1%", "0.5%", "9.1%"],
+      "answer": 1,
+      "explain": "10 kΩ ÷ 10 MΩ = 0.1%, which on 1.65 V is 1.7 mV, about 2 steps. 1% needs a 100 kΩ source impedance."
+    },
+    {
+      "id": "q3",
+      "question": "At 100 kΩ source impedance, how much lower than 1.65 V does the 10 MΩ meter read?",
+      "options": ["0.08 mV", "1.7 mV", "8 mV", "17 mV"],
+      "answer": 3,
+      "explain": "100 kΩ is 1% of 10 MΩ, so on 1.65 V it is 17 mV, about 21 steps (step 0.806 mV)."
+    },
+    {
+      "id": "q4",
+      "question": "The divider branch carries 16.5 µA and the meter draws 0.16 µA at 1.642 V. What is the reading error?",
+      "options": ["about 0.5%", "about 1%", "about 2%", "about 0.08%"],
+      "answer": 0,
+      "explain": "The current ratio is about 1%; the divider ratio goes from 0.5 to 0.4975, so the reading error is about 0.5% — the two numbers are not the same quantity."
+    },
+    {
+      "id": "q5",
+      "question": "At which source impedance is the meter's loading error smaller than one ADC step (0.806 mV)?",
+      "options": ["100 kΩ", "10 kΩ", "5 kΩ", "1 MΩ"],
+      "answer": 2,
+      "explain": "At 5 kΩ the error is 0.08 mV, below one step; you cannot say there is no error, only that it cannot be judged."
+    },
+    {
+      "id": "q6",
+      "question": "After reading 1.642 V, what is the complete way to write the criterion?",
+      "options": [
+        "the reading alone",
+        "the reading plus conditions: source impedance, meter input impedance, reference point",
+        "only the meter's accuracy",
+        "only the source impedance"
+      ],
+      "answer": 1,
+      "explain": "Without the conditions column, 1.642 V cannot be reproduced; the criterion must state under which source impedance and at which reference point it was read."
+    }
+  ]
+}

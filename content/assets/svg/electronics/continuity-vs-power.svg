@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" role="img" aria-label="蜂鸣档只回答「电阻低于阈值约 30 Ω 吗」：表笔短接约 0.1 Ω 时响，220 Ω 不响，但 220 Ω 上流过 31.8 mA、分到 7.0 V；在带电回路上读通断是假阳性">
+  <style>
+    .box { fill: none; stroke: var(--c-ink); stroke-width: 2; }
+    .ring { fill: none; stroke: var(--c-signal); stroke-width: 2; }
+    .no { fill: color-mix(in srgb, var(--c-muted) 12%, transparent); stroke: var(--c-muted); stroke-width: 2; }
+    .yes { fill: color-mix(in srgb, var(--c-signal) 18%, transparent); stroke: var(--c-signal); stroke-width: 2; }
+    .warn { fill: color-mix(in srgb, var(--c-warn) 18%, transparent); stroke: var(--c-warn); stroke-width: 2; }
+    .lbl { font: 13px/1.35 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .signal { fill: var(--c-signal); }
+    .warnfill { fill: var(--c-warn); }
+  </style>
+
+  <text class="lbl" x="40" y="28">蜂鸣阈值约 30 Ω：它回答的是电阻，不是电流</text>
+
+  <!-- threshold line -->
+  <path class="ring" d="M40 210 H520" stroke-dasharray="6 4" />
+  <text class="lbl signal" x="380" y="202">阈值约 30 Ω</text>
+
+  <g>
+    <rect class="yes" x="60" y="240" width="70" height="40" />
+    <text class="lbl signal" x="60" y="232">响</text>
+    <text class="lbl" x="60" y="300">表笔短接 约 0.1 Ω</text>
+  </g>
+  <g>
+    <rect class="no" x="200" y="240" width="70" height="40" />
+    <text class="lbl muted" x="200" y="232">不响</text>
+    <text class="lbl" x="200" y="300">220 Ω</text>
+  </g>
+
+  <!-- what 220 actually has -->
+  <text class="lbl warnfill" x="330" y="252">220 Ω 上：电流 31.8 mA、压降 7.0 V</text>
+  <text class="lbl muted" x="330" y="276">「不响」只说明高于阈值，不说明没有电流</text>
+  <text class="lbl muted" x="330" y="300">「响」只说明这条路径低于 30 Ω，不说明它是故障点</text>
+
+  <g>
+    <rect class="warn" x="60" y="330" width="460" height="40" />
+    <text class="lbl warnfill" x="76" y="356">带电读通断 = 假阳性：表自己提供约 0.2 mA 的测试电流（在 220 Ω 上是 44 mV）</text>
+  </g>
+
+  <text class="lbl" x="40" y="392">判据是压降与电流这一对读数，不是声音。</text>
+</svg>

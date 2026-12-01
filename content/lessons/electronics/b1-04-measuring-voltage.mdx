@@ -1,0 +1,99 @@
+---
+id: b1-04-measuring-voltage
+title:
+  zh: 测电压：表自己也是一个负载
+  en: "Measuring Voltage: the Meter Is Also a Load"
+level: L0
+discipline: electronics
+build: b1-board-lights
+stage: s2-measuring-the-circuit
+prereqs: [b1-01-voltage-current-resistance]
+media:
+  - name: meter-loading
+    type: svg
+    src: assets/svg/electronics/meter-loading.svg
+    caption: 100 kΩ 上 100 kΩ 的分压，中点算出 1.65 V；表并在下臂上把它变成 99.01 kΩ，读数 1.642 V，差 8 mV，约 10 个 ADC 台阶（0.806 mV）。
+    source: 自制
+    license: CC BY 4.0
+  - name: source-impedance-error
+    type: svg
+    src: assets/svg/electronics/source-impedance-error.svg
+    caption: 误差随源阻抗走：10 kΩ 是 0.1%、100 kΩ 是 1%、1 MΩ 是 9.1%；源阻抗低于 5 kΩ 时误差 0.08 mV，小于一个台阶（0.806 mV），判不出来。
+    source: 自制
+    license: CC BY 4.0
+quiz: quizzes/electronics/b1-04-measuring-voltage.json
+hands_on:
+  materials:
+    - 万用表（电压档输入阻抗 10 MΩ）
+    - 面包板
+    - 两个 100 kΩ 电阻（构成 3.3 V 的分压）
+    - 一个 10 kΩ 电阻（做高阻抗源）
+    - 3.3 V 电源（ESP32 的 3.3 V 轨，或稳压输出）
+  steps:
+    - "先算：100 kΩ 上 100 kΩ 在 3.3 V 的中点是 1.65 V。"
+    - "用表读中点，把读数写在算出的数旁边，写明表的输入阻抗是 10 MΩ。"
+    - "用 10 MΩ 反算误差：100 kΩ 被表并成 99.01 kΩ，读数是 1.642 V，差 8 mV，约 10 个台阶。"
+    - "换 10 kΩ 源再读一次，误差约 0.1%，读数 1.648 V（差 1.7 mV，约 2 个台阶）。"
+  expected: "高阻源上读数比算出的低；差值必须能用 10 MΩ 解释掉。算、表、反算三个来源在同一个参考点、同一组条件下给出同一个数——对不上就是参考点或源阻抗没写全。"
+pitfalls:
+  - "把表读数当成「电路原来的电压」：表并上去的那一刻，电路就被改变了（10 MΩ 也是负载）。"
+  - "在高阻抗节点上判阈值：源阻抗 100 kΩ 时误差 1%，这是 b3-11 迟滞窗口问题的源头。"
+  - "判据分辨率低于判定量：源阻抗 5 kΩ 时误差 0.08 mV，小于一个台阶（0.806 mV），这时不能宣称「没有误差」，只能说「判不出来」。"
+  - "两个数混写：表抽走的电流是支路电流的约 1%，读数误差是 0.5%——同一个事实的两种写法，不是同一个量。"
+citations:
+  - title: "Measurement Errors-Meter Loading（Darryl Morrell, 2012-01-11）"
+    url: https://www.youtube.com/watch?v=ULcrfjn-GHc
+    license: 引用（未转载原文）
+  - title: Circuit Analysis Fundamentals（Khan Academy）
+    url: https://www.khanacademy.org/science/electrical-engineering/ee-circuit-analysis/ee-fundamentals
+    license: CC BY-NC-SA 4.0
+status: published
+updated: 2026-12-01
+---
+
+## 1. 一句话概念
+
+表读的是两表笔之间的差，而表自己就是一个 10 MΩ 的负载；源阻抗越高，表越"骗人"。
+
+## 2. 为什么要学
+
+阶段一的数是算出来的，这一阶段要用表复核。但表不是旁观者：它并联在电路上，抽走一点电流，读数就被拉低。把"表的输入阻抗"写进判据，是后面所有测量的前提——b1-11 用 10 kΩ 电位器看同一个误差口径，b3-11 的迟滞窗口问题本质上就是"高阻抗节点上的读数不可信"。
+
+## 3. 核心概念
+
+**误差公式**：读数 = 真值 × R_表 ÷ (R_表 + R_源)。10 MΩ 的表上：源阻抗 10 kΩ → 0.1%；100 kΩ → 1%；1 MΩ → 9.1%。所以"表读数"这个词必须带一个条件：源阻抗是多少。
+
+**分压中点的两个数**：3.3 V 上 100 kΩ 上 100 kΩ，算出中点 1.65 V。表并在下臂上，把 100 kΩ 变成 99.01 kΩ，于是中点变成 1.642 V，差 8 mV，约 10 个 ADC 台阶（台阶 0.806 mV）。
+
+**同一个事实的两种写法**：表抽走的电流是 1.642 V ÷ 10 MΩ = 0.16 µA，而分压支路电流是 16.5 µA，比例约 1%。下臂因此从 100 kΩ 掉到 99.01 kΩ，分压比从 0.5 掉到 0.4975，读数误差是 0.5%。这两个数（电流比约 1%、读数误差 0.5%）不是同一个量，文档里要分开写。
+
+**判据分辨率必须优于判定量**：源阻抗 5 kΩ 时误差 0.08 mV，比一个台阶（0.806 mV）还小——这时不能说"没有误差"，只能说"判不出来"。判不出不是失败，写清判不出的边界才是判据。
+
+## 4. 图示与交互
+
+<Figure name="meter-loading" />
+
+<Figure name="source-impedance-error" />
+
+左图说表并联后读数被拉低（1.65 V 对 1.642 V），右图说误差随源阻抗走（0.1%、1%、9.1%）。两条线在同一个口径上：误差不是表的精度问题，是源阻抗与 10 MΩ 的比例问题。
+
+## 5. 动手实验
+
+<HandsOn />
+
+记录表四列：算出的数、表读出的数、反算的误差、条件（源阻抗 + 表的输入阻抗 + 参考点 + 次数 + 测量方法）——同一组条件下重复读几次并记录散布，次数与测量方法写在同一行。缺条件这一列，1.642 V 这个数没有意义。
+
+## 6. 自测
+
+<Quiz />
+
+## 7. 常见坑与排错
+
+- **把读数当原值**：表并上去就改变了电路；高阻节点上误差可达 1%（100 kΩ 源）。
+- **高阻抗节点判阈值**：这是 b3-11 迟滞窗口的源头——阈值必须带源阻抗。
+- **分辨率低于判定量**：0.08 mV 小于一个台阶（0.806 mV），判不出就说判不出。
+- **电流比与读数误差混写**：约 1% 和 0.5% 是两个量，写在同一行时要标明各指什么。
+
+## 8. 来源与许可
+
+见 frontmatter 的 `citations`。本页图示与实验为自制，许可 CC BY 4.0；外部链接只做跳转与摘要，不转载原文。

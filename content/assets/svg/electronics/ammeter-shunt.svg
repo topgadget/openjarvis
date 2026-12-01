@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" role="img" aria-label="电流档必须串进回路，串进去的是约 3.2 Ω 的 shunt，burden 约 0.1 V：理想 31.8 mA，实测 31.4 mA，差 1.4%">
+  <style>
+    .box { fill: none; stroke: var(--c-ink); stroke-width: 2; }
+    .shunt { fill: color-mix(in srgb, var(--c-warn) 18%, transparent); stroke: var(--c-warn); stroke-width: 2; }
+    .meter { fill: color-mix(in srgb, var(--c-accent) 14%, transparent); stroke: var(--c-accent); stroke-width: 2; }
+    .wire { fill: none; stroke: var(--c-ink); stroke-width: 2; }
+    .lbl { font: 13px/1.35 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .accent { fill: var(--c-accent); }
+    .warn { fill: var(--c-warn); }
+  </style>
+
+  <text class="lbl" x="40" y="28">同一个回路：理想算式与串入表之后的读数</text>
+
+  <!-- loop -->
+  <path class="wire" d="M60 60 H200" />
+  <rect class="box" x="200" y="48" width="60" height="24" />
+  <text class="lbl" x="268" y="64">220 Ω</text>
+  <path class="wire" d="M260 60 H400" />
+  <path class="wire" d="M400 60 V320 H60 V60" />
+  <path class="wire" d="M60 320 H200" />
+  <rect class="box" x="200" y="308" width="60" height="24" />
+  <text class="lbl muted" x="268" y="324">LED（Vf 2.0 V）</text>
+
+  <!-- ammeter in series -->
+  <rect class="meter" x="380" y="150" width="120" height="44" />
+  <text class="lbl accent" x="396" y="176">表（mA 档）</text>
+  <path class="wire" d="M400 60 V150" />
+  <path class="wire" d="M400 194 V320" />
+  <rect class="shunt" x="404" y="212" width="72" height="24" />
+  <text class="lbl warn" x="412" y="230">shunt 3.2 Ω</text>
+
+  <!-- numbers -->
+  <text class="lbl" x="40" y="120">理想：I = (9.0 − 2.0) / 220 = 31.8 mA</text>
+  <text class="lbl warn" x="40" y="144">串入后：I = (9.0 − 2.0 − 0.1) / 220 = 31.4 mA</text>
+  <text class="lbl warn" x="40" y="168">差 1.4%，归给 0.1 V 的 burden</text>
+  <text class="lbl muted" x="40" y="192">反算 shunt：0.1 V ÷ 31.4 mA ≈ 3.2 Ω</text>
+
+  <text class="lbl" x="40" y="368">判据：读数必须带量程与 burden；电压档的 10 MΩ 与电流档的 3.2 Ω 不能混。</text>
+</svg>

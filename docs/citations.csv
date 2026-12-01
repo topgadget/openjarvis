@@ -11,6 +11,16 @@ c092,自制图示：封装尺寸决定额定功率（125 mW / 250 mW / 500 mW）
 c093,自制图示：功率是电流的平方乘以电阻：220 Ω 上 31.8 mA 是 222 mW，超过 1/8 W（125 mW）档 1.8 倍；换 1 kΩ 后电流 7.0 mA、功率 49 mW。,content/assets/svg/electronics/power-dissipation.svg,CC BY 4.0,b1-03-resistor-power-rating,自制 svg,2026-12-01,active
 c094,Resistors（SparkFun Learn）,https://learn.sparkfun.com/tutorials/resistors,引用（未转载原文）,b1-03-resistor-power-rating,外链+摘要,2026-12-01,active
 c095,"Pick the Wrong Resistor Power Rating?（TheElectroBench, 2021-02-07）",https://www.youtube.com/watch?v=NtJGvyIYUGY,引用（未转载原文）,b1-03-resistor-power-rating,外链+摘要,2026-12-01,active
+c096,自制图示：100 kΩ 上 100 kΩ 的分压，中点算出 1.65 V；表并在下臂上把它变成 99.01 kΩ，读数 1.642 V，差 8 mV，约 10 个 ADC 台阶（0.806 mV）。,content/assets/svg/electronics/meter-loading.svg,CC BY 4.0,b1-04-measuring-voltage,自制 svg,2026-12-01,active
+c097,自制图示：误差随源阻抗走：10 kΩ 是 0.1%、100 kΩ 是 1%、1 MΩ 是 9.1%；源阻抗低于 5 kΩ 时误差 0.08 mV，小于一个台阶（0.806 mV），判不出来。,content/assets/svg/electronics/source-impedance-error.svg,CC BY 4.0,b1-04-measuring-voltage,自制 svg,2026-12-01,active
+c098,"Measurement Errors-Meter Loading（Darryl Morrell, 2012-01-11）",https://www.youtube.com/watch?v=ULcrfjn-GHc,引用（未转载原文）,b1-04-measuring-voltage,外链+摘要,2026-12-01,active
+c099,自制图示：电流档必须串进回路，串进去的是约 3.2 Ω 的 shunt（burden 约 0.1 V）。理想 31.8 mA，实测 31.4 mA，差 1.4%——差值归给 shunt。,content/assets/svg/electronics/ammeter-shunt.svg,CC BY 4.0,b1-05-measuring-current-and-continuity,自制 svg,2026-12-01,active
+c100,自制图示：蜂鸣只证明导通（阈值约 30 Ω），不证明有压降与电流：220 Ω 不响，却流过 31.8 mA、分到 7.0 V；表笔短接约 0.1 Ω 才响。,content/assets/svg/electronics/continuity-vs-power.svg,CC BY 4.0,b1-05-measuring-current-and-continuity,自制 svg,2026-12-01,active
+c101,"EEVblog 1604 - BEWARE! Multimeter Burden Voltage（EEVblog, 2024-03-05）",https://www.youtube.com/watch?v=GRRvGj8OT_A,引用（未转载原文）,b1-05-measuring-current-and-continuity,外链+摘要,2026-12-01,active
+c102,自制图示：两处共地形成地回路：0.1 Ω 的杜邦线上流过 100 mA 工作电流，两点之间差 10 mV（约 12 个台阶）；单点接地时这一项是 0。,content/assets/svg/electronics/ground-loop-simple.svg,CC BY 4.0,b1-06-reference-point,自制 svg,2026-12-01,active
+c105,自制图示：同一个节点在两个参考下给两个读数：对 ESP32 GND 是 1.650 V，对电池负端是 1.653 V，差 3.2 mV（约 4 个台阶，台阶 0.806 mV）。,content/assets/svg/electronics/reference-point-two-readings.svg,CC BY 4.0,b1-06-reference-point,自制 svg,2026-12-01,active
+c103,Ground and Other Reference Points（All About Circuits）,https://allaboutcircuits.com/video-lectures/ground-reference-points,引用（未转载原文）,b1-06-reference-point,外链+摘要,2026-12-01,active
+c104,"The Danger of Using Ground as a Reference（HVAC School, 2018-05-04）",https://www.youtube.com/watch?v=QwwSWQFM2ZY,引用（未转载原文）,b1-06-reference-point,外链+摘要,2026-12-01,active
 c001,自制图示：电源、电阻与 LED 的串联回路。电流只有一条路径，电阻决定它的大小。,content/assets/svg/electronics/current-loop.svg,CC BY 4.0,b3-01-limiting-current,自制 svg,2026-11-30,active
 c005,"自制图示：两块板各有一个""地""，用导线连起来时，它们是两个点，不是一点。环路里的地电流让参考点本身漂移。",content/assets/svg/electronics/ground-loop.svg,CC BY 4.0,b3-02-voltage-and-ground,自制 svg,2026-11-30,active
 c006,自制图示：同一个中间点，相对底轨读 +3.3 V，相对顶轨读 −1.7 V。数值本身没有意义，差才有意义。,content/assets/svg/electronics/reference-point.svg,CC BY 4.0,b3-02-voltage-and-ground,自制 svg,2026-11-30,active

@@ -1,0 +1,96 @@
+---
+id: b1-05-measuring-current-and-continuity
+title:
+  zh: 测电流与通断：串进去的表自带压降
+  en: "Measuring Current and Continuity: the Meter Adds a Drop"
+level: L0
+discipline: electronics
+build: b1-board-lights
+stage: s2-measuring-the-circuit
+prereqs: [b1-04-measuring-voltage]
+media:
+  - name: ammeter-shunt
+    type: svg
+    src: assets/svg/electronics/ammeter-shunt.svg
+    caption: 电流档必须串进回路，串进去的是约 3.2 Ω 的 shunt（burden 约 0.1 V）。理想 31.8 mA，实测 31.4 mA，差 1.4%——差值归给 shunt。
+    source: 自制
+    license: CC BY 4.0
+  - name: continuity-vs-power
+    type: svg
+    src: assets/svg/electronics/continuity-vs-power.svg
+    caption: 蜂鸣只证明导通（阈值约 30 Ω），不证明有压降与电流：220 Ω 不响，却流过 31.8 mA、分到 7.0 V；表笔短接约 0.1 Ω 才响。
+    source: 自制
+    license: CC BY 4.0
+quiz: quizzes/electronics/b1-05-measuring-current-and-continuity.json
+hands_on:
+  materials:
+    - 9 V 电池
+    - 面包板
+    - 1 个红色 LED（Vf 2.0 V）
+    - 220 Ω 电阻（125 mW 档）
+    - 万用表（电流档，mA 量程）
+  steps:
+    - "先算：I = (9.0 − 2.0) / 220 = 31.8 mA。"
+    - "断开回路，把表串进去读电流；记录量程与 burden（约 0.1 V）。"
+    - "把 burden 加回算式：I = (9.0 − 2.0 − 0.1) / 220 = 31.4 mA，与读数对照。"
+    - "用蜂鸣档测 220 Ω，记录「不响」；再用电压档读 220 Ω 两端，记录 7.0 V——两个判据分开。"
+  expected: "读数 31.4 mA，比理想算式小 1.4%；差值必须能被 0.1 V 的 burden 解释。蜂鸣档对 220 Ω 不响、但 220 Ω 上有 7.0 V 压降——「不响」和「没有电流」是两条不同的判据。"
+pitfalls:
+  - "在带电回路上测通断：表在蜂鸣档自己提供约 0.2 mA 的测试电流，带电读到的「通」可能是假阳性。"
+  - "把蜂鸣当判据：阈值约 30 Ω，220 Ω 不响却有 31.8 mA 通过；判据是压降与电流，不是声音。"
+  - "用小量程电流档测大电流：只有内阻 9.4 Ω 时理论可达 745 mA，超过 mA 档的保险。"
+  - "电流档与电压档混用：电流档内阻约 3.2 Ω（串进回路就是负载），电压档内阻 10 MΩ（几乎不分流）——两条判据不能互换。"
+citations:
+  - title: "EEVblog 1604 - BEWARE! Multimeter Burden Voltage（EEVblog, 2024-03-05）"
+    url: https://www.youtube.com/watch?v=GRRvGj8OT_A
+    license: 引用（未转载原文）
+status: published
+updated: 2026-12-01
+---
+
+## 1. 一句话概念
+
+电流必须串进回路测，而串进去的表自带一个小压降（burden，约 0.1 V）；通断档读的是接触电阻，不是"有没有供电"。
+
+## 2. 为什么要学
+
+b3-16 的六层判据里，"执行器层"的判据是"有 PWM 但电流为 0"——这一层的测量方法在这里定型。测电流的方式（串入）和它的代价（burden）决定了读出来的数能不能算账；蜂鸣档的"响"不是判据，因为它只回答"两点之间电阻低于阈值吗"，不回答"有没有电流"。
+
+## 3. 核心概念
+
+**串进去的就是电阻**：电流档内部是一个 shunt。在 mA 量程上 burden 约 0.1 V，反算内阻 0.1 V ÷ 31.4 mA ≈ 3.2 Ω。把它加回算式：I = (9.0 − 2.0 − 0.1) / 220 = 31.4 mA，比理想算式 31.8 mA 小 1.4%。差值不是算错，是被测量的表本身分掉的。
+
+**蜂鸣档回答的是另一个问题**：蜂鸣阈值约 30 Ω（表笔短接约 0.1 Ω 时响）。220 Ω 不响，但 220 Ω 上可以有 31.8 mA 和 7.0 V 压降——"不响"只说明电阻高于阈值，不说明没有电流。反过来，"响了的线"也不一定是故障点：它只说明那条路径低于 30 Ω。
+
+**假阳性**：蜂鸣档与电阻档自己提供测试电流（约 0.2 mA），在 220 Ω 上就是 44 mV。在带电回路上读电阻或通断，读数来自两个源的叠加，不能归给任何一个元件。
+
+**量程是判据的一部分**：只有内阻 9.4 Ω 的回路理论电流 745 mA（与 b1-02 同一口径），超过 mA 档的保险。判据要写量程，不能只写读数。
+
+## 4. 图示与交互
+
+<Figure name="ammeter-shunt" />
+
+<Figure name="continuity-vs-power" />
+
+左图：串入的 shunt 把回路改变了（31.8 mA 对 31.4 mA）。右图：蜂鸣只证明导通（约 30 Ω 以下），不证明有压降与电流。两张图的口径相同——测量仪器回答的是它自己设计好的那个问题，判据要用问题所对应的量。
+
+## 5. 动手实验
+
+<HandsOn />
+
+记录表四列：算出的电流、表读出的电流、差值、条件（量程、burden、参考点 + 次数 + 测量方法）——同一组条件下重复读几次并记录散布，次数与测量方法写在同一行。蜂鸣那一行单列，写"响 / 不响 + 阈值"，不要与电流那一行混写。
+
+## 6. 自测
+
+<Quiz />
+
+## 7. 常见坑与排错
+
+- **带电测通断**：表的测试电流约 0.2 mA，带电时读到的"通"可能是假阳性；断电后重测才算判据。
+- **"响了的线"当故障点**：阈值约 30 Ω，故障点可能在高于阈值的路径上。
+- **小量程测大电流**：745 mA 量级会烧 mA 档保险；写量程，再写读数。
+- **电流档与电压档混用**：3.2 Ω 与 10 MΩ 是两个不同的量，判据不能互换。
+
+## 8. 来源与许可
+
+见 frontmatter 的 `citations`。本页图示与实验为自制，许可 CC BY 4.0；外部链接只做跳转与摘要，不转载原文。

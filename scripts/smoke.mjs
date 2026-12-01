@@ -43,6 +43,10 @@ const PAGES = [
   ['/zh/lesson/b1-01-voltage-current-resistance', [200]],
   ['/zh/lesson/b1-02-ohms-law-with-led', [200]],
   ['/zh/lesson/b1-03-resistor-power-rating', [200]],
+  ['/zh/lesson/b1-04-measuring-voltage', [200]],
+  ['/zh/lesson/b1-05-measuring-current-and-continuity', [200]],
+  ['/zh/lesson/b1-06-reference-point', [200]],
+  ['/assets/svg/electronics/reference-point-two-readings.svg', [200]],
   ['/zh/glossary', [200]],
   ['/zh/labs', [200]],
   ['/zh/labs/pid-sandbox', [200]],
@@ -430,6 +434,33 @@ const b1Checks = [
   ['B1 外链视频只做跳转（三个视频 ID 出现在页面上）', b1Pages[b1Ids[0]].includes('kQoLy_us5J4') && b1Pages[b1Ids[1]].includes('81zNcctopBI') && b1Pages[b1Ids[2]].includes('NtJGvyIYUGY')],
 ];
 for (const [name, ok] of b1Checks) {
+  if (!ok) fail++;
+  console.log(`${ok ? '✓' : '✗'} ${name}`);
+}
+
+// T2.2 第二批（B1 s2）：测量口径——仪器本身是负载，判据必须带条件。
+// 断言的是渲染结果里的数仍然对得上：算出的数、读出的数、差值归属，三者在同一页上必须互相解释。
+const b1s2Ids = ['b1-04-measuring-voltage', 'b1-05-measuring-current-and-continuity', 'b1-06-reference-point'];
+const b1s2Pages = {};
+for (const id of b1s2Ids) b1s2Pages[id] = await (await fetch(BASE + `/zh/lesson/${id}`)).text();
+const b1s2Checks = [
+  ['b1-04 表也是负载（算 1.65 V、读 1.642 V、下臂被并成 99.01 kΩ）', b1s2Pages[b1s2Ids[0]].includes('1.65 V') && b1s2Pages[b1s2Ids[0]].includes('1.642 V') && b1s2Pages[b1s2Ids[0]].includes('99.01 kΩ')],
+  ['b1-04 误差随源阻抗走（10 kΩ 0.1% 对 100 kΩ 1% 对 1 MΩ 9.1%）', b1s2Pages[b1s2Ids[0]].includes('0.1%') && b1s2Pages[b1s2Ids[0]].includes('1%') && b1s2Pages[b1s2Ids[0]].includes('9.1%')],
+  ['b1-04 判不出的边界（5 kΩ 上 0.08 mV 小于一个台阶 0.806 mV）', b1s2Pages[b1s2Ids[0]].includes('0.08 mV') && b1s2Pages[b1s2Ids[0]].includes('0.806 mV') && b1s2Pages[b1s2Ids[0]].includes('判不出来')],
+  ['b1-04 同一个事实的两种写法分开（电流比约 1% 对读数误差 0.5%）', b1s2Pages[b1s2Ids[0]].includes('0.16 µA') && b1s2Pages[b1s2Ids[0]].includes('16.5 µA') && b1s2Pages[b1s2Ids[0]].includes('0.5%')],
+  ['b1-05 差值归给具体元件（31.8 mA 对 31.4 mA、1.4%、shunt 3.2 Ω）', b1s2Pages[b1s2Ids[1]].includes('31.8 mA') && b1s2Pages[b1s2Ids[1]].includes('31.4 mA') && b1s2Pages[b1s2Ids[1]].includes('1.4%') && b1s2Pages[b1s2Ids[1]].includes('3.2 Ω')],
+  ['b1-05 蜂鸣是阈值判据不是电流判据（约 30 Ω 对 220 Ω 上的 7.0 V）', b1s2Pages[b1s2Ids[1]].includes('30 Ω') && b1s2Pages[b1s2Ids[1]].includes('220 Ω') && b1s2Pages[b1s2Ids[1]].includes('7.0 V')],
+  ['b1-05 量程写进判据（745 mA 超过 mA 档保险）', b1s2Pages[b1s2Ids[1]].includes('745 mA') && b1s2Pages[b1s2Ids[1]].includes('保险')],
+  ['b1-06 同一节点两个读数（1.650 V 对 1.653 V、差 3.2 mV = 31.8 mA × 0.1 Ω）', b1s2Pages[b1s2Ids[2]].includes('1.650 V') && b1s2Pages[b1s2Ids[2]].includes('1.653 V') && b1s2Pages[b1s2Ids[2]].includes('3.2 mV')],
+  ['b1-06 判据是"有几处共地"（单点接地接近 0、两处共地 10 mV）', b1s2Pages[b1s2Ids[2]].includes('单点接地') && b1s2Pages[b1s2Ids[2]].includes('10 mV') && b1s2Pages[b1s2Ids[2]].includes('有几处共地')],
+  ['三章的自测题库都渲染（题面出现在页面上）', b1s2Ids.every((id) => {
+    const qz = JSON.parse(fs.readFileSync(path.join(CONTENT, 'quizzes', 'electronics', `${id}.json`), 'utf8'));
+    return b1s2Pages[id].includes(qz.questions[0].question);
+  })],
+  ['三章都写全判据的条件列（条件 + 次数 + 测量方法）', b1s2Ids.every((id) => b1s2Pages[id].includes('条件'))],
+  ['B1 s2 外链视频只做跳转（三个视频 ID 出现在页面上）', b1s2Pages[b1s2Ids[0]].includes('ULcrfjn-GHc') && b1s2Pages[b1s2Ids[1]].includes('GRRvGj8OT_A') && b1s2Pages[b1s2Ids[2]].includes('QwwSWQFM2ZY')],
+];
+for (const [name, ok] of b1s2Checks) {
   if (!ok) fail++;
   console.log(`${ok ? '✓' : '✗'} ${name}`);
 }

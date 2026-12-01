@@ -1,0 +1,96 @@
+---
+id: b1-05-measuring-current-and-continuity
+title:
+  zh: 测电流与通断：串进去的表自带压降
+  en: "Measuring Current and Continuity: the Meter Adds a Drop"
+level: L0
+discipline: electronics
+build: b1-board-lights
+stage: s2-measuring-the-circuit
+prereqs: [b1-04-measuring-voltage]
+media:
+  - name: ammeter-shunt
+    type: svg
+    src: assets/svg/electronics/ammeter-shunt.svg
+    caption: "The current range must be inserted in series, and what it inserts is a shunt of about 3.2 Ω (burden about 0.1 V). Ideal 31.8 mA, measured 31.4 mA, a difference of 1.4% — the difference belongs to the shunt."
+    source: self-made
+    license: CC BY 4.0
+  - name: continuity-vs-power
+    type: svg
+    src: assets/svg/electronics/continuity-vs-power.svg
+    caption: "Buzzer only proves continuity (threshold about 30 Ω), not that there is a drop or a current: 220 Ω does not sound, yet 31.8 mA flows through it and it takes 7.0 V; the probes must be shorted (about 0.1 Ω) for it to sound."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/electronics/b1-05-measuring-current-and-continuity.json
+hands_on:
+  materials:
+    - 9 V battery
+    - breadboard
+    - 1 red LED (Vf 2.0 V)
+    - 220 Ω resistor (125 mW rating)
+    - "a multimeter (current range, mA scale)"
+  steps:
+    - "Calculate first: I = (9.0 − 2.0) / 220 = 31.8 mA."
+    - "Open the loop and insert the meter in series to read the current; record the scale and the burden (about 0.1 V)."
+    - "Add the burden back into the calculation: I = (9.0 − 2.0 − 0.1) / 220 = 31.4 mA, and compare it with the reading."
+    - "Read 220 Ω on the buzzer range and record 'does not sound'; then read across 220 Ω on the voltage range and record 7.0 V — keep the two criteria apart."
+  expected: "The reading is 31.4 mA, 1.4% below the ideal calculation; the difference must be explained by the 0.1 V burden. The buzzer does not sound on 220 Ω, yet across that same 220 Ω there is 7.0 V — 'does not sound' and 'no current' are two different criteria."
+pitfalls:
+  - "Reading continuity on a live loop: the meter supplies its own test current of about 0.2 mA on the buzzer range, and on a live circuit the reading comes from two sources added together."
+  - "Treating the buzzer as the criterion: the threshold is about 30 Ω, and 220 Ω does not sound while 31.8 mA passes through it; the criterion is the drop and the current, not the sound."
+  - "Measuring a large current on the small current range: with only 9.4 Ω of internal resistance the current can reach 745 mA, above the fuse on the mA scale."
+  - "Mixing the current range with the voltage range: 3.2 Ω in series is a load, 10 MΩ in parallel barely draws anything — the two criteria cannot be swapped."
+citations:
+  - title: "EEVblog 1604 - BEWARE! Multimeter Burden Voltage（EEVblog, 2024-03-05）"
+    url: https://www.youtube.com/watch?v=GRRvGj8OT_A
+    license: 引用（未转载原文）
+status: published
+updated: 2026-12-01
+---
+
+## 1. Concept in one sentence
+
+Current must be measured by inserting the meter into the loop, and the meter you insert carries its own small drop (burden, about 0.1 V); the continuity range reads contact resistance, not "whether power is present".
+
+## 2. Why learn it
+
+In the six-layer criteria of b3-16, the criterion at the "actuator layer" is "there is PWM but the current is 0" — the measurement method for that layer is settled here. How current is measured (in series) and what it costs (burden) decide whether the number you read can be used for an account. The beep on the continuity range is not a criterion, because it only answers "is the resistance between these two points below the threshold", not "is there current".
+
+## 3. Core concepts
+
+**What you insert is a resistance**: the current range is a shunt inside the meter. On the mA scale the burden is about 0.1 V, and back-calculating gives an internal resistance of 0.1 V ÷ 31.4 mA ≈ 3.2 Ω. Put it back into the calculation: I = (9.0 − 2.0 − 0.1) / 220 = 31.4 mA, 1.4% below the ideal 31.8 mA. The difference is not an arithmetic mistake, it is what the meter itself takes.
+
+**The buzzer range answers a different question**: the buzzer threshold is about 30 Ω (it sounds when the probes are shorted, about 0.1 Ω). On 220 Ω it does not sound, yet 220 Ω can carry 31.8 mA and 7.0 V of drop — "does not sound" only says the resistance is above the threshold, not that no current flows. The other way round, a beeping wire is not necessarily the fault point: it only says that path is below 30 Ω.
+
+**False positives**: the buzzer and resistance ranges supply their own test current (about 0.2 mA), which on 220 Ω is 44 mV. Reading resistance or continuity on a live circuit gives a number from two sources added together, and it cannot be attributed to any single component.
+
+**The scale is part of the criterion**: a loop with only 9.4 Ω of internal resistance can theoretically reach 745 mA (the same basis as b1-02), above the fuse on the mA scale. The criterion must state the scale, not only the reading.
+
+## 4. Figures and interaction
+
+<Figure name="ammeter-shunt" />
+
+<Figure name="continuity-vs-power" />
+
+Left: the inserted shunt changes the loop (31.8 mA against 31.4 mA). Right: the buzzer only proves continuity (below about 30 Ω), not that there is a drop or a current. Both figures use the same criterion — an instrument answers the question it was designed for, and the criterion must use the quantity that question asks about.
+
+## 5. Hands-on
+
+<HandsOn />
+
+Four columns in the record table: calculated current, current read by the meter, the difference, conditions (scale, burden, reference point + number of readings + measurement method) — read several times under the same set of conditions and record the spread, with the count and the measurement method on the same row. The buzzer row goes on its own line, written as "sounds / does not sound + threshold", and must not be merged with the current row.
+
+## 6. Self-check
+
+<Quiz />
+
+## 7. Common pitfalls and debugging
+
+- **Reading continuity on a live loop**: the meter's test current is about 0.2 mA, and a "conducting" reading on a live circuit may be a false positive; only a reading taken after switching off the power counts as a criterion.
+- **Treating "the wire that beeps" as the fault point**: the threshold is about 30 Ω, and the fault may lie on a path above it.
+- **A large current on the small range**: something of the order of 745 mA will blow the fuse on the mA scale; state the scale, then the reading.
+- **Mixing the current and voltage ranges**: 3.2 Ω and 10 MΩ are two different quantities, and their criteria cannot be swapped.
+
+## 8. Sources and licenses
+
+See `citations` in the frontmatter. The figures and the experiment on this page are self-made under CC BY 4.0; external links are jumps and summaries only, the original text is not reproduced.

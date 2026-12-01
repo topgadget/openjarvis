@@ -1,0 +1,101 @@
+---
+id: b1-06-reference-point
+title:
+  zh: 参考点：所有电压读数挂在一个被选定的点上
+  en: "The Reference Point: Every Voltage Reading Hangs on a Chosen Point"
+level: L0
+discipline: electronics
+build: b1-board-lights
+stage: s2-measuring-the-circuit
+prereqs: [b1-04-measuring-voltage]
+media:
+  - name: reference-point-two-readings
+    type: svg
+    src: assets/svg/electronics/reference-point-two-readings.svg
+    caption: "The same node gives two readings under two references: 1.650 V against the ESP32 GND, 1.653 V against the battery's negative terminal, a difference of 3.2 mV (about 4 steps, step 0.806 mV)."
+    source: self-made
+    license: CC BY 4.0
+  - name: ground-loop-simple
+    type: svg
+    src: assets/svg/electronics/ground-loop-simple.svg
+    caption: "Two ground connections form a ground loop: 100 mA of working current through a 0.1 Ω jumper puts 10 mV between the two points (about 12 steps); with single-point grounding this term is 0."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/electronics/b1-06-reference-point.json
+hands_on:
+  materials:
+    - 9 V battery
+    - ESP32 development board (powered over USB)
+    - breadboard loop (220 Ω + LED)
+    - multimeter
+    - "a jumper wire (about 0.1 Ω)"
+  steps:
+    - "Choose reference point A: the battery's negative terminal. Read the divider node and record 1.650 V."
+    - "Choose reference point B: the ESP32's GND. Read the same node and compare the reading with 1.650 V."
+    - "Calculate the difference once: 31.8 mA through a 0.1 Ω jumper gives about 3.2 mV, about 4 steps (step 0.806 mV)."
+    - "Ground at one point only and read again; compare with the reading when grounded at two points (USB ground + battery ground)."
+  expected: "The difference between the readings under the two references must be explained by 'wire resistance × the current flowing through it' (3.2 mV, or 10 mV at the 100 mA working current of the board). With single-point grounding this term is close to 0; with two connections it is not 0, and the number that is not 0 is the criterion."
+pitfalls:
+  - "Treating the USB ground and the battery ground as the same point: between them there can be 3.2 mV (31.8 mA through 0.1 Ω) or 10 mV (100 mA through 0.1 Ω)."
+  - "Using 'ground' as a noun instead of 'reference point': the criterion must say 'against which point', otherwise the reading cannot be reproduced."
+  - "A floating measurement: with no reference point the reading is meaningless, it is only leakage between the meter and the air."
+  - "Criterion resolution below the drift: a drift of 0.5 mV is below one step (0.806 mV), so here you can only change the meter, not judge by the ADC."
+citations:
+  - title: "The Danger of Using Ground as a Reference（HVAC School, 2018-05-04）"
+    url: https://www.youtube.com/watch?v=QwwSWQFM2ZY
+    license: 引用（未转载原文）
+  - title: Ground and Other Reference Points（All About Circuits）
+    url: https://allaboutcircuits.com/video-lectures/ground-reference-points
+    license: 引用（未转载原文）
+status: published
+updated: 2026-12-01
+---
+
+## 1. Concept in one sentence
+
+Every voltage reading hangs on a chosen reference point; if the reference point does not hold, all the numbers before it lose their meaning.
+
+## 2. Why learn it
+
+"Voltage is a difference between two points" is a slogan in stage one and becomes something measurable here: the same node gives another reading under another reference. b1-14 writes this habit into the assembly specification, and b3-02 expands it to the whole machine under the same basis — the main case of that line is exactly the reference-point drift caused by a jumper bridging two grounds. Writing the criterion as "read against which point" is what makes ground loops, shielding and single-point grounding meaningful afterwards.
+
+## 3. Core concepts
+
+**A reference point is a choice, not a fact**: the battery's negative terminal and the ESP32's GND are not the same point. The same node reads 1.650 V against the ESP32 GND and 1.653 V against the battery's negative terminal, a difference of 3.2 mV, about 4 steps (step 0.806 mV).
+
+**Where the difference comes from**: a jumper wire of about 0.1 Ω (the same basis as b1-02). The LED loop carries 31.8 mA, so the two points are 3.2 mV apart; at the board's working current of about 100 mA it is 10 mV, about 12 steps. These two numbers do not contradict each other — they are two different currents through the same wire, and the document must say which loop's current it is.
+
+**Single-point grounding and ground loops**: when two supplies connect at only one point there is one reference and the drift term is close to 0. When they connect at two points (USB ground and battery ground) a loop forms, and the current through it holds the two points 10 mV apart. The criterion is "how many grounding connections there are", not "it is grounded".
+
+**A floating measurement is meaningless**: without a reference the meter reads leakage, not a quantity of the circuit. The criterion must carry the reference-point column.
+
+**The boundary of resolution**: a drift of 0.5 mV is smaller than one step (0.806 mV), so it cannot be judged. What must be stated is the boundary of what cannot be judged, not "there is no drift".
+
+## 4. Figures and interaction
+
+<Figure name="reference-point" />
+
+<Figure name="ground-loop-simple" />
+
+The left figure says the same node has two readings under two references (1.650 V against 1.653 V), the right one says that two ground connections hold the reference apart (0.1 Ω × 100 mA = 10 mV). Together they give one criterion: a reading must carry its reference point, and the reference point must state how many connections it has.
+
+## 5. Hands-on
+
+<HandsOn />
+
+Four columns in the record table: node, reference point, reading, and who the difference belongs to; the criterion row must carry the conditions (reference point + number of readings + measurement method). Read the same node under two references twice; only two matching readings count as a criterion, one reading cannot rule out contact resistance.
+
+## 6. Self-check
+
+<Quiz />
+
+## 7. Common pitfalls and debugging
+
+- **Treating two grounds as one point**: differences of 3.2 mV or 10 mV are current × wire resistance, not an inaccurate meter.
+- **"Ground" as a noun**: the criterion must say "against which point", otherwise the same number cannot be reproduced.
+- **Two grounding points**: once a loop forms the reading drifts; with single-point grounding this term is close to 0.
+- **A floating measurement**: a reading with no reference is not a quantity of the circuit.
+
+## 8. Sources and licenses
+
+See `citations` in the frontmatter. The figures and the experiment on this page are self-made under CC BY 4.0; external links are jumps and summaries only, the original text is not reproduced.

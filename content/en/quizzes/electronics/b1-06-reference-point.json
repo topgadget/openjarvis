@@ -1,0 +1,57 @@
+{
+  "lesson": "b1-06-reference-point",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "The same node reads 1.650 V against the ESP32's GND. What is the most likely reading against the battery's negative terminal?",
+      "options": ["1.650 V", "1.642 V", "1.653 V", "1.633 V"],
+      "answer": 2,
+      "explain": "The 3.2 mV is 31.8 mA through 0.1 Ω of wire; change the reference point and you change the reading."
+    },
+    {
+      "id": "q2",
+      "question": "Where does the 3.2 mV between 1.653 V and 1.650 V come from?",
+      "options": [
+        "100 mA through 0.1 Ω",
+        "31.8 mA through 0.1 Ω",
+        "the meter's accuracy",
+        "the 0.806 mV step"
+      ],
+      "answer": 1,
+      "explain": "0.1 Ω × 31.8 mA = 3.2 mV, about 4 steps; with 100 mA it is 10 mV, about 12 steps."
+    },
+    {
+      "id": "q3",
+      "question": "With a single grounding point, what is the reference-drift term?",
+      "options": ["close to 0", "10 mV", "4 steps", "12 steps"],
+      "answer": 0,
+      "explain": "Single-point grounding leaves this term close to 0; with two connections it is not 0, and that non-zero number is the criterion."
+    },
+    {
+      "id": "q4",
+      "question": "Two ground connections, a 0.1 Ω jumper, 100 mA of working current, 10 mV between the two points. How many steps is that?",
+      "options": ["4", "10", "12", "20"],
+      "answer": 2,
+      "explain": "10 mV ÷ 0.806 mV ≈ 12 steps."
+    },
+    {
+      "id": "q5",
+      "question": "With no reference point at all (a floating measurement), what is the reading?",
+      "options": ["1.650 V", "3.2 mV", "10 mV", "the reading has no meaning, because there is no reference point"],
+      "answer": 3,
+      "explain": "A reading without a reference is only leakage between the meter and the air, not a quantity of the circuit."
+    },
+    {
+      "id": "q6",
+      "question": "Drift is 0.5 mV and one step is 0.806 mV. Can this be judged?",
+      "options": [
+        "No, because 0.5 mV is smaller than 0.806 mV",
+        "Yes, because the meter is accurate",
+        "Yes, because drift is a quantity",
+        "Not comparable"
+      ],
+      "answer": 0,
+      "explain": "The resolution of a criterion must be finer than the quantity it judges; here 0.5 mV is below one step (0.806 mV), so only a better meter can judge it."
+    }
+  ]
+}

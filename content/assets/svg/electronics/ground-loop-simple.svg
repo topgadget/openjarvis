@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" role="img" aria-label="两处共地形成地回路：0.1 Ω 的杜邦线上流过 100 mA 工作电流，两点之间差 10 mV（约 12 个台阶，台阶 0.806 mV）；单点接地时这一项接近 0">
+  <style>
+    .box { fill: none; stroke: var(--c-ink); stroke-width: 2; }
+    .loop { fill: color-mix(in srgb, var(--c-warn) 12%, transparent); stroke: var(--c-warn); stroke-width: 2; }
+    .single { fill: color-mix(in srgb, var(--c-signal) 18%, transparent); stroke: var(--c-signal); stroke-width: 2; }
+    .wire { fill: none; stroke: var(--c-ink); stroke-width: 2; }
+    .lbl { font: 13px/1.35 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .signal { fill: var(--c-signal); }
+    .warn { fill: var(--c-warn); }
+  </style>
+
+  <text class="lbl" x="40" y="28">两处共地（USB 地与电池地）之间形成环路</text>
+
+  <!-- two supplies -->
+  <rect class="box" x="60" y="60" width="120" height="60" />
+  <text class="lbl" x="76" y="86">ESP32（GND）</text>
+  <text class="lbl muted" x="76" y="106">工作电流约 100 mA</text>
+
+  <rect class="box" x="360" y="60" width="120" height="60" />
+  <text class="lbl" x="376" y="86">电池（负端）</text>
+  <text class="lbl muted" x="376" y="106">参考点 B</text>
+
+  <!-- two connections -->
+  <path class="wire" d="M180 75 H360" />
+  <text class="lbl muted" x="220" y="68">连接一：USB 地</text>
+  <path class="loop" d="M180 110 H360" />
+  <text class="lbl warn" x="220" y="132">连接二：电池地 · 杜邦线约 0.1 Ω</text>
+
+  <!-- the drop -->
+  <text class="lbl warn" x="40" y="190">环路里流过的电流把两点撑开：100 mA × 0.1 Ω = 10 mV</text>
+  <text class="lbl muted" x="40" y="212">10 mV ÷ 0.806 mV ≈ 12 个台阶</text>
+
+  <!-- single point -->
+  <rect class="single" x="40" y="250" width="480" height="60" />
+  <text class="lbl signal" x="56" y="278">单点接地：只有一处连接，这一项接近 0</text>
+  <text class="lbl muted" x="56" y="298">判据是「有几处共地」，不是「接了地」</text>
+
+  <text class="lbl" x="40" y="350">同一节点在两个参考下的读数差，必须能被「线电阻 × 流过的电流」解释。</text>
+</svg>

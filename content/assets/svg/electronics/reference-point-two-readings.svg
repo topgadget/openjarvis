@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" role="img" aria-label="同一个节点在两个参考点下给两个读数：对 ESP32 GND 是 1.650 V，对电池负端是 1.653 V，差 3.2 mV（约 4 个台阶，台阶 0.806 mV），来自 0.1 Ω 上的 31.8 mA">
+  <style>
+    .box { fill: none; stroke: var(--c-ink); stroke-width: 2; }
+    .node { fill: var(--c-ink); }
+    .ref1 { fill: color-mix(in srgb, var(--c-signal) 18%, transparent); stroke: var(--c-signal); stroke-width: 2; }
+    .ref2 { fill: color-mix(in srgb, var(--c-warn) 18%, transparent); stroke: var(--c-warn); stroke-width: 2; }
+    .wire { fill: none; stroke: var(--c-ink); stroke-width: 2; }
+    .lbl { font: 13px/1.35 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .signal { fill: var(--c-signal); }
+    .warn { fill: var(--c-warn); }
+  </style>
+
+  <text class="lbl" x="40" y="28">同一个节点，两个参考点</text>
+
+  <!-- node -->
+  <circle class="node" cx="200" cy="120" r="6" />
+  <text class="lbl" x="216" y="124">分压节点（100 kΩ / 100 kΩ，3.3 V）</text>
+
+  <!-- reference 1 -->
+  <path class="wire" d="M200 120 H340" />
+  <rect class="ref1" x="340" y="98" width="150" height="44" />
+  <text class="lbl signal" x="356" y="124">参考 A：ESP32 GND → 1.650 V</text>
+
+  <!-- reference 2 -->
+  <path class="wire" d="M200 120 V220 H340" />
+  <rect class="ref2" x="340" y="198" width="150" height="44" />
+  <text class="lbl warn" x="356" y="224">参考 B：电池负端 → 1.653 V</text>
+
+  <!-- the wire between the two references -->
+  <path class="wire" d="M415 142 V198" />
+  <text class="lbl muted" x="430" y="172">杜邦线约 0.1 Ω</text>
+
+  <text class="lbl" x="40" y="300">差 3.2 mV = 31.8 mA × 0.1 Ω，约 4 个台阶（台阶 0.806 mV）</text>
+  <text class="lbl muted" x="40" y="324">两个读数不矛盾：它们是同一个节点在两个参考下的两个数</text>
+  <text class="lbl" x="40" y="350">判据必须写「对哪一点读」；只写「读到的电压」不算判据。</text>
+</svg>

@@ -1,0 +1,101 @@
+---
+id: b1-06-reference-point
+title:
+  zh: 参考点：所有电压读数挂在一个被选定的点上
+  en: "The Reference Point: Every Voltage Reading Hangs on a Chosen Point"
+level: L0
+discipline: electronics
+build: b1-board-lights
+stage: s2-measuring-the-circuit
+prereqs: [b1-04-measuring-voltage]
+media:
+  - name: reference-point-two-readings
+    type: svg
+    src: assets/svg/electronics/reference-point-two-readings.svg
+    caption: 同一个节点在两个参考下给两个读数：对 ESP32 GND 是 1.650 V，对电池负端是 1.653 V，差 3.2 mV（约 4 个台阶，台阶 0.806 mV）。
+    source: 自制
+    license: CC BY 4.0
+  - name: ground-loop-simple
+    type: svg
+    src: assets/svg/electronics/ground-loop-simple.svg
+    caption: 两处共地形成地回路：0.1 Ω 的杜邦线上流过 100 mA 工作电流，两点之间差 10 mV（约 12 个台阶）；单点接地时这一项是 0。
+    source: 自制
+    license: CC BY 4.0
+quiz: quizzes/electronics/b1-06-reference-point.json
+hands_on:
+  materials:
+    - 9 V 电池
+    - ESP32 开发板（USB 供电）
+    - 面包板回路（220 Ω + LED）
+    - 万用表
+    - 杜邦线（约 0.1 Ω）
+  steps:
+    - "选参考点 A：电池负端。读分压节点，记录 1.650 V。"
+    - "选参考点 B：ESP32 的 GND。读同一个节点，记录读数并与 1.650 V 对照。"
+    - "把差值算一遍：0.1 Ω 的杜邦线上流过 31.8 mA，差约 3.2 mV，约 4 个台阶（台阶 0.806 mV）。"
+    - "只在一点共地，再读一次；与两处共地（USB 地 + 电池地）时的读数对照。"
+  expected: "两个参考下的读数差必须能被「线电阻 × 流过的电流」解释（3.2 mV，或主控工作电流 100 mA 时的 10 mV）。单点接地时这一项接近 0；两处共地时它不为 0，且不为 0 的那个数就是判据。"
+pitfalls:
+  - "把 USB 地和电池地当成同一个点：两点之间可以有 3.2 mV（31.8 mA × 0.1 Ω）或 10 mV（100 mA × 0.1 Ω）。"
+  - "用「地」当名词而不是「参考点」：判据必须写成「对哪一点」，否则读数无法复现。"
+  - "浮空测量：没有参考点时读数无意义，它只是表与空气之间的漏电。"
+  - "判据分辨率低于漂移量：漂移 0.5 mV 小于一个台阶（0.806 mV），这时只能换表，不能靠 ADC 判。"
+citations:
+  - title: "The Danger of Using Ground as a Reference（HVAC School, 2018-05-04）"
+    url: https://www.youtube.com/watch?v=QwwSWQFM2ZY
+    license: 引用（未转载原文）
+  - title: Ground and Other Reference Points（All About Circuits）
+    url: https://allaboutcircuits.com/video-lectures/ground-reference-points
+    license: 引用（未转载原文）
+status: published
+updated: 2026-12-01
+---
+
+## 1. 一句话概念
+
+所有电压读数都挂在一个被选定的参考点上；参考点不成立，前面所有的数都失去意义。
+
+## 2. 为什么要学
+
+"电压是两点之差"在阶段一是口号，在这一章变成可测的东西：同一个节点，换参考点就有另一个读数。b1-14 把这一习惯写进装配规范，b3-02 在同一口径下展开到整机——那条线的主案例就是杜邦线跨接造成的参考点漂移。判据写成"对哪一点读"，后面的地回路、屏蔽、单点接地才有意义。
+
+## 3. 核心概念
+
+**参考点是选择，不是事实**：电池负端和 ESP32 的 GND 不是同一个点。同一节点对 ESP32 GND 读 1.650 V，对电池负端读 1.653 V，差 3.2 mV，约 4 个台阶（台阶 0.806 mV）。
+
+**差值从哪来**：杜邦线约 0.1 Ω（与 b1-02 同一口径）。LED 回路流过 31.8 mA，两点之间就是 3.2 mV；主控工作电流约 100 mA 时是 10 mV，约 12 个台阶。这两个数不是矛盾，是同一根线上两个不同的电流——写文档时要写清是哪一条回路的电流。
+
+**单点接地与地回路**：两个电源只在一处连接时，参考点只有一个，漂移项接近 0。在两处连接（USB 地与电池地）时形成环路，环路里流过的电流把两点撑开 10 mV。判据是"有几处共地"，不是"接了地"。
+
+**浮空测量无意义**：没有参考点时表读的是漏电，不是电路的量。判据必须包含参考点这一列。
+
+**分辨率的边界**：漂移 0.5 mV 小于一个台阶（0.806 mV），判不出来。这时要说的是"判不出的边界"，而不是"没有漂移"。
+
+## 4. 图示与交互
+
+<Figure name="reference-point" />
+
+<Figure name="ground-loop-simple" />
+
+左图说同一节点在两个参考下有两个读数（1.650 V 对 1.653 V），右图说两处共地把参考点撑开（0.1 Ω × 100 mA = 10 mV）。两张图连起来是一条判据：读数必须带参考点，参考点必须说明有几处连接。
+
+## 5. 动手实验
+
+<HandsOn />
+
+记录表四列：节点、参考点、读数、差值归给谁；判据行必须写全条件（参考点 + 次数 + 测量方法）。同一节点在两个参考下各读两次，两次一致才算判据；只读一次不能排除接触电阻。
+
+## 6. 自测
+
+<Quiz />
+
+## 7. 常见坑与排错
+
+- **把两个地当同一个点**：3.2 mV 或 10 mV 的差是电流 × 线电阻，不是表不准。
+- **"地"当名词**：判据要写"对哪一点"，否则同一个数无法复现。
+- **两处共地**：形成环路后读数漂移；单点接地时这一项接近 0。
+- **浮空测量**：无参考的读数不是电路的量。
+
+## 8. 来源与许可
+
+见 frontmatter 的 `citations`。本页图示与实验为自制，许可 CC BY 4.0；外部链接只做跳转与摘要，不转载原文。

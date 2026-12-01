@@ -1,0 +1,99 @@
+---
+id: b1-04-measuring-voltage
+title:
+  zh: 测电压：表自己也是一个负载
+  en: "Measuring Voltage: the Meter Is Also a Load"
+level: L0
+discipline: electronics
+build: b1-board-lights
+stage: s2-measuring-the-circuit
+prereqs: [b1-01-voltage-current-resistance]
+media:
+  - name: meter-loading
+    type: svg
+    src: assets/svg/electronics/meter-loading.svg
+    caption: "A divider of 100 kΩ on top and 100 kΩ on the bottom, midpoint calculated as 1.65 V; the meter parallels the lower arm and turns it into 99.01 kΩ, so the reading is 1.642 V, 8 mV lower, about 10 ADC steps (0.806 mV)."
+    source: self-made
+    license: CC BY 4.0
+  - name: source-impedance-error
+    type: svg
+    src: assets/svg/electronics/source-impedance-error.svg
+    caption: "Error follows source impedance: 10 kΩ gives 0.1%, 100 kΩ gives 1%, 1 MΩ gives 9.1%; below 5 kΩ the error is 0.08 mV, smaller than one step (0.806 mV), so it cannot be judged."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/electronics/b1-04-measuring-voltage.json
+hands_on:
+  materials:
+    - "a multimeter (voltage range, input impedance 10 MΩ)"
+    - breadboard
+    - "two 100 kΩ resistors (forming a divider on 3.3 V)"
+    - "one 10 kΩ resistor (as the high-impedance source)"
+    - "3.3 V supply (the ESP32's 3.3 V rail, or a regulated output)"
+  steps:
+    - "Calculate first: the midpoint of 100 kΩ on top and 100 kΩ on the bottom on 3.3 V is 1.65 V."
+    - "Read the midpoint with the meter and write the reading next to the calculated number, stating that the meter's input impedance is 10 MΩ."
+    - "Back-calculate the error with 10 MΩ: 100 kΩ becomes 99.01 kΩ under the meter, the reading is 1.642 V, 8 mV lower, about 10 steps."
+    - "Read once more with the 10 kΩ source; the error is about 0.1% and the reading 1.648 V (1.7 mV lower, about 2 steps)."
+  expected: "On a high-impedance source the reading is lower than the calculated number, and the difference must be explained away by 10 MΩ. Calculation, meter and back-calculation must give the same number at the same reference point under the same conditions; if they do not agree, the reference point or the source impedance was not written out."
+pitfalls:
+  - "Treating the meter reading as 'the voltage the circuit had before': the moment the meter is connected across the circuit it is a load (10 MΩ is still a load)."
+  - "Judging a threshold on a high-impedance node: at 100 kΩ source impedance the error is 1%, and this is the origin of the hysteresis-window problem in b3-11."
+  - "Criterion resolution below the quantity judged: at 5 kΩ source impedance the error is 0.08 mV, below one step (0.806 mV), so you cannot claim 'no error', only 'cannot be judged'."
+  - "Writing two numbers as one: the current the meter draws is about 1% of the branch current, while the reading error is 0.5% — two ways of writing the same fact, not the same quantity."
+citations:
+  - title: "Measurement Errors-Meter Loading（Darryl Morrell, 2012-01-11）"
+    url: https://www.youtube.com/watch?v=ULcrfjn-GHc
+    license: 引用（未转载原文）
+  - title: Circuit Analysis Fundamentals（Khan Academy）
+    url: https://www.khanacademy.org/science/electrical-engineering/ee-circuit-analysis/ee-fundamentals
+    license: CC BY-NC-SA 4.0
+status: published
+updated: 2026-12-01
+---
+
+## 1. Concept in one sentence
+
+The meter reads the difference between its two probes, and the meter itself is a 10 MΩ load; the higher the source impedance, the more the meter lies.
+
+## 2. Why learn it
+
+The numbers in stage one were calculated; this stage checks them with a meter. But the meter is not a bystander: it sits across the circuit, draws a little current and pulls the reading down. Writing "the meter's input impedance" into the criterion is the precondition for every measurement afterwards — b1-11 looks at the same error on a 10 kΩ potentiometer, and the hysteresis-window problem in b3-11 is essentially "a reading on a high-impedance node cannot be trusted".
+
+## 3. Core concepts
+
+**The error formula**: reading = true value × R_meter ÷ (R_meter + R_source). On a 10 MΩ meter: source impedance 10 kΩ → 0.1%; 100 kΩ → 1%; 1 MΩ → 9.1%. So the phrase "meter reading" must carry a condition: what is the source impedance.
+
+**Two numbers at the divider midpoint**: on 3.3 V, 100 kΩ on top and 100 kΩ on the bottom give a calculated midpoint of 1.65 V. The meter parallels the lower arm and turns 100 kΩ into 99.01 kΩ, so the midpoint becomes 1.642 V, 8 mV lower, about 10 ADC steps (step 0.806 mV).
+
+**Two ways of writing the same fact**: the meter draws 1.642 V ÷ 10 MΩ = 0.16 µA, while the divider branch carries 16.5 µA, a ratio of about 1%. The lower arm therefore falls from 100 kΩ to 99.01 kΩ, the divider ratio from 0.5 to 0.4975, and the reading error is 0.5%. These two numbers (the current ratio of about 1% and the reading error of 0.5%) are not the same quantity and must be written separately.
+
+**The resolution of a criterion must be finer than the quantity it judges**: at 5 kΩ source impedance the error is 0.08 mV, smaller than one step (0.806 mV) — here you cannot say "there is no error", only "it cannot be judged". Not being able to judge is not a failure; writing out the boundary of what cannot be judged is the criterion.
+
+## 4. Figures and interaction
+
+<Figure name="meter-loading" />
+
+<Figure name="source-impedance-error" />
+
+The left figure says the reading is pulled down once the meter is connected across the lower arm (1.65 V against 1.642 V), the right one says the error follows source impedance (0.1%, 1%, 9.1%). Both lines share one criterion: the error is not the meter's accuracy, it is the ratio between the source impedance and 10 MΩ.
+
+## 5. Hands-on
+
+<HandsOn />
+
+Four columns in the record table: the calculated number, the number the meter read, the back-calculated error, conditions (source impedance + meter input impedance + reference point + number of readings + measurement method) — read several times under the same set of conditions and record the spread, with the count and the measurement method on the same row. Without the conditions column, the number 1.642 V has no meaning.
+
+## 6. Self-check
+
+<Quiz />
+
+## 7. Common pitfalls and debugging
+
+- **Treating the reading as the original value**: the meter changes the circuit as soon as it is connected; on a high-impedance node the error can reach 1% (a 100 kΩ source).
+- **Judging thresholds on a high-impedance node**: this is the origin of the hysteresis window in b3-11 — a threshold must carry its source impedance.
+- **Resolution below the quantity judged**: 0.08 mV is smaller than one step (0.806 mV); if it cannot be judged, say that it cannot be judged.
+- **Mixing the current ratio with the reading error**: about 1% and 0.5% are two quantities, and when they are written on the same row it must be stated which is which.
+
+## 8. Sources and licenses
+
+See `citations` in the frontmatter. The figures and the experiment on this page are self-made under CC BY 4.0; external links are jumps and summaries only, the original text is not reproduced.

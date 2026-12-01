@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" role="img" aria-label="10 MΩ 表的负载误差随源阻抗走：10 kΩ 是 0.1%、100 kΩ 是 1%、1 MΩ 是 9.1%；源阻抗 5 kΩ 时误差 0.08 mV，小于一个台阶（0.806 mV），判不出来">
+  <style>
+    .axis { fill: none; stroke: var(--c-muted); stroke-width: 1.5; }
+    .bar { fill: color-mix(in srgb, var(--c-signal) 18%, transparent); stroke: var(--c-signal); stroke-width: 1.5; }
+    .below { fill: color-mix(in srgb, var(--c-warn) 18%, transparent); stroke: var(--c-warn); stroke-width: 1.5; }
+    .line { fill: none; stroke: var(--c-danger); stroke-width: 2; stroke-dasharray: 6 4; }
+    .lbl { font: 13px/1.35 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .signal { fill: var(--c-signal); }
+    .warn { fill: var(--c-warn); }
+    .danger { fill: var(--c-danger); }
+  </style>
+
+  <text class="lbl" x="40" y="28">误差 = 源阻抗 ÷ (源阻抗 + 10 MΩ)</text>
+
+  <!-- one step reference -->
+  <path class="line" d="M40 210 H520" />
+  <text class="lbl danger" x="360" y="202">一个 ADC 台阶 = 0.806 mV（判得出来的下限）</text>
+
+  <g>
+    <rect class="below" x="60" y="186" width="60" height="24" />
+    <text class="lbl warn" x="60" y="176">0.08 mV</text>
+    <text class="lbl" x="60" y="234">源 5 kΩ</text>
+    <text class="lbl muted" x="60" y="252">判不出来</text>
+  </g>
+  <g>
+    <rect class="bar" x="150" y="182" width="60" height="28" />
+    <text class="lbl signal" x="150" y="172">1.7 mV</text>
+    <text class="lbl" x="150" y="234">源 10 kΩ（0.1%）</text>
+  </g>
+  <g>
+    <rect class="bar" x="240" y="148" width="60" height="62" />
+    <text class="lbl signal" x="240" y="138">17 mV</text>
+    <text class="lbl" x="240" y="234">源 100 kΩ（1%）</text>
+  </g>
+  <g>
+    <rect class="bar" x="330" y="96" width="60" height="114" />
+    <text class="lbl signal" x="330" y="86">150 mV</text>
+    <text class="lbl" x="330" y="234">源 1 MΩ（9.1%）</text>
+  </g>
+
+  <path class="axis" d="M40 300 H520" />
+  <text class="lbl" x="40" y="326">同一个表、同一个 1.65 V，误差只由源阻抗决定。</text>
+  <text class="lbl muted" x="40" y="350">条件：DC 电压档、输入阻抗 10 MΩ、读数在 1.65 V 上换算成台阶。</text>
+  <text class="lbl" x="40" y="380">判据：写「误差 + 条件」，不写「表很准」。</text>
+</svg>

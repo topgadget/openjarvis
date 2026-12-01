@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" role="img" aria-label="100 kΩ 上 100 kΩ 的分压，中点算出 1.65 V；10 MΩ 的表并在下臂上把它变成 99.01 kΩ，读数 1.642 V，差 8 mV，约 10 个 ADC 台阶（台阶 0.806 mV）">
+  <style>
+    .box { fill: none; stroke: var(--c-ink); stroke-width: 2; }
+    .meter { fill: color-mix(in srgb, var(--c-accent) 14%, transparent); stroke: var(--c-accent); stroke-width: 2; }
+    .wire { fill: none; stroke: var(--c-ink); stroke-width: 2; }
+    .lbl { font: 13px/1.35 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .accent { fill: var(--c-accent); }
+    .warn { fill: var(--c-warn); }
+  </style>
+
+  <text class="lbl" x="40" y="28">分压：上臂 100 kΩ，下臂 100 kΩ，供电 3.3 V</text>
+
+  <!-- divider -->
+  <path class="wire" d="M60 50 V120" />
+  <rect class="box" x="48" y="120" width="24" height="60" />
+  <text class="lbl" x="84" y="150">上臂 100 kΩ</text>
+  <path class="wire" d="M60 180 V230" />
+  <rect class="box" x="48" y="230" width="24" height="60" />
+  <text class="lbl" x="84" y="260">下臂 100 kΩ</text>
+  <path class="wire" d="M60 290 V340" />
+  <circle cx="60" cy="205" r="5" fill="var(--c-ink)" />
+
+  <!-- meter across lower arm -->
+  <path class="wire" d="M60 205 H150" />
+  <rect class="meter" x="150" y="185" width="120" height="40" />
+  <text class="lbl accent" x="166" y="211">表 10 MΩ</text>
+  <path class="wire" d="M270 205 H320 V260 H120" />
+
+  <!-- two numbers -->
+  <text class="lbl" x="340" y="150">算出的中点：1.65 V（表不存在时）</text>
+  <text class="lbl warn" x="340" y="176">表读回的：1.642 V</text>
+  <text class="lbl muted" x="340" y="200">下臂被并成 99.01 kΩ</text>
+  <text class="lbl warn" x="340" y="224">差 8 mV，约 10 个台阶（台阶 0.806 mV）</text>
+
+  <text class="lbl" x="40" y="368">判据：读数必须带条件——源阻抗、表的输入阻抗、参考点。</text>
+</svg>

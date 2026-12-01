@@ -1,0 +1,62 @@
+{
+  "lesson": "b1-05-measuring-current-and-continuity",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "The ideal calculation gives 31.8 mA and the meter inserted in series reads 31.4 mA. Who should the difference be attributed to?",
+      "options": [
+        "the LED's 2.0 V drop",
+        "the ammeter's burden (about 0.1 V)",
+        "the resistor's power rating",
+        "the meter's accuracy"
+      ],
+      "answer": 1,
+      "explain": "I = (9.0 − 2.0 − 0.1) / 220 = 31.4 mA, a difference of 1.4%; it belongs to the shunt inserted into the loop, not to an arithmetic mistake."
+    },
+    {
+      "id": "q2",
+      "question": "Using the 0.1 V burden and 31.4 mA, what internal resistance do you back-calculate for the current range?",
+      "options": ["about 0.1 Ω", "about 30 Ω", "about 3.2 Ω", "10 MΩ"],
+      "answer": 2,
+      "explain": "0.1 V ÷ 31.4 mA ≈ 3.2 Ω. About 0.1 Ω is the jumper, about 30 Ω is the buzzer threshold, 10 MΩ is the voltage range — these four quantities cannot be mixed."
+    },
+    {
+      "id": "q3",
+      "question": "Why can reading continuity on a live circuit be a false positive?",
+      "options": [
+        "the buzzer range supplies its own test current of about 0.2 mA, so the reading is the sum of two sources",
+        "the buzzer threshold of about 30 Ω is too high",
+        "the probe contact resistance of about 0.1 Ω",
+        "the current is too large"
+      ],
+      "answer": 0,
+      "explain": "Read it again with the power off; a 'conducting' reading taken on a live circuit cannot be attributed to any single component."
+    },
+    {
+      "id": "q4",
+      "question": "Which case would blow the fuse on the mA range?",
+      "options": ["31.8 mA on 220 Ω", "31.4 mA", "the buzzer range's 0.2 mA", "745 mA when only the 9.4 Ω internal resistance is present"],
+      "answer": 3,
+      "explain": "745 mA is the theoretical upper bound with only the internal resistance, far above the mA range; the criterion must state the range, not just the reading."
+    },
+    {
+      "id": "q5",
+      "question": "A wire that beeps — what does that prove?",
+      "options": [
+        "that it is the fault point",
+        "only that this path is below about 30 Ω",
+        "that there is 7.0 V across it",
+        "that the current is 31.8 mA"
+      ],
+      "answer": 1,
+      "explain": "The buzzer answers only 'is the resistance below the threshold'; the fault may lie on a path above 30 Ω."
+    },
+    {
+      "id": "q6",
+      "question": "On 220 Ω the buzzer does not sound, yet 31.8 mA flows and there is 7.0 V across it. What is the criterion?",
+      "options": ["the buzzer", "the drop of 7.0 V and the current of 31.8 mA", "the resistance value 220 Ω", "the meter's range"],
+      "answer": 1,
+      "explain": "'Not sounding' only means it is above the threshold of about 30 Ω, not that no current flows; the criterion is the pair of readings, drop and current."
+    }
+  ]
+}
