@@ -1,0 +1,83 @@
+{
+  "lesson": "b2-13-print-parameters",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Can the ±0.2 mm promise still be used on a 100 mm feature?",
+      "options": [
+        "Yes, because the caliper can read it",
+        "No, because the shrinkage is a calculated quantity",
+        "No: the convention band 1–2% gives 50–100 marks on 100 mm, which is larger than the promised band of 10 marks, so it cannot be promised",
+        "Yes, because the reading is inside the convention band"
+      ],
+      "answer": 2,
+      "explain": "When the convention band is larger than the promised band, the promise cannot be copied over (carried from b2-10).",
+      "focus": "The convention band and the promised band"
+    },
+    {
+      "id": "q2",
+      "question": "On this page, what are the line that can be judged and the line that cannot?",
+      "options": [
+        "The 1.200% can be judged, because it is calculated",
+        "The reading difference of 30 marks can be judged; 1.200% has no marks given by an instrument, so that row cannot be judged",
+        "The 50.000 mm on the drawing can be judged, because the drawing writes it",
+        "The difference of the readings at 2 times cannot be judged, because of instrument drift"
+      ],
+      "answer": 1,
+      "explain": "The same page must show both lines: the marks of a reading and the marks no instrument gives (carried from b2-12).",
+      "focus": "The same page must show both lines"
+    },
+    {
+      "id": "q3",
+      "question": "After compensating by 1.200% the drawing writes 50.600 mm and the reading on the part printed again is 50.100 mm, how many marks against the target 50.000 mm?",
+      "options": [
+        "A difference of 10 marks",
+        "A difference of 2.5 marks",
+        "There is no difference, so the convention is confirmed",
+        "A difference of 0.100 mm = 5 marks, and it can be judged"
+      ],
+      "answer": 3,
+      "explain": "Self-certification is not acceptance (carried from b2-01): the convention and the reading are 2 lines.",
+      "focus": "Convention and reading written as 2 lines"
+    },
+    {
+      "id": "q4",
+      "question": "How is the spread of the 10 readings written?",
+      "options": [
+        "Only the average, because it is smaller than the range",
+        "As the range / 2 = 0.100 mm / 2 = 0.050 mm = 2.5 marks; an average changes only the spread and not the width of the step",
+        "As the resolution unit of the caliper",
+        "It cannot be written, because no instrument gives the marks of a ratio"
+      ],
+      "answer": 1,
+      "explain": "An average changes only the spread and not the width of the step (carried from b2-06).",
+      "focus": "The spread is written as the range / 2"
+    },
+    {
+      "id": "q5",
+      "question": "Is the drawing value a criterion?",
+      "options": [
+        "Yes, because the slicing software shows it",
+        "Yes, because the drawing writes the design intent",
+        "No: the drawing value is a convention and the criterion is the reading (50.000 mm against 49.400 mm, a difference of 0.600 mm = 30 marks)",
+        "No, because the caliper cannot read the spread"
+      ],
+      "answer": 2,
+      "explain": "The marks of a criterion are given by the instrument that measures it (carried from b2-01 and b2-10).",
+      "focus": "The drawing value is a convention"
+    },
+    {
+      "id": "q6",
+      "question": "Can the first-layer compensation be a criterion?",
+      "options": [
+        "The drawing can only carry 1 mark (0.02 mm), and being equal to 1 mark is not a judgement",
+        "Yes, because the slicing software can set it",
+        "Yes, because the caliper can read it",
+        "No, because the 0.2 mm layer height cannot be read"
+      ],
+      "answer": 0,
+      "explain": "Being equal to 1 resolution unit is not a judgement (carried from b2-06).",
+      "focus": "Being equal to 1 mark is not a judgement"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+---
+id: b2-13-print-parameters
+title:
+  zh: 图纸值是口径·收缩率没有仪器给它，判据写在卡尺读数上
+  en: "The Drawing Value Is a Convention: Shrinkage Has No Instrument Behind It, So the Criterion Is Written on the Caliper Reading"
+level: L0
+discipline: manufacturing
+build: b2-motion-linkage
+stage: s5-printing-and-assembly
+prereqs: [b2-12-materials-and-orientation]
+media:
+  - name: print-shrinkage-first-layer
+    type: svg
+    src: assets/svg/manufacturing/print-shrinkage-first-layer.svg
+    caption: "The marks of a criterion come from the instrument (vernier caliper 0.02 mm). Item ②: the drawing's 50.000 mm is a convention while the reading 49.400 mm is the criterion, a difference of 0.600 mm = 30 marks (can be judged). Item ③: this part read at 2 times - 49.600 mm when just printed and 49.400 mm after cooling, a difference of 0.200 mm = 10 marks (attributed to the temperature convention and not to the instrument). Item ④: the shrinkage 0.600 mm / 50.000 mm = 1.200%, and no instrument gives the marks of a ratio, so this row has no bar length. Item ⑤: the convention band 1–2% gives 50–100 marks on 100 mm, larger than the promised band of 10 marks. Item ⑥: the first-layer compensation can only be written as 1 mark (0.02 mm), and being equal to 1 mark is not a judgement. Item ⑦: the spread of 10 readings, 0.100 mm / 2 = 0.050 mm = 2.5 marks. Bars are drawn to scale of the numbers. The figure carries no number that is not in the caption and no section number."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/manufacturing/b2-13-print-parameters.json
+hands_on:
+  materials:
+    - "Vernier caliper (range 150 mm, resolution unit 0.02 mm, carried from b2-10)"
+    - "10 sample blocks drawn at 50.000 mm (the same machine, the same parameters), the record table writes the drawing value, the reading, the marks and the time of measurement"
+    - "The first reading is written when just printed (hot), the second after cooling to room temperature (the same part at 2 times)"
+    - "The shrinkage is written in the calculation row (1.200%) and not in the criterion row; the convention band 1–2% is written in the record table header with the note that it is a convention"
+  steps:
+    - "Write the criterion first: the drawing's 50.000 mm is a convention while the reading is the criterion (carried from b2-01), and the marks of the criterion are given by the caliper's 0.02 mm."
+    - "Print 10 parts, and for each write the reading and the marks; the spread is written as the range / 2 (carried from b2-06), and an average changes only the spread and not the width of the step."
+    - "Read the same part at 2 times (when just printed, after cooling), write the 2 readings on separate lines, and attribute the difference to the time and not to the instrument (carried from b2-11)."
+    - "Calculate the shrinkage once (0.600 mm / 50.000 mm = 1.200%), write it in the calculation row, and it cannot be written as a criterion (carried from b2-12)."
+    - "After compensating by 1.200% print 1 part again: write the drawing (50.600 mm, a convention), the target (50.000 mm, a convention) and the reading (50.100 mm) as 3 lines, and the reading against the target differs by 0.100 mm = 5 marks (can be judged, and it is larger than the spread of 2.5 marks)."
+    - "Write the 0.2 mm layer height in the header (the machine capability convention): a 0.1 mm feature can be read by the caliper (5 marks) but cannot be printed; a 0.01 mm feature cannot be read (0.5 marks, carried from b2-10)."
+  expected: "The criterion is written on the caliper reading: the drawing's 50.000 mm and the reading after cooling of 49.400 mm, a difference of 0.600 mm (30 marks), can be judged; the same part reads 49.600 mm when just printed and against the cooled reading differs by 0.200 mm (10 marks), attributed to the temperature convention and not to the instrument. The shrinkage 0.600 mm / 50.000 mm = 1.200% is a calculated quantity with no marks given by an instrument, so that row cannot be a criterion. The spread of the 10 readings is written as the range / 2 = 0.100 mm / 2 = 0.050 mm (2.5 marks), and an average changes only the spread and not the width of the step (carried from b2-06); the first-layer compensation can only be written as 1 mark on the drawing (0.02 mm), and being equal to 1 mark is not a judgement; after compensation the drawing writes 50.600 mm (a convention) while the reading 50.100 mm against the target 50.000 mm differs by 0.100 mm (5 marks), and this line is written on the reading and can be judged."
+pitfalls:
+  - "Treating the drawing's nominal size as a measurement: the criterion is the caliper reading (50.000 mm against 49.400 mm, a difference of 0.600 mm = 30 marks)."
+  - "Treating the shrinkage as a criterion: 1.200% is a calculated quantity and no instrument gives it the marks of a ratio (carried from b2-12)."
+  - "Pushing the temperature convention onto the instrument: the same part at 2 times is 2 readings (49.600 mm and 49.400 mm, a difference of 0.200 mm = 10 marks), and the attribution is the time and not the instrument (carried from b2-11)."
+  - "The same machine with a different material and the same parameters: what changed is the convention (the material convention), not the instrument and not the parameters."
+  - "Writing the first-layer compensation into the drawing as a criterion: the drawing can only carry 1 mark (0.02 mm), and being equal to 1 mark is not a judgement (carried from b2-06)."
+  - "Treating the compensated drawing value (50.600 mm) as the result: it is a convention, while the result is written on the reading (50.100 mm against the target 50.000 mm, a difference of 0.100 mm = 5 marks)."
+citations:
+  - title: "3D printing time-lapse 2026（Wikimedia Commons 文件页 · BoardGamesN3Dprint · 内容日期 2026-10-12 · 它显示的是 0.2 mm 层高的机器能力，不显示尺寸的判据——判据在卡尺读数上）"
+    url: https://commons.wikimedia.org/wiki/File:3D_printing_time-lapse_2026.webm
+    license: CC0
+status: published
+updated: 2026-12-01
+---
+
+## 1. One-sentence concept
+
+The 50.000 mm on the drawing is a convention, and the criterion is the caliper reading: after cooling to room temperature it reads 49.400 mm, a difference of 0.600 mm against the drawing, which is 30 marks of 0.02 mm, and it can be judged. The shrinkage 0.600 mm / 50.000 mm = 1.200% is a calculated quantity and no instrument gives it the marks of a ratio, so that row cannot be written as a criterion (carried from b2-12); the same part read at 2 times gives 2 readings - 49.600 mm when just printed and 49.400 mm after cooling, a difference of 0.200 mm (10 marks), and this line can be judged with the attribution being the temperature convention and not the instrument (carried from b2-11).
+
+## 2. Why learn this
+
+Carried from b2-12 (a calculated quantity has no instrument behind it) becomes a ratio here: no instrument gives the marks of 1.200%. Carried from b2-10 (the marks of a criterion are given by the instrument that measures it) becomes "the drawing value is a convention while the reading is the criterion", and the 0.2 mm layer height is a machine capability convention written in the record table header rather than in the criterion. Carried from b2-11 (the same part at 2 times is 2 readings, and a time convention cannot be pushed onto the instrument) becomes the temperature convention here. Carried from b2-06 (an average changes only the spread and not the width of the step, and being equal to 1 mark is not a judgement) is used on the first-layer compensation. The rounding order is carried from b2-01 (multiply before rounding, keep 4 places in the intermediates, show 3 places, and 3 places means 3 decimal places): first calculate 0.600 mm / 50.000 mm, then write 1.200%; one cannot write it the other way round and treat the convention band 1–2% as a measurement. The attribution division stays as before: the difference in the 3rd place is the rounding order, and this stage writes only the part that the instrument and the convention can account for. b2-14 turns "the size is right" into "the fit is right", and b2-18 writes the shrinkage into the test conditions of the document (it decides reproducibility, but it is a convention and not a criterion).
+
+## 3. Core concepts
+
+**3.1 The drawing value is a convention while the reading is the criterion**
+
+The 50.000 mm on the drawing is the design intent (a convention), and what the caliper reads, 49.400 mm, is the criterion, because the marks of a criterion are given by the instrument that measures it (carried from b2-01). The nominal size shown by the slicing software is the same convention as the drawing, and it is not a criterion.
+
+**3.2 Shrinkage has no instrument behind it**
+
+The shrinkage is calculated: a part drawn at 50.000 mm reads 49.400 mm after printing, a difference of 0.600 mm, and 0.600 mm / 50.000 mm = 1.200%. No instrument gives the marks of a ratio, so that row has no marks to write and cannot be a criterion (carried from b2-12), and that row on the figure has no bar length either. The criterion is written on the reading: 30 marks of 0.02 mm, and it can be judged.
+
+**3.3 The temperature convention: the same part at 2 times is 2 readings**
+
+The reading when just printed is 49.600 mm and the reading after cooling to room temperature is 49.400 mm, a difference of 0.200 mm (10 marks), which can be judged. The attribution of this line is the temperature convention (2 times), not instrument drift, and the convention cannot be pushed onto the instrument (carried from b2-11). The reading must state its time.
+
+**3.4 The convention band and the reading written as 2 lines**
+
+The convention band 1–2% gives 50–100 marks on 100 mm and 25–50 marks on 50.000 mm, which is larger than the promised band of 10 marks (carried from b2-10), so ±0.2 mm cannot be promised on a 100 mm feature. The reading of 30 marks falls inside the convention band, and this line can only be written as "the reading is inside the convention band", not as "the experiment confirmed the convention" (carried from b2-01, self-certification is not acceptance). After compensating by 1.200% the drawing writes 50.600 mm (a convention), the target 50.000 mm is a convention, and the reading on the part printed again is 50.100 mm, a difference of 0.100 mm against the target (5 marks), larger than the spread of 2.5 marks, and it can be judged.
+
+**3.5 The machine capability convention is written in the header, and the spread is written as the range / 2**
+
+The 0.2 mm layer height is the machine's lower limit and not the marks of a criterion (carried from b2-10): a 0.1 mm feature can be read by the caliper (5 marks) but cannot be printed by the machine, and a 0.01 mm feature cannot be read by the caliper (0.5 marks). The first-layer compensation written on the drawing can only carry 1 mark (0.02 mm), and being equal to 1 mark is not a judgement (carried from b2-06). The spread of the 10 readings is written as the range / 2 = 0.100 mm / 2 = 0.050 mm (2.5 marks) - an average changes only the spread and not the width of the step.
+
+**3.6 The same page must show both lines**
+
+The line that can be judged and the line that cannot are both in the caption: item ② and item ④. That contrast is the criterion convention of this chapter.
+
+## 4. Figures and interaction
+
+<Figure name="print-shrinkage-first-layer" />
+
+The figure draws 9 lines: 1 line is the instrument's resolution unit, 6 lines are criteria and conventions (1 of them is a calculated row with no bar length), 1 line is the scale written as prose rather than a pixel count, and 1 line is the attribution statement. The figure carries no number that is not in the caption and no section number.
+
+## 5. Hands-on experiment
+
+<HandsOn />
+
+Run 10 repeats rather than 1: for each part write the reading, the marks and the time of measurement. The same page must show both "30 marks can be judged" and "1.200% has no marks given by an instrument, so that row cannot be judged" - that contrast is the criterion convention of this chapter.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common pitfalls and troubleshooting
+
+- **Treating the drawing's nominal size as a measurement**: the criterion is the caliper reading, a difference of 30 marks.
+- **Treating the shrinkage as a criterion**: 1.200% is a calculated quantity and no instrument gives it marks.
+- **Pushing the temperature convention onto the instrument**: the same part at 2 times is 2 readings, and the attribution is the time and not the instrument.
+- **The same machine with a different material and the same parameters**: what changed is the convention (the material convention), not the instrument and not the parameters.
+- **Writing the first-layer compensation into the drawing as a criterion**: the drawing can only carry 1 mark, and being equal to 1 mark is not a judgement.
+- **Treating the compensated drawing value as the result**: it is a convention, while the result is written on the reading, 5 marks.
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figure and the experiment on this page are self-made under CC BY 4.0; external links are only pointers plus a summary, the original text is not reproduced.

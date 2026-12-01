@@ -1,0 +1,107 @@
+---
+id: b2-14-press-fits-and-fasteners
+title:
+  zh: 保持力是读数不是手感·额定是口径，算出来的倍数没有仪器给它
+  en: "Retention Is a Reading and Not a Feel: the Rating Is a Convention, and a Calculated Multiplier Has No Instrument Behind It"
+level: L1
+discipline: manufacturing
+build: b2-motion-linkage
+stage: s5-printing-and-assembly
+prereqs: [b2-12-materials-and-orientation]
+media:
+  - name: press-fit-fastener-retention
+    type: svg
+    src: assets/svg/manufacturing/press-fit-fastener-retention.svg
+    caption: "The spring balance gives 0.1 N and the vernier caliper gives 0.02 mm (the marks of a criterion come from the instrument). Item ②: retention is a reading, at assembly it reads 4.0 N = 40 marks (can be judged). Item ③: the spread of 10 pull tests is written as the range / 2 = 0.100 mm / 2 = 0.050 mm = 2.5 marks (the marks of the caliper). Item ④: the time convention of 24 hours - predicted from 'about 1/2 spring-back' it gives 2.0 N while the reading is 2.2 N, a difference of 2 marks (can be judged, convention and reading written as 2 separate lines). Item ⑤: the single reading 2.1 N against the re-test reading 2.2 N is a difference of 1 mark, and being equal to 1 mark is not a judgement (cannot be judged). Item ⑥: the reading before thread stripping on a PLA base is 0.6 N = 6 marks (the marks of the spring balance). Item ⑦: this 0.6 N converted on the 100 mm arm (a convention) gives 0.060 N·m, which is 6 marks (the marks given jointly by the spring balance and the 100 mm arm); the M3 rating of 4.0 N·m is a convention and no instrument gives the marks of N·m, so the convention and the reading are written as 2 separate lines. Item ⑧ is a calculated row: 6 mm / 3 mm = 2 times and 4.0 N·m / 0.060 N·m = 66.7 times, and no instrument gives the marks of a multiplier, so this row has no bar length (cannot be judged). Item ⑨ is the press-fit size convention, written as text only with no bar length. Bars are drawn to scale of the numbers. The figure carries no number that is not in the caption and no section number."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/manufacturing/b2-14-press-fits-and-fasteners.json
+hands_on:
+  materials:
+    - "Spring balance (range 10 N, resolution unit 0.1 N, carried from b2-01 and b2-11)"
+    - "10 sets of press-fit sample blocks (interference 0.1 mm, carried from b2-11), the pull-out force recorded as spring balance readings"
+    - "The same set re-measured after standing 24 hours (the time convention written in the record table header), the re-measured value in the reading row and the predicted value in the convention row"
+    - "M3 self-tapping thread sample blocks on a PLA base, the reading before thread stripping written in the criterion row; the rating written in the header with the note that it is a convention"
+  steps:
+    - "Write the retention force as a reading: at assembly it reads 4.0 N (40 marks), and a feel of tightness is not a criterion (carried from b2-01)."
+    - "Run 10 repeats rather than 1: the spread of the 10 pull tests is written as the range / 2 = 0.100 mm / 2 = 0.050 mm (2.5 marks), and an average changes only the spread and not the width of the step (carried from b2-06)."
+    - "Re-measure after standing 24 hours: predicted from 'about 1/2 spring-back' it gives 2.0 N while the reading is 2.2 N, a difference of 2 marks and can be judged; the attribution is the time convention and not instrument drift (carried from b2-11)."
+    - "Write the single reading 2.1 N as an example of a difference of 1 mark against the re-test reading 2.2 N, and being equal to 1 mark is not a judgement (carried from b2-06)."
+    - "On a PLA base read 0.6 N before stripping (6 marks), and converted on the 100 mm arm (a convention) it gives 0.060 N·m, the marks given jointly by the spring balance and the 100 mm arm; the rating of 4.0 N·m is a convention, so the convention and the reading are written as 2 lines (carried from b2-08)."
+    - "Write the thread engagement depth 6 mm / 3 mm = 2 times and the rated torque 4.0 N·m / the converted reading 0.060 N·m = 66.7 times in the calculation row, and since no instrument gives the marks of a multiplier this row cannot be a criterion (carried from b2-12)."
+  expected: "Retention is written on the spring balance reading: 4.0 N at assembly (40 marks) and 2.2 N after standing 24 hours (22 marks), a difference of 18 marks, which can be judged, and the attribution is the time convention and not instrument drift (carried from b2-11). The spread of the 10 pull tests is written as the range / 2 = 0.100 mm / 2 = 0.050 mm (2.5 marks). Predicted from 'about 1/2 spring-back' the value 2.0 N and the reading 2.2 N differ by 2 marks and this line can be judged; the single reading 2.1 N against the re-test reading 2.2 N is a difference of 1 mark, and being equal to 1 mark is not a judgement (carried from b2-06). On a PLA base the reading before stripping is 0.6 N (6 marks), and converted on the 100 mm arm (a convention) it gives 0.060 N·m (6 marks, the marks given jointly by the spring balance and the 100 mm arm), while the rating of 4.0 N·m is a convention written as 2 lines from the reading (carried from b2-08); the 66.7 times is calculated and no instrument gives the marks of a multiplier, so that row cannot be judged (carried from b2-12)."
+pitfalls:
+  - "Treating a feel of tightness as a criterion: retention is written on the spring balance reading (4.0 N is 40 marks)."
+  - "Treating the M3 rating as a criterion: it is a convention, while the reading is the criterion (0.6 N before stripping on a PLA base is 6 marks, and converted on the 100 mm arm (a convention) it gives 0.060 N·m, so the two cannot be compared directly)."
+  - "Tightening a PLA thread to the torque of a metal base: the reading before stripping is 0.6 N (6 marks) and is the criterion, while the rating of 4.0 N·m is a convention with no marks given by an instrument."
+  - "Pushing the 24 hour spring-back onto the instrument: the attribution is the time convention (4.0 N at assembly and 2.2 N on re-measurement, a difference of 18 marks, carried from b2-11)."
+  - "Accepting 1 assembly only: the spread of 10 pull tests is written as the range / 2 = 0.100 mm / 2 = 0.050 mm (2.5 marks), and an average changes only the spread and not the width of the step (carried from b2-06)."
+citations:
+  - title: "Plastic screw anchor-animation（Wikimedia Commons 文件页 · Niabot · 内容日期 2011-05-13 · 它画的是锚栓在孔里靠变形胀开的保持机构；保持力的判据是弹簧秤读数、额定是口径，动画里没有仪器给的格）"
+    url: https://commons.wikimedia.org/wiki/File:Plastic_screw_anchor-animation.ogv
+    license: CC BY-SA 3.0
+status: published
+updated: 2026-12-01
+---
+
+## 1. One-sentence concept
+
+"Tight" is not a feel but a spring balance reading (item ②). The reading at assembly and the reading after standing 24 hours are 2 lines (item ④), and the convention and the reading must be written separately; a calculated multiplier has no instrument behind it, so that row cannot be written as a criterion (carried from b2-12).
+
+## 2. Why learn this
+
+Carried from b2-12 (a calculated quantity has no instrument behind it) becomes a multiplier here: no instrument gives the marks of a multiplier. Carried from b2-11 (the same hole judged by 2 criteria is 2 sizes, and an interference fit is a reading) becomes the retention reading here; the time convention of b2-11 (creep, 24 hours) becomes the contrast between the prediction of "about 1/2 spring-back" and the re-measured reading. Carried from b2-08 (a ceiling value given by a datasheet is a convention) becomes the rating here: the rating is a convention while the reading is the criterion. Carried from b2-06 (being equal to 1 mark is not a judgement, and an average changes only the spread and not the width of the step) is used on the contrast of spread and single reading: the spread is written as 10 repeats, the range / 2, 0.100 mm / 2 = 0.050 mm = 2.5 marks. The same page must show both "40 marks can be judged" and "the multiplier row has no marks given by an instrument, so it cannot be judged" (carried from b2-01, self-certification is not acceptance). The solder joint in b3-15 is the permanent version of a press fit - the same convention of a retention force that changes with time.
+
+## 3. Core concepts
+
+**3.1 Retention is a reading**
+
+At assembly the spring balance reads 4.0 N, which is 40 marks of 0.1 N, and it can be judged. A feel of tightness has no reading, no count and no spread, so it is not a criterion (carried from b2-02).
+
+**3.2 The spread of 10 pull tests**
+
+Run 10 repeats rather than 1: the spread is written as the range / 2 = 0.100 mm / 2 = 0.050 mm (2.5 marks), and an average changes only the spread and not the width of the step (carried from b2-06). A single reading of 2.1 N is a difference of 1 mark against the re-test reading 2.2 N, and being equal to 1 mark is not a judgement (carried from b2-06).
+
+**3.3 The time convention of 24 hours**
+
+Predicted from the empirical convention "about 1/2 spring-back" the value is 2.0 N while the re-measured reading is 2.2 N, a difference of 2 marks, which can be judged - this line must be written as the difference between a convention and a reading, and not as "the experiment confirmed the convention" (carried from b2-01). The attribution is the time convention (creep), not instrument drift (carried from b2-11).
+
+**3.4 The rating is a convention**
+
+The M3 rating is a ceiling value given by a datasheet, and no instrument gives it the marks of N·m (carried from b2-08). On a PLA base the reading before thread stripping is 0.6 N (6 marks), and converted on the 100 mm arm (a convention) it gives 0.060 N·m, the marks given jointly by the spring balance and the 100 mm arm; the rating's 4.0 N·m has no marks given by an instrument, so the convention and the reading are written as 2 lines and cannot be compared directly. When the thread base is changed to plastic, what changes is the convention and not the marks of the criterion.
+
+**3.5 A calculated multiplier has no instrument behind it**
+
+The thread engagement depth 6 mm / the diameter 3 mm gives 2 times, and the rated torque 4.0 N·m / the converted reading 0.060 N·m gives 66.7 times. The multiplier is calculated and no instrument gives the marks of a multiplier, so this row has no bar length and cannot be judged (carried from b2-12).
+
+**3.6 The same page must show both lines**
+
+The line that can be judged: 40 marks (the reading at assembly). The line that cannot be judged: the multiplier row has no marks given by an instrument; convention and reading are written as 2 separate lines, and self-certification is not acceptance (carried from b2-01).
+
+## 4. Figures and interaction
+
+<Figure name="press-fit-fastener-retention" />
+
+The figure draws 11 lines: 1 line is the instrument's resolution unit, 8 lines are readings and conventions (2 of them have no bar length: 1 line is a calculated multiplier and 1 line is a convention written as text only), 1 line is the scale written as prose rather than a pixel count, and 1 line is the attribution statement. The figure carries no number that is not in the caption and no section number.
+
+## 5. Hands-on experiment
+
+<HandsOn />
+
+Run 10 repeats rather than a single assembly: for each test record the pull-out force reading, the marks and the time of re-measurement. The same page must show both "40 marks can be judged" and "the multiplier row has no marks given by an instrument, so that row cannot be judged" - that contrast is the criterion convention of this chapter.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common pitfalls and troubleshooting
+
+- **Treating a feel of tightness as a criterion**: retention is written on the spring balance reading, where the marks exist.
+- **Treating the rating as a criterion**: it is a convention, while the reading is the criterion.
+- **Tightening a PLA thread to the torque of a metal base**: the reading before stripping is the criterion.
+- **Pushing the 24 hour spring-back onto the instrument**: the attribution is the time convention (carried from b2-11).
+- **Accepting a single assembly**: the spread needs 10 repeats and is written as the range / 2 (carried from b2-06).
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figure and the experiment on this page are self-made under CC BY 4.0; external links are only pointers plus a summary, the original text is not reproduced.

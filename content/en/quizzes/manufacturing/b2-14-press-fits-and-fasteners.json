@@ -1,0 +1,83 @@
+{
+  "lesson": "b2-14-press-fits-and-fasteners",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "How is the spread of 10 pull tests written? Write it as the range / 2 = 0.100 mm / 2 = 0.050 mm = 2.5 marks.",
+      "options": [
+        "Only the average is written, because it is smaller than the range",
+        "Written as the range / 2 = 0.100 mm / 2 = 0.050 mm = 2.5 marks; an average changes only the spread and not the width of the step",
+        "Because 1 assembly was done, a spread cannot be written",
+        "Because the spring balance cannot read 10 times"
+      ],
+      "answer": 1,
+      "explain": "An average changes only the spread and not the width of the step (carried from b2-06).",
+      "focus": "The spread is written as the range / 2"
+    },
+    {
+      "id": "q2",
+      "question": "For the rating's 4.0 and the reading of 0.6 before thread stripping, which line is the criterion?",
+      "options": [
+        "The rating's 4.0 is the criterion, because the datasheet gives it",
+        "The reading's 0.6 is the criterion, because the spring balance gives it marks",
+        "Both are criteria, because they are the same number",
+        "Neither is a criterion, because the bases are different"
+      ],
+      "answer": 1,
+      "explain": "A ceiling value given by a datasheet is a convention (carried from b2-08).",
+      "focus": "A rating is a convention while a reading is the criterion"
+    },
+    {
+      "id": "q3",
+      "question": "After standing for 24 hours: predicted from 'about 1/2 spring-back' it gives 2.0 N while the reading is 2.2 N, a difference of 2 marks. How is this line written?",
+      "options": [
+        "As the convention being confirmed (24 hours, a difference of 2 marks)",
+        "As instrument drift",
+        "As a change of feel",
+        "As the difference between a convention and a reading (the 24 hour convention, the predicted 2.0 N, the reading 2.2 N), attributed to the time convention and not to the instrument (carried from b2-11)"
+      ],
+      "answer": 3,
+      "explain": "Self-certification is not acceptance (carried from b2-01): the 24 hour convention, the predicted 2.0 N, the reading 2.2 N, a difference of 2 marks, and the convention and the reading are 2 lines.",
+      "focus": "Convention and reading written as 2 lines"
+    },
+    {
+      "id": "q4",
+      "question": "Can a single reading of 2.1 N be an acceptance criterion?",
+      "options": [
+        "Yes, because it is inside the spread",
+        "Yes, because the spring balance read it",
+        "No, because it is a convention",
+        "No, being equal to 1 mark is not a judgement (carried from b2-06)"
+      ],
+      "answer": 3,
+      "explain": "Being equal to 1 resolution unit is not a judgement (carried from b2-06).",
+      "focus": "Being equal to 1 mark is not a judgement"
+    },
+    {
+      "id": "q5",
+      "question": "Can item ⑨ on the figure (the 0.1 mm press fit) be a criterion?",
+      "options": [
+        "Yes, because the caliper can read it",
+        "Yes, because it is the design intent",
+        "No, it is a convention (carried from b2-11), and that line on the figure is written as text only with no bar length",
+        "No, because the spring balance cannot read it"
+      ],
+      "answer": 2,
+      "explain": "A calculated quantity and a convention have no marks given by an instrument (carried from b2-12).",
+      "focus": "Size convention and reading written on separate lines"
+    },
+    {
+      "id": "q6",
+      "question": "On this page, what are the line that can be judged and the line that cannot?",
+      "options": [
+        "40 marks (the reading at assembly) can be judged; the multiplier row has no marks given by an instrument, so that line cannot be judged",
+        "2 marks can be judged, so a convention can be a judgement line",
+        "2.5 marks can be judged, so a single reading is also a criterion",
+        "6 marks and 40 marks can be judged, so the rating is a criterion"
+      ],
+      "answer": 0,
+      "explain": "The same page must show both lines (carried from b2-01): the marks of a reading and the marks that no instrument gives.",
+      "focus": "The same page must show both lines"
+    }
+  ]
+}

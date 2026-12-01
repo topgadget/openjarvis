@@ -1,0 +1,109 @@
+---
+id: b2-15-bearings-and-assembly
+title:
+  zh: 轴承游隙小于仪器的格所以只能写成口径·100 次循环的散布是判据，归因要分给啮合死区与轴承游隙
+  en: "Bearing Play Is Smaller Than an Instrument's Mark, So It Can Only Be Written as a Convention: the Spread of 100 Cycles Is the Criterion, and the Attribution Must Be Split Between the Mesh Dead Zone and the Bearing Play"
+level: L1
+discipline: manufacturing
+build: b2-motion-linkage
+stage: s5-printing-and-assembly
+prereqs: [b2-14-press-fits-and-fasteners]
+media:
+  - name: bearing-preload-and-misalignment
+    type: svg
+    src: assets/svg/manufacturing/bearing-preload-and-misalignment.svg
+    caption: "The spring balance gives 0.1 N and the protractor gives 0.5° (the marks of a criterion come from the instrument). Item ②: the spread of 100 cycles - without a bearing it is 4.2° = 8.4 marks. Item ③: the bearing without preload is 3.2° = 6.4 marks. Item ④: the bearing with preload is 1.4° = 2.8 marks; no preload against preload differs by 1.8° = 3.6 marks (can be judged, attributed to the preload). Item ⑤: the acceptance line of ≤ 3° is a convention, the protractor gives 0.5°, so 3° is 6.0 marks and this line cannot be a criterion. Item ⑥: a 0.2 mm skew of the mounting face gives 0.573° = 1.1 marks on a 20 mm diameter (can be judged). Item ⑦: the same 0.2 mm gives 0.286° = 0.57 marks on a 40 mm diameter (cannot be judged). Item ⑧: the spring balance's 0.3 N = 3 marks against 0.9 N = 9 marks, a difference of 6 marks (can be judged, attributed to the friction added by the preload). Bars are drawn to scale of the numbers. The figure carries no number that is not in the caption and no section number."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/manufacturing/b2-15-bearings-and-assembly.json
+hands_on:
+  materials:
+    - "The 3 states of the same shaft: no bearing, the bearing without preload, the bearing with preload (608 bearing), each run 100 cycles"
+    - "Protractor (resolution unit 0.5°) and spring balance (resolution unit 0.1 N, carried from b2-01); the play is written in the datasheet convention row (the datasheet gives 0.008–0.012 mm) and not in the criterion row"
+    - "The parallelism of the mounting face is checked with a feeler gauge (resolution unit 0.05 mm, carried from b2-07), the skew written in the reading row"
+    - "The record table: state, cycles, position spread (range / 2), attribution rows (the mesh dead zone and the bearing play written as 2 rows)"
+  steps:
+    - "Write the criterion first: the position spread of 100 cycles is the criterion, while 'it turns smoothly' has no count and no spread and is not a criterion (carried from b2-01)."
+    - "Write the acceptance line of ≤ 3° as a convention: the protractor gives 0.5°, so 3° is 6.0 marks and this line cannot be a criterion (carried from b2-08)."
+    - "Run 100 cycles for each of the 3 states, the spread written as the range / 2: 4.2° (8.4 marks), 3.2° (6.4 marks), 1.4° (2.8 marks), and an average changes only the spread and not the width of the step (carried from b2-06)."
+    - "Write the attribution as 2 rows: the mesh dead zone (the 12.0 marks carried from b2-05) and the bearing play (cannot be judged), and the 2 rows cannot be merged (carried from b2-11)."
+    - "Write the friction account of the preload on the spring balance: 0.3 N (3 marks) against 0.9 N (9 marks), a difference of 6 marks, which can be judged."
+    - "Write the same 0.2 mm on 2 diameters: on 20 mm it gives 0.573° (1.1 marks) and can be judged, on 40 mm it gives 0.286° (0.57 marks) and cannot be judged, so the same page must show both lines (carried from b2-12)."
+  expected: "The criterion is written on the spread of 100 cycles: the three states give 4.2° (8.4 marks), 3.2° (6.4 marks) and 1.4° (2.8 marks), and no preload against preload differs by 1.8° (3.6 marks), which can be judged and is attributed to the preload. The acceptance line ≤ 3° (6.0 marks) is a convention, the protractor gives 0.5°, so this line cannot be a criterion (carried from b2-08). The bearing play (the datasheet gives 0.008–0.012 mm) is smaller than the caliper's 0.02 mm, so it can only be written as a convention and cannot be judged (carried from b2-10). The 0.2 mm skew of the mounting face gives 0.573° (1.1 marks) on a 20 mm diameter, which can be judged; the same 0.2 mm gives 0.286° (0.57 marks) on a 40 mm diameter, which cannot be judged. The spring balance's 0.3 N (3 marks) against 0.9 N (9 marks), a difference of 6 marks, can be judged and is attributed to the friction added by the preload (carried from b2-06)."
+pitfalls:
+  - "Treating 'it turns smoothly' as a criterion: without the spread of 100 cycles it is not a criterion (carried from b2-01)."
+  - "Treating the datasheet's play (0.008–0.012 mm) as a criterion: it is smaller than the caliper's 0.02 mm, so it can only be written as a convention (carried from b2-10)."
+  - "Treating the acceptance line of 3° as a criterion: it is a convention, the protractor gives 0.5° (carried from b2-08)."
+  - "Writing the mesh dead zone and the bearing play as 1 attribution line: the attribution must be written as 2 lines (carried from b2-05)."
+  - "Judging the same 0.2 mm skew as the same decision on 2 diameters: on 20 mm the 1.1 marks can be judged, on 40 mm the 0.57 marks cannot (carried from b2-12)."
+  - "Treating 'a tighter feel' as the preload criterion: the spring balance's 0.3 N (3 marks) against 0.9 N (9 marks), a difference of 6 marks, is the criterion (carried from b2-14)."
+citations:
+  - title: "Example of bearing 2（Wikimedia Commons 文件页 · Mgraves7452 · 内容日期 2013-03-29 · 它画的是滚动体把摩擦从零件面转走；游隙小于仪器的格所以只能写成口径，判据是 100 次循环的散布）"
+    url: https://commons.wikimedia.org/wiki/File:Example_of_bearing_2.webm
+    license: CC BY-SA 3.0
+status: published
+updated: 2026-12-01
+---
+
+## 1. One-sentence concept
+
+The bearing moves friction from the part face onto the rolling elements, but the play is smaller than an instrument's mark, so it can only be written as a convention; the criterion is written on the spread of 100 cycles (item ②, item ③, item ④), and the attribution must be split between the mesh dead zone and the bearing play as 2 lines (carried from b2-12, the same page must show both the line that can be judged and the line that cannot).
+
+## 2. Why learn this
+
+Carried from b2-12 (a calculated quantity has no instrument behind it) becomes the play here: the play given by a datasheet is smaller than an instrument's mark, so that row has no marks to write. Carried from b2-10 (the marks of a criterion must be given by the instrument that measures it) becomes writing the datasheet value and the instrument reading as 2 rows. Carried from b2-08 (a ceiling value given by a datasheet is a convention) becomes the acceptance line: the acceptance line is a convention while the spread is the criterion. Carried from b2-06 (an average changes only the spread and not the width of the step, and efficiency counted stage by stage) is visible here: the stage where preload changes friction. Carried from b2-05 (discrete counts and measurement criteria written separately, and an angle must carry its radius) is used on splitting the attribution rows. Carried from b2-14 (retention is a reading and not a feel) is used on the friction account of the preload. b2-17 writes the 100 cycles as acceptance, and the bearings and stiffness in B4 are the larger version of the same convention.
+
+## 3. Core concepts
+
+**3.1 The marks of the instruments**
+
+The spring balance gives 0.1 N and the protractor gives 0.5°. The play has no instrument giving it marks - a datasheet gives a range of 0.008–0.012 mm, and on the caliper's 0.02 mm it is 0.5 marks (0.010 mm), so that row has no marks to write (carried from b2-08 and b2-10). Converted to an angle on a 20 mm radius it is 0.029°, which is 0.06 marks and cannot be judged, so the play can only be written as a convention.
+
+**3.2 The spread of 100 cycles is the criterion**
+
+The spread of the 3 states is written in the same row and the attribution in another row. 'It turns smoothly' has no count, no reading and no spread, so it is not a criterion (carried from b2-01 and b2-02).
+
+**3.3 The acceptance line is a convention**
+
+The acceptance line is written in the document, and it is a convention rather than a reading; on the protractor's 0.5° marks it is 6.0 marks, while the spread is the criterion (carried from b2-08). Self-certification is not acceptance (carried from b2-01).
+
+**3.4 The attribution written as 2 rows**
+
+The mesh dead zone row belongs to s2 (the 12.0 marks carried from b2-05) and the bearing play row cannot be judged; the 2 rows cannot be merged, otherwise the attribution would be charged to the instrument (carried from b2-11, a convention cannot be pushed onto the instrument).
+
+**3.5 The parallelism of the mounting face**
+
+The same skew on different diameters is 2 decisions, so it must be written separated by diameter (carried from b2-12): on 20 mm the 1.1 marks can be judged, on 40 mm the 0.57 marks cannot. Misalignment is a reading (the feeler gauge's 0.05 mm), not an adjective.
+
+**3.6 The same page must show both lines**
+
+The line that can be judged and the line that cannot are both in the caption: item ② and item ⑦. That contrast is the criterion convention of this chapter.
+
+## 4. Figures and interaction
+
+<Figure name="bearing-preload-and-misalignment" />
+
+The figure draws 10 lines: 1 line is the instrument's resolution unit, 7 lines are criteria and conventions, 1 line is the scale written as prose rather than a pixel count, and 1 line is the attribution statement. The figure carries no number that is not in the caption and no section number.
+
+## 5. Hands-on experiment
+
+<HandsOn />
+
+Run 100 cycles rather than 1: for each state record the position spread (range / 2) and the attribution row. The same page must show both "the line that can be judged" and "the line that cannot be judged" - that contrast is the criterion convention of this chapter.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common pitfalls and troubleshooting
+
+- **Treating 'it turns smoothly' as a criterion**: without the spread of 100 cycles it is not a criterion.
+- **Treating the datasheet's play as a criterion**: it is smaller than an instrument's mark, so it can only be written as a convention.
+- **Treating the acceptance line as a criterion**: it is a convention, while the spread is the criterion.
+- **Writing the mesh dead zone and the bearing play as 1 attribution line**: the attribution must be written as 2 lines.
+- **Judging the same skew as the same decision on 2 diameters**: a different diameter gives a different decision.
+- **Treating 'a tighter feel' as the preload criterion**: preload must be written on the spring balance reading.
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figure and the experiment on this page are self-made under CC BY 4.0; external links are only pointers plus a summary, the original text is not reproduced.

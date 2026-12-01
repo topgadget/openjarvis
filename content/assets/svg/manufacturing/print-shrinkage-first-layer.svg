@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 470" role="img" aria-label="判据的格由仪器给（游标卡尺 0.02 mm）。第②条：图纸 50.000 mm 是口径、读数 49.400 mm 是判据，差 0.600 mm = 30 个格（判得出来）。第③条：这件在 2 时刻的读数——刚打下 49.600 mm、冷却后 49.400 mm，差 0.200 mm = 10 个格（归因是温度口径而不是仪器）。第④条：收缩率 0.600 mm / 50.000 mm = 1.200%，没有仪器给比例的格，所以该行没有条长。第⑤条：口径带 1–2% 在 100 mm 上给 50–100 个格，大于承诺带 10 个格。第⑥条：首层补偿只能写 1 个格（0.02 mm），等于 1 个格不算判得出来。第⑦条：10 次读数的散布 0.100 mm / 2 = 0.050 mm = 2.5 个格。条长按数字按比例画。图上不出现不属于图注的数字、不出现章节编号。">
+  <style>
+    .bar { fill: color-mix(in srgb, var(--c-accent) 20%, transparent); stroke: var(--c-accent); stroke-width: 1.5; }
+    .bar2 { fill: color-mix(in srgb, var(--c-warn) 18%, transparent); stroke: var(--c-warn); stroke-width: 1.5; }
+    .bar3 { fill: color-mix(in srgb, var(--c-muted) 18%, transparent); stroke: var(--c-muted); stroke-width: 1.5; }
+    .bar4 { fill: color-mix(in srgb, var(--c-danger) 16%, transparent); stroke: var(--c-danger); stroke-width: 1.5; }
+    .lbl { font: 13px/1.4 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .accent { fill: var(--c-accent); }
+    .warn { fill: var(--c-warn); }
+    .danger { fill: var(--c-danger); }
+  </style>
+
+  <text class="lbl muted" x="40" y="26">判据的格由仪器给（游标卡尺 0.02 mm）</text>
+
+  <rect class="bar" x="40" y="40" width="360" height="16" />
+  <text class="lbl accent" x="40" y="74">第②条：图纸 50.000 mm 是口径、读数 49.400 mm 是判据，差 0.600 mm = 30 个格（判得出来）</text>
+
+  <rect class="bar2" x="40" y="88" width="120" height="16" />
+  <text class="lbl warn" x="40" y="122">第③条：这件在 2 时刻的读数——刚打下 49.600 mm、冷却后 49.400 mm，差 0.200 mm = 10 个格（归因是温度口径而不是仪器）</text>
+
+  <text class="lbl danger" x="40" y="154">第④条：收缩率 0.600 mm / 50.000 mm = 1.200%，没有仪器给比例的格，所以该行没有条长</text>
+
+  <rect class="bar3" x="40" y="168" width="600" height="16" />
+  <text class="lbl muted" x="40" y="202">第⑤条：口径带 1–2% 在 100 mm 上给 50–100 个格，大于承诺带 10 个格</text>
+
+  <rect class="bar4" x="40" y="216" width="12" height="16" />
+  <text class="lbl danger" x="56" y="250">第⑥条：首层补偿只能写 1 个格（0.02 mm），等于 1 个格不算判得出来</text>
+
+  <rect class="bar3" x="40" y="264" width="30" height="16" />
+  <text class="lbl muted" x="56" y="298">第⑦条：10 次读数的散布 0.100 mm / 2 = 0.050 mm = 2.5 个格</text>
+
+  <text class="lbl muted" x="40" y="330">条长按数字按比例画</text>
+  <text class="lbl muted" x="40" y="362">图上不出现不属于图注的数字、不出现章节编号</text>
+</svg>

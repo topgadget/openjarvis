@@ -1,0 +1,83 @@
+{
+  "lesson": "b2-15-bearings-and-assembly",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why cannot the play given by the datasheet (0.008–0.012 mm) be a criterion?",
+      "options": [
+        "Because 0.008 mm is too small",
+        "Because the play cannot be measured",
+        "Because it is smaller than the caliper's 0.02 mm, so it can only be written as a convention",
+        "Because the protractor cannot read the play"
+      ],
+      "answer": 2,
+      "explain": "A ceiling value and a range given by a datasheet have no marks given by an instrument (carried from b2-08).",
+      "focus": "A datasheet value is a convention"
+    },
+    {
+      "id": "q2",
+      "question": "What are item ② and item ⑦ that must appear on the same page?",
+      "options": [
+        "Item ② is 8.4 marks and can be judged, item ⑦ is 0.57 marks and cannot be judged",
+        "Item ② is 100 cycles and item ⑦ is 1 mark",
+        "Both lines are conventions",
+        "Item ⑥ can be judged and item ⑧ cannot be judged"
+      ],
+      "answer": 0,
+      "explain": "The same page must show the line that can be judged and the line that cannot be judged (carried from b2-01).",
+      "focus": "The same page must show both lines"
+    },
+    {
+      "id": "q3",
+      "question": "Why must the attribution be written as 2 rows?",
+      "options": [
+        "Because 1 row is not enough",
+        "Because the mesh dead zone row belongs to s2 (the 12.0 marks carried from b2-05), the bearing play row cannot be judged, and the 2 rows cannot be merged",
+        "Because the play is a reading",
+        "Because 100 cycles are too few"
+      ],
+      "answer": 1,
+      "explain": "A convention cannot be pushed onto the instrument (carried from b2-11).",
+      "focus": "Attribution division"
+    },
+    {
+      "id": "q4",
+      "question": "Is the acceptance line of ≤ 3° a convention or a criterion?",
+      "options": [
+        "A criterion, because the document writes it",
+        "A convention, because the protractor gives 0.5° and 3° is 6.0 marks",
+        "A criterion, because the 100 cycles were run",
+        "A convention, because the play cannot be read"
+      ],
+      "answer": 1,
+      "explain": "The acceptance line is not a mark given by an instrument (carried from b2-08).",
+      "focus": "The acceptance line is a convention"
+    },
+    {
+      "id": "q5",
+      "question": "For the same 0.2 mm skew on a 20 mm diameter and a 40 mm diameter, what differs in the decision?",
+      "options": [
+        "Nothing differs, because the skew is the same number",
+        "On 20 mm the 1.1 marks can be judged, on 40 mm the 0.57 marks cannot be judged",
+        "Both can be judged, because the feeler gauge gives 0.05 mm",
+        "Both cannot be judged, because the protractor gives 0.5°"
+      ],
+      "answer": 1,
+      "explain": "The same skew on different diameters is 2 decisions (carried from b2-12).",
+      "focus": "An angle must carry its radius"
+    },
+    {
+      "id": "q6",
+      "question": "The spring balance's 0.3 N against 0.9 N, a difference of 6 marks, what is this line attributed to?",
+      "options": [
+        "Attributed to instrument drift",
+        "Attributed to a feel",
+        "Attributed to the friction added by the preload, because this is a difference of readings of 6 marks",
+        "Attributed to the play, because the play is 0.008–0.012 mm"
+      ],
+      "answer": 2,
+      "explain": "The difference of readings is the criterion, and a convention cannot be pushed onto the instrument (carried from b2-14).",
+      "focus": "Retention is a reading and not a feel"
+    }
+  ]
+}
