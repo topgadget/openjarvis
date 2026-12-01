@@ -77,6 +77,15 @@ const PAGES = [
   ['/assets/svg/electronics/potentiometer-wiper.svg', [200]],
   ['/assets/svg/sensing/averaging-histogram.svg', [200]],
   ['/assets/svg/sensing/first-signal-chain.svg', [200]],
+  ['/zh/builds/b1-board-lights/s5-first-project-docs', [200]],
+  ['/en/builds/b1-board-lights/s5-first-project-docs', [200]],
+  ['/zh/lesson/b1-14-breadboard-habits', [200]],
+  ['/en/lesson/b1-14-breadboard-habits', [200]],
+  ['/zh/lesson/b1-15-b1-acceptance-and-docs', [200]],
+  ['/en/lesson/b1-15-b1-acceptance-and-docs', [200]],
+  ['/assets/svg/manufacturing/breadboard-reference.svg', [200]],
+  ['/assets/svg/integration/b1-bom-template.svg', [200]],
+  ['/assets/svg/integration/acceptance-rerun.svg', [200]],
   ['/zh/glossary', [200]],
   ['/zh/labs', [200]],
   ['/zh/labs/pid-sandbox', [200]],
@@ -568,10 +577,46 @@ for (const [name, ok] of b1s4Checks) {
   console.log(`${ok ? '✓' : '✗'} ${name}`);
 }
 
+// T2.2 第五批（B1 s5）：同一个数挂在两个量上是两个判据；判据必须写判定线、期望值与
+// 两者差同一个台阶的关系；文档四件套里最常被漏写的是参数（它通常只在代码里）。
+// 断言的是渲染页里的数仍然互相解释，并且每一处不一致能归因到文档的某一件套。
+const b1s5Ids = ['b1-14-breadboard-habits', 'b1-15-b1-acceptance-and-docs'];
+const b1s5Pages = {};
+for (const id of b1s5Ids) b1s5Pages[id] = await (await fetch(BASE + `/zh/lesson/${id}`)).text();
+const b1s5Svg = {};
+for (const f of ['manufacturing/breadboard-reference', 'integration/b1-bom-template', 'integration/acceptance-rerun'])
+  b1s5Svg[f] = await (await fetch(BASE + `/assets/svg/${f}.svg`)).text();
+const b1s5Checks = [
+  ['b1-14 图示（同一排孔在两个参考下给出两个读数点）', b1s5Pages[b1s5Ids[0]].includes('同一排孔在两个参考下给出两个读数点')],
+  ['b1-14 0.40 Ω 拆成两个来源（本体 0.1 Ω + 2 个触点各 0.15 Ω，算式必须能从写出的量推出）', b1s5Pages[b1s5Ids[0]].includes('0.1 Ω') && b1s5Pages[b1s5Ids[0]].includes('0.15 Ω') && b1s5Pages[b1s5Ids[0]].includes('0.40 Ω') && b1s5Pages[b1s5Ids[0]].includes('2 × 0.15') && b1s5Svg['manufacturing/breadboard-reference'].includes('2 个触点各约 0.15 Ω')],
+  ['b1-14 同一个 0.40 Ω 是两个判据（330 µA → 132 µV = 0.16 台阶判不出来；31.8 mA → 12.7 mV ≈ 16 台阶判得出来）', b1s5Pages[b1s5Ids[0]].includes('330 µA') && b1s5Pages[b1s5Ids[0]].includes('132 µV') && b1s5Pages[b1s5Ids[0]].includes('0.16') && b1s5Pages[b1s5Ids[0]].includes('31.8 mA') && b1s5Pages[b1s5Ids[0]].includes('12.7 mV') && b1s5Pages[b1s5Ids[0]].includes('16')],
+  ['b1-14 蜂鸣档是阈值不是电流（约 30 Ω → 9.9 mV ≈ 12 台阶，宽于 2.42 mV 的判据线）', b1s5Pages[b1s5Ids[0]].includes('30 Ω') && b1s5Pages[b1s5Ids[0]].includes('9.9 mV') && b1s5Pages[b1s5Ids[0]].includes('2.42 mV')],
+  ['b1-14 判据写的是几处共地（两处共地 100 mA × 0.1 Ω = 10 mV ≈ 12 台阶；单点接地这一项是 0）', b1s5Pages[b1s5Ids[0]].includes('100 mA') && b1s5Pages[b1s5Ids[0]].includes('10 mV') && b1s5Pages[b1s5Ids[0]].includes('几处共地')],
+  ['b1-14 接触类的判据是行为不是静态值（「变化时读数变」）', b1s5Pages[b1s5Ids[0]].includes('变化时读数变') && b1s5Pages[b1s5Ids[0]].includes('132 µV')],
+  ['b1-15 登记的是进入计算的量（10 kΩ 的 5% = 9.5–10.5 kΩ，「读到 10 kΩ」判据不成立）', b1s5Pages[b1s5Ids[1]].includes('9.5–10.5 kΩ') && b1s5Pages[b1s5Ids[1]].includes('不成立')],
+  ['b1-15 参数列最常被漏写（积分窗口 4.5 ms、采样率 1 kHz 通常只在代码里）', b1s5Pages[b1s5Ids[1]].includes('4.5 ms') && b1s5Pages[b1s5Ids[1]].includes('1 kHz') && b1s5Pages[b1s5Ids[1]].includes('代码')],
+  ['b1-15 验收五项的判定线（171 mV 与 50 mV 约 62 台阶判得出来；1.65 V 对表读 1.64959 V）', b1s5Pages[b1s5Ids[1]].includes('171 mV') && b1s5Pages[b1s5Ids[1]].includes('50 mV') && b1s5Pages[b1s5Ids[1]].includes('62') && b1s5Pages[b1s5Ids[1]].includes('1.64959 V')],
+  ['b1-15 边界写成边界（0.41 mV 是 0.51 个台阶，表误差要写成 ≤ 4 个台阶 3.22 mV）', b1s5Pages[b1s5Ids[1]].includes('0.41 mV') && b1s5Pages[b1s5Ids[1]].includes('0.51') && b1s5Pages[b1s5Ids[1]].includes('3.22 mV')],
+  ['b1-15 只能对分布判（期望 2.3 mV 与判据线 2.42 mV 差 0.12 mV，小于一个台阶 0.806 mV，20 组）', b1s5Pages[b1s5Ids[1]].includes('2.3 mV') && b1s5Pages[b1s5Ids[1]].includes('0.12 mV') && b1s5Pages[b1s5Ids[1]].includes('0.806 mV') && b1s5Pages[b1s5Ids[1]].includes('20 组')],
+  ['b1-15 失败路径也要可复现 + 归因到文档的某一件套', b1s5Pages[b1s5Ids[1]].includes('失败路径') && b1s5Pages[b1s5Ids[1]].includes('归因')],
+  ['三张图示的 aria-label 带这一批的固定数字', b1s5Svg['manufacturing/breadboard-reference'].includes('132 µV') && b1s5Svg['integration/b1-bom-template'].includes('9.5–10.5 kΩ') && b1s5Svg['integration/acceptance-rerun'].includes('6 组超过判据线（约三分之一）')],
+  ['两章的自测题库都渲染（题面出现在页面上）', b1s5Ids.every((id) => {
+    const disc = { 'b1-14-breadboard-habits': 'manufacturing', 'b1-15-b1-acceptance-and-docs': 'integration' }[id];
+    const qz = JSON.parse(fs.readFileSync(path.join(CONTENT, 'quizzes', disc, `${id}.json`), 'utf8'));
+    return b1s5Pages[id].includes(qz.questions[0].question);
+  })],
+  ['两章都写全判据的条件列（条件 + 次数 + 测量方法）', b1s5Ids.every((id) => b1s5Pages[id].includes('条件'))],
+  ['B1 s5 外链视频只做跳转（两个视频 ID 出现在页面上）', b1s5Pages[b1s5Ids[0]].includes('6WReFkfrUIk') && b1s5Pages[b1s5Ids[1]].includes('HhaPj1HE0Io')],
+];
+for (const [name, ok] of b1s5Checks) {
+  if (!ok) fail++;
+  console.log(`${ok ? '✓' : '✗'} ${name}`);
+}
+
 // 图示文件名是单一来源：同名不能画两组数。这一条守的是第三批改名的三个文件
 // （duty-cycle-50-percent / rc-filter-1k-100uf / power-budget-board 分别让给 b3-03 与 b3-06），
-// 以及第四批的四张新图（batch 4 的四个名字先与已有的 68 个比对过，无冲突）。
-const s3Names = ['gpio-source-sink', 'first-loop', 'duty-cycle-50-percent', 'rc-filter-1k-100uf', 'adc-steps', 'adc-reference-mismatch', 'power-budget-board', 'usb-current-limit', 'voltage-divider-meter-loading', 'potentiometer-wiper', 'averaging-histogram', 'first-signal-chain'];
+// 第四批的四张新图，以及第五批的三张新图（12 + 3 = 15 个名字先与已有的 svg 文件比对过，无冲突）。
+const figureNames = ['gpio-source-sink', 'first-loop', 'duty-cycle-50-percent', 'rc-filter-1k-100uf', 'adc-steps', 'adc-reference-mismatch', 'power-budget-board', 'usb-current-limit', 'voltage-divider-meter-loading', 'potentiometer-wiper', 'averaging-histogram', 'first-signal-chain', 'breadboard-reference', 'b1-bom-template', 'acceptance-rerun'];
 function walk(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
     e.isDirectory() ? walk(path.join(dir, e.name)) : (e.name.endsWith('.mdx') ? [path.join(dir, e.name)] : []));
@@ -584,12 +629,12 @@ for (const file of walk(path.join(CONTENT, 'lessons'))) {
     (nameUsers[m[1]] ??= new Set()).add(owner);
   }
 }
-const nameProblems = s3Names.filter((n) => (nameUsers[n]?.size ?? 0) > 1);
+const nameProblems = figureNames.filter((n) => (nameUsers[n]?.size ?? 0) > 1);
 if (nameProblems.length) {
   fail += nameProblems.length;
   nameProblems.forEach((n) => console.log(`✗ 图示文件名被两个章共用：${n}`));
 } else {
-  console.log(`✓ ${s3Names.length} 张图示文件名各自只有一个主人（同名不画两组数）`);
+  console.log(`✓ ${figureNames.length} 张图示文件名各自只有一个主人（同名不画两组数）`);
 }
 
 process.exit(fail ? 1 : 0);

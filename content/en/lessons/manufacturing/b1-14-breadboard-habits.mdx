@@ -1,0 +1,107 @@
+---
+id: b1-14-breadboard-habits
+title:
+  zh: 面包板上的地是一排孔·装配习惯决定故障能不能定位
+  en: "The Ground on a Breadboard Is a Row of Holes: Assembly Habits Decide Whether a Fault Can Be Located"
+level: L0
+discipline: manufacturing
+build: b1-board-lights
+stage: s5-first-project-docs
+prereqs: [b1-13-first-signal-chain, b1-06-reference-point]
+media:
+  - name: breadboard-reference
+    type: svg
+    src: assets/svg/manufacturing/breadboard-reference.svg
+    caption: "The same row of holes read against two references: the jumper body of about 0.1 Ω and 2 contacts of about 0.15 Ω each make 0.40 Ω together; on the divider current of 330 µA that is 132 µV (about 0.16 steps, which cannot be judged), and on the 31.8 mA of the LED loop it is 12.7 mV (about 16 steps, which can be judged); a single-point reference is one thick wire to the same point, while two ground connections turn 100 mA through 0.1 Ω into 10 mV."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/manufacturing/b1-14-breadboard-habits.json
+hands_on:
+  materials:
+    - "ESP32 board (3.3 V supply, 12 bit ADC)"
+    - "breadboard and jumper wires (jumper body about 0.1 Ω, each contact about 0.15 Ω)"
+    - "multimeter (continuity buzzer threshold about 30 Ω, voltage range input impedance 10 MΩ)"
+    - "10 kΩ potentiometer held still at 50%, with a 220 Ω resistor and a red LED"
+    - "record table (10 reruns, four columns: position, reading, number of samples, scatter)"
+  steps:
+    - "Rebuild the signal chain of s4 to the written standard: a single-point reference is one thick wire to the same point, with no cross-jump; give every node a number, and match each number to a line of the BOM."
+    - "Calculate the divider branch first: the jumper and contacts together are 0.40 Ω, which on the divider current of 330 µA gives 132 µV, and dividing by the step of 0.806 mV gives 0.16; write 'cannot be judged' into the record table rather than writing that the resistance is small."
+    - "Connect the LED branch (220 Ω, 31.8 mA) and calculate on the same 0.40 Ω: 12.7 mV, about 16 steps, and that one can be judged (from b1-02); write the two branches separately, not on one line."
+    - "Measure the same jumper on the buzzer range: if it sounds it only shows that the resistance is below 30 Ω (from b1-05), so write 'whether the reference point holds cannot be read' into the conditions of the criterion."
+    - "Deliberately create an intermittent contact fault (insert the pin halfway) and locate it with 'the reading changes when touched', writing the symptom and the reproduction conditions into the record table (the physical layer of b3-16)."
+    - "Run 10 samples at a sampling rate of 1 kHz and record the scatter; the criterion line is 3 steps (2.42 mV), the expectation of 2.3 mV is 0.12 mV below the line, so only the distribution of 20 groups can be judged (from b1-12)."
+  expected: "The scatter of the 10 reruns falls within 2.42 mV (3 steps); the criterion for a contact fault is 'the reading changes when touched', not the static 132 µV. Fill the conditions in the record table (jumper body, contact resistance, reference point, sampling rate, number of samples, measurement method), and every reading must match a line of the BOM (from b1-15)."
+pitfalls:
+  - "A cross-jump makes a ground loop: with two ground connections, 100 mA through 0.1 Ω gives 10 mV between the two points (about 12 steps); with single-point grounding this term is 0 (from b1-06)."
+  - "Taking the buzzer as proof that the reference point holds: the buzzer is a threshold criterion, sounding below about 30 Ω, with a resolution of 9.9 mV (about 12 steps), which is wider than the criterion line of 2.42 mV."
+  - "Treating 0.40 Ω as one number: the same 0.40 Ω is 132 µV at 330 µA (cannot be judged) and 12.7 mV at 31.8 mA (can be judged), which are two criteria."
+  - "Accepting only on the successful path: if the reproduction conditions of the contact fault (which node number, touched or heated, how many times) are not written into the document, the failure path cannot be reproduced (from b1-15)."
+  - "Nodes without numbers: locating a fault depends on 'which numbered node changed its reading'; without numbers you can only remeasure the whole row."
+citations:
+  - title: "How to Use a Breadboard（Science Buddies · Ben Finio，2015-09-17）"
+    url: https://www.youtube.com/watch?v=6WReFkfrUIk
+    license: 引用（未转载原文）
+  - title: "How to Use a Breadboard for Electronics and Circuits（文字教程·哪排孔相连、电源轨的常见接法）"
+    url: https://sciencebuddies.org/science-fair-projects/breadboard-tutorial
+    license: 引用（未转载原文）
+status: published
+updated: 2026-12-01
+---
+
+## 1. One-sentence concept
+
+The ground on a breadboard is a row of holes and the spring clips under them, not an ideal conductor; the assembly habits (single-point reference, wiring, node numbers) decide whether a fault can be located.
+
+## 2. Why learn this
+
+b1-06 says every voltage reading hangs on a chosen point; this chapter puts that point on the breadboard: one thick wire to the same point. Assembly habits are not a tidiness question — they decide whether troubleshooting can stop at one layer (the six layers of b3-16). What B1 delivers is a reproducible chain, and the premise of reproducibility is that every node has a number and that number matches a line in the document (from b1-15).
+
+## 3. Core concepts
+
+**3.1 The same resistance on two currents is two criteria**
+
+The jumper body is about 0.1 Ω with 2 contacts at about 0.15 Ω each, 0.40 Ω together (0.1 + 2 × 0.15 = 0.40). On the divider current of 330 µA (from b1-11) that is 132 µV, and dividing by the step of 0.806 mV gives 0.16, so it cannot be judged; on the 31.8 mA of the LED loop (from b1-02) it is 12.7 mV, about 16 steps, and that one can be judged. The same number hanging on two quantities is two criteria and cannot be written on one line.
+
+**3.2 The buzzer range is a threshold criterion, not a current criterion**
+
+The buzzer sounds below about 30 Ω (from b1-05). 30 Ω × 330 µA = 9.9 mV, about 12 steps, which is wider than the criterion line of 2.42 mV (from b1-12). That it sounds only shows that the resistance is below 30 Ω: a jumper that looks continuous is not the same as a reference point that holds — the first is a behaviour threshold, the second is the reference for a difference between two points.
+
+**3.3 A single-point reference and two ground connections**
+
+A single-point reference is put into practice as one thick wire to the same point, with no cross-jump. With two ground connections, 100 mA of working current through 0.1 Ω of jumper gives 10 mV between the two points (about 12 steps); with single-point grounding this term is 0 (from b1-06).
+
+**3.4 The criterion for a contact fault is a behaviour, not a static value**
+
+The static 132 µV cannot be read out; the criterion that can be judged is 'the reading changes when it is touched' (the physical layer of the six layers in b3-16). Writing the symptom and the reproduction conditions into the record table is what makes the failure path reproducible.
+
+**3.5 Node numbers**
+
+Every node gets one number, matching one line of the BOM. Locating a fault depends on 'which number changed its reading'; without numbers you can only remeasure the whole row (from b1-15).
+
+## 4. Figures and interaction
+
+<Figure name="breadboard-reference" />
+
+The same row of holes gives two reading points under two references. The solid line is the side that can be judged (on 31.8 mA, about 16 steps) and the dashed line is the side that cannot (on 330 µA, about 0.16 steps). No 'jumper error' is drawn, because the same 0.40 Ω is two criteria on two currents.
+
+## 5. Hands-on
+
+<HandsOn />
+
+Fill the four columns of the record table, and write the conditions: jumper body, contact resistance, reference point, sampling rate, number of samples and measurement method. Run the two branches separately: the 132 µV of the divider branch cannot be judged and the 12.7 mV of the LED branch can be judged. Keeping the line that cannot be judged in the table is more reproducible than writing 'the resistance is small'.
+
+## 6. Quiz
+
+<Quiz />
+
+## 7. Common traps and troubleshooting
+
+- **A cross-jump makes a ground loop**: the criterion is how many ground connections there are; with two of them, 100 mA through 0.1 Ω gives 10 mV (about 12 steps).
+- **Taking the buzzer as proof of the reference point**: about 30 Ω is a threshold, and its resolution of 9.9 mV (about 12 steps) is wider than the criterion line of 2.42 mV.
+- **Treating 0.40 Ω as one number**: it is 132 µV on 330 µA and 12.7 mV on 31.8 mA.
+- **Accepting only on the successful path**: if the reproduction conditions of the contact fault are not in the document, the failure path cannot be reproduced (from b1-15).
+- **Nodes without numbers**: locating depends on 'which number changed its reading'.
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figures and the experiment on this page are self-made under CC BY 4.0; external links are citations and summaries only, the original text is not reproduced.

@@ -1,0 +1,121 @@
+---
+id: b1-15-b1-acceptance-and-docs
+title:
+  zh: 文档四件套与验收数字·让另一个人得到同一个数
+  en: "The Four Document Parts and the Acceptance Numbers: Getting the Same Number for Another Person"
+level: L0
+discipline: integration
+build: b1-board-lights
+stage: s5-first-project-docs
+prereqs: [b1-13-first-signal-chain]
+media:
+  - name: b1-bom-template
+    type: svg
+    src: assets/svg/integration/b1-bom-template.svg
+    caption: "The four document parts (BOM, wiring diagram, parameters, acceptance numbers) and the criterion column; what the BOM registers is the quantity that enters the calculation, and the tolerance criterion on this line is that 5% on a 10 kΩ potentiometer is 9.5–10.5 kΩ, so the criterion 'read 10 kΩ' does not hold."
+    source: self-made
+    license: CC BY 4.0
+  - name: acceptance-rerun
+    type: svg
+    src: assets/svg/integration/acceptance-rerun.svg
+    caption: "A second person reruns the document 10 times: the expected scatter is 2.3 mV and the criterion line is 3 steps (2.42 mV); the difference of 0.12 mV is smaller than one step (0.806 mV), so only the distribution of 20 groups can be judged; the sampling rate is 1 kHz and the integration window is 4.5 ms, with the reference point written as the same point."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/integration/b1-15-b1-acceptance-and-docs.json
+hands_on:
+  materials:
+    - "ESP32 board (3.3 V supply, 12 bit ADC)"
+    - "10 kΩ potentiometer held still at 50%, tolerance 5%"
+    - "multimeter (voltage range input impedance 10 MΩ)"
+    - "the four-part document template (BOM, wiring diagram, parameters, acceptance numbers)"
+    - "another person (or yourself three days later) and the same board"
+  steps:
+    - "Upgrade the record table of s4 into the four-part document, with one title line and one criterion column for each part."
+    - "Write the quantity that enters the calculation on the BOM line: 5% on 10 kΩ is 9.5–10.5 kΩ, so the criterion 'read 10 kΩ' does not hold; change it to 'the reading falls within 9.5–10.5 kΩ'."
+    - "In the parameters part write the column that is most often missed: the filter window of 4.5 ms and the sampling rate of 1 kHz, which are usually only in the code."
+    - "In the acceptance numbers part write five items, each with the judgement line, the expected value and the relation of the gap between them to one step; the two boundaries that cannot be judged on a single group (0.41 mV and 0.12 mV) are written as boundaries, not as criteria."
+    - "Hand the document to another person and let them run 10 samples under the full conditions: the same reference point, 20 groups, 1 kHz."
+    - "Record every mismatch and attribute it to one part of the document; the failure path (the contact fault and the groups over the scatter limit) must also be reproducible."
+  expected: "The second person reruns the document 10 times and the scatter falls within 2.42 mV (3 steps); this one can only be judged on the distribution of 20 groups (the expectation of 2.3 mV, the gap of 0.12 mV, the sampling rate of 1 kHz). Each of the four parts takes one mismatch: when the parameters column is missing 4.5 ms, the same group of readings changes from group to group among 20 groups."
+pitfalls:
+  - "Writing acceptance as an adjective ('the reading is stable'): a criterion must be written as a number, the measurement method and the number of samples (from b1-13)."
+  - "Writing a boundary as a criterion: 0.41 mV is 0.51 steps, smaller than one step (0.806 mV), so a single group cannot be judged; the meter error must be written as up to 4 steps (3.22 mV) before it can be judged (from b1-09)."
+  - "Registering only the name of an alternative part, not the quantity: changing 10 kΩ to 100 kΩ moves the meter error from 0.41 mV (about 0.5 steps, cannot be judged) to 4.1 mV (about 5 steps, can be judged), and what changes is whether the criterion can hold."
+  - "Recording only the successful path: if the failure path is not reproducible the acceptance is not reproducible (from b1-14)."
+  - "Different batches of the same part change the threshold and the hysteresis: the batch is written in the source and batch column of the BOM, otherwise the same criterion gives two numbers on two boards."
+citations:
+  - title: "Engineering Documentation（Lorna Jane Mitchell · YOW! London 2022，演讲日期 2022-11-29）"
+    url: https://www.youtube.com/watch?v=HhaPj1HE0Io
+    license: 引用（未转载原文）
+  - title: "YOW! London 2022 议程页（同一场演讲的日期与场次，作为可引用的日期来源）"
+    url: https://yowlondon.com/2022/sessions/2333/slides
+    license: 引用（未转载原文）
+status: published
+updated: 2026-12-01
+---
+
+## 1. One-sentence concept
+
+The four document parts (BOM, wiring diagram, parameters, acceptance numbers) are the premise of "getting the same number for another person" — the part most often missed is the parameters, because it is usually only written in the code.
+
+## 2. Why learn this
+
+What B1 delivers is not a lit board but a reproducible chain plus a document. A criterion is a reading, not an adjective (from b1-13); acceptance is a number plus a number of samples, and it must state the judgement line, the expected value and the relation of the gap between them to the same step. Without the document, the same board gives two numbers in two pairs of hands, and the difference between those two numbers cannot be attributed.
+
+## 3. Core concepts
+
+**3.1 The BOM registers the quantity that enters the calculation**
+
+The four kinds of information in a BOM: identity (part + package + tolerance and polarity direction), quantity including losses, alternative parts registered as the quantity they enter into the calculation, and source and batch. Writing only "10 kΩ" is not enough: 5% on 10 kΩ is 9.5–10.5 kΩ, so the criterion "read 10 kΩ" does not hold (the practice of b3-17, here in its smallest version).
+
+**3.2 The parameters column is the one most often missed**
+
+The filter integration window of 4.5 ms and the sampling rate of 1 kHz are usually only in the code. The period of the window must match the signal being measured (from b1-12): at 1 kHz the window covers 4.5 ms, and only then is a scatter of 10 samples in each of 20 groups comparable. Without this column, the scatter the other person gets is not a scatter under the same conditions.
+
+**3.3 The five acceptance items (each with the judgement line, the expected value and the gap to one step)**
+
+1. The supply margin of 171 mV (the terminal at 3.671 V against the 3.5 V the LDO needs), which can be judged (from b1-10).
+2. The reference point difference of 50 mV, about 62 steps, which can be judged (from b1-06).
+3. The divider midpoint of 1.65 V against the meter reading of 1.64959 V, a difference of 0.41 mV, which is 0.51 steps: this is a boundary that cannot be judged.
+4. The meter error cannot be written as one step or less, it must be written as 4 steps (3.22 mV) before it can be judged (from b1-09).
+5. The scatter of 10 samples is 3 steps or less (2.42 mV); the expectation of 2.3 mV is 0.12 mV below the criterion line, so only the distribution of 20 groups can be judged (from b1-12).
+
+**3.4 Boundaries must be written as boundaries**
+
+Both 0.41 mV and 0.12 mV are smaller than one step (0.806 mV), so a single group cannot be judged. In the document they are written as "a boundary that cannot be judged", together with the note that they can only be judged on a distribution; a boundary written as a criterion gives the person rerunning a criterion that can never be passed.
+
+**3.5 Registering the licence**
+
+External sources are citations and summaries only, the original text is not reproduced; `docs/citations.csv` is generated from the content and not maintained by hand. The figures and the experiment are self-made under CC BY 4.0.
+
+## 4. Figures and interaction
+
+<Figure name="b1-bom-template" />
+
+The fields of the four parts and the criterion column. What the BOM line registers is the quantity that enters the calculation, not the name of a model.
+
+<Figure name="acceptance-rerun" />
+
+The scatter of the 10 reruns by a second person: the expectation of 2.3 mV, the criterion line of 3 steps (2.42 mV), and a gap of 0.12 mV that is smaller than one step (0.806 mV), so the figure draws the distribution of 20 groups rather than a judgement on a single group.
+
+## 5. Hands-on
+
+<HandsOn />
+
+Attribute every mismatch to one part of the document: the parameters column missing 4.5 ms, the BOM missing the tolerance, acceptance written as an adjective, the failure path without reproduction conditions. A mismatch that cannot be attributed to any part means the document is missing that part.
+
+## 6. Quiz
+
+<Quiz />
+
+## 7. Common traps and troubleshooting
+
+- **Acceptance written as an adjective**: a criterion is a number plus the measurement method plus the number of samples (from b1-13).
+- **A boundary taken as a criterion**: 0.41 mV is 0.51 steps and cannot be judged; the meter error must be written as 4 steps (3.22 mV).
+- **An alternative part registered by name only**: changing 10 kΩ to 100 kΩ moves the meter error from 0.41 mV (about 0.5 steps, cannot be judged) to 4.1 mV (about 5 steps, can be judged).
+- **Recording only the successful path**: the failure path cannot be reproduced (from b1-14).
+- **No batch registered**: different batches of the same part change the threshold and the hysteresis, so the same criterion gives two numbers on two boards.
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figures and the experiment on this page are self-made under CC BY 4.0; external links are citations and summaries only, the original text is not reproduced.

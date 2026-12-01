@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 470" role="img" aria-label="第二个人照文档复跑·20 组 × 每组 10 次，采样率 1 kHz、积分窗口 4.5 ms，同一个参考点；判据线 2.42 mV（3 个台阶），期望散布 2.3 mV，差 0.12 mV 小于一个台阶（0.806 mV），所以单组判不出来，只能对 20 组的分布判；图上 20 组里有 6 组超过判据线（约三分之一），单组读数落在同一个台阶内">
+  <style>
+    .axis { fill: none; stroke: var(--c-muted); stroke-width: 1.5; }
+    .bar { fill: color-mix(in srgb, var(--c-signal) 22%, transparent); stroke: var(--c-signal); stroke-width: 1.2; }
+    .bar.over { fill: color-mix(in srgb, var(--c-warn) 20%, transparent); stroke: var(--c-warn); }
+    .line { fill: none; stroke: var(--c-danger); stroke-width: 2; stroke-dasharray: 6 4; }
+    .mean { fill: none; stroke: var(--c-accent); stroke-width: 1.5; stroke-dasharray: 3 3; }
+    .lbl { font: 13px/1.4 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .accent { fill: var(--c-accent); }
+    .signal { fill: var(--c-signal); }
+    .warn { fill: var(--c-warn); }
+    .danger { fill: var(--c-danger); }
+    .note { font: 12px/1.5 ui-monospace, monospace; fill: var(--c-muted); }
+  </style>
+
+  <text class="lbl" x="40" y="34">复跑 20 组 · 每组 10 次 · 判据是分布不是单组</text>
+
+  <line class="axis" x1="40" y1="360" x2="520" y2="360" />
+  <line class="line" x1="40" y1="263" x2="520" y2="263" />
+  <text class="lbl danger" x="40" y="256">判据线 2.42 mV（3 个台阶）</text>
+  <line class="mean" x1="40" y1="268" x2="520" y2="268" />
+  <text class="lbl accent" x="330" y="284">期望散布 2.3 mV · 差 0.12 mV（小于一个台阶 0.806 mV）</text>
+
+  <g>
+    <rect class="bar" x="42" y="276" width="20" height="84" />
+    <rect class="bar over" x="66" y="256" width="20" height="104" />
+    <rect class="bar" x="90" y="284" width="20" height="76" />
+    <rect class="bar" x="114" y="264" width="20" height="96" />
+    <rect class="bar" x="138" y="268" width="20" height="92" />
+    <rect class="bar over" x="162" y="248" width="20" height="112" />
+    <rect class="bar" x="186" y="280" width="20" height="80" />
+    <rect class="bar" x="210" y="272" width="20" height="88" />
+    <rect class="bar over" x="234" y="260" width="20" height="100" />
+    <rect class="bar" x="258" y="268" width="20" height="92" />
+    <rect class="bar over" x="282" y="236" width="20" height="124" />
+    <rect class="bar" x="306" y="288" width="20" height="72" />
+    <rect class="bar" x="330" y="264" width="20" height="96" />
+    <rect class="bar" x="354" y="268" width="20" height="92" />
+    <rect class="bar over" x="378" y="252" width="20" height="108" />
+    <rect class="bar" x="402" y="276" width="20" height="84" />
+    <rect class="bar" x="426" y="268" width="20" height="92" />
+    <rect class="bar over" x="450" y="244" width="20" height="116" />
+    <rect class="bar" x="474" y="280" width="20" height="80" />
+    <rect class="bar" x="498" y="268" width="20" height="92" />
+  </g>
+
+  <text class="note" x="40" y="382">1 mV = 40 px · 判据线在 2.42 mV，期望线在 2.3 mV，两条线之间差 0.12 mV，比一个台阶（0.806 mV）小</text>
+  <text class="note" x="40" y="404">踩线的组（橙色）只有 6 组·单组读数落在同一个台阶内，所以这一条只能对分布判</text>
+  <text class="note" x="40" y="426">条件必须写全·同一个参考点、采样率 1 kHz、积分窗口 4.5 ms、每组 10 次、20 组</text>
+  <text class="note" x="40" y="448">失败路径（接触故障与超散布的组）也要写进文档，否则这一条不可复现（承 b1-14 与 b1-15）</text>
+</svg>

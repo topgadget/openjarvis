@@ -1,0 +1,96 @@
+{
+  "lesson": "b1-15-b1-acceptance-and-docs",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Which of the four document parts is the one most often left out?",
+      "options": [
+        "The BOM",
+        "The acceptance numbers",
+        "The parameters (it is usually written only in the code)",
+        "The wiring diagram"
+      ],
+      "answer": 2,
+      "explain": "The parameters column writes the filter window of 4.5 ms and the sampling rate of 1 kHz; without this column the scatter another person gets is not a scatter under the same conditions (from b1-12).",
+      "focus": "The part most often left out"
+    },
+    {
+      "id": "q2",
+      "question": "Why does the criterion 'read 10 kΩ' not hold?",
+      "options": [
+        "Because the meter is not accurate enough",
+        "Because 5% on 10 kΩ is 9.5–10.5 kΩ",
+        "Because the potentiometer is held at 50%",
+        "Because the tolerance is not written in the BOM"
+      ],
+      "answer": 1,
+      "explain": "Change the criterion to 'the reading falls within 9.5–10.5 kΩ', which is what the BOM registers as the quantity that enters the calculation (from b3-17).",
+      "focus": "Register the quantity that enters the calculation"
+    },
+    {
+      "id": "q3",
+      "question": "Why is 'it ran through' not an acceptance criterion?",
+      "options": [
+        "Because running it through takes many runs",
+        "Because the code version is not registered",
+        "Because only the third run counts as stable",
+        "Because acceptance must state the judgement line, the expected value and the gap between them in relation to the same step (from b1-13)"
+      ],
+      "answer": 3,
+      "explain": "Recording only the successful path is not acceptance: the failure path must be reproducible as well.",
+      "focus": "Running is not acceptance"
+    },
+    {
+      "id": "q4",
+      "question": "Which of the five acceptance items has a gap smaller than one step, so it can only be judged on a distribution?",
+      "options": [
+        "The scatter of 10 samples within 3 steps (2.42 mV), where the expected 2.3 mV is 0.12 mV from the criterion line",
+        "The supply margin of 171 mV",
+        "The reference point difference of 50 mV",
+        "The meter error written as 1 step or less, which can be judged"
+      ],
+      "answer": 0,
+      "explain": "The resolution of a criterion must be better than the quantity being judged: a single group cannot be judged, so only the distribution of 20 groups at 1 kHz can be judged (from b1-12).",
+      "focus": "A gap smaller than one step"
+    },
+    {
+      "id": "q5",
+      "question": "Why can the meter error criterion not be written as '1 step or less'?",
+      "options": [
+        "Because the meter is not calibrated",
+        "Because 0.41 mV is random noise and averaging makes it disappear",
+        "Because 0.41 mV is 0.51 steps, smaller than one step (0.806 mV), so it must be written as 4 steps (3.22 mV) before it can be judged",
+        "Because averaging only makes the reading larger"
+      ],
+      "answer": 2,
+      "explain": "Quantization is not random noise and averaging does not remove a systematic offset; when the judgement line is written as 4 steps, the gap between the expected value and the judgement line must also be written in relation to the same step (from b1-09).",
+      "focus": "The resolution of the criterion and the step"
+    },
+    {
+      "id": "q6",
+      "question": "Which criteria do different batches of the same part change?",
+      "options": [
+        "The width of a step",
+        "The threshold and the hysteresis, so the same criterion gives two numbers on two boards",
+        "The colours of the BOM",
+        "The sampling rate of 1 kHz"
+      ],
+      "answer": 1,
+      "explain": "The batch is written in the source and batch column of the BOM, otherwise the same 10 kΩ gives two readings on two boards (from b1-15).",
+      "focus": "Batches change the threshold and the hysteresis"
+    },
+    {
+      "id": "q7",
+      "question": "When a rerun produces a mismatch, what is used to attribute it?",
+      "options": [
+        "The wiring diagram",
+        "The parameters column",
+        "The acceptance numbers",
+        "One of the four parts: if a mismatch cannot be attributed to any part, the document is missing that part"
+      ],
+      "answer": 3,
+      "explain": "Attribute every mismatch to one part, for example the parameters column missing 4.5 ms, the BOM missing the tolerance, or the failure path without reproduction conditions (from b1-14).",
+      "focus": "Attributing a mismatch to a part of the document"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 470" role="img" aria-label="文档四件套与判据列·BOM 登记的是进入计算的量，10 kΩ 的 5% 是 9.5–10.5 kΩ，所以「读到 10 kΩ」的判据不成立；参数列写滤波窗口 4.5 ms 与采样率 1 kHz；验收列每条写判定线、期望值与两者差同一个台阶的关系">
+  <style>
+    .box { fill: none; stroke: var(--c-accent); stroke-width: 1.5; }
+    .lbl { font: 13px/1.4 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .accent { fill: var(--c-accent); }
+    .signal { fill: var(--c-signal); }
+    .danger { fill: var(--c-danger); }
+    .note { font: 12px/1.5 ui-monospace, monospace; fill: var(--c-muted); }
+  </style>
+
+  <text class="lbl" x="40" y="34">四件套·每一件套对应一种"得到不同的数"</text>
+
+  <g>
+    <rect class="box" x="40" y="52" width="480" height="48" />
+    <text class="lbl accent" x="52" y="72">① BOM·标识 + 封装 + 容差 + 数量含损耗 + 来源与批次</text>
+    <text class="lbl danger" x="52" y="92">10 kΩ 的 5% 是 9.5–10.5 kΩ·「读到 10 kΩ」判据不成立，改写成「读数落在 9.5–10.5 kΩ 内」</text>
+  </g>
+
+  <g>
+    <rect class="box" x="40" y="108" width="480" height="48" />
+    <text class="lbl accent" x="52" y="128">② 接线图·参考点画在图上，标号与 BOM 行对应</text>
+    <text class="lbl muted" x="52" y="148">判据列写读的是哪两点之差、有几处共地（承 b1-06 与 b1-14）</text>
+  </g>
+
+  <g>
+    <rect class="box" x="40" y="164" width="480" height="48" />
+    <text class="lbl accent" x="52" y="184">③ 参数·最常被漏写的一列（通常只在代码里）</text>
+    <text class="lbl danger" x="52" y="204">滤波积分窗口 4.5 ms、采样率 1 kHz·缺这一列时两个人跑出的散布不是同一口径</text>
+  </g>
+
+  <g>
+    <rect class="box" x="40" y="220" width="480" height="70" />
+    <text class="lbl accent" x="52" y="240">④ 验收数字·每条写判定线 + 期望值 + 差与一个台阶的关系</text>
+    <text class="lbl muted" x="52" y="260">电源余量 171 mV（判得出来）·参考点差 50 mV（约 62 台阶）·中点 1.65 V 对表读 1.64959 V</text>
+    <text class="lbl danger" x="52" y="280">表误差写成 ≤ 4 台阶（3.22 mV）才判得出来；10 次散布 ≤ 3 台阶（2.42 mV），期望 2.3 mV，差 0.12 mV</text>
+  </g>
+
+  <g>
+    <rect class="box" x="40" y="298" width="480" height="48" />
+    <text class="lbl signal" x="52" y="318">判据列·边界写成边界，不写成判据</text>
+    <text class="lbl muted" x="52" y="338">0.41 mV（0.51 台阶）与 0.12 mV 都小于一个台阶（0.806 mV），只能对分布判</text>
+  </g>
+
+  <text class="lbl" x="40" y="374">归因·每一处不一致落到某一件套</text>
+  <text class="note" x="40" y="396">缺 ① → 容差不成立；缺 ② → 两点之差没有参考；缺 ③ → 窗口与采样率不可比；缺 ④ → 验收是形容词</text>
+  <text class="note" x="40" y="418">失败路径也要可复现·复现条件写进文档（承 b1-14）</text>
+  <text class="note" x="40" y="440">许可与引用与 BOM 同级·登记表由内容生成（docs/citations.csv），引用只做跳转与摘要</text>
+</svg>

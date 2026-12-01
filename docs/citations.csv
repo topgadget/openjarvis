@@ -40,6 +40,13 @@ c121,自制图示：同一位置读 100 次：单读散布 7.3 mV（9 个台阶�
 c122,"Exponential Moving Average filter（Gergely Bencsik, 2024-03-10）",https://www.youtube.com/watch?v=iPYacJZM5Z0,引用（未转载原文）,b1-12-averaging-noise,外链+摘要,2026-12-01,active
 c123,自制图示：三环各带一条判据读数：电源环 5 V 降到 3.3 V（余量 171 mV）、分压环 10 kΩ 在 50% 的中点 1.65 V（表误差 0.41 mV，判不出来）、ADC 环 10 次平均后 2.3 mV（判据线 3 台阶 2.42 mV，余量 0.12 mV，判不出来）。,content/assets/svg/sensing/first-signal-chain.svg,CC BY 4.0,b1-13-first-signal-chain,自制 svg,2026-12-01,active
 c124,"Understanding and calibrating the offset and gain for ADC systems（Texas Instruments, 2021-09-30）",https://www.youtube.com/watch?v=zARSuyJtHYg,引用（未转载原文）,b1-13-first-signal-chain,外链+摘要,2026-12-01,active
+c125,自制图示：同一排孔在两个参考下的两个读数点：跳线本体约 0.1 Ω 与 2 个触点（每个约 0.15 Ω），合计 0.40 Ω；挂在分压电流 330 µA 上是 132 µV（约 0.16 个台阶，判不出来），挂在 LED 回路的 31.8 mA 上是 12.7 mV（约 16 个台阶，判得出来）；单点参考是落到同一个点的一条粗线，两处共地时 0.1 Ω 上的 100 mA 工作电流给出 10 mV。,content/assets/svg/manufacturing/breadboard-reference.svg,CC BY 4.0,b1-14-breadboard-habits,自制 svg,2026-12-01,active
+c126,How to Use a Breadboard for Electronics and Circuits（文字教程·哪排孔相连、电源轨的常见接法）,https://sciencebuddies.org/science-fair-projects/breadboard-tutorial,引用（未转载原文）,b1-14-breadboard-habits,外链+摘要,2026-12-01,active
+c127,How to Use a Breadboard（Science Buddies · Ben Finio，2015-09-17）,https://www.youtube.com/watch?v=6WReFkfrUIk,引用（未转载原文）,b1-14-breadboard-habits,外链+摘要,2026-12-01,active
+c128,自制图示：第二个人照文档复跑 10 次：期望散布 2.3 mV、判据线 3 个台阶（2.42 mV），差 0.12 mV 小于一个台阶（0.806 mV），只能对 20 组的分布判；采样率 1 kHz、积分窗口 4.5 ms，参考点写明同一个点。,content/assets/svg/integration/acceptance-rerun.svg,CC BY 4.0,b1-15-b1-acceptance-and-docs,自制 svg,2026-12-01,active
+c129,自制图示：文档四件套（BOM、接线图、参数、验收数字）与判据列；BOM 登记的是进入计算的量，本线的容差判据是 10 kΩ 电位器的 5% 等于 9.5–10.5 kΩ，所以「读到 10 kΩ」的判据不成立。,content/assets/svg/integration/b1-bom-template.svg,CC BY 4.0,b1-15-b1-acceptance-and-docs,自制 svg,2026-12-01,active
+c130,Engineering Documentation（Lorna Jane Mitchell · YOW! London 2022，演讲日期 2022-11-29）,https://www.youtube.com/watch?v=HhaPj1HE0Io,引用（未转载原文）,b1-15-b1-acceptance-and-docs,外链+摘要,2026-12-01,active
+c131,YOW! London 2022 议程页（同一场演讲的日期与场次，作为可引用的日期来源）,https://yowlondon.com/2022/sessions/2333/slides,引用（未转载原文）,b1-15-b1-acceptance-and-docs,外链+摘要,2026-12-01,active
 c001,自制图示：电源、电阻与 LED 的串联回路。电流只有一条路径，电阻决定它的大小。,content/assets/svg/electronics/current-loop.svg,CC BY 4.0,b3-01-limiting-current,自制 svg,2026-11-30,active
 c005,"自制图示：两块板各有一个""地""，用导线连起来时，它们是两个点，不是一点。环路里的地电流让参考点本身漂移。",content/assets/svg/electronics/ground-loop.svg,CC BY 4.0,b3-02-voltage-and-ground,自制 svg,2026-11-30,active
 c006,自制图示：同一个中间点，相对底轨读 +3.3 V，相对顶轨读 −1.7 V。数值本身没有意义，差才有意义。,content/assets/svg/electronics/reference-point.svg,CC BY 4.0,b3-02-voltage-and-ground,自制 svg,2026-11-30,active

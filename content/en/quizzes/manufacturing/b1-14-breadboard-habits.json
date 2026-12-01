@@ -1,0 +1,83 @@
+{
+  "lesson": "b1-14-breadboard-habits",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Which line of the assembly standard decides whether a fault can be located?",
+      "options": [
+        "Keeping the power rails in the agreed colours",
+        "One number for every node, with each number matching one line of the document",
+        "Using thick jumpers instead of thin ones",
+        "Checking every joint on the buzzer range before powering up"
+      ],
+      "answer": 1,
+      "explain": "Locating a fault depends on 'which numbered node changed its reading'; without numbers you can only remeasure the whole row (from b1-15).",
+      "focus": "The line that makes a fault locatable"
+    },
+    {
+      "id": "q2",
+      "question": "The jumper body is about 0.1 Ω and each contact about 0.15 Ω, 0.40 Ω together; how is this criterion written?",
+      "options": [
+        "By which current it hangs on: on 330 µA it is 132 µV, on 31.8 mA it is 12.7 mV",
+        "As 'the error is small'",
+        "As '0.40 Ω cannot be judged'",
+        "As '12.7 mV can be judged, so 0.40 Ω can be judged'"
+      ],
+      "answer": 0,
+      "explain": "The same number on two quantities is two criteria: 132 µV divided by the step of 0.806 mV is 0.16, so it cannot be judged, while 12.7 mV is about 16 steps and can be judged.",
+      "focus": "One number on two quantities"
+    },
+    {
+      "id": "q3",
+      "question": "What does it mean when the buzzer sounds?",
+      "options": [
+        "That the jumper is good",
+        "That the difference between the two points is below 10 mV",
+        "It only shows that the resistance is below 30 Ω",
+        "That the divider current is 330 µA"
+      ],
+      "answer": 2,
+      "explain": "The buzzer is a threshold criterion: it sounds below about 30 Ω, with a resolution of 9.9 mV (about 12 steps), which is wider than the criterion line of 2.42 mV (from b1-12).",
+      "focus": "A threshold criterion is not a difference"
+    },
+    {
+      "id": "q4",
+      "question": "How do you write the single-point reference and the two ground connections with numbers?",
+      "options": [
+        "With two ground connections this term is 0",
+        "With two ground connections 100 mA through 0.1 Ω gives 10 mV (about 12 steps); with single-point grounding this term is 0",
+        "With single-point grounding the difference is 10 mV",
+        "With two ground connections the difference is 0.40 Ω"
+      ],
+      "answer": 1,
+      "explain": "The criterion states how many ground connections there are: 100 mA × 0.1 Ω = 10 mV (from b1-06), and only with single-point grounding is this term 0.",
+      "focus": "How many ground connections"
+    },
+    {
+      "id": "q5",
+      "question": "Why is 'a jumper that looks continuous' not the same as 'a reference point that holds'?",
+      "options": [
+        "Because the jumper is too thin",
+        "Because the buzzer does not sound",
+        "Because the difference between the two points does not change",
+        "Because the first is a behaviour threshold and the second is the reference for a difference between two points (from b1-05 and b1-06)"
+      ],
+      "answer": 3,
+      "explain": "The buzzer only gives a judgement of 'below the threshold'; a reference point is a chosen point, and the criterion must state which two points the difference is read between (from b1-06).",
+      "focus": "A behaviour threshold is not a reference point"
+    },
+    {
+      "id": "q6",
+      "question": "What is the criterion for a contact fault?",
+      "options": [
+        "The reading changes when it is touched",
+        "The static resistance is below 30 Ω",
+        "The visual inspection passes",
+        "The reading is stable after a new jumper is fitted"
+      ],
+      "answer": 0,
+      "explain": "The static 132 µV cannot be read out; the criterion for this layer is a behaviour (the physical layer of b3-16).",
+      "focus": "The behavioural criterion for a contact fault"
+    }
+  ]
+}
