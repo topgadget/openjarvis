@@ -1,0 +1,97 @@
+---
+id: b4-02-absolute-encoder-resolution
+title:
+  zh: 判据的分辨率必须优于要判定的量；编码器自己给的计数是它的格，8 行里只有 0.230 mm 的 11.5 个格判得出来，同一条判定线按 10 bit 是 0.543 个格判不出来
+  en: "The Resolution of a Criterion Must Be Better Than the Quantity Being Judged: the Counts the Encoder Gives Are Its Own Marks, and of the 8 Lines Only 0.230 mm as 11.5 Marks Can Be Judged, While the Same Judgement Line on 10 Bit Is 0.543 Marks Which Cannot Be Judged"
+level: L2
+discipline: sensing
+build: b4-gripper-arm
+stage: s1-joints-and-encoders
+prereqs: [b4-01-joint-servos-and-duty]
+media:
+  - name: encoder-arc-resolution
+    type: svg
+    src: assets/svg/sensing/encoder-arc-resolution.svg
+    caption: "Item ①: the caliper gives 0.02 mm (the marks of a criterion come from the instrument) and the encoder (the marks of a criterion come from the counts it gives itself); the 150 mm is a conversion convention. Item ②: 1 count is the mark the encoder gives itself, and it is equal to 1.0 mark, so it is not judged. Item ③: the reading 0.230 mm is 11.5 marks, which can be judged, and the marks are given by the caliper and the 150 mm convention together. Item ④: the judgement line 0.5 mm on the lower-resolution machine is 0.543 marks, smaller than 1 mark, so it cannot be judged. Item ⑤: on the higher-resolution machine it is 2.17 marks, which can be judged. Item ⑥: this page must show both the item that can be judged and the item that cannot be judged. Item ⑦: bars are drawn to scale of the numbers, and the marks are the bar lengths. Item ⑧: the figure carries no number that is not in the caption and no section number."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/sensing/b4-02-absolute-encoder-resolution.json
+hands_on:
+  materials:
+    - "The 12 bit single-turn absolute encoder (1 count is its own mark) compared with the 10 bit one; the caliper at 0.02 mm (carried from b2-10) measures the arc length at the arm end, and the 150 mm is a conversion convention (carried from b2-14)"
+    - "The same joint approaches the same angle from one direction 10 times, the spread of 2 counts is written on the spread row, and the criterion row must state the count 10 (carried from b2-16)"
+    - "The record table has 4 columns: item, number, measurement method, count; the resolution row is the mark the instrument gives itself and the spread row is the reading of 10 readings, and the 2 rows cannot be merged (carried from b2-02)"
+    - "When the encoder is mounted on the motor side that row is written as a convention (it is not a reading at the output side), and the reading at the output side is written on another row, 1 row (carried from b2-15)"
+  steps:
+    - "First compute the mark of the 12 bit: 360 / 4096 = 0.087891 (the intermediate value at four places), displayed as 0.0879° per count - this row is the mark the instrument gives itself, so it is equal to 1.0 mark and is not judged (carried from b2-06)."
+    - "Convert 1 count through the 150 mm into an arc length: 0.087891 × 0.017453 × 150 = 0.230093 (the intermediate value at four places), displayed as 0.230 mm, which is 11.5 marks on the caliper and can be judged; the marks are given by the caliper and the 150 mm convention together (carried from b2-14)."
+    - "Write the judgement line 0.5 mm on 2 rows: on the 10 bit machine it is 0.543 marks (the intermediate value 0.5430), smaller than 1 mark, so it cannot be judged; on the 12 bit machine it is 2.17 marks, which can be judged (carried from b2-06)."
+    - "Run 10 one-direction approaches, the spread is 2 counts (0.460 mm, 23.0 marks), which can be judged; the spread of the approach from the other direction is written on another row, 1 row, and cannot be merged with the one-direction row (carried from b2-17)."
+    - "The 1 count on the motor side converted by the reduction ratio 8 is 0.0110° (the intermediate value at four places); that row is a convention and not a reading at the output side (carried from b2-15), and it is written on the attribution row."
+    - "If any 1 item does not match, attribute it to some 1 chapter of s1, write it in the attribution row of the record table, not in an adjective (carried from b2-12)."
+  expected: "The criteria are written on 2 instruments: the encoder gives its own counts and the caliper gives the marks of the arc length. 1 count is equal to 1.0 mark, so it is not judged (carried from b2-06); the reading 0.230 mm is 11.5 marks, which can be judged. The judgement line 0.5 mm on the lower-resolution machine is 0.543 marks, which cannot be judged, and on the higher-resolution machine it is 2.17 marks, which can be judged. The spread of 2 counts over 10 one-direction approaches (23.0 marks) can be judged, and the criterion row must state the count 10 (carried from b2-16). The same page must show both the item that can be judged and the item that cannot be judged."
+pitfalls:
+  - "Treating 12 bit as accuracy: the resolution is the mark the instrument gives, and accuracy is another account (carried from b2-06)."
+  - "Treating 1 count as judged: it is equal to 1.0 mark, and without a spread it is not judged (carried from b2-06)."
+  - "A conversion row without the arm length: the marks of 0.230 mm are given by the caliper and the 150 mm convention together (carried from b2-14)."
+  - "Not stating the count on the criterion row: the 2 counts are the spread of 10 readings, not the mark given by an instrument (carried from b2-16)."
+  - "Treating the count on the motor side as the position at the output side: the reduction ratio 8 and the clearance are 2 accounts (carried from b2-15)."
+  - "Using the old coordinates after a power cut on an incremental encoder: the reference point is lost and the reading becomes the difference of 2 reference points (carried from b1-13)."
+citations:
+  - title: "Wikipedia-VideoWiki-Incremental Encoder（Wikimedia Commons 文件页 · VideoWiki 脚本所列作者 · 它画的是增量式编码器如何数计数，不画判据——判据写在计数与判定线的比较上）"
+    url: https://commons.wikimedia.org/wiki/File:Wikipedia-VideoWiki-Incremental_Encoder.webm
+    license: CC BY 4.0
+status: published
+updated: 2026-12-02
+---
+
+## 1. One-sentence concept
+
+The resolution of a criterion must be better than the quantity being judged. On the 12 bit single-turn absolute encoder 1 count is 0.0879° (360 / 4096), converted through the 150 mm into an arc length of 0.230 mm, which is 11.5 marks on the caliper and can be judged; the same judgement line of 0.5 mm on the 10 bit machine is only 0.543 marks, smaller than 1 mark, so it cannot be judged. 1 count is the encoder's own mark, and it is equal to 1.0 mark, so it is not judged.
+
+## 2. Why learn it
+
+Carried from b2-06 (being equal to 1 mark is not judged) applied to the mark the encoder gives itself: 1 count is 1.0 mark; carried from b2-14 (the marks are given by the instrument and the convention together) applied to the 150 mm conversion; carried from b2-16 (the criterion row must state the count) applied to the 10 one-direction approaches; carried from b2-15 (the reading on the motor side and the reading at the output side are 2 accounts) applied to the conversion by the reduction ratio 8; carried from b1-13 (a reading hangs on a reference point) applied to the position after a power cut; carried from b2-12 (a calculated quantity has no instrument giving it marks) applied to the distinction between resolution and accuracy - the resolution is given by the encoder itself and the accuracy is given by the spread. The order of rounding stays as it was (multiply first, then round, keep the intermediate value to four places, display three): 360 / 4096 = 0.087891 displayed as 0.0879; 0.087891 × 0.017453 × 150 = 0.230093 displayed as 0.230 mm; 0.230093 / 0.02 = 11.505 displayed as 11.5, and dividing the displayed 0.230 mm also gives 11.5, so the two paths agree at the third place. The same page must show both items at once: item ③ and item ⑤ can be judged, item ② and item ④ cannot be judged; the marks in items ④ and ⑤ are the marks of the judgement line, given by the caliper and the judgement line together (carried from the convention participation of b2-04).
+
+## 3. Core ideas
+
+**3.1 The mark an instrument gives itself**
+
+The encoder's mark is 1 count, and no other instrument counts it, so it is equal to 1.0 mark and is not judged (carried from b2-06). The caliper gives 0.02 mm and can measure the arc length, so the arc length row has a bar. The 2 instruments each hold 1 row and cannot be merged.
+
+**3.2 2 resolutions on the same machine**
+
+On the 12 bit: 1 count is 0.0879°, converted through the 150 mm into 0.230 mm, which is 11.5 marks and can be judged. On the 10 bit: 1 count is 0.3516° (the intermediate value at four places), converted through the 150 mm into 0.920 mm, which is 46.0 marks - but the judgement line of 0.5 mm on that machine is only 0.543 marks, smaller than 1 mark, so it cannot be judged. When the judgement line itself has no instrument giving it marks, it can only be written on the judgement line row (carried from b2-08).
+
+**3.3 Which end it is mounted on**
+
+The 1 count on the motor side, converted by the reduction ratio 8, is 0.0110° (the intermediate value at four places); that row is a convention and not a reading at the output side (carried from b2-15). The difference between absolute and incremental lies after a power cut: the absolute keeps the position, the incremental loses the reference point and the reading becomes the difference of 2 reference points (carried from b1-13).
+
+## 4. Figure and interaction
+
+<Figure name="encoder-arc-resolution" />
+
+The figure draws 8 lines: item ① is the instrument's resolution unit and the conversion convention, item ② is the mark the instrument gives itself so it is equal to 1.0 mark (not judged), item ③ can be judged, item ④ cannot be judged, item ⑤ can be judged, item ⑥ is the statement that the same page must show 2 items at once, item ⑦ is the scale written as prose rather than a pixel count, and item ⑧ is that the figure carries no number that is not in the caption. The row order on the figure matches the item order of the caption, and the numbers within an item are written in ascending order.
+
+## 5. The hands-on test
+
+<HandsOn />
+
+Run 10 one-direction approaches with the record table: the resolution is written on the instrument row and the spread on the count row, and the 2 rows cannot be merged. If any 1 item does not match, attribute it to some 1 chapter of s1, write it in the attribution row, not in an adjective. The same page must show both "the item that can be judged" and "the item that cannot be judged" - that contrast is the criterion convention of this chapter.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common traps and troubleshooting
+
+- **Treating 12 bit as accuracy**: the resolution is the mark the instrument gives (carried from b2-06).
+- **Treating 1 count as judged**: it is equal to 1.0 mark (carried from b2-06).
+- **A conversion row without the arm length**: the marks are given by the caliper and the 150 mm convention together (carried from b2-14).
+- **Not stating the count on the criterion row**: the 2 counts are the spread of 10 readings (carried from b2-16).
+- **Treating the count on the motor side as the position at the output side**: the reduction ratio 8 and the clearance are 2 accounts (carried from b2-15).
+- **Using the old coordinates after a power cut**: the reference point is lost (carried from b1-13).
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figure and the experiment on this page are self-made under CC BY 4.0; external links are only pointers plus a summary, the original text is not reproduced. The content date of that external file is 2019-08-31 (the file page) and its first upload date is 2019-07-28 (the oldest revision).

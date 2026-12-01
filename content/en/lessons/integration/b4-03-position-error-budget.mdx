@@ -1,0 +1,107 @@
+---
+id: b4-03-position-error-budget
+title:
+  zh: 误差预算表把 4 个来源相加是 0.500 mm，等于卡尺的 25.0 个格；同一个读数 0.020 mm 按千分尺是 4.0 个格判得出来、按卡尺是 1.0 个格判不出来，11 行里只有换向接近那条写在验收排除行
+  en: "The Error Budget Table Adds 4 Sources to 0.500 mm, Which Is 25.0 Marks on the Caliper: the Same Reading of 0.020 mm Is 4.0 Marks on the Micrometer and Can Be Judged but 1.0 Mark on the Caliper and Cannot Be Judged, and of the 11 Lines Only the Approach-from-the-Other-Direction Item Is Written on the Acceptance Exclusion Row"
+level: L2
+discipline: integration
+build: b4-gripper-arm
+stage: s1-joints-and-encoders
+prereqs: [b4-01-joint-servos-and-duty, b4-02-absolute-encoder-resolution]
+media:
+  - name: error-budget-bar
+    type: svg
+    src: assets/svg/integration/error-budget-bar.svg
+    caption: "Item ①: the micrometer gives 0.005 mm and the caliper gives 0.02 mm (the marks of a criterion come from the instrument); the judgement line of 0.5 mm is a document convention; the 150 mm is a conversion convention. Item ②: the deflection reading of 0.020 mm is 4.0 marks on the micrometer, which can be judged. Item ③: the deflection reading of 0.020 mm is 1.0 mark on the caliper, so it cannot be judged. Item ④: the item written on the acceptance exclusion row does not enter the total, so that row has no bar. Item ⑤: the encoder row reads 0.230 mm, which is 11.5 marks, and can be judged. Item ⑥: the positioning row reads 0.150 mm, which is 7.50 marks, and can be judged. Item ⑦: the preload row reads 0.100 mm, which is 5.00 marks, and can be judged. Item ⑧: the total of 0.500 mm is 25.0 marks, which can be judged, and it is computed from the quantities written on this page. Item ⑨: the attribution rows cannot be merged - the encoder row is attributed to the encoder and the assembly row to the caliper. Item ⑩: bars are drawn to scale of the numbers, and the marks are the bar lengths. Item ⑪: the figure carries no number that is not in the caption and no section number."
+    source: self-made
+    license: CC BY 4.0
+  - name: approach-direction
+    type: svg
+    src: assets/svg/integration/approach-direction.svg
+    caption: "Item ①: the caliper gives 0.02 mm (the marks of a criterion come from the instrument); the judgement line of 0.5 mm is a document convention; the 120 mm is a conversion convention. Item ②: the single-direction approach reads 0.150 mm, which is 7.50 marks and can be judged. Item ③: the approach from the other direction is written on the acceptance exclusion row, so it does not enter the total and has no bar. Item ④: a single reversal is a count, so that row has no bar and cannot be judged. Item ⑤: this page must show both the item that can be judged and the item that cannot be judged. Item ⑥: bars are drawn to scale of the numbers, and the marks are the bar lengths. Item ⑦: the figure carries no number that is not in the caption and no section number."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/integration/b4-03-position-error-budget.json
+hands_on:
+  materials:
+    - "The vernier caliper (resolution unit 0.02 mm, carried from b2-10) and the micrometer (0.005 mm, carried from b2-18) measure the same batch of 10 sample blocks; the 150 mm is a conversion convention (carried from b2-14)"
+    - "The judgement line of 0.5 mm is a document convention (carried from b2-08), written on the judgement line row; the same reading of 0.020 mm is 4.0 marks on the micrometer and 1.0 mark on the caliper, written on 2 rows (carried from b2-18)"
+    - "The record table has 4 columns: item, number, measurement method, count; the total row is computed from the quantities written on this page, so no instrument gives it marks (carried from b2-12)"
+    - "The approach from the other direction is written on the acceptance exclusion row and does not enter the total; a single reversal is written on the counting row, and that row has no bar (carried from b2-02)"
+  steps:
+    - "Write the 4 sources on 4 rows: the encoder 0.230 mm, the positioning 0.150 mm, the deflection 0.020 mm and the preload 0.100 mm, and write the instrument and the count on each row."
+    - "Write the total 0.230 + 0.150 + 0.020 + 0.100 = 0.500 mm on the total row, which is 25.0 marks on the caliper and can be judged - the number on this row is computed from the quantities written on this page (carried from b2-12)."
+    - "Read the same batch of 10 sample blocks with the micrometer and the caliper: the deflection of 0.020 mm is 4.0 marks on the micrometer, which can be judged, and on the caliper it is 1.0 mark, equal to 1 mark, so it is not judged (carried from b2-06 and carried from b2-18)."
+    - "Write the judgement line of 0.5 mm on the judgement line row (it is a document convention and no instrument gives it marks), and write the same reading on 2 rows: the micrometer row and the caliper row (carried from b2-18)."
+    - "Write the preload of 0.100 mm on the preload row (5.00 marks, caliper), which is 2.00 marks on the feeler gauge at 0.05 mm and can be judged (carried from b2-07)."
+    - "Write the approach from the other direction on the acceptance exclusion row and a single reversal on the counting row, and the 2 rows cannot be merged (carried from b2-02); the dead zone of 3° converted through the 120 mm arm into 6.28 mm is written on the exclusion row and does not enter the total."
+  expected: "The total of 0.500 mm is 25.0 marks on the caliper, which can be judged, and it is computed from the quantities written on this page (carried from b2-12). The same reading of 0.020 mm (the deflection) is 4.0 marks on the micrometer and can be judged, and 1.0 mark on the caliper, equal to 1 mark, so it is not judged (carried from b2-06). The judgement line of 0.5 mm is written on the judgement line row (carried from b2-08). The preload of 0.100 mm is 5.00 marks (caliper) and 2.00 marks on the feeler gauge (carried from b2-07). The approach from the other direction is written on the acceptance exclusion row, so it does not enter the total; a single reversal is a count and has no bar (carried from b2-02). The same page must show both the item that can be judged and the item that cannot be judged."
+pitfalls:
+  - "Treating the total as an instrument reading: the 0.500 mm is computed from the quantities written on this page, and no instrument gives it marks (carried from b2-12)."
+  - "Treating the judgement line as the marks of a criterion: the 0.5 mm is a document convention, and the marks are given by the instrument that measures it (carried from b2-18)."
+  - "Treating 1.0 mark as judged: the deflection on the caliper is exactly 1.0 mark (carried from b2-06)."
+  - "Merging the attribution: the encoder row and the assembly row cannot be merged (carried from b2-12)."
+  - "Carrying a number from the exclusion row into the total: the approach from the other direction does not enter the total, so it has no bar (carried from b2-02)."
+  - "A conversion row without the arm length: the marks of the 6.28 mm are given by the caliper and the 120 mm convention together (carried from b2-14)."
+citations:
+  - title: "Zero-error-in-physics（Wikimedia Commons 文件页 · Mosborne01 · 它画的是归零后剩下的误差留在哪一行——读数行的格由仪器给，算出来的合计行没有条长）"
+    url: https://commons.wikimedia.org/wiki/File:Zero-error-in-physics.ogv
+    license: CC BY-SA 3.0
+status: published
+updated: 2026-12-02
+---
+
+## 1. One-sentence concept
+
+The error budget table adds 4 sources: the encoder 0.230 mm, the positioning 0.150 mm, the deflection 0.020 mm and the preload 0.100 mm, and the total is 0.500 mm, which is 25.0 marks on the caliper and can be judged. The same reading of 0.020 mm (the deflection) is 4.0 marks on the micrometer and can be judged, and 1.0 mark on the caliper, equal to 1 mark, so it is not judged; the judgement line of 0.5 mm is a document convention written on the judgement line row. The 3° of the approach from the other direction, converted through the 120 mm arm into 6.28 mm, is written on the acceptance exclusion row and does not enter the total.
+
+## 2. Why learn it
+
+Carried from b2-18 (the marks of a judgement line are given by the instrument that measures it, and the same reading on 2 instruments is 2 rows) is the criterion convention of this chapter, applied to the deflection reading of 0.020 mm: 4.0 marks on the micrometer and 1.0 mark on the caliper; carried from b2-12 (a calculated quantity has no instrument giving it marks, so that row has no bar) is applied to the total row - the 25.0 marks are computed from the quantities written on this page; carried from b2-14 (the marks are given by the instrument and the conversion convention together) is applied to the 2 arms of 150 mm and 120 mm; carried from b2-06 (being equal to 1 mark is not judged) is applied to the deflection row on the caliper; carried from b2-02 (a discrete count and a measurement criterion are written on 2 rows) is applied to the single reversal row; carried from b2-08 (what can only be written as an upper bound cannot be a criterion) is applied to the exclusion row. The order of rounding stays as it was (multiply first, then round, keep the intermediate value to four places, display three): 0.087891 × 0.017453 × 150 = 0.230093 displayed as 0.230; 3 × 0.017453 × 120 = 0.6283 displayed as 6.28 mm, and the 6.3 in the outline is a display of 2 places and not the convention of this page; 0.5 / 0.02 = 25.0; 0.230 + 0.150 + 0.020 + 0.100 = 0.500, and these 4 numbers are all displayed values on this page, so the total is computed from the numbers written on the same page. The same page must show both items at once: item ② and items ⑤⑥⑦⑧ can be judged, while item ③ cannot be judged.
+
+## 3. Core ideas
+
+**3.1 4 source rows and 1 total row**
+
+The encoder row is attributed to the encoder (1 count is the mark it gives, carried from b4-02); the 3 rows of positioning, deflection and preload are attributed to the caliper (carried from b2-10). The total row has no instrument giving it marks, so that row on the figure has no bar - it is computed from the quantities written on this page (carried from b2-12).
+
+**3.2 The same reading on 2 instruments is 2 rows**
+
+The judgement line of 0.5 mm is a document convention (carried from b2-08), and no instrument gives it marks, so it is written on the judgement line row. The same reading of 0.020 mm is 4.0 marks on the micrometer and can be judged, and 1.0 mark on the caliper, equal to 1 mark, so it is not judged (carried from b2-06). These 2 mark counts come from 2 instruments and are written on 2 rows, which cannot be merged (carried from b2-18).
+
+**3.3 The exclusion row**
+
+The 3° of the approach from the other direction is 6.28 mm through the 120 mm arm (the intermediate value 0.6283), written on the acceptance exclusion row, and it does not enter the total (carried from b2-08). Whether a single reversal changes or does not change is a count, so that row has no bar (carried from b2-02). The preload of 0.100 mm is 5.00 marks (caliper) and 2.00 marks on the feeler gauge at 0.05 mm (carried from b2-07) - these 2 mark counts come from 2 instruments on the same machine, and they are written on 2 rows.
+
+## 4. Figure and interaction
+
+<Figure name="error-budget-bar" />
+
+The figure draws 11 lines: item ① is the instrument's resolution unit and the conversion convention, item ④ is the item written on the acceptance exclusion row so it has no bar, 6 items are criteria (item ③ cannot be judged), item ⑨ is the attribution statement, item ⑩ is the scale written as prose rather than a pixel count, and item ⑪ is that the figure carries no number that is not in the caption. The row order on the figure matches the item order of the caption, and the numbers within an item are written in ascending order.
+
+<Figure name="approach-direction" />
+
+The figure draws 7 lines: item ① is the instrument's resolution unit and the conversion convention, item ② can be judged, item ③ is written on the acceptance exclusion row so it has no bar, item ④ is the counting row so it has no bar, item ⑤ is the statement that the same page must show 2 items at once, item ⑥ is the scale written as prose rather than a pixel count, and item ⑦ is that the figure carries no number that is not in the caption. The row order on the figure matches the item order of the caption, and the numbers within an item are written in ascending order.
+
+## 5. The hands-on test
+
+<HandsOn />
+
+Run the batch of 10 sample blocks with the record table: the 4 sources are written on 4 rows, the total on the calculated row, and the same reading on 2 rows for the 2 instruments. If any 1 item does not match, attribute it to some 1 chapter of s1, write it in the attribution row, not in an adjective. The same page must show both "the item that can be judged" and "the item that cannot be judged" - that contrast is the criterion convention of this chapter.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common traps and troubleshooting
+
+- **Treating the total as an instrument reading**: the 25.0 marks are computed from the quantities written on this page (carried from b2-12).
+- **Treating the judgement line as the marks of a criterion**: the 0.5 mm is a document convention (carried from b2-18).
+- **Treating 1.0 mark as judged**: the deflection on the caliper is exactly 1.0 mark (carried from b2-06).
+- **Merging the attribution**: the encoder row and the assembly row cannot be merged (carried from b2-12).
+- **Carrying a number from the exclusion row into the total**: the approach from the other direction does not enter the total (carried from b2-02).
+- **A conversion row without the arm length**: the marks of the 6.28 mm are given by the caliper and the 120 mm convention together (carried from b2-14).
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figure and the experiment on this page are self-made under CC BY 4.0; external links are only pointers plus a summary, the original text is not reproduced. The content date and the first upload date of that external file are both 2011-05-27.

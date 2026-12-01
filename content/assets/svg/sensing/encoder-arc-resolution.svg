@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 286" role="img" aria-label="第①条：卡尺给 0.02 mm（判据的格由仪器给）、编码器（判据的格由它自己给的计数）；150 mm 是折算口径。第②条：1 个计数就是编码器自己给的格，它等于 1.0 个格，不算判得出来。第③条：读 0.230 mm 是 11.5 个格，判得出来，格由卡尺与 150 mm 口径共同给。第④条：判定线 0.5 mm 按低分辨率那台是 0.543 个格，比 1 个格小，判不出来。第⑤条：按高分辨率那台是 2.17 个格，判得出来。第⑥条：本页必须同时出现判得出来的那条与判不出来的那条。第⑦条：条长按数字按比例画，格数即条长。第⑧条：图上不出现不属于图注的数字、不出现章节编号。">
+  <style>
+    .bar { fill: color-mix(in srgb, var(--c-accent) 20%, transparent); stroke: var(--c-accent); stroke-width: 1.5; }
+    .bar2 { fill: color-mix(in srgb, var(--c-warn) 18%, transparent); stroke: var(--c-warn); stroke-width: 1.5; }
+    .bar3 { fill: color-mix(in srgb, var(--c-muted) 18%, transparent); stroke: var(--c-muted); stroke-width: 1.5; }
+    .bar4 { fill: color-mix(in srgb, var(--c-danger) 16%, transparent); stroke: var(--c-danger); stroke-width: 1.5; }
+    .lbl { font: 13px/1.4 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .accent { fill: var(--c-accent); }
+    .warn { fill: var(--c-warn); }
+    .danger { fill: var(--c-danger); }
+  </style>
+
+  <text class="lbl muted" x="40" y="26">第①条：卡尺给 0.02 mm（判据的格由仪器给）、编码器（判据的格由它自己给的计数）；150 mm 是折算口径</text>
+  <rect class="bar4" x="40" y="40" width="12" height="16" />
+  <text class="lbl danger" x="40" y="74">第②条：1 个计数就是编码器自己给的格，它等于 1.0 个格，不算判得出来</text>
+  <rect class="bar" x="40" y="88" width="138" height="16" />
+  <text class="lbl accent" x="40" y="122">第③条：读 0.230 mm 是 11.5 个格，判得出来，格由卡尺与 150 mm 口径共同给</text>
+  <rect class="bar4" x="40" y="136" width="6.516" height="16" />
+  <text class="lbl danger" x="40" y="170">第④条：判定线 0.5 mm 按低分辨率那台是 0.543 个格，比 1 个格小，判不出来</text>
+  <rect class="bar" x="40" y="184" width="26.04" height="16" />
+  <text class="lbl accent" x="40" y="218">第⑤条：按高分辨率那台是 2.17 个格，判得出来</text>
+  <text class="lbl muted" x="40" y="232">第⑥条：本页必须同时出现判得出来的那条与判不出来的那条</text>
+  <text class="lbl muted" x="40" y="246">第⑦条：条长按数字按比例画，格数即条长</text>
+  <text class="lbl muted" x="40" y="260">第⑧条：图上不出现不属于图注的数字、不出现章节编号</text>
+</svg>

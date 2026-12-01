@@ -1,0 +1,83 @@
+{
+  "lesson": "b4-02-absolute-encoder-resolution",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why is 1 count not judged?",
+      "options": [
+        "Because it is equal to 1.0 mark, without a spread",
+        "Because the caliper gives marks of 0.02 mm",
+        "Because 11.5 marks can be judged",
+        "Because the row of 1 count has a bar"
+      ],
+      "answer": 0,
+      "explain": "Being equal to 1.0 mark is not judged (carried from b2-06).",
+      "focus": "Equal to 1.0 mark is not judged"
+    },
+    {
+      "id": "q2",
+      "question": "Why is the judgement line of 0.5 mm written on 2 rows?",
+      "options": [
+        "Because the 150 mm is a conversion convention",
+        "Because the caliper gives 0.02 mm",
+        "Because 0.543 marks is smaller than 1 mark and 2.17 marks is bigger than 1 mark, and the 2 machines are 2 rows",
+        "Because 10 readings is too few"
+      ],
+      "answer": 2,
+      "explain": "The same page must show both the item that can be judged and the item that cannot be judged (carried from b2-06).",
+      "focus": "The same page must show 2 items at once"
+    },
+    {
+      "id": "q3",
+      "question": "Who gives the 11.5 marks of the 0.230 mm?",
+      "options": [
+        "Given by the caliper alone",
+        "Given by the caliper and the 150 mm convention together (carried from b2-14)",
+        "Given by the 150 mm convention alone",
+        "Given by the counts the encoder gives itself (carried from b4-02)"
+      ],
+      "answer": 1,
+      "explain": "A conversion row without the arm length has no marks, so this row is given by the instrument and the convention together (carried from b2-14).",
+      "focus": "The marks are given by the instrument and the convention together"
+    },
+    {
+      "id": "q4",
+      "question": "Why is the spread of 2 counts written on the count row rather than on the resolution row?",
+      "options": [
+        "Because 11.5 marks can be judged",
+        "Because the caliper gives 0.02 mm",
+        "Because the 2 rows cannot be merged",
+        "Because the resolution is the mark the instrument gives itself and the spread is the reading of 10 readings (carried from b2-16)"
+      ],
+      "answer": 3,
+      "explain": "The criterion row must state the count 10, so the spread row and the resolution row are 2 rows (carried from b2-16).",
+      "focus": "The criterion row must state the count"
+    },
+    {
+      "id": "q5",
+      "question": "Which row is the 0.0110° of the 1 count on the motor side, converted by the reduction ratio 8, written on?",
+      "options": [
+        "On the attribution row, it is a convention and not a reading at the output side (carried from b2-15)",
+        "On the criterion row",
+        "Because 0.0110° is smaller than 1 mark",
+        "Because 10 readings is too few"
+      ],
+      "answer": 0,
+      "explain": "The reading at the output side is written on another row, 1 row, and the marks on the motor side cannot be a criterion at the output side (carried from b2-15).",
+      "focus": "The reading on the motor side is a convention"
+    },
+    {
+      "id": "q6",
+      "question": "Which row is the difference between the absolute encoder and the incremental encoder written on?",
+      "options": [
+        "On the resolution row",
+        "On the test condition row",
+        "On the row after a power cut: the reference point is lost and the reading becomes the difference of 2 reference points (carried from b1-13)",
+        "On the attribution row"
+      ],
+      "answer": 2,
+      "explain": "When the reference point is lost there are no marks, so that row is a position convention (carried from b1-13).",
+      "focus": "A reading hangs on a reference point"
+    }
+  ]
+}

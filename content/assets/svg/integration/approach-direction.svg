@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 170" role="img" aria-label="第①条：卡尺给 0.02 mm（判据的格由仪器给）；判定线 0.5 mm 是文档口径；120 mm 是折算口径。第②条：单向接近读 0.150 mm，是 7.50 个格，判得出来。第③条：换向接近写在验收排除行，所以它不进合计、该行没有条长。第④条：单次换向是计数，所以该行没有条长、不能当判据。第⑤条：本页必须同时出现判得出来的那条与判不出来的那条。第⑥条：条长按数字按比例画，格数即条长。第⑦条：图上不出现不属于图注的数字、不出现章节编号。">
+  <style>
+    .bar { fill: color-mix(in srgb, var(--c-accent) 20%, transparent); stroke: var(--c-accent); stroke-width: 1.5; }
+    .bar2 { fill: color-mix(in srgb, var(--c-warn) 18%, transparent); stroke: var(--c-warn); stroke-width: 1.5; }
+    .bar3 { fill: color-mix(in srgb, var(--c-muted) 18%, transparent); stroke: var(--c-muted); stroke-width: 1.5; }
+    .bar4 { fill: color-mix(in srgb, var(--c-danger) 16%, transparent); stroke: var(--c-danger); stroke-width: 1.5; }
+    .lbl { font: 13px/1.4 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .accent { fill: var(--c-accent); }
+    .warn { fill: var(--c-warn); }
+    .danger { fill: var(--c-danger); }
+  </style>
+
+  <text class="lbl muted" x="40" y="26">第①条：卡尺给 0.02 mm（判据的格由仪器给）；判定线 0.5 mm 是文档口径；120 mm 是折算口径</text>
+  <rect class="bar" x="40" y="40" width="90" height="16" />
+  <text class="lbl accent" x="40" y="74">第②条：单向接近读 0.150 mm，是 7.50 个格，判得出来</text>
+  <text class="lbl muted" x="40" y="88">第③条：换向接近写在验收排除行，所以它不进合计、该行没有条长</text>
+  <text class="lbl muted" x="40" y="102">第④条：单次换向是计数，所以该行没有条长、不能当判据</text>
+  <text class="lbl muted" x="40" y="116">第⑤条：本页必须同时出现判得出来的那条与判不出来的那条</text>
+  <text class="lbl muted" x="40" y="130">第⑥条：条长按数字按比例画，格数即条长</text>
+  <text class="lbl muted" x="40" y="144">第⑦条：图上不出现不属于图注的数字、不出现章节编号</text>
+</svg>

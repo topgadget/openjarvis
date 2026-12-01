@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 430" role="img" aria-label="第①条：弹簧秤给 0.1 N、数字温度计给 0.1 K、万用表电流档给 10 mA（判据的格由仪器给）；300 mm 臂是折算口径。第②条：算出来的倍数那行没有仪器给它格，所以该行没有条长、不能当判据。第③条：需求读成弹簧秤的 1.96 N，是 19.6 个格，判得出来。第④条：供给读成 2.86 N，是 28.6 个格，判得出来。第⑤条：差 0.900 N 是 9.00 个格，判得出来。第⑥条：判据行必须写次数 10，保持电流读 20.1 个格（201 mA），判得出来。第⑦条：1.25 个格是 12.5 mA（25 mA 的极差折半），判得出来。第⑧条：差 1.0 个格，不算判得出来。第⑨条：温升读 0.3 K 是 3.0 个格，判得出来，30 分钟是时间口径不能推给仪器。第⑩条：条长按数字按比例画，格数即条长。第⑪条：图上不出现不属于图注的数字、不出现章节编号。">
+  <style>
+    .bar { fill: color-mix(in srgb, var(--c-accent) 20%, transparent); stroke: var(--c-accent); stroke-width: 1.5; }
+    .bar2 { fill: color-mix(in srgb, var(--c-warn) 18%, transparent); stroke: var(--c-warn); stroke-width: 1.5; }
+    .bar3 { fill: color-mix(in srgb, var(--c-muted) 18%, transparent); stroke: var(--c-muted); stroke-width: 1.5; }
+    .bar4 { fill: color-mix(in srgb, var(--c-danger) 16%, transparent); stroke: var(--c-danger); stroke-width: 1.5; }
+    .lbl { font: 13px/1.4 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .accent { fill: var(--c-accent); }
+    .warn { fill: var(--c-warn); }
+    .danger { fill: var(--c-danger); }
+  </style>
+
+  <text class="lbl muted" x="40" y="26">第①条：弹簧秤给 0.1 N、数字温度计给 0.1 K、万用表电流档给 10 mA（判据的格由仪器给）；300 mm 臂是折算口径</text>
+  <text class="lbl muted" x="40" y="40">第②条：算出来的倍数那行没有仪器给它格，所以该行没有条长、不能当判据</text>
+  <rect class="bar" x="40" y="54" width="235.2" height="16" />
+  <text class="lbl accent" x="40" y="88">第③条：需求读成弹簧秤的 1.96 N，是 19.6 个格，判得出来</text>
+  <rect class="bar" x="40" y="102" width="343.2" height="16" />
+  <text class="lbl accent" x="40" y="136">第④条：供给读成 2.86 N，是 28.6 个格，判得出来</text>
+  <rect class="bar" x="40" y="150" width="108" height="16" />
+  <text class="lbl accent" x="40" y="184">第⑤条：差 0.900 N 是 9.00 个格，判得出来</text>
+  <rect class="bar" x="40" y="198" width="241.2" height="16" />
+  <text class="lbl accent" x="40" y="232">第⑥条：判据行必须写次数 10，保持电流读 20.1 个格（201 mA），判得出来</text>
+  <rect class="bar" x="40" y="246" width="15" height="16" />
+  <text class="lbl accent" x="40" y="280">第⑦条：1.25 个格是 12.5 mA（25 mA 的极差折半），判得出来</text>
+  <rect class="bar4" x="40" y="294" width="12" height="16" />
+  <text class="lbl danger" x="40" y="328">第⑧条：差 1.0 个格，不算判得出来</text>
+  <rect class="bar" x="40" y="342" width="36" height="16" />
+  <text class="lbl accent" x="40" y="376">第⑨条：温升读 0.3 K 是 3.0 个格，判得出来，30 分钟是时间口径不能推给仪器</text>
+  <text class="lbl muted" x="40" y="390">第⑩条：条长按数字按比例画，格数即条长</text>
+  <text class="lbl muted" x="40" y="404">第⑪条：图上不出现不属于图注的数字、不出现章节编号</text>
+</svg>

@@ -1,0 +1,83 @@
+{
+  "lesson": "b4-01-joint-servos-and-duty",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why is 1.46 not a criterion?",
+      "options": [
+        "Because 1.46 has no instrument giving it marks, so that row has no bar",
+        "Because 1.46 is bigger than 1 mark",
+        "Because the spring scale gives 0.1 N",
+        "Because 10 readings is too many"
+      ],
+      "answer": 0,
+      "explain": "A calculated quantity has no instrument giving it marks, so that row has no bar and cannot be a criterion (carried from b2-12).",
+      "focus": "A calculated quantity has no instrument giving it marks"
+    },
+    {
+      "id": "q2",
+      "question": "Where is the difference between item ③ and item ⑧?",
+      "options": [
+        "Both items can be judged",
+        "Item ⑧ can be judged",
+        "Item ③ has no bar",
+        "Item ③ can be judged, while the difference in item ⑧ is equal to 1 mark, so it is not judged"
+      ],
+      "answer": 3,
+      "explain": "Equal to 1 mark is not judged (carried from b2-06); the same page must show these 2 items at once.",
+      "focus": "The same page must show 2 items at once"
+    },
+    {
+      "id": "q3",
+      "question": "Which 1 item must a conversion row state for the mark count to hold?",
+      "options": [
+        "Only the instrument and the reading",
+        "Only the count",
+        "The arm length convention, because the marks are given by the instrument and that convention together",
+        "Only the constant used for the conversion"
+      ],
+      "answer": 2,
+      "explain": "The marks of 1.96 N are given by the spring scale and the 300 mm convention together (carried from b2-14).",
+      "focus": "The marks are given by the instrument and the convention together"
+    },
+    {
+      "id": "q4",
+      "question": "Why are the range and its half written on 2 rows?",
+      "options": [
+        "Because 25 mA is too large",
+        "Because the criterion row must state the count 10, and the spread row and the halved row are 2 rows",
+        "Because 12.5 mA can be judged",
+        "Because the current range gives 10 mA"
+      ],
+      "answer": 1,
+      "explain": "The range of 25 mA is written on the spread row and its half, 12.5 mA, on the halved row, and the 2 rows cannot be merged (carried from b2-16).",
+      "focus": "The criterion row must state the count"
+    },
+    {
+      "id": "q5",
+      "question": "Why is 30 minutes written on the test condition row rather than on the criterion row?",
+      "options": [
+        "Because the thermometer gives 0.1 K",
+        "Because 0.3 K can be judged",
+        "Because it is a time convention that cannot be pushed onto the instrument",
+        "Because 30 minutes is written on the criterion row"
+      ],
+      "answer": 2,
+      "explain": "A time convention cannot be pushed onto the instrument (carried from b2-11), and it is written on the test condition row.",
+      "focus": "A time convention cannot be pushed onto the instrument"
+    },
+    {
+      "id": "q6",
+      "question": "Why is the 0.147 N·m in the data sheet not a criterion?",
+      "options": [
+        "Because it is a convention on the rated condition, and if the condition is not written it is not a criterion",
+        "Because a calculated quantity has no instrument giving it marks",
+        "Because 0.147 is smaller than 0.589",
+        "Because 8 is the reduction ratio written in the part name"
+      ],
+      "answer": 0,
+      "explain": "A rated value in a data sheet is a convention (carried from b2-08); it is a criterion only when it is written as a reading on the spring scale.",
+      "focus": "A rated value in a data sheet is a convention"
+    }
+  ]
+}

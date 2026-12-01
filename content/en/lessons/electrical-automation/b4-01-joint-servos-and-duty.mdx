@@ -1,0 +1,101 @@
+---
+id: b4-01-joint-servos-and-duty
+title:
+  zh: 关节是执行器加减速加编码器三件合起来才算数；1.46 是算出来的倍数所以没有条长，按弹簧秤读成 28.6 个格对 19.6 个格才判得出来
+  en: "A Joint Counts Only When the Actuator, the Reduction and the Encoder Are Put Together: 1.46 Is a Calculated Ratio So It Has No Bar, While 28.6 Marks Against 19.6 Marks Read on the Spring Scale Can Be Judged"
+level: L1
+discipline: electrical-automation
+build: b4-gripper-arm
+stage: s1-joints-and-encoders
+prereqs: []
+media:
+  - name: joint-duty-cycle
+    type: svg
+    src: assets/svg/electrical-automation/joint-duty-cycle.svg
+    caption: "Item ①: the spring scale gives 0.1 N, the digital thermometer gives 0.1 K and the multimeter current range gives 10 mA (the marks of a criterion come from the instrument); the 300 mm arm is a conversion convention. Item ②: the row of the calculated ratio has no instrument giving it marks, so that row has no bar and cannot be a criterion. Item ③: the demand read as 1.96 N on the spring scale is 19.6 marks, which can be judged. Item ④: the supply read as 2.86 N is 28.6 marks, which can be judged. Item ⑤: the difference of 0.900 N is 9.00 marks, which can be judged. Item ⑥: the criterion row must state the count 10, and the reading of 20.1 marks (201 mA) can be judged. Item ⑦: 1.25 marks is 12.5 mA, half of the range of 25 mA, which can be judged. Item ⑧: the difference of 1.0 mark is not judged. Item ⑨: the temperature rise reads 0.3 K, which is 3.0 marks and can be judged, while 30 minutes is a time convention that cannot be pushed onto the instrument. Item ⑩: bars are drawn to scale of the numbers, and the marks are the bar lengths. Item ⑪: the figure carries no number that is not in the caption and no section number."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/electrical-automation/b4-01-joint-servos-and-duty.json
+hands_on:
+  materials:
+    - "The spring scale (range 10 N, resolution unit 0.1 N, carried from b2-10 and written in the table header) hangs at the end of the 300 mm arm; the 300 mm is a conversion convention and the marks are given by the instrument and that convention together (carried from b2-14)"
+    - "The multimeter current range (range 2 A, resolution unit 10 mA, carried from b1-05) and the digital thermometer (0.1 K, carried from b2-16)"
+    - "The record table has 4 columns: item, number, measurement method, count; the ratio row is calculated and no instrument gives it marks, so that row has no bar (carried from b2-12)"
+    - "The range of 25 mA from 10 readings of the holding current is written on the spread row and half of it, 12.5 mA, on the halved row, and the 2 rows cannot be merged (carried from b2-16)"
+  steps:
+    - "First hang the 0.2 kg counterweight at 300 mm and compute the demand 0.2 × 9.81 × 0.3 = 0.5886 (the intermediate value at four places), displayed as 0.589 N·m - that row is a calculated quantity, no instrument gives it marks, so it has no bar on the record table and cannot be a criterion (carried from b2-12)."
+    - "Read the same machine on the spring scale at the end of the 300 mm arm: the demand reads 1.96 N (19.6 marks), which can be judged (carried from b2-14)."
+    - "Run 10 readings of the holding current: the reading is 201 mA (20.1 marks) and the difference from the judgement line of 200 mA (20.0 marks) is 1.0 mark - equal to 1 mark is not judged (carried from b2-06); the range of 25 mA over 10 readings is written on the spread row and its half, 12.5 mA (1.25 marks), on the halved row, which can be judged (carried from b2-16)."
+    - "Write 0.147 × 8 × 0.729 = 0.8573, displayed as 0.857 N·m, on the supply row: it is the rated value in the data sheet plus the transmission efficiency, so it is a convention and not a reading; written as a reading it is 2.86 N (28.6 marks), which can be judged (carried from b2-08)."
+    - "The temperature rise reads 0.3 K (3.0 marks), which can be judged; 30 minutes is a time convention that cannot be pushed onto the instrument (carried from b2-11), and it is written on the test condition row."
+    - "Write the attribution on 2 separate rows: the efficiency discount item is attributed to s1 (carried from the per stage efficiency of b2-04), and the transient item is written on the exclusion row (carried from b2-09); the 2 rows cannot be merged."
+  expected: "The criteria are written on the spring scale and the current range: 28.6 marks against 19.6 marks, a difference of 9.00 marks, which can be judged. The 1.46 is a calculated ratio, no instrument gives it marks, so that row has no bar and cannot be a criterion (carried from b2-12). The holding current of 20.1 marks against the judgement line of 20.0 marks differs by 1.0 mark, which is not judged (carried from b2-06); half of the range, 1.25 marks, can be judged, and the criterion row must state the count 10 (carried from b2-16). The temperature rise of 3.0 marks can be judged, and 30 minutes is written on the test condition row (carried from b2-11). The same page must show both the item that can be judged and the item that cannot be judged."
+pitfalls:
+  - "Treating the calculated ratio as a criterion: 1.46 has no instrument giving it marks, so that row has no bar (carried from b2-12)."
+  - "Treating the stall figure in the data sheet as a reading at any working point: 0.147 N·m is a convention on the rated condition, and if the condition is not written it is not a criterion (carried from b2-08)."
+  - "A conversion row without the arm length: the marks of 1.96 N are given by the spring scale and the 300 mm convention together (carried from b2-14)."
+  - "Treating 1.0 mark as judged: the difference between 201 mA and 200 mA is equal to 1.0 mark (carried from b2-06)."
+  - "Not stating the count on the criterion row: the range of 25 mA and its half 12.5 mA are 2 rows and cannot be merged (carried from b2-16)."
+  - "Pushing a time convention onto the instrument: 30 minutes is not a mark given by an instrument (carried from b2-11)."
+citations:
+  - title: "Single servo demo（Wikimedia Commons 文件页 · ChandlerSBaird · 它画的是单个舵机在命令下的转动，不画判据——判据写在保持电流与温升的读数上，次数写在判据行上）"
+    url: https://commons.wikimedia.org/wiki/File:Single_servo_demo.webm
+    license: Public domain
+status: published
+updated: 2026-12-02
+---
+
+## 1. One-sentence concept
+
+A joint counts only when 3 things are put together - the actuator, the reduction and the encoder. Saying stall 0.147 N·m alone is not enough: the shoulder joint needs 0.589 N·m (a 200 g load hung at 300 mm), so a reduction is required. 0.147 × 8 × 0.729 = 0.857 N·m is the supply line, and 1.46 is a calculated ratio, so no instrument gives it marks and that row has no bar; read on the spring scale through the 300 mm arm, the supply is 28.6 marks, the demand is 19.6 marks and the difference is 9.00 marks, which can be judged.
+
+## 2. Why learn it
+
+Carried from b2-08 (a rated value in a data sheet is a convention, and if the condition is not written it is not a criterion) and carried from b2-04 (the efficiency discount of each stage must be counted in the transmission account and the ideal transmission cannot be used); carried from b2-12 (a calculated quantity has no instrument giving it marks, so that row has no bar) is applied to the row of 1.46; carried from b2-14 (quantities of different dimensions must first be converted by the same convention, and the marks are given by the instrument and that convention together) is applied to the 300 mm arm; carried from b2-06 (being equal to 1 mark is not judged) is applied to the difference between the holding current and the judgement line; carried from b2-16 (the criterion row must state the count, and the range and its half are written separately) is applied to the 10 readings of the holding current; carried from b2-11 (a time convention cannot be pushed onto the instrument) is applied to the 30 minutes. The order of rounding stays as it was (multiply first, then round, keep the intermediate value to four places, display three): 0.2 × 9.81 × 0.3 = 0.5886 displayed as 0.589, and 0.147 × 8 × 0.729 = 0.8573 displayed as 0.857; 1.4565 displayed as 1.46, while dividing the displayed values gives 1.4550, displayed as 1.46 - the two paths do not agree at the third place, so when this page computes its total from the numbers written on the same page only the path giving 1.46 can be used, and the 1.45 in the outline is a display of 2 places and not the convention of this page. The same page must show both items at once: item ③ and item ④ can be judged, item ⑧ is not judged.
+
+## 3. Core ideas
+
+**3.1 3 things together make it count**
+
+The actuator gives the supply, the reduction gives the ratio and the encoder gives the reading. Without 1 of them only a convention is left: stall 0.147 N·m is a rated value in a data sheet (carried from b2-08), 8 is the reduction ratio written in the part name, and the encoder is not in the account of this chapter (it belongs to b4-02). The criteria of this chapter are written on 3 instruments: the spring scale gives 0.1 N, the digital thermometer gives 0.1 K and the multimeter current range gives 10 mA.
+
+**3.2 The supply line, the demand line and the ratio**
+
+The demand is 0.2 kg × 9.81 × 0.3 m = 0.5886 N·m, displayed as 0.589; the supply is 0.147 × 8 × 0.729 = 0.8573, displayed as 0.857. The ratio 1.4565 is displayed as 1.46 - that row has no instrument giving it marks, so it has no bar on the record table and cannot be a criterion (carried from b2-12). Converted through the 300 mm arm into readings on the spring scale: the demand is 1.96 N (19.6 marks), the supply is 2.86 N (28.6 marks) and the difference is 0.900 N (9.00 marks), and all 3 items can be judged.
+
+**3.3 The holding current and 1 mark**
+
+The judgement line of 200 mA is a document convention (20.0 marks) and the reading of 201 mA is 20.1 marks, so the difference is 1.0 mark - equal to 1 mark is not judged (carried from b2-06). The range of 25 mA over 10 readings is written on the spread row and its half, 12.5 mA (1.25 marks), on the halved row; that item can be judged, and the criterion row must state the count 10 (carried from b2-16).
+
+**3.4 Which joint runs hottest**
+
+The temperature rise of 0.3 K (3.0 marks, digital thermometer) can be judged; 30 minutes is a time convention written on the test condition row and cannot be pushed onto the instrument (carried from b2-11). The hottest joint is the one with the largest demand - the shoulder joint, because its arm length of 300 mm is the largest.
+
+## 4. Figure and interaction
+
+<Figure name="joint-duty-cycle" />
+
+The figure draws 11 lines: item ① is the instrument's resolution unit and the conversion convention, item ② is a calculated multiplier so it has no bar, 7 items are criteria (item ⑧ is not judged), item ⑩ is the scale written as prose rather than a pixel count, and item ⑪ is that the figure carries no number that is not in the caption. The row order on the figure matches the item order of the caption, and the numbers within an item are written in ascending order.
+
+## 5. The hands-on test
+
+<HandsOn />
+
+Run 10 readings of the holding current and 30 minutes of temperature rise with the record table: the range and its half are written on 2 rows, and the count is written on the criterion row. If any 1 item does not match, attribute it to some 1 chapter of s1, and write that attribution in the attribution row of the record table rather than in an adjective. The same page must show both "the item that can be judged" and "the item that cannot be judged" - that contrast is the criterion convention of this chapter.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common traps and troubleshooting
+
+- **Treating the calculated ratio as a criterion**: 1.46 has no instrument giving it marks (carried from b2-12).
+- **Treating the stall figure in the data sheet as a reading at any working point**: 0.147 N·m is a convention on the rated condition (carried from b2-08).
+- **A conversion row without the arm length**: the marks are given by the spring scale and the 300 mm convention together (carried from b2-14).
+- **Treating 1.0 mark as judged**: 201 mA against 200 mA differs by 1.0 mark (carried from b2-06).
+- **Not stating the count on the criterion row**: the range of 25 mA and its half of 12.5 mA are 2 rows (carried from b2-16).
+- **Pushing a time convention onto the instrument**: 30 minutes is not a mark given by an instrument (carried from b2-11).
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figure and the experiment on this page are self-made under CC BY 4.0; external links are only pointers plus a summary, the original text is not reproduced. The content date of that external file is 2014 (the file page goes only to the year) and its first upload date is 2014-10-16.

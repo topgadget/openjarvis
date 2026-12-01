@@ -1,0 +1,83 @@
+{
+  "lesson": "b4-03-position-error-budget",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why are the 25.0 marks of the total of 0.500 mm not an instrument reading?",
+      "options": [
+        "Because it is read on the caliper",
+        "Because it is computed from the quantities written on this page and no instrument gives it marks (carried from b2-12)",
+        "Because the 4 sources are written on 4 rows",
+        "Because 10 sample blocks is too few"
+      ],
+      "answer": 1,
+      "explain": "A calculated quantity has no instrument giving it marks, so that row has no bar (carried from b2-12).",
+      "focus": "A calculated quantity has no instrument giving it marks"
+    },
+    {
+      "id": "q2",
+      "question": "Why is the same reading of 0.020 mm written on 2 rows for the 2 instruments?",
+      "options": [
+        "Because the caliper gives 0.02 mm",
+        "Because the micrometer gives 0.005 mm",
+        "Because 10 sample blocks is too few",
+        "Because it is 4.0 marks on the micrometer and can be judged, and 1.0 mark on the caliper and cannot be judged (carried from b2-18)"
+      ],
+      "answer": 3,
+      "explain": "The marks are given by the instrument that measures it, and the judgement line of 0.5 mm is a document convention written on the judgement line row (carried from b2-08).",
+      "focus": "The same reading on 2 instruments is 2 rows"
+    },
+    {
+      "id": "q3",
+      "question": "Why is the same 1.0 mark not judged?",
+      "options": [
+        "Because 1.0 mark is equal to 1 mark (carried from b2-06)",
+        "Because the caliper gives 0.02 mm",
+        "Because the deflection is calculated",
+        "Because the micrometer gives 0.005 mm"
+      ],
+      "answer": 0,
+      "explain": "Being equal to 1 mark is not judged, so that row is a criterion row but it cannot be judged (carried from b2-06).",
+      "focus": "Being equal to 1 mark is not judged"
+    },
+    {
+      "id": "q4",
+      "question": "Why does the 6.28 mm of the approach from the other direction not enter the total?",
+      "options": [
+        "Because the 120 mm is a conversion convention",
+        "Because the 3° is a count",
+        "Because it is written on the acceptance exclusion row (carried from b2-08)",
+        "Because 6.28 mm can be judged"
+      ],
+      "answer": 2,
+      "explain": "Carrying a number from the exclusion row into the total distorts it, so that row has no bar (carried from b2-02).",
+      "focus": "A number on the exclusion row does not enter the total"
+    },
+    {
+      "id": "q5",
+      "question": "Why is a single reversal written on the counting row rather than on the criterion row?",
+      "options": [
+        "Because the caliper gives 0.02 mm",
+        "Because 10 sample blocks is too few",
+        "Because the 2 rows cannot be merged (carried from b2-02)",
+        "Because changing or not changing is a count and that row has no bar (carried from b2-02)"
+      ],
+      "answer": 3,
+      "explain": "A discrete count and a measurement criterion are written on 2 rows (carried from b2-02).",
+      "focus": "A discrete count and a measurement criterion are written on 2 rows"
+    },
+    {
+      "id": "q6",
+      "question": "Why are the 2 mark counts of the preload of 0.100 mm written on 2 rows?",
+      "options": [
+        "Because 10 sample blocks is too few",
+        "Because the caliper gives 0.02 mm and the feeler gauge gives 0.05 mm, so the 2 instruments are 2 rows (carried from b2-07)",
+        "Because the 150 mm is a conversion convention",
+        "Because the 120 mm is a conversion convention"
+      ],
+      "answer": 1,
+      "explain": "The 2 instruments on the same machine each hold 1 row, so the 5.00 marks and the 2.00 marks are 2 rows (carried from b2-07).",
+      "focus": "The 2 instruments on the same machine are 2 rows"
+    }
+  ]
+}
