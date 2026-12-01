@@ -1,0 +1,25 @@
+{
+  "build": "b8-industrial-cell",
+  "nodes": [
+    { "id": "b8-01-power-budget-and-inrush", "stage": "s1-electrical-design", "level": "L2", "discipline": "electrical-automation", "prereqs": [] },
+    { "id": "b8-02-grounding-and-shielding", "stage": "s1-electrical-design", "level": "L2", "discipline": "electrical-automation", "prereqs": ["b8-01-power-budget-and-inrush"] },
+    { "id": "b8-03-sensor-supply-and-resolution-baseline", "stage": "s1-electrical-design", "level": "L2", "discipline": "electrical-automation", "prereqs": ["b8-01-power-budget-and-inrush", "b8-02-grounding-and-shielding"] },
+    { "id": "b8-04-scan-cycle-and-resolvable-events", "stage": "s2-plc-and-motion-control", "level": "L3", "discipline": "programming-control", "prereqs": ["b8-03-sensor-supply-and-resolution-baseline"] },
+    { "id": "b8-05-input-response-and-jitter", "stage": "s2-plc-and-motion-control", "level": "L3", "discipline": "programming-control", "prereqs": ["b8-04-scan-cycle-and-resolvable-events"] },
+    { "id": "b8-06-motion-profile-and-position-error", "stage": "s2-plc-and-motion-control", "level": "L3", "discipline": "mechanical-design", "prereqs": ["b8-04-scan-cycle-and-resolvable-events"] },
+    { "id": "b8-07-torque-budget-industrial", "stage": "s2-plc-and-motion-control", "level": "L2", "discipline": "mechanical-design", "prereqs": ["b8-06-motion-profile-and-position-error", "b8-01-power-budget-and-inrush"] },
+    { "id": "b8-08-cylinder-force-and-measurement", "stage": "s3-pneumatics-and-hydraulics", "level": "L3", "discipline": "mechanical-design", "prereqs": ["b8-07-torque-budget-industrial"] },
+    { "id": "b8-09-fill-time-and-response", "stage": "s3-pneumatics-and-hydraulics", "level": "L3", "discipline": "mechanical-design", "prereqs": ["b8-08-cylinder-force-and-measurement"] },
+    { "id": "b8-10-pneumatic-vs-hydraulic-by-criterion", "stage": "s3-pneumatics-and-hydraulics", "level": "L3", "discipline": "mechanical-design", "prereqs": ["b8-08-cylinder-force-and-measurement", "b8-09-fill-time-and-response"] },
+    { "id": "b8-11-cyclic-cycle-and-jitter", "stage": "s4-industrial-bus", "level": "L3", "discipline": "programming-control", "prereqs": ["b8-05-input-response-and-jitter"] },
+    { "id": "b8-12-watchdog-and-stop-behaviour", "stage": "s4-industrial-bus", "level": "L3", "discipline": "programming-control", "prereqs": ["b8-11-cyclic-cycle-and-jitter"] },
+    { "id": "b8-13-topology-emc-and-error-counts", "stage": "s4-industrial-bus", "level": "L3", "discipline": "programming-control", "prereqs": ["b8-02-grounding-and-shielding", "b8-11-cyclic-cycle-and-jitter"] },
+    { "id": "b8-14-safety-relay-time-account", "stage": "s5-safety-circuit-and-stop", "level": "L4", "discipline": "electrical-automation", "prereqs": ["b8-12-watchdog-and-stop-behaviour", "b8-05-input-response-and-jitter"] },
+    { "id": "b8-15-safety-distance-formula", "stage": "s5-safety-circuit-and-stop", "level": "L4", "discipline": "integration", "prereqs": ["b8-14-safety-relay-time-account"] },
+    { "id": "b8-16-reset-authority-and-lockout", "stage": "s5-safety-circuit-and-stop", "level": "L4", "discipline": "integration", "prereqs": ["b8-14-safety-relay-time-account"] },
+    { "id": "b8-17-commissioning-three-stages", "stage": "s6-commissioning-and-docs", "level": "L4", "discipline": "integration", "prereqs": ["b8-06-motion-profile-and-position-error", "b8-09-fill-time-and-response", "b8-11-cyclic-cycle-and-jitter"] },
+    { "id": "b8-18-cycle-time-and-uptime", "stage": "s6-commissioning-and-docs", "level": "L4", "discipline": "integration", "prereqs": ["b8-17-commissioning-three-stages", "b8-13-topology-emc-and-error-counts"] },
+    { "id": "b8-19-failure-classification-five-lines", "stage": "s6-commissioning-and-docs", "level": "L4", "discipline": "integration", "prereqs": ["b8-18-cycle-time-and-uptime", "b8-12-watchdog-and-stop-behaviour"] },
+    { "id": "b8-20-industrial-docs", "stage": "s6-commissioning-and-docs", "level": "L4", "discipline": "integration", "prereqs": ["b8-19-failure-classification-five-lines", "b8-15-safety-distance-formula", "b8-16-reset-authority-and-lockout"] }
+  ]
+}
