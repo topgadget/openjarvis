@@ -1,0 +1,23 @@
+{
+  "build": "b2-motion-linkage",
+  "nodes": [
+    { "id": "b2-01-levers-and-moments", "stage": "s1-levers-and-torque", "level": "L0", "discipline": "mechanical-design", "prereqs": [] },
+    { "id": "b2-02-torque-as-transmission", "stage": "s1-levers-and-torque", "level": "L0", "discipline": "mechanical-design", "prereqs": ["b2-01-levers-and-moments"] },
+    { "id": "b2-03-work-and-energy-in-mechanism", "stage": "s1-levers-and-torque", "level": "L0", "discipline": "mechanical-design", "prereqs": ["b2-02-torque-as-transmission"] },
+    { "id": "b2-04-gear-ratio-and-torque", "stage": "s2-gears-and-backlash", "level": "L0", "discipline": "mechanical-design", "prereqs": ["b2-02-torque-as-transmission"] },
+    { "id": "b2-05-backlash-and-gear-types", "stage": "s2-gears-and-backlash", "level": "L1", "discipline": "mechanical-design", "prereqs": ["b2-04-gear-ratio-and-torque"] },
+    { "id": "b2-06-efficiency-per-mesh", "stage": "s2-gears-and-backlash", "level": "L1", "discipline": "mechanical-design", "prereqs": ["b2-04-gear-ratio-and-torque"] },
+    { "id": "b2-07-choosing-actuators", "stage": "s3-choosing-actuators", "level": "L1", "discipline": "electrical-automation", "prereqs": ["b2-04-gear-ratio-and-torque", "b2-06-efficiency-per-mesh"] },
+    { "id": "b2-08-torque-curve-and-stall", "stage": "s3-choosing-actuators", "level": "L1", "discipline": "electrical-automation", "prereqs": ["b2-07-choosing-actuators"] },
+    { "id": "b2-09-power-wiring-brownout", "stage": "s3-choosing-actuators", "level": "L1", "discipline": "electrical-automation", "prereqs": ["b2-08-torque-curve-and-stall"] },
+    { "id": "b2-10-cad-units-and-tolerance", "stage": "s4-cad-and-tolerance", "level": "L0", "discipline": "mechanical-design", "prereqs": [] },
+    { "id": "b2-11-fit-clearance-and-press-fit", "stage": "s4-cad-and-tolerance", "level": "L1", "discipline": "mechanical-design", "prereqs": ["b2-10-cad-units-and-tolerance"] },
+    { "id": "b2-12-materials-and-orientation", "stage": "s4-cad-and-tolerance", "level": "L1", "discipline": "manufacturing", "prereqs": ["b2-10-cad-units-and-tolerance"] },
+    { "id": "b2-13-print-parameters", "stage": "s5-printing-and-assembly", "level": "L0", "discipline": "manufacturing", "prereqs": ["b2-12-materials-and-orientation"] },
+    { "id": "b2-14-press-fits-and-fasteners", "stage": "s5-printing-and-assembly", "level": "L1", "discipline": "manufacturing", "prereqs": ["b2-11-fit-clearance-and-press-fit"] },
+    { "id": "b2-15-bearings-and-assembly", "stage": "s5-printing-and-assembly", "level": "L1", "discipline": "manufacturing", "prereqs": ["b2-14-press-fits-and-fasteners"] },
+    { "id": "b2-16-torque-budget-and-acceptance", "stage": "s6-testing-and-docs", "level": "L1", "discipline": "integration", "prereqs": ["b2-08-torque-curve-and-stall", "b2-15-bearings-and-assembly"] },
+    { "id": "b2-17-backlash-and-repeatability-test", "stage": "s6-testing-and-docs", "level": "L1", "discipline": "integration", "prereqs": ["b2-05-backlash-and-gear-types", "b2-15-bearings-and-assembly"] },
+    { "id": "b2-18-b2-docs", "stage": "s6-testing-and-docs", "level": "L1", "discipline": "integration", "prereqs": ["b2-16-torque-budget-and-acceptance", "b2-17-backlash-and-repeatability-test"] }
+  ]
+}
