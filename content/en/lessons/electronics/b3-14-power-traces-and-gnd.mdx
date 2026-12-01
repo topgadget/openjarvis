@@ -1,0 +1,145 @@
+---
+id: b3-14-power-traces-and-gnd
+title:
+  zh: 走线与地·电流会回到它的起点
+  en: Traces and Ground — Current Returns to Where It Started
+level: L2
+discipline: electronics
+build: b3-vehicle
+stage: s5-make-board
+prereqs: [b3-13-schematic-to-pcb, b3-02-voltage-and-ground]
+media:
+  - name: trace
+    type: svg
+    src: assets/svg/electronics/trace-width-current.svg
+    caption: 1 oz copper, outer layer, temperature rise 10 °C — 0.3 mm carries 1.00 A (inner layer 0.50 A), and the motor path needs the peak 574 mA (s3). The second bill for the same piece of copper is the resistive drop.
+    source: self-made
+    license: CC BY 4.0
+  - name: ground
+    type: svg
+    src: assets/svg/electronics/ground-plane-vs-split.svg
+    caption: With a complete ground plane the loop sits directly underneath (200 mm², 6.9 mV); after the signal line crosses the split the loop grows (800 mm²), and the same 600 mA gives 96 mV on the thin ground line (119 steps).
+    source: self-made
+    license: CC BY 4.0
+  - name: video
+    type: video
+    src: https://www.youtube.com/watch?v=D0X76Kbf8fQ
+    caption: External video (jump and summary only, the original text is not reproduced) — Altium Academy's common beginner PCB mistakes, read against this chapter's "two bills for the same piece of copper".
+    source: external
+    license: 引用（未转载原文）
+lab: null
+quiz: en/quizzes/electronics/b3-14-power-traces-and-gnd.json
+hands_on:
+  materials:
+    - the same 100 mm track in two versions (0.3 mm and 1.0 mm) — the same board or two paths side by side
+    - a bench supply limited to 100 mA + an ammeter (or an electronic load)
+    - a six-digit multimeter + four-wire (Kelvin) clips — or leads with four-wire capability
+    - a thermocouple or IR thermometer (look only for the direction, not the absolute value)
+    - a recording sheet — current, drop, temperature rise, ADC reading
+  steps:
+    - Using IPC-2221 (outer layer k = 0.048, 1 oz, temperature rise 10 °C) work out the current carrying for four widths — 0.2 / 0.3 / 0.5 / 1.0 mm → 0.74 / 1.00 / 1.45 / 2.39 A (the inner layer is halved), and mark s3's peak 574 mA on the table.
+    - Run 0.6 A along the same 100 mm track — measure the drop across the ends of the 0.3 mm and the 1.0 mm versions (1.60 Ω/m → 96 mV; 0.48 Ω/m → 29 mV), and convert the 96 mV into ADC steps (step width 0.806 mV → 119 steps).
+    - Run the layout once with a complete ground plane and once with a split ground — record how the sensing reading changes at the moment the motor starts — with a complete plane the same length is 11.5 mΩ (6.9 mV, about 9 steps = s2's noise floor), with a split ground the whole reading shifts.
+    - Measure the same length of track with the four-wire method — separate 「carrying」 from 「measuring」 — the measurement branch is about 1 nA (a 1 MΩ meter reading 1 mV), so the track's contribution is 0.16 nV; with the two-wire method about 1 Ω of lead and contact resistance is added into the reading (1200 steps).
+    - Move the sensing track away from the ground plane, then run it again crossing the split — compare the noise (9 → 36 steps) and the shape (the noise becomes pulses).
+  expected: The heating direction of the two widths agrees but the numbers are small (57 mW against 17 mW); the drop differs by 3 times (96 mV against 29 mV), which on the ADC is 119 steps against 36 steps. With a complete ground plane the whole shift of the sensing reading disappears (of the order of 6.9 mV), and with a split ground the shift returns — this is direct evidence that 「ground is part of the loop」. The difference between the readings before and after the four-wire measurement is that 96 mV on the track.
+pitfalls:
+  - Drawing a star ground as a loop — the test is that starting from a single point you cannot come back to a second point; two ground paths enclosing an area are an antenna (the same test as b3-02, which at this layer becomes geometry).
+  - A signal line crossing a ground split — the test is that low-frequency current can only detour, so the loop area goes from 200 mm² to 800 mm²; the potential difference across the split is by coupling rather than by copper.
+  - Measuring a small resistance with the two-wire method — the test is that the meter lead + the track + the contact resistance sit inside the reading (about 1 Ω of the order gives 1200 steps); after the four-wire method separates carrying from measuring this term goes to zero.
+  - Drawing power tracks by the signal-track standard — the test is to work out the current first (the s3 peak 574 mA) and then choose the width; the tool's default 0.25–0.3 mm is given for signals, and the inner layer's current carrying must be halved again.
+  - Treating 「ground」 as 0 V — the test is that the same piece of copper has 96 mV at 600 mA; an 「abnormal reading」 is often an abnormal reference point rather than an abnormal signal.
+citations:
+  - title: How to Calculate PCB Trace Width（IPC-2221 公式、外层/内层系数、铜厚与温升的关系）
+    url: https://calcengineer.com/blog/how-to-calculate-pcb-trace-width-ipc-2221
+    license: 引用（未转载原文）
+  - title: Grounding（Henry W. Ott, Electromagnetic Compatibility Engineering, Chapter 3——单点地与完整地平面的适用条件）
+    url: https://onlinelibrary.wiley.com/doi/10.1002/9780470508510.ch3
+    license: 引用（未转载原文）
+  - title: Top 5 Beginner PCB Design Mistakes (and how to fix them)（Altium Academy, 2022-09-08）
+    url: https://www.youtube.com/watch?v=D0X76Kbf8fQ
+    license: 引用（未转载原文）
+status: published
+updated: 2026-12-01
+---
+
+## 1. Concept in one sentence
+
+Current returns to where it started — "ground" is not a safety line, it is part of the loop. The same piece of copper has two bills — current carrying (temperature rise) decides whether it can hold this current, and resistance decides what happens while it holds it (the drop). Only when both bills are calculated is the layout done.
+
+## 2. Why learn it
+
+s1 said "a wire is not an ideal conductor"; s2 said the noise floor is 9 steps; s3 said the peak current is 574 mA. On the board these numbers have to be written on the same page for the first time —
+
+- 0.3 mm (the tool's default width) is 1.00 A on the outer layer at 1 oz copper and a 10 °C rise — it looks sufficient, but the inner layer only carries 0.50 A, while the motor path's peak is 574 mA.
+- The same 100 mm track at 0.6 A drops 96 mV = 119 ADC steps, which is 13 times s2's noise floor.
+- With a complete ground plane the same length is 11.5 mΩ → 6.9 mV ≈ 9 steps, right back at the noise floor; replaced by a thin ground line it becomes 119 steps.
+
+This is why the sensing reading shifts as a whole when the motor starts — the signal is not wrong, the reference point moved.
+
+## 3. Core concepts
+
+**3.1 The loop comes before "ground"**
+
+Every current has an outgoing path and a return path — however large the area the return encloses, that is how much noise it couples. Low-frequency current takes the path of least resistance, high-frequency current takes the path of least area (usually the plane directly underneath). When those two paths disagree, that is the source of nearly every ground problem.
+
+**3.2 The two bills for the same piece of copper**
+
+1 oz copper (35 µm), outer layer, temperature rise 10 °C (IPC-2221, k = 0.048) —
+
+| Width | Outer-layer current carrying | Inner layer (halved) | Resistance | Drop at 100 mm · 0.6 A |
+| --- | --- | --- | --- | --- |
+| 0.2 mm | 0.74 A | 0.37 A | 2.40 Ω/m | 144 mV |
+| 0.3 mm | 1.00 A | 0.50 A | 1.60 Ω/m | 96 mV = 119 steps |
+| 0.5 mm | 1.45 A | 0.72 A | 0.96 Ω/m | 58 mV |
+| 1.0 mm (this project's choice) | 2.39 A | 1.20 A | 0.48 Ω/m | 29 mV = 36 steps |
+| 1.5 mm | 3.21 A | 1.60 A | 0.32 Ω/m | 19 mV |
+
+The test for the first bill is "can it hold it" (temperature rise), the test for the second bill is "what happens while it holds it" (drop and heating — 57 mW at 0.3 mm, 17 mW at 1.0 mm). DRC checks clearance and drill, not these two bills.
+
+Small currents are not tight — the 17 mA sensing branch on 0.3 mm / 100 mm is 2.7 mV, about 3 steps, inside the noise floor. So "track width matters" only holds for the motor and the power supply; what holds for the sensing branch is "whether the reference point is continuous".
+
+**3.3 Complete ground plane and split ground**
+
+- Complete plane — the loop is directly underneath (in this case 200 mm²), and the same piece of copper calculated at 5 mm of effective width / 120 mm is 11.5 mΩ → 6.9 mV ≈ 9 steps (s2's noise floor).
+- Split ground — when the signal line crosses the split, low-frequency current can only detour and the area becomes 800 mm²; the same 600 mA on a 0.3 mm thin ground line gives 96 mV (119 steps).
+
+The test — if the sensing reading shifts as a whole the moment the motor starts, that is the drop on this piece of ground — move the motor loop away from the sensing loop (a thicker ground, or a complete plane) and the shift disappears.
+
+**3.4 Star, single-point ground and loops**
+
+A star only holds at low frequency (the branch currents meet at one point and enclose no area). A star drawn as a loop is an antenna. The test — starting from a single point you cannot come back to a second point. At high frequency a single point is actually worse than a complete plane (Ott's same conclusion — a single point solves the low-frequency loop, a plane solves the high-frequency area).
+
+**3.5 Four-wire (Kelvin) measurement**
+
+Separate "carrying" from "measuring" — a thick wire sends the current, a thin wire reads the voltage. The measurement branch's current is about 1 nA (a 1 MΩ meter reading at the 1 mV level), so the track's contribution is 0.16 nV and can be ignored; only the measured component itself shows up. The same 0.16 Ω measured with the two-wire method has the meter lead plus the contact resistance (about 1 Ω of the order) in series inside the reading, which is 1200 steps.
+
+**3.6 This chapter's choice**
+
+1.0 mm, not the default 0.3 mm — worked out from the 20% margin rule (the demand is 574 mA, 1.0 mm carries 2.39 A on the outer layer). The test — work out the current and the drop first, then choose the width; drawing the line first and then asking whether it can carry it is what b3-13 called "connected is not the same as well laid out".
+
+## 4. Figures and interaction
+
+<Figure name="trace" />
+
+<Figure name="ground" />
+
+<Figure name="video" />
+
+## 5. Hands-on
+
+<HandsOn />
+
+## 6. Self-check
+
+<Quiz />
+
+## 7. Common pitfalls and debugging
+
+See the `pitfalls` in the frontmatter — the three most important — ground is a segment of the loop rather than 0 V; a star must not enclose an area; the two-wire method cannot measure a small resistance.
+
+One test that covers all of it — every "abnormal reading" must be writable as the resistance of a piece of copper multiplied by a current (96 mV, 6.9 mV, 2.7 mV — three orders of magnitude for three kinds of problem). If you cannot write that product, you have not yet found the place where it happens.
+
+## 8. Sources and licenses
+
+External links are jumps and summaries only, the original text is not reproduced; the figures are self-made under CC BY 4.0. The full registry is in `docs/citations.csv`.

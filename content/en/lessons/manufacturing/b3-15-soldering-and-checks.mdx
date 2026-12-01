@@ -1,0 +1,139 @@
+---
+id: b3-15-soldering-and-checks
+title:
+  zh: 焊接与上电前检查·每个焊点都要能被检验
+  en: Soldering and Pre-power Checks — Every Joint Must Be Verifiable
+level: L1
+discipline: manufacturing
+build: b3-vehicle
+stage: s5-make-board
+prereqs: [b3-13-schematic-to-pcb]
+media:
+  - name: joint
+    type: svg
+    src: assets/svg/manufacturing/good-vs-bad-joint.svg
+    caption: The section of three kinds of joint — a good joint is a concave wetted surface (a wetting angle below 45°), a cold joint is convex, dark and grainy; in resistance it is milliohms against tens of ohms, but the real test is whether the number changes when the joint is touched.
+    source: self-made
+    license: CC BY 4.0
+  - name: checklist
+    type: svg
+    src: assets/svg/manufacturing/pre-power-checklist.svg
+    caption: The six steps before power — the document agrees with the real board, measure resistance before power, first power-up limited to 100 mA, measure the supply rail at the load end, reference and enable, and only last the signal; each step's test must hold before power is applied.
+    source: self-made
+    license: CC BY 4.0
+  - name: video
+    type: video
+    src: https://www.youtube.com/watch?v=UPf6p7A-ctU
+    caption: External video (jump and summary only, the original text is not reproduced) — Cold, Fractured, Broken Solder Joints（2022-04-07）, how to tell a cold joint from appearance and reproduction, read against this chapter's test of being verifiable.
+    source: external
+    license: 引用（未转载原文）
+lab: null
+quiz: en/quizzes/manufacturing/b3-15-soldering-and-checks.json
+hands_on:
+  materials:
+    - a soldered board (one you drew yourself, or a practice board) + a 10× magnifier / a desk lamp shining at an angle
+    - a multimeter (resistance range and voltage range)
+    - a variable supply with the current limit set to 100 mA
+    - a recording sheet — the reading and the timestamp at each test point
+    - calipers (against the footprint)
+  steps:
+    - Before power, measure supply against ground — out of range (no short) or a reading of the pull-down resistor in the BOM (in this case 10 kΩ); write "agrees with the BOM" as the test, not "the reading is low".
+    - First power-up limited to 100 mA — the static draw is 55 mA (s3's budget), leaving 45 mA to watch for faults — a voltage near 0 is a short, a voltage near the set value only means the current is not enough.
+    - Measure the supply rail at the load end — the regulator 6.00 V, the load end 5.90 V; let the motor run and look again, that 96 mV (119 ADC steps) appears only when current flows and can only be seen at the load end.
+    - Record the assumptions in order — reference (the ADC reference voltage), enable, reset, logic levels; these decide whether every reading afterwards can be trusted (s2).
+    - Only last measure the signals along the signal flow — when the output end is abnormal go back one stage, do not remeasure the same stage.
+    - Inspect every joint visually (light at an angle + 10×) — write each joint as 「concave / convex and dark / only a neck」; pick a suspicious one, shake it gently and heat it to reproduce, and see whether the reading changes.
+  expected: All the tests of the steps before power hold before power is applied — the resistance before power agrees with the BOM, under the current limit the voltage is near the set value, the drop at the load end is explainable (of the order of 96 mV). The visual part — the feature of a suspicious joint is not "high resistance" but that the number changes when it is touched; a good joint is a few milliohms and the meter cannot tell it apart (the reading is within 0.2 Ω).
+pitfalls:
+  - Judging a joint from a single-point resistance — the test is that a cold joint's tens of ohms pass a single static measurement; its feature is that the number changes when it is touched (reproduced mechanically and with heat). A good joint is a few milliohms, which the meter cannot tell apart in the first place.
+  - Thinking that a 350 °C iron means a 350 °C joint — the test is that a pad connected to the ground plane is drained of heat by the large area of copper and usually stays near 150 °C (a mass difference of about 2500), so it looks like it is soldering while it is actually a cold joint.
+  - Heating an SMD pad for more than 5 s — the test is that the pad is held by adhesion (FR-4's Tg is about 130 °C), and beyond that time the pad lifts; a through-hole pad reaches the melting point in 2–3 s, and what an SMD pad needs is heat uniformity rather than a long time.
+  - Treating flux residue as harmless — the test is that residue causes intermittent contact and corrosion; only after cleaning is the reading of the same joint stable, and an "intermittent fault" is often here.
+  - Mechanical stress fatiguing a joint — the test is that a joint carries bending rather than pulling; a part hanging in the air, a wire being pulled or the board being vibrated will crack a well-wetted joint (bright but with a line in it).
+  - Reversing the order of powering up (measuring signals before the supply) — the test is that 96 mV on the supply rail shifts the whole sensing reading by 119 steps, so at that point an "abnormal signal" is actually an abnormal reference point.
+citations:
+  - title: Solder Joint Defects·A Visual Inspection Guide（好焊点是光滑有光泽的凹面润湿；冷焊发暗颗粒状、来自热量不足、接触电阻高、表现为间歇性故障）
+    url: https://www.aivon.com/blog/pcb-assembly/solder-joint-defects-a-visual-inspection-guide-for-electronics-hobbyists
+    license: 引用（未转载原文）
+  - title: Cold, Fractured, Broken Solder Joints — Spotting and Fixing Them（2022-04-07）
+    url: https://www.youtube.com/watch?v=UPf6p7A-ctU
+    license: 引用（未转载原文）
+  - title: Getting Started in KiCad（封装与实物一致性的来源；BOM 与 DFM 检查）
+    url: https://docs.kicad.org/9.0/en/getting_started_in_kicad/getting_started_in_kicad.html
+    license: 引用（未转载原文）
+status: published
+updated: 2026-12-01
+---
+
+## 1. Concept in one sentence
+
+Soldering is a "verifiable connection" — every joint should be inspectable by eye (a concave wetted surface), by measurement (a stable number) and by reproduction (the second heating wets again). Only when all hold is it soldered; when only the first holds it is "it looks soldered".
+
+## 2. Why learn it
+
+The two chapters before s5 solved "whether what is drawn on the board is right". This chapter solves "whether what you built can be verified". On a breadboard a fault is pulling out a wire; on a board a fault is a joint of a few milliohms, and it does not tell you it exists — it appears only when it is shaken, heated or passed by current.
+
+This chapter carries s1's principle (the tests are defined before power) to the last step — current limit 100 mA, measure resistance before power, measure along the signal flow. These are not preferences about procedure, they are a definition of what a fault looks like.
+
+## 3. Core concepts
+
+**3.1 The test is wetting, not the amount of solder**
+
+- A good joint — concave, glossy, a wetting angle below 45° (the solder spreads over the whole interface between pad and lead).
+- A cold joint — a raised ball, a dark grainy surface — insufficient heat leaves the flow incomplete, the contact resistance is high, and it shows up as something "intermittent".
+- Not enough solder — only a neck — the first to break mechanically.
+
+In resistance — a good joint is a few milliohms (the meter cannot tell it apart, the reading is within 0.2 Ω); a cold joint is tens of ohms, and a single static measurement passes. So the reliable test is the eye (concave) plus a gentle shake (mechanical) plus reproduction by heating, not a single-point resistance.
+
+**3.2 The heat bill — a 350 °C iron is not a 350 °C joint**
+
+- Tin-lead 63/37 melts at 183 °C; lead-free SAC305 about 217 °C; the iron is usually set at 350–400 °C.
+- A through-hole pad (about 0.1 mg) reaches the melting point in 2–3 s. The same pad, if it is connected to the ground plane, is drained of heat by the copper (about 0.25 g in the same area, about 2500 times), so the heat needed to raise it by 158 K goes from 6.9 mJ to 15.3 mJ, and heat keeps being supplied from the plane — the pad usually stays near 150 °C, which is the cause of "it looks like it is soldering but it is a cold joint".
+- Heating an SMD pad for more than 5 s lifts the pad (FR-4's Tg is about 130 °C, the pad is held by adhesion).
+
+The rework test — the same joint must wet again on the second heating; if it does not wet the second time, the problem is that the temperature is not enough, not that the solder is not enough.
+
+**3.3 The order of fitting — low before high, SMD before through-hole**
+
+SMD is soldered first so that with the board lying flat the through-hole parts do not press on joints that are already soldered; the tall parts are soldered last so they are not knocked when the board is turned. The order is not habit, it is a mechanical constraint — a joint that is already soldered carries bending in every step afterwards.
+
+**3.4 The checks before power (each step's test must hold before power is applied)**
+
+1. The document agrees with the real board — footprint, pin 1, polarised parts, boot settings. If they disagree, settle the source first and do not go to the next step.
+2. Measure resistance before power (supply against ground) — the test is "agrees with the BOM"; out of range = no short; a reading of 10 kΩ is the pull-down resistor in the BOM, not a fault.
+3. First power-up with a current limit (100 mA) — the static draw is 55 mA (s3's budget), leaving 45 mA for faults; a voltage near 0 → a short, a voltage near the set value → only the current is not enough.
+4. Measure the supply rail at the load end — the regulator 6.00 V, the load end 5.90 V; the difference of 96 mV (119 ADC steps) appears only when the motor runs and can only be seen from the load end (b3-14).
+5. Reference and enable — the ADC reference, reset, the enable pin, logic levels — these decide whether every reading afterwards can be trusted (s2).
+6. Only last measure the signals — measure along the signal flow; when the reading at the output end is abnormal, go back one stage rather than remeasuring the same stage.
+
+**3.5 The order of first measurements — supply → reference → enable → output**
+
+Why the supply first — 96 mV on the supply rail shifts the whole sensing reading by 119 steps. At that point an "abnormal signal" is really an abnormal reference point — measuring the signals first will make you think the sensor is broken.
+
+Record the reading and the timestamp at each step — without the record, the conclusion of step 6 cannot be separated from the observation of step 4.
+
+## 4. Figures and interaction
+
+<Figure name="joint" />
+
+<Figure name="checklist" />
+
+<Figure name="video" />
+
+## 5. Hands-on
+
+<HandsOn />
+
+## 6. Self-check
+
+<Quiz />
+
+## 7. Common pitfalls and debugging
+
+See the `pitfalls` in the frontmatter — the three most important — a single-point resistance cannot judge a cold joint (the test is that it changes when touched); the iron's temperature is not the joint's temperature (the plane takes the heat away); reversing the order misjudges an abnormal reference point as an abnormal signal.
+
+One test that covers all of it — every joint must be verifiable by three things — the eye (concave), measurement (the number does not change when touched), reproduction (the second heating wets again). If you cannot write a verification method for one of them, it is not verifiable and therefore not trustworthy.
+
+## 8. Sources and licenses
+
+External links are jumps and summaries only, the original text is not reproduced; the figures are self-made under CC BY 4.0. The full registry is in `docs/citations.csv`.

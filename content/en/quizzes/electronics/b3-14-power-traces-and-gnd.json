@@ -1,0 +1,96 @@
+{
+  "lesson": "b3-14-power-traces-and-gnd",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "What is the most accurate definition of 「ground」 at this layer?",
+      "options": [
+        "a safety reference point at 0 V",
+        "part of the loop — the piece of copper the current walks when it returns to where it started, and with resistance there is a drop",
+        "a conductor that only conducts during a fault",
+        "the negative terminal of the supply"
+      ],
+      "answer": 1,
+      "explain": "The same 100 mm 0.3 mm ground line is 0.16 Ω, and 96 mV at 600 mA. Treating it as 0 V misjudges 「the reference point moving」 as 「an abnormal signal」 — the whole shift of the sensing reading when the motor starts is exactly this quantity.",
+      "focus": "ground is a segment of the loop"
+    },
+    {
+      "id": "q2",
+      "question": "At 1 oz copper, outer layer and a temperature rise of 10 °C, a 0.3 mm track carries 1.00 A — why must the motor path still be widened?",
+      "options": [
+        "1.00 A is less than 574 mA, it was never enough",
+        "the peak on the motor path is 574 mA (s3), and this section is often on the inner layer — the inner-layer coefficient halves it to only 0.50 A; the answer worked out from the 20% margin rule is 1.0 mm (2.39 A on the outer layer)",
+        "width has nothing to do with current, only clearance",
+        "because DRC requires a minimum of 1.0 mm"
+      ],
+      "answer": 1,
+      "explain": "Bills — temperature rise is 「can it hold it」, resistance is 「what happens while it holds it」. 0.3 mm is 1.60 Ω/m and 0.160 Ω over 100 mm, so at 0.6 A there is 96 mV and 57 mW; 1.0 mm is 0.48 Ω/m → 29 mV and 17 mW. DRC does not check these bills.",
+      "focus": "current carrying and the drop are two bills for the same piece of copper"
+    },
+    {
+      "id": "q3",
+      "question": "Running 0.6 A along the same 100 mm track, how large is the difference between 0.3 mm and 1.0 mm on the ADC?",
+      "options": [
+        "119 steps against 36 steps (96 mV against 29 mV, step width 0.806 mV)",
+        "9 steps against 3 steps",
+        "1200 steps against 119 steps",
+        "no difference, the drop does not enter the ADC"
+      ],
+      "answer": 0,
+      "explain": "96 mV / 0.806 mV = 119 steps, which is 13 times s2's noise floor (9 steps); at 1.0 mm the 29 mV is about 36 steps. The drop is only 57 mW and 17 mW, so the heating shows no problem while the reading shows it clearly.",
+      "focus": "the reading is moved even when the heating is not noticeable"
+    },
+    {
+      "id": "q4",
+      "question": "With a complete ground plane the same length (5 mm effective width / 120 mm) is 11.5 mΩ → 6.9 mV ≈ 9 steps — why is that exactly s2's noise floor?",
+      "options": [
+        "coincidence",
+        "because s2's 9 steps are the drift of this reference point itself — with a complete plane the reference point hardly moves, and what is left is the real noise",
+        "because the ADC only has a resolution of 9 steps",
+        "because the plane absorbs the noise"
+      ],
+      "answer": 1,
+      "explain": "Quantities of the same order are not the same thing — 6.9 mV is the reference point moving (calculable, removable), 9 steps is the noise floor of the measurement chain (only averaging and shielding help). The test — the whole shift of the reading when the motor starts is the former; move the motor loop away from the sensing loop and the shift disappears while the noise remains.",
+      "focus": "a shift and noise are two different kinds of abnormality"
+    },
+    {
+      "id": "q5",
+      "question": "What happens when a signal line crosses a 2.5 mm ground split?",
+      "options": [
+        "it is only an appearance problem",
+        "low-frequency current can only detour, the loop area goes from 200 mm² to 800 mm² (noise ×4 → 36 steps), and the potential difference across the split relies on coupling rather than copper",
+        "current cannot cross the split, so the reading is 0",
+        "a split ground always lowers the noise"
+      ],
+      "answer": 1,
+      "explain": "A split ground is not itself the error, crossing it is — current must have a loop, and the split forces it to detour. The test — area and coupling are proportional; move the signal line back to the same side and the change in the reading is the evidence for this test.",
+      "focus": "crossing the split is the area"
+    },
+    {
+      "id": "q6",
+      "question": "What problem does the four-wire (Kelvin) measurement solve?",
+      "options": [
+        "it raises the voltage range",
+        "it separates 「carrying」 from 「measuring」 — the measurement branch is about 1 nA (a 1 MΩ meter reading at the mV level), so the track's contribution is only 0.16 nV, and what you read is the component itself rather than the track",
+        "it lowers the noise",
+        "it makes the contact resistance larger so that it becomes readable"
+      ],
+      "answer": 1,
+      "explain": "With the two-wire method the meter lead + the track + the contact resistance (about 1 Ω of the order) sit in series inside the reading, about 1200 steps. After the four-wire method this term goes to zero and what is being measured finally shows up — this is exactly what s1 said, 「you measure the path, not the component」.",
+      "focus": "you measure the path, not the component"
+    },
+    {
+      "id": "q7",
+      "question": "The 17 mA sensing branch on 0.3 mm / 100 mm drops 2.7 mV (about 3 steps) — why does this track not need widening while the motor track must be widened?",
+      "options": [
+        "the sensing branch's drop is inside the noise floor, and it belongs to the measurement path; the motor track must carry 574 mA (the inner layer at 0.3 mm only carries 0.50 A)",
+        "the sensing wire is too thin to widen",
+        "the motor wire is longer",
+        "both should be widened to 1.0 mm"
+      ],
+      "answer": 0,
+      "explain": "The test is two quantities — current (can it hold it) and whether the drop enters the measurement chain (will it move the reading). 2.7 mV is 3 steps = inside the noise floor; 96 mV is 119 steps = the reference point being moved. The same rule (R × I) applied in two places gives different conclusions.",
+      "focus": "one test, two consequences"
+    }
+  ]
+}

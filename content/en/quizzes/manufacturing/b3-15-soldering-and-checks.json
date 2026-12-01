@@ -1,0 +1,96 @@
+{
+  "lesson": "b3-15-soldering-and-checks",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "What is the test for a good solder joint?",
+      "options": [
+        "the more solder the better",
+        "a concave wetted surface (a wetting angle below 45°), glossy, covering the whole interface",
+        "a resistance reading below 0.2 Ω",
+        "it looks black and bright"
+      ],
+      "answer": 1,
+      "explain": "The test is the geometry and the interface (the solder spread over the whole interface between pad and lead), not the quantity. A cold joint is a raised ball with a dark grainy surface — insufficient heat leaves the flow incomplete; not enough solder leaves only a neck, which is the first to break mechanically.",
+      "focus": "wetting rather than the amount of solder"
+    },
+    {
+      "id": "q2",
+      "question": "Why cannot a single-point resistance on the meter detect a cold joint?",
+      "options": [
+        "because a cold joint's resistance is very small",
+        "a good joint is a few milliohms (the meter cannot tell it apart, the reading is within 0.2 Ω) and a cold joint is tens of ohms — a single static measurement passes; the real feature is that the number changes when it is touched",
+        "because the meter can only measure milliohms",
+        "because a joint does not conduct"
+      ],
+      "answer": 1,
+      "explain": "The reliable test is three things — the eye (concave) plus a gentle shake (mechanical) plus reproduction by heating. A static reading of tens of ohms passes, but it appears when the board is vibrated or the temperature changes — that is the source of an 「intermittent fault」.",
+      "focus": "a reproducible test beats a single reading"
+    },
+    {
+      "id": "q3",
+      "question": "The iron is at 350 °C, so why does a pad connected to the ground plane usually stay near 150 °C?",
+      "options": [
+        "the iron's reading is inaccurate",
+        "the plane drains the heat — about 0.25 g in the same area (the pad is about 0.1 mg, about 2500 times), so raising it by 158 K needs 15.3 mJ rather than 6.9 mJ, and heat keeps being supplied from the plane",
+        "the ground plane is cooler because it is ground",
+        "tin-lead's melting point rises near the ground plane"
+      ],
+      "answer": 1,
+      "explain": "Tin-lead 63/37 is 183 °C, SAC305 about 217 °C, the iron is set at 350–400 °C. A through-hole pad reaches the melting point in 2–3 s; a pad drained by the plane never gets there — 「it looks like it is soldering but it is a cold joint」 is exactly this temperature difference.",
+      "focus": "the iron's temperature is not the joint's temperature"
+    },
+    {
+      "id": "q4",
+      "question": "What happens when an SMD pad is heated for more than 5 s?",
+      "options": [
+        "the solder simply becomes smoother",
+        "the pad lifts — FR-4's Tg is about 130 °C and the pad is held by adhesion, so beyond that time the adhesion fails",
+        "the joint becomes stronger",
+        "the substrate becomes conductive"
+      ],
+      "answer": 1,
+      "explain": "What an SMD pad needs is heat uniformity (the whole interface reaching the melting point at the same time), not a long heating. A through-hole pad heats quickly because its mass is small; when an SMD pad is heated for a long time, the first thing to fail is the layer that sticks the pad to the substrate.",
+      "focus": "heat uniformity rather than heating time"
+    },
+    {
+      "id": "q5",
+      "question": "In the checks before power, what is the test for 「measuring resistance before power (supply against ground)」?",
+      "options": [
+        "the lower the reading the better",
+        "it agrees with the BOM — out of range = no short; a reading of 10 kΩ is the pull-down resistor in the BOM, not a fault",
+        "it must read 0 Ω",
+        "it must read infinity"
+      ],
+      "answer": 1,
+      "explain": "The test must hold before power is applied — it defines what a fault looks like (the same principle as s1). Using 「a low reading」 as the test misjudges a normal pull-down resistor as a short, reading the design's existence as a fault.",
+      "focus": "the test is agreement with the document"
+    },
+    {
+      "id": "q6",
+      "question": "On the first power-up limited to 100 mA, the static draw is 55 mA (s3's budget). What do a voltage near 0 and a voltage near the set value each mean?",
+      "options": [
+        "the former is a short, the latter only means the current is not enough (leaving 45 mA to watch for faults)",
+        "both are faults",
+        "the former is normal, the latter is a short",
+        "both show that the current limit was set too small"
+      ],
+      "answer": 0,
+      "explain": "What the current limit does is to define the shape of a fault before power — 55 mA static plus 45 mA of headroom, so when the voltage collapses to 0 you know at once that there is a low-resistance path somewhere; if you set it to 1 A the voltage does not collapse during a short and you see nothing.",
+      "focus": "the current limit defines the observable shape of a fault"
+    },
+    {
+      "id": "q7",
+      "question": "Why is the order of first measurements supply → reference → enable → output?",
+      "options": [
+        "by habit the supply is measured first",
+        "the 96 mV on the supply rail (119 ADC steps) shifts the whole sensing reading; measuring the signals first misjudges an abnormal reference point as a broken sensor",
+        "the reference voltage needs no verification",
+        "the output end is the least likely to be wrong"
+      ],
+      "answer": 1,
+      "explain": "The difference between the regulator at 6.00 V and the load end at 5.90 V appears only when the motor runs, and can only be seen from the load end. Record the reading and the timestamp at each step — without the record, the conclusion of step 6 cannot be separated from the observation of step 4.",
+      "focus": "confirm the reference point before explaining a reading"
+    }
+  ]
+}

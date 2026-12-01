@@ -1,0 +1,148 @@
+---
+id: b3-13-schematic-to-pcb
+title:
+  zh: 原理图到板子·两层说的不是同一件事
+  en: Schematic to PCB — Two Layers, Two Kinds of Truth
+level: L1
+discipline: electronics
+build: b3-vehicle
+stage: s5-make-board
+prereqs: [b3-06-power-and-wiring, b3-09-motor-driver-wiring]
+media:
+  - name: layout
+    type: svg
+    src: assets/svg/electronics/schematic-to-layout.svg
+    caption: The same GND net — in the schematic it is 0 Ω between two points, on the board it is 100 mm of 0.3 mm copper (0.16 Ω) — at 600 mA that is 96 mV = 119 ADC steps.
+    source: self-made
+    license: CC BY 4.0
+  - name: footprint
+    type: svg
+    src: assets/svg/electronics/footprint-vs-part.svg
+    caption: When the footprint does not match the real part DRC always passes — what is wrong is the relation between the footprint and the real part (the span, an annular ring of 0.125 mm against the 0.15 mm floor, a 1206 part on 0805 pads).
+    source: self-made
+    license: CC BY 4.0
+  - name: loop
+    type: svg
+    src: assets/svg/electronics/loop-area.svg
+    caption: The same net routed two ways — 800 mm² against 200 mm², multiply the area by 4 and the noise multiplies by 4 (s2's 9 steps become 36 steps).
+    source: self-made
+    license: CC BY 4.0
+  - name: video
+    type: video
+    src: https://www.youtube.com/watch?v=aVUqaB0IMh4
+    caption: External video (jump and summary only, the original text is not reproduced) — Phil's Lab full KiCad workflow (schematic → footprint → layout → routing), read against this chapter's division of labour between the two layers.
+    source: external
+    license: 引用（未转载原文）
+lab: null
+quiz: en/quizzes/electronics/b3-13-schematic-to-pcb.json
+hands_on:
+  materials:
+    - KiCad (or any ECAD tool) — the s2 IR sensing circuit schematic
+    - calipers (measure the real part's lead span and the pads)
+    - two-layer board settings (1 oz copper, minimum width and drill filled in from the fab's limits)
+    - a recording sheet — classify the DRC report item by item
+  steps:
+    - Lay out the s2 sensing circuit (the 17 mA / 10 kΩ divider) as a two-layer board — use the tool's default track widths throughout (0.25–0.3 mm) and run DRC.
+    - Sort the DRC report item by item into its categories — clearance, annular ring, unrouted nets, footprint versus schematic; give one example of each and say what it checks.
+    - Measure the real part's lead span with calipers and compare it with the footprint's pad centre distance — record every mismatch (in this case the footprint assumes a 0.1 in grid, the real part is bent to 10.0 mm).
+    - Work out the annular ring — pad 0.6 mm, drill 0.35 mm → 0.125 mm; set the DRC ring floor to 0.10 mm and run it again — it passes, while the fab's Class 2 floor is 0.15 mm.
+    - Move the sensing track 20 mm away from the ground plane (change only the layout, not the connections) and recompute the loop area — 200 mm² → 800 mm²; using s2's noise floor (9 steps) predict the noise becoming 36 steps.
+    - Finally write out the places the schematic does not express but the board decides — track width (rated current), whether the reference point is continuous (loop area), whether the footprint matches the real part.
+  expected: Passing DRC is not the same as a well laid out board — in this case at least 3 items pass DRC yet disagree with a manufacturing limit or with the real part (the 0.125 mm ring, a 1206 part on 0805 pads, a 0.3 mm track carrying 574 mA). The noise prediction (36 steps) must be seen as a directional change in the measurement, even if the exact number differs.
+pitfalls:
+  - Treating "connected" as "well laid out" — the test is that DRC checks the rules you told it (clearance, drill, net consistency), it does not check current carrying or loop area; a report that is all green only says you did not tell it those two things.
+  - A footprint chosen by "looks about right" — the test is to measure the real part with calipers, or place the part on an unsoldered board and try; footprint errors are invisible in the 2D layout and only show up in 3D or on the real board.
+  - Treating a mechanical hole as an electrical net — the test is that mounting holes and locating holes belong to no net; they take part in the physical layout, and if they appear in the netlist the DRC and the assembly drawings contradict each other.
+  - Forgetting the width of the power track — the test is to work out the current before drawing the line (the peak 574 mA in s3), rather than drawing the line and then asking how much it can carry; the tool's default width is given for signals.
+  - Drawing the decoupling capacitor as "nearby is fine" — the test is that position means nothing on the schematic but on the board it must sit at the pin; otherwise the short path for high frequency does not exist (the 0.1 µF is 1.59 Ω at 1 MHz, and the length of the path is whatever impedance is left).
+citations:
+  - title: Getting Started in KiCad（工作流：原理图 → 封装 → 网表 → 布局 → 布线；ERC/DRC 检查的范围）
+    url: https://docs.kicad.org/9.0/en/getting_started_in_kicad/getting_started_in_kicad.html
+    license: 引用（未转载原文）
+  - title: Manufacturing Rule Types（Altium 文档·Minimum Annular Ring，IPC Class 2 外层下限 0.15 mm、Class 3 0.2 mm，以及钻偏与泪滴）
+    url: https://www.altium.com/documentation/altium-designer/pcb-manufacturing-rules
+    license: 引用（未转载原文）
+  - title: KiCad 6 STM32 PCB Design Full Tutorial（Phil's Lab #65，2022-07-05）
+    url: https://www.youtube.com/watch?v=aVUqaB0IMh4
+    license: 引用（未转载原文）
+status: published
+updated: 2026-12-01
+---
+
+## 1. Concept in one sentence
+
+The schematic expresses the connection relations, the PCB expresses the physical implementation — the latter brings in quantities the former simply does not have — track width (rated current), whether the reference point is continuous (loop area), whether the footprint matches the real part. DRC can only check the rules you told it, so "DRC all green" and "the board works" are two different things.
+
+## 2. Why learn it
+
+The earlier stages all ran on a breadboard. Working on a breadboard depends on short jumper wires, good contact and light components — none of those three hold automatically on a board. This stage writes the earlier implicit assumptions as explicit rules —
+
+- s1 says the current must be limited — on the board that becomes track width and copper thickness.
+- s2 says the noise floor is about 9 steps — on the board it is decided by loop area, and those 9 steps become 36.
+- s3 says the peak is 574 mA — on the board it drops 96 mV along a 100 mm track (119 ADC steps), unless that line is a ground plane.
+
+These are the source of everything in this stage — the board is not a tidier breadboard, it is the first place where physical quantities must be written into the design.
+
+## 3. Core concepts
+
+**3.1 Each layer says its own thing**
+
+| Layer | What it expresses | What it knows | What it does not know |
+| --- | --- | --- | --- |
+| schematic | connection relations (topology) | nets, symbols, electrical values | length, width, area |
+| PCB | physical implementation (geometry) | pad position, track width, layers, holes | the part's real physical size (unless the footprint is right) |
+
+The same GND net — between two points the schematic says 0 Ω; on the board it is 100 mm of 0.3 mm copper = 0.16 Ω, and 96 mV at 600 mA. On a 12 bit ADC those 96 mV are 119 steps (s2's step width is 0.806 mV), 13 times larger than the noise floor of the whole sensing chain (9 steps).
+
+**3.2 The contract at each step of the workflow**
+
+1. symbol — electrical meaning (pin numbers and function).
+2. footprint — physical implementation (pad shape, drill, span). One symbol can correspond to different footprints; get it wrong and it cannot be soldered.
+3. netlist — the contract between the two layers — everything in the layout and routing must agree with the netlist (this is the contract DRC checks).
+4. layout → routing — geometry decides the area and the length.
+
+**3.3 Agreement between footprint and real part (the most common error)**
+
+The test is to measure the real part, not to say "looks about right". Three typical errors —
+
+- span — the footprint assumes a 0.1 in grid (2.54 mm), the real part is bent to 10.0 mm.
+- annular ring — pad 0.6 mm, drill 0.35 mm → ring 0.125 mm, below the IPC Class 2 outer-layer floor of 0.15 mm — DRC (if the rule is set to 0.10) passes, and the fab rejects it when it accepts at Class 2. Etching tolerance eats half the ring; a broken ring leaves no electrical path at the joint.
+- SMD size — a 1206 part on 0805 pads (34 mil spacing), the two ends only resting on the pad edge — in 2D both look "correct", only the 3D view or the real part can show it.
+
+**3.4 Rules for a two-layer board — three things DRC will not decide for you**
+
+- Minimum width, minimum clearance, minimum drill — this is manufacturing capability, not an electrical test. Current carrying is in b3-14.
+- Loop area — the area enclosed by the outgoing and return paths is both a receiving and a transmitting antenna — the same net routed differently gives 800 mm² and 200 mm², and multiplying the area by 4 multiplies the noise by 4.
+- Continuity of the reference point — when a signal line crosses a split the loop must detour (b3-14).
+
+**3.5 What the decoupling capacitor means on the board**
+
+On the schematic the capacitor can be drawn anywhere; on the board it must sit at the pin. At 1 MHz the 0.1 µF is about 1.59 Ω (s2), and its value is not "filtering" but giving the high-frequency current a short path; the length of the path is the extra impedance, so when the capacitor sits 20 mm from the pin this path no longer exists.
+
+## 4. Figures and interaction
+
+<Figure name="layout" />
+
+<Figure name="footprint" />
+
+<Figure name="loop" />
+
+<Figure name="video" />
+
+## 5. Hands-on
+
+<HandsOn />
+
+## 6. Self-check
+
+<Quiz />
+
+## 7. Common pitfalls and debugging
+
+See the `pitfalls` in the frontmatter — the three most important — DRC only checks the rules you told it; the footprint must come from measuring the real part or from the manufacturer's library; mechanical holes belong to no net.
+
+One test that covers all of it — anywhere that "makes sense on the schematic but not on the board" must be written as a measurable quantity (ohms, millimetres, area). If you cannot write that quantity, it has not yet entered this layer.
+
+## 8. Sources and licenses
+
+External links are jumps and summaries only, the original text is not reproduced; the figures are self-made under CC BY 4.0. The full registry is in `docs/citations.csv`.

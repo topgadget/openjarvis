@@ -1,0 +1,96 @@
+{
+  "lesson": "b3-13-schematic-to-pcb",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "What do the schematic and the PCB each express?",
+      "options": [
+        "both are connection relations, only drawn differently",
+        "the schematic expresses connection relations (topology), the PCB expresses physical implementation (geometry) — the latter adds track width, area and footprint",
+        "the PCB is a tidier version of the schematic",
+        "the schematic matters more because it is the source of the design"
+      ],
+      "answer": 1,
+      "explain": "The same GND net — between two points the schematic says 0 Ω, on the board it is 100 mm of 0.3 mm copper (0.16 Ω), and 96 mV at 600 mA = 119 ADC steps. The schematic has no length, so it cannot give that number.",
+      "focus": "each layer says its own thing; the board brings in quantities the schematic does not have"
+    },
+    {
+      "id": "q2",
+      "question": "What does an all-green DRC report show?",
+      "options": [
+        "the board works",
+        "the layout agrees with the netlist and nothing breaks the rules you told it (clearance, drill, annular ring) — current carrying and loop area are not within what it checks",
+        "every joint can be soldered",
+        "the manufacturing fab will not reject it"
+      ],
+      "answer": 1,
+      "explain": "DRC checks what you wrote into its rule table. Add the things it does not check — current carrying (width against current), loop area (noise coupling), whether the footprint matches the real part — a board that is all green can still fail.",
+      "focus": "DRC only checks the rules you told it"
+    },
+    {
+      "id": "q3",
+      "question": "When the footprint does not match the real part, why does DRC always pass?",
+      "options": [
+        "because DRC does not look at footprints",
+        "because the footprint is self-consistent — it checks the relation between pad and drill, it does not know the real part's dimensions",
+        "because footprint libraries come from the manufacturer, they cannot be wrong",
+        "because the 3D view warns automatically"
+      ],
+      "answer": 1,
+      "explain": "A 1206 part on 0805 pads looks 「correct」 as both in 2D; only the 3D view or the real part shows that the part's ends only rest on the pad edge. The test is to measure the real part with calipers, or place it on an unsoldered board and try.",
+      "focus": "footprint errors are invisible in 2D"
+    },
+    {
+      "id": "q4",
+      "question": "Pad diameter 0.6 mm, drill 0.35 mm — what is the annular ring, and what happens?",
+      "options": [
+        "0.125 mm — below the IPC Class 2 outer-layer floor of 0.15 mm — DRC (when the rule is set to 0.10) passes, and the fab rejects it when it accepts at Class 2",
+        "0.15 mm — just passes",
+        "0.25 mm — safe",
+        "0.125 mm — no problem, etching does not affect it"
+      ],
+      "answer": 0,
+      "explain": "The ring = (0.6 − 0.35) / 2 = 0.125 mm. The reason this floor exists is drill wander (hole position error plus film stretch); etching tolerance also eats half the ring, and a broken ring leaves no electrical path at the joint.",
+      "focus": "passing DRC is not the same as being manufacturable"
+    },
+    {
+      "id": "q5",
+      "question": "For the same sensing net, the outgoing and return paths 20 mm apart (a loop of 800 mm²) against the return sitting directly underneath (200 mm²) — how much does the noise differ?",
+      "options": [
+        "4 times — s2's 9 steps become 36 steps",
+        "2 times",
+        "the same, area has nothing to do with noise",
+        "10 times"
+      ],
+      "answer": 0,
+      "explain": "Coupled voltage is proportional to loop area, 800 / 200 = 4 — s2's noise floor of 9 steps (RMS 6.6) becomes 36 steps, and the effective resolution falls from about 8.8 bit to about 7.5 bit. The test — moving the sensing track closer to the ground plane lowers the noise; moving the motor wire closer to the sensing track does not lower the noise but changes its shape (pulses rather than noise).",
+      "focus": "the area is both a transmitting and a receiving antenna"
+    },
+    {
+      "id": "q6",
+      "question": "What is the role of the 0.1 µF decoupling capacitor on the board?",
+      "options": [
+        "filtering, it absorbs the noise",
+        "it gives the high-frequency current a short path — at 1 MHz it is about 1.59 Ω itself, so it must sit at the pin, otherwise this path does not exist",
+        "it stabilises the voltage, position does not matter",
+        "it provides an energy store, the further away the better"
+      ],
+      "answer": 1,
+      "explain": "On the schematic it makes no difference where the capacitor is drawn; on the board the loop shrinks from the whole board to the few millimetres between the capacitor and the chip. Once the position is far away, the extra track is extra impedance and area — beyond 1.59 Ω everything is the bill for the path.",
+      "focus": "decoupling is geometry, not a component value"
+    },
+    {
+      "id": "q7",
+      "question": "The motor current 574 mA (the s3 peak) runs along a 100 mm 0.3 mm track, what happens?",
+      "options": [
+        "nothing, 0.3 mm is a common default track width",
+        "the inner-layer current carrying of 0.3 mm is about 0.50 A, below 574 mA — and 96 mV is dropped across 0.16 Ω (119 ADC steps)",
+        "track width has nothing to do with current, only clearance matters",
+        "96 mV is dropped, but it is below the noise floor so it can be ignored"
+      ],
+      "answer": 1,
+      "explain": "Two ways of saying the same number — temperature rise is 「can it carry it」, the resistive drop is 「what happens while it carries it」. 96 mV is 13 times the noise floor (9 steps) — so even if this track does not heat up, it shifts the whole sensing reading.",
+      "focus": "connected is not the same as well laid out"
+    }
+  ]
+}
