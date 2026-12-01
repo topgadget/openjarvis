@@ -53,7 +53,7 @@
       "question": "White surface 0.5 V, black line 4.6 V, and ambient light raises both readings by 0.3 V. What is the most sensible order of handling?",
       "options": [
         "Raise the threshold by 0.3 V immediately",
-        "Check the geometry first (height, shielding), then recalibrate — a whole-shift of 0.3 V is negligible inside a 4.1 V difference",
+        "Check the geometry first (height, shielding), then recalibrate — a whole-shift is negligible inside the 4.1 V difference",
         "Switch to a 16 bit ADC",
         "Widen the hysteresis window to 1 V"
       ],

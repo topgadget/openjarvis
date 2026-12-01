@@ -102,7 +102,7 @@ A 24 AWG jumper wire is about 0.084 Ω/m, so 10 cm is 0.0084 Ω — small enough
 - 194 mA → 54 mV (67 steps)
 - 300 mA stalled → 84 mV (104 steps)
 
-104 steps is 100 times ADC's own single step. So in b3-05's noise table, "supply ripple 6 steps" is often not ripple but the instantaneous drop along this path. The test — align the ADC reading with the motor current timestamp; if the jump is synchronous with the current peak, it is a path problem.
+104 steps is 100 times ADC's own 1 step. So in b3-05's noise table, "supply ripple 6 steps" is often not ripple but the instantaneous drop along this path. The test — align the ADC reading with the motor current timestamp; if the jump is synchronous with the current peak, it is a path problem.
 
 **3.3 A decoupling capacitor's value is in position, not in capacitance**
 
