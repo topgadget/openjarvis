@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { listLessons } from '@/lib/content';
 import { t, pick, type Lang } from '@/lib/i18n';
+import { langParams } from '@/lib/params';
 
 const NAMES: Record<string, { zh: string; en: string }> = {
   foundation: { zh: '数学与工具基础', en: 'Math & Tooling' },
@@ -56,3 +57,7 @@ export default async function DisciplinesPage({ params }: { params: Promise<{ la
     </>
   );
 }
+
+// 预渲染（迁移准备）：清单由 src/lib/params.ts 从内容算，不在页里写死路由
+export const revalidate = false;
+export function generateStaticParams() { return langParams(); }

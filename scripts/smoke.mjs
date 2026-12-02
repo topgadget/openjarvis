@@ -192,6 +192,7 @@ const PAGES = [
   ['/assets/svg/sensing/noise-sources.svg', [200]],
   ['/assets/svg/manufacturing/good-vs-bad-joint.svg', [200]],
   ['/assets/svg/integration/debug-layers.svg', [200]],
+  ['/healthz', [200]],
 ];
 
 async function wait() {
@@ -1921,6 +1922,61 @@ if (nameProblems.length) {
   nameProblems.forEach((n) => console.log(`✗ 图示文件名被两个章共用：${n}`));
 } else {
   console.log(`✓ ${figureNames.length} 张图示文件名各自只有一个主人（同名不画两组数）`);
+}
+
+// 平台层（迁移准备）：这组断言不看跑在哪台机器上，只看单源有没有被绕过。
+// 口径·Vercel 与自托管跑的是同一份代码，所以迁移换的是进程，不是仪器；仪器若写死在某一边的跑法上，
+// 迁移后两边会对同一个文件给出不同的读数。
+const cacheLine = fs.readFileSync(path.join(process.cwd(), 'src', 'lib', 'cache.ts'), 'utf8');
+const sMaxage = (cacheLine.match(/S_MAXAGE = (\d+)/) || [])[1];
+const assetRes = await fetch(BASE + '/assets/svg/electronics/series-loop.svg');
+const assetHeader = assetRes.headers.get('cache-control') ?? '';
+const healthRes = await fetch(BASE + '/healthz');
+const healthBody = await healthRes.text();
+const nodeMajor = (() => {
+  const pkg = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'package.json'), 'utf8'));
+  const engines = ((pkg.engines?.node ?? '').match(/>=(\d+)/) || [])[1];
+  // 读数要从有捕获组的那一格取（m[1]），否则这里读的是不存在的格子，三处读数里有一处永远是空。
+  const nvmrc = (fs.readFileSync(path.join(process.cwd(), '.nvmrc'), 'utf8').match(/(\d+)/) || [])[1];
+  const ci = (fs.readFileSync(path.join(process.cwd(), '.github', 'workflows', 'ci.yml'), 'utf8').match(/node-version:\s*(\d+)/) || [])[1];
+  return { engines, nvmrc, ci };
+})();
+const platformChecks = [
+  ['路径单源：运行时不写死 process.cwd() 读内容（只有 src/lib/paths.ts 写它，位置由 env 给）', (() => {
+    const runtime = ['src/lib/content.ts', 'src/components/MediaBlock.tsx', 'src/app/assets/[...path]/route.ts', 'src/app/healthz/route.ts'];
+    return runtime.every((f) => !fs.readFileSync(path.join(process.cwd(), f), 'utf8').includes('process.cwd()'))
+      && fs.readFileSync(path.join(process.cwd(), 'src/lib/paths.ts'), 'utf8').includes('process.env.CONTENT_DIR');
+  })()],
+  ['快照口径：每个文件每进程读一次，MediaBlock 不另开一次读盘（同一件仪器不能有两套读法）', (() => {
+    const c = fs.readFileSync(path.join(process.cwd(), 'src/lib/content.ts'), 'utf8');
+    const m = fs.readFileSync(path.join(process.cwd(), 'src/components/MediaBlock.tsx'), 'utf8');
+    return c.includes('parsedFiles') && c.includes('export function readAsset') && !m.includes('readFileSync');
+  })()],
+  [`缓存头单源：资产响应读的是 src/lib/cache.ts 的 s-maxage=${sMaxage}（nginx 的 proxy_cache_valid 必须与它相等）`,
+    assetRes.status === 200 && assetHeader.includes(`s-maxage=${sMaxage}`)],
+  ['健康检查 no-store 且不写计数（同一个数不能有两个读数）',
+    healthBody !== '' && (healthRes.headers.get('cache-control') ?? '') === 'no-store' && !/\d/.test(healthBody)],
+  ['搜索页保持动态：带 query 的页不进预渲染清单（它既不在 params.ts 的清单里，也不声明 revalidate）', (() => {
+    const s = fs.readFileSync(path.join(process.cwd(), 'src/app/[lang]/search/page.tsx'), 'utf8');
+    const params = fs.readFileSync(path.join(process.cwd(), 'src/lib/params.ts'), 'utf8');
+    return !s.includes('revalidate') && !s.includes('generateStaticParams') && !params.includes('search');
+  })()],
+  ['Node 主版本三处读数一致（package.json engines、.nvmrc、CI 的 node-version）', (() => {
+    return nodeMajor.engines && nodeMajor.nvmrc && nodeMajor.ci
+      && nodeMajor.engines === nodeMajor.nvmrc && nodeMajor.nvmrc === nodeMajor.ci;
+  })()],
+  ['预渲染确实发生：每个已产出章在生产构建产物里有一份 HTML（zh 与 en 各一次，读数来源是构建产物）', (() => {
+    const produced = walk(path.join(CONTENT, 'lessons')).length;
+    const count = (lang) => {
+      const dir = path.join(process.cwd(), '.next', 'server', 'app', lang, 'lesson');
+      return fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.html')).length : -1;
+    };
+    return count('zh') === produced && count('en') === produced;
+  })()],
+];
+for (const [name, ok] of platformChecks) {
+  if (!ok) fail++;
+  console.log(`${ok ? '✓' : '✗'} ${name}`);
 }
 
 process.exit(fail ? 1 : 0);

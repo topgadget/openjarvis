@@ -1,7 +1,7 @@
 ---
 build: b5-robot-vision
 slug: s5-depth-and-accuracy
-title: { zh: 深度、点云与验收, en: Depth, Point Cloud and Acceptance }
+title: { zh: "深度、点云与验收", en: "Depth, Point Cloud and Acceptance" }
 deliverable: 0.5 m 处双目深度分辨率 1.4 mm/像素（f 6 mm、像元 2 µm、基线 60 mm），1 m 处增长到 5.6 mm/像素（平方律）；点云 10 点用块规复核 ≤ 2 mm；ToF 约 10 mm 量级不满足该判据，方法选择由判据决定而不是由成本决定
 hours: 6
 discipline: sensing

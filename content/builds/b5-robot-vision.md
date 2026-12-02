@@ -14,7 +14,7 @@ budget:
 prereq_builds: [b4-gripper-arm]
 stages:
   - slug: s1-sensor-optics-and-light
-    title: { zh: 相机、镜头与光源, en: Sensor, Optics and Light }
+    title: { zh: "相机、镜头与光源", en: "Sensor, Optics and Light" }
     deliverable: 500 mm 工作距离下用 f=6 mm、1/2.7 英寸传感器（1920×1080）算出并实测视场——0.513 m 视场、0.267 mm/像素；曝光与景深写成判据——快门 ≤ 1 ms（0.5 m/s 运动物体模糊 ≤ 2 像素）、f/8 景深只有 2 mm、照度预算（EV19 约 10000 lux）与滤光片波长登记
     learn: [b5-01-sensor-size-fov-resolution, b5-02-depth-of-field, b5-03-exposure-and-motion-blur, b5-04-lighting-and-filters]
     materials: [工业相机（1/2.7 英寸、1920×1080）, f=6 mm 镜头, 白光与红光光源, 滤光片, 标尺（实测视场）]
@@ -34,7 +34,7 @@ stages:
     learn: [b5-12-eye-to-hand-hand-eye, b5-13-ax-xb-solve, b5-14-hand-eye-residual-test, b5-15-grasp-pose-accuracy]
     materials: [标定板或已知标记, 机械臂（沿用 B4 拟合后的 DH）, 独立验证点清单（≥9）]
   - slug: s5-depth-and-accuracy
-    title: { zh: 深度、点云与验收, en: Depth, Point Cloud and Acceptance }
+    title: { zh: "深度、点云与验收", en: "Depth, Point Cloud and Acceptance" }
     deliverable: 0.5 m 处双目深度分辨率 1.4 mm/像素（f 6 mm、像元 2 µm、基线 60 mm），1 m 处增长到 5.6 mm/像素（平方律）；点云 10 点用块规复核 ≤ 2 mm；ToF 约 10 mm 量级不满足该判据，方法选择由判据决定而不是由成本决定
     learn: [b5-16-stereo-depth-resolution, b5-17-point-cloud-filtering, b5-18-vision-acceptance]
     materials: [双目相机（或立体套件）, 块规, 10 个验证点记录表]

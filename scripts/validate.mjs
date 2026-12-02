@@ -445,6 +445,49 @@ if (!fs.existsSync(regFile)) {
   }
 }
 
+// 8) 引号口径（闸门口径补条·迁移准备批）：flow mapping（`title: { zh: …, en: … }`）的值含逗号时
+// 必须加引号。判据是 gray-matter 读出来的是字符串还是对象，不是形容词：不加引号时逗号是 flow mapping
+// 的分隔符，解析结果里多出键（键就是被拆走的那半句话），标题从字符串变成对象，页面渲染报
+// "Objects are not valid as a React child"，标题从页面上消失。所以这条算错误不算警告。
+// 与"含冒号的列表项必须加引号"是同一条口径的两种写法：逗号在 flow 上下文、冒号在块上下文。
+// 双引号标量内不能含双引号（用「」）：那种写法直接解析失败，这里把失败也记成错误而不是抛异常，
+// 否则同一个文件在两个仪器（校验与渲染）下给出两种读数。
+const quoteReadings = { files: 0, splitKeys: 0, parseFail: 0 };
+(function collectQuoteFiles(dir) {
+  const files = [];
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) files.push(...collectQuoteFiles(p));
+    else if (e.name.endsWith('.md') || e.name.endsWith('.mdx')) files.push(p);
+  }
+  return files;
+})(CONTENT).forEach((file) => {
+  const rel = path.relative(process.cwd(), file);
+  quoteReadings.files++;
+  let parsed;
+  try {
+    parsed = matter(fs.readFileSync(file, 'utf8'));
+  } catch (e) {
+    quoteReadings.parseFail++;
+    err(rel, `frontmatter 解析失败（双引号标量内不能含双引号，用「」）：${String(e.message).split('\n')[0]}`);
+    return;
+  }
+  const scanKeys = (v) => {
+    if (Array.isArray(v)) { for (const x of v) scanKeys(x); return; }
+    if (v && typeof v === 'object') {
+      for (const [k, x] of Object.entries(v)) {
+        if (/[\s,]/.test(k)) {
+          quoteReadings.splitKeys++;
+          err(rel, `引号缺失：flow mapping 的值含逗号时被拆成键（${JSON.stringify(v)}）`);
+        }
+        scanKeys(x);
+      }
+    }
+  };
+  scanKeys(parsed.data);
+});
+
+console.log(`引号口径 ${quoteReadings.files} 文件 · 拆键 ${quoteReadings.splitKeys} · 解析失败 ${quoteReadings.parseFail}`);
 console.log(`校验 ${lessonIds.size} 章（英文对照 ${pairs.produced}/${lessonIds.size}）· ${projectCount} 项目页 · 警告 ${warn.length} · 错误 ${errors.length}`);
 for (const e of errors) console.log(`  ✗ ${e}`);
 for (const w of warn) console.log(`  ! ${w}`);

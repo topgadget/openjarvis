@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { listProjects, bomTotal } from '@/lib/content';
 import { Card, Pill } from '@/components/Card';
 import { t, pick, type Lang } from '@/lib/i18n';
+import { langParams } from '@/lib/params';
 
 export default async function ProjectsPage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
@@ -34,3 +35,7 @@ export default async function ProjectsPage({ params }: { params: Promise<{ lang:
     </>
   );
 }
+
+// 预渲染（迁移准备）：清单由 src/lib/params.ts 从内容算，不在页里写死路由
+export const revalidate = false;
+export function generateStaticParams() { return langParams(); }

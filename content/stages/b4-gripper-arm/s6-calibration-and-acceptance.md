@@ -1,7 +1,7 @@
 ---
 build: b4-gripper-arm
 slug: s6-calibration-and-acceptance
-title: { zh: 标定、抓取与交付, en: Calibration, Grasping and Acceptance }
+title: { zh: "标定、抓取与交付", en: "Calibration, Grasping and Acceptance" }
 deliverable: 5×5 网格 25 点标定——拟合后模型残差 ≤ 1 mm；抓取力 5 N × 50 mm = 0.25 N·m（与 B2 同口径）；验收 = 单向接近 100 次循环重复精度 ≤ 0.5 mm + 文档四件套，每条判据带测量方法与次数
 hours: 6
 discipline: integration

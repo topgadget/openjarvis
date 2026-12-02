@@ -1,7 +1,7 @@
 ---
 build: b5-robot-vision
 slug: s1-sensor-optics-and-light
-title: { zh: 相机、镜头与光源, en: Sensor, Optics and Light }
+title: { zh: "相机、镜头与光源", en: "Sensor, Optics and Light" }
 deliverable: 500 mm 工作距离下用 f=6 mm、1/2.7 英寸传感器（1920×1080）算出并实测视场——0.513 m 视场、0.267 mm/像素；曝光与景深写成判据——快门 ≤ 1 ms（0.5 m/s 运动物体模糊 ≤ 2 像素）、f/8 景深只有 2 mm、照度预算（EV19 约 10000 lux）与滤光片波长登记
 hours: 6
 discipline: sensing

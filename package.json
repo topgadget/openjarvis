@@ -12,7 +12,11 @@
     "citations": "node scripts/sync-citations.mjs",
     "smoke": "node scripts/smoke.mjs",
     "velocity": "node scripts/velocity.mjs",
-    "log": "node scripts/log.mjs"
+    "log": "node scripts/log.mjs",
+    "pack": "node scripts/pack.mjs"
+  },
+  "engines": {
+    "node": ">=22"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",

@@ -15,7 +15,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          # Node 主版本与 .nvmrc、package.json engines 三处必须相等（见冒烟的那条断言）。
+          # 理由：Shiki 与 KaTeX 的输出随 Node 主版本变，跨机器的逐字节比对要有同一个主版本。
+          node-version: 22
           cache: npm
 
       - run: npm ci

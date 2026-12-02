@@ -1,6 +1,4 @@
-import fs from 'node:fs';
-import path from 'node:path';
-import type { Media } from '@/lib/content';
+import { readAsset, type Media } from '@/lib/content';
 import { t, type Lang } from '@/lib/i18n';
 
 /**
@@ -12,8 +10,9 @@ import { t, type Lang } from '@/lib/i18n';
  * model -> GLB 3D 模型
  */
 export function MediaBlock({ media, lang }: { media: Media; lang: Lang }) {
-  const abs = path.join(process.cwd(), 'content', media.src);
-  const exists = fs.existsSync(abs);
+  // 读的是 content.ts 的同一份快照（同一个仪器），不在这里另开一次读盘
+  const asset = readAsset(media.src);
+  const exists = asset !== null;
 
   if (media.type === 'svg') {
     if (!exists) {
@@ -23,7 +22,7 @@ export function MediaBlock({ media, lang }: { media: Media; lang: Lang }) {
         </div>
       );
     }
-    const raw = fs.readFileSync(abs, 'utf8');
+    const raw = asset!.toString('utf8');
     return (
       <figure className="my-3">
         <div className="line2" dangerouslySetInnerHTML={{ __html: raw }} />

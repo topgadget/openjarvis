@@ -1,13 +1,13 @@
 # 部署与远端（M6 前需要，尚未执行）
 
-当前状态：只有本地仓库（提交数与最新 hash 由 `docs/log.md` 第 2 节给出，不在这里写死），**没有远端、没有部署**。这一步卡在一个事实上：本机没有 `gh` 与 `vercel` CLI，也没有任何 token，所以"设置 GitHub 与 Vercel"需要账号授权，不能由脚本自己完成。
+当前状态：只有本地仓库（提交数与最新 hash 由 `docs/log.md` 第 2 节给出，不在这里写死），**没有远端、没有部署**。平台层与迁移准备已做完（见 `docs/migration.md`），这一步卡在一个事实上：本机没有 `gh` 与 `vercel` CLI，也没有任何 token，所以"设置 GitHub 与 Vercel"需要账号授权，不能由脚本自己完成。仓库名按用户定的：公开、名字 `openjarvis`；Vercel 项目与仓库同名。
 
 ## 1. 需要用户给的两样东西
 
 | 项 | 需要 | 拿到后我做什么 |
 |---|---|---|
-| GitHub | 用户名 + 带 `repo` 权限的 token（PAT 或 fine-grained 含 Contents: Read/Write） | 建仓库（名字建议 `robocamp`，可见性由用户定）→ `git remote add origin https://github.com/<用户>/robocamp.git` → 推 `master` → 确认 `.github/workflows/ci.yml` 被识别 |
-| Vercel | `VERCEL_TOKEN`（team 与 project 名可留默认） | `npx vercel link`（写 `.vercel/`，已被 `.gitignore` 排除）→ `npx vercel deploy --prod`（构建走 `npm run build`） |
+| GitHub | 用户名 + 带 `repo` 权限的 token（PAT 或 fine-grained 含 Contents: Read/Write） | 建仓库（按用户定的：公开、名字 `openjarvis`）→ `git remote add origin https://github.com/<用户>/openjarvis.git` → 推 `main` → 确认 `.github/workflows/ci.yml` 被识别 |
+| Vercel | `VERCEL_TOKEN`（team 留默认） | `npx vercel link --project openjarvis`（写 `.vercel/`，已被 `.gitignore` 排除）→ `npx vercel deploy --prod`（构建走 `npm run build`） |
 
 没有 token 时能做的准备工作已做完：`vercel.json`（framework / buildCommand / installCommand）、`.gitignore` 排除 `.env*`（保留 `.env.example`）、`.github/workflows/ci.yml`（四道闸门 + 生成文件漂移检查）。
 
@@ -23,13 +23,13 @@
 
 ```bash
 # GitHub
-git remote add origin https://github.com/<用户>/robocamp.git
+git remote add origin https://github.com/<用户>/openjarvis.git
 git branch -m master main          # 与远端默认分支一致
 git push -u origin main
 
 # Vercel（Next.js 自动识别，vercel.json 已写明构建命令）
-npx vercel link --token "$VERCEL_TOKEN"        # 只写 .vercel/，不进 Git
+npx vercel link --project openjarvis --token "$VERCEL_TOKEN"        # 只写 .vercel/，不进 Git
 npx vercel deploy --prod --token "$VERCEL_TOKEN"
 ```
 
-上线后要复跑一次冒烟（把 `BASE` 指到线上域名），路由数与断言数必须与本地那次一致——本地绿与线上绿是两次读数，不能合并成一条。
+推送后先看 CI 的第一次读数（四道闸门 + 生成文件漂移检查），再跑线上冒烟（把 `BASE` 指到线上域名，`BASE_URL` 也指到它，两者是同一目标但仍是两个读数）。线上冒烟必须读平台层那 7 条：内容目录在函数里读不到时，`CONTENT_DIR` 由 env 给，这条不能靠本地跑通来假定。本地绿与线上绿是两次读数，不能合并成一条。

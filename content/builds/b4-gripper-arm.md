@@ -29,7 +29,7 @@ stages:
     learn: [b4-07-two-link-ik, b4-08-ik-branch-choice, b4-09-workspace-singularity]
     materials: [Python 或计算器（atan2）, 真机, 工作空间描点记录表]
   - slug: s4-stiffness-and-bearings
-    title: { zh: 刚度、轴承与误差预算, en: Stiffness, Bearings and the Error Budget }
+    title: { zh: "刚度、轴承与误差预算", en: "Stiffness, Bearings and the Error Budget" }
     deliverable: 误差预算表合计 ≤ 0.5 mm 重复精度——编码器 0.23 mm + 舵机定位 0.15 mm + 挠度 0.02 mm（铝方管）+ 预压间隙 0.10 mm；PLA 12×8 截面挠度 1.26 mm 直接否决
     learn: [b4-10-deflection-and-stiffness, b4-11-bearings-preload, b4-12-backlash-verify]
     materials: [铝方管样条（15×15×2）与 PLA 样条（12×8）, 弹簧秤 2 N, 608 轴承与预压环, 刻度读数]
@@ -39,7 +39,7 @@ stages:
     learn: [b4-13-serial-frame-and-baud, b4-14-checksum-and-retry, b4-15-power-for-six-servos, b4-16-loop-rate-and-latency]
     materials: [USB 串口（或 UART 转接）, 独立 5-6 V 供电, 电流表, 秒表或时间戳日志]
   - slug: s6-calibration-and-acceptance
-    title: { zh: 标定、抓取与交付, en: Calibration, Grasping and Acceptance }
+    title: { zh: "标定、抓取与交付", en: "Calibration, Grasping and Acceptance" }
     deliverable: 5×5 网格 25 点标定——拟合后模型残差 ≤ 1 mm；抓取力 5 N × 50 mm = 0.25 N·m（与 B2 同口径）；验收 = 单向接近 100 次循环重复精度 ≤ 0.5 mm + 文档四件套，每条判据带测量方法与次数
     learn: [b4-17-calibration-grid, b4-18-grasp-force, b4-19-teleoperation-mapping, b4-20-acceptance-and-docs]
     materials: [5×5 网格与标记, 弹簧秤（5 N 量程）, 遥操作手柄或电位器组, 记录表（100 次循环）]

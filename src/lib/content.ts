@@ -2,8 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
 import type { Lang } from './i18n';
-
-const CONTENT_DIR = path.join(process.cwd(), 'content');
+import { CONTENT_DIR } from './paths';
 
 /**
  * 语言与文件布局（T2.6）：中文母版是单源，英文是"成对补齐"的镜像文件。
@@ -109,8 +108,45 @@ export type Project = {
   body: string;
 };
 
+/**
+ * 进程内快照（T2.2 迁移口径）：每个文件每进程读一次。
+ * 构建时读一次生成预渲染页，请求时不再重复读同一份文件 —— 这是 Vercel 的 CPU 上限与自托管的
+ * 缓存层共同的前提。口径：快照只在进程内，内容变化靠重新构建（重新部署或重启进程），
+ * 不靠在线重验证；改了内容文件而不重启进程，读到的还是上一份快照。
+ */
+const parsedFiles = new Map<string, { data: Record<string, any>; content: string }>();
+
 function parse(file: string): { data: Record<string, any>; content: string } {
-  return matter(fs.readFileSync(file, 'utf8'));
+  const hit = parsedFiles.get(file);
+  if (hit) return hit;
+  const got = matter(fs.readFileSync(file, 'utf8'));
+  parsedFiles.set(file, got);
+  return got;
+}
+
+const parsedJson = new Map<string, any>();
+
+function readJson(file: string): any {
+  const hit = parsedJson.get(file);
+  if (hit) return hit;
+  const got = JSON.parse(fs.readFileSync(file, 'utf8'));
+  parsedJson.set(file, got);
+  return got;
+}
+
+const parsedAssets = new Map<string, Buffer | null>();
+
+/**
+ * 图示与媒体文件的读取也走同一份快照：MediaBlock 与 `/assets/*` 路由读的是同一个仪器，
+ * 不能各自读盘（读法不同就会在同一页上给出两个读数）。文件不存在返回 null。
+ */
+export function readAsset(rel: string): Buffer | null {
+  const file = path.join(CONTENT_DIR, rel);
+  const hit = parsedAssets.get(file);
+  if (hit !== undefined) return hit;
+  const got = fs.existsSync(file) ? fs.readFileSync(file) : null;
+  parsedAssets.set(file, got);
+  return got;
 }
 
 export function listBuilds(): Build[] {
@@ -212,14 +248,14 @@ export function readQuiz(quizPath: string | null): QuizQuestion[] {
   if (!quizPath) return [];
   const file = path.join(CONTENT_DIR, quizPath);
   if (!fs.existsSync(file)) return [];
-  const raw = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const raw = readJson(file);
   return raw.questions ?? [];
 }
 
 export function readGlossary(): Term[] {
   const file = path.join(CONTENT_DIR, 'glossary', 'terms.json');
   if (!fs.existsSync(file)) return [];
-  return JSON.parse(fs.readFileSync(file, 'utf8'));
+  return readJson(file);
 }
 
 function asProject(data: Record<string, any>, body: string): Project {
@@ -285,7 +321,7 @@ export function graphNodes(): GraphNode[] {
   const out: GraphNode[] = [];
   for (const f of fs.readdirSync(dir)) {
     if (!f.endsWith('.json')) continue;
-    const data = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+    const data = readJson(path.join(dir, f));
     for (const n of data.nodes) {
       out.push({
         id: n.id,

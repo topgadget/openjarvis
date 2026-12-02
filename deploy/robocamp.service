@@ -1,0 +1,26 @@
+# 自托管的进程与反代模板（迁移准备）。这两个文件是模板，不是当前生效的配置：
+# 服务器还没买，所以现在只有"到时候照抄的东西"，没有读数。口径见 docs/migration.md。
+
+# systemd 单元：单进程跑 Next 的生产服务。
+# 内容目录由 env 给（与 src/lib/paths.ts 的口径一致），不靠工作目录碰巧是仓库。
+[Unit]
+Description=RoboCamp (Next.js production server)
+After=network.target
+
+[Service]
+Type=simple
+User=robocamp
+WorkingDirectory=/opt/robocamp
+Environment=PORT=3000
+Environment=HOSTNAME=127.0.0.1
+Environment=CONTENT_DIR=/opt/robocamp/content
+Environment=BASE_URL=https://<域名>
+ExecStart=/usr/bin/node /opt/robocamp/runtime/server.js
+Restart=always
+RestartSec=3
+# 日志走 journald，轮转由系统做（不在这里实现第二套轮转）
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

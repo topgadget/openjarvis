@@ -32,7 +32,7 @@ npm run log        # 由 git 提交与 name-status 生成 docs/log.md（工作�
 - T1.5 的第二个交互演示（H 桥电路仿真）排在 M3；11 个 Lab 全部排在 M3。
 - 部件百科、工具箱排在 M2；数据库、账户、后台排在 M4/M5。
 - TTS 音频与自制短视频推迟到 M2/M3（M1 只做 SVG + 外链视频）。
-- 已部署目标为 Vercel（尚未执行）；GitHub 远端尚未创建——M6 的 PR 修订流程需要先把内容仓库推到 GitHub。这一步需要账号授权（本机没有 `gh` / `vercel` CLI，也没有 token），需要的是：GitHub 用户名 + 带 `repo` 权限的 token（建仓库并推），Vercel 的 `VERCEL_TOKEN`（`npx vercel link` + `npx vercel deploy --prod`）。授权前能做的准备工作已做完：`.gitignore` 已排除 `.env*`（保留 `.env.example`）与 `.vercel/`，`vercel.json` 写明框架与构建命令，`.github/workflows/ci.yml` 在 CI 里复跑同一组四道闸门（并按"生成文件不能手改"的口径比对 `docs/citations.csv` 的漂移），`docs/log.md` 与 `docs/velocity-report.md` 的口径不依赖远端。执行顺序与所需权限见 `docs/deploy.md`。
+- GitHub 远端尚未创建（仓库按定的：公开、名字 `openjarvis`），Vercel 项目同名 `openjarvis`（先用于测试部署，之后迁到阿里云新加坡）。这一步需要账号授权（本机没有 `gh` / `vercel` CLI，也没有 token），需要的是：GitHub 用户名 + 带 `repo` 权限的 token（建仓库并推），Vercel 的 `VERCEL_TOKEN`。授权前能做的准备工作已做完：`.gitignore` 已排除 `.env*`（保留 `.env.example`）与 `.vercel/`，`vercel.json` 写明框架与构建命令，`.github/workflows/ci.yml` 在 CI 里复跑同一组四道闸门（并按"生成文件不能手改"的口径比对 `docs/citations.csv` 的漂移），`docs/log.md` 与 `docs/velocity-report.md` 的口径不依赖远端；平台层（路径单源、每文件每进程读一次、缓存头单源、预渲染清单由内容算出、Node 主版本三处一致、`/healthz`）也已落地。执行顺序与所需权限见 `docs/deploy.md`；迁移准备清单见 `docs/migration.md`（口径：内容按"构建时快照 + 预渲染"读，两边共用同一份代码，所以迁移换的是进程，不是仪器）。
 
 ## 页面路由
 

@@ -24,7 +24,7 @@ stages:
     learn: [b7-04-demonstration-dataset, b7-05-collection-splits, b7-06-action-chunking]
     materials: [遥操作采集（沿用 b4-19 的映射表）, 条件清单, 采集与回放日志]
   - slug: s3-generalisation-and-inference
-    title: { zh: 泛化、推理与时延, en: Generalisation, Inference and Latency }
+    title: { zh: "泛化、推理与时延", en: "Generalisation, Inference and Latency" }
     deliverable: 见过与没见过两个测试集分开报告（各 n ≥ 100）；推理时延报 P95 与最大值（承 b4-16、b5-11），CPU 100 ms 与 GPU 20 ms 对应不同的可执行分块；语言驱动（VLA）用 10 条指令 × 10 次的矩阵判定，不靠单条演示
     learn: [b7-07-vla-and-language-grounding, b7-08-inference-latency, b7-09-seen-and-unseen-sets]
     materials: [GPU 与 CPU 计时日志, 语言指令集（10 条）, 未见物体清单]

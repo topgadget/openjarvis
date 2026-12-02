@@ -1,0 +1,16 @@
+# 行尾统一（迁移准备）：Windows 工作副本与 Linux 服务器必须存同一份字节，
+# 否则"逐字节一致"类断言（许可字符串、中英对照标题、svg 文本行）在两台机器上给出两个读数。
+* text=auto eol=lf
+
+# 生成文件不能手改（口径见 EXECUTION.md），这里只声明它们不该被当作源码比对之外的东西
+content/index.json text eol=lf
+docs/citations.csv text eol=lf
+docs/log.md text eol=lf
+
+# 二进制：不做行尾转换
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.glb binary
+*.mp3 binary
+*.m4a binary

@@ -33,8 +33,7 @@ for (const c of commits) {
   c.deleted = status.filter((l) => l.startsWith('D\t')).length;
   c.gateReading = (c.body.match(/闸门读数（提交前全绿）：[^\r\n]*/) ?? [null])[0];
   c.batch = (c.subject.match(/^批 (\d+)/) ?? c.subject.match(/^T2\.2 批次 (\d+)/) ?? [null, null])[1];
-  c.phase = c.batch ? `批 ${c.batch}` : c.subject.split(/[\s·:]/)[0];
-}
+  c.phase = c.batch ? `批 ${c.batch}` : c.subject.split(/[\s·:]/)[0];}
 
 // 3) 当前状态快照（按工作区文件计，不是按累计 diff 计）
 const walk = (d) => fs.existsSync(d)
