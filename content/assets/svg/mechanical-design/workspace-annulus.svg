@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" role="img" aria-label="第①条：千分尺给 0.005 mm（归因行的仪器）、量角器刻度盘给 0.5°、卷尺给 1 mm（判据的格由仪器给）；判定线 3 mm 是文档口径、只能写成上界。第②条：千分尺复测那行读 0.020 mm，是 4.0 个格，判得出来。第③条：千分尺首读那行读 0.005 mm，是 1.0 个格，它等于 1 个格，所以判不出来。第④条：量角器那行读 0.5°，是 1.0 个格，它等于 1 个格，所以判不出来。第⑤条：卷尺那行读 2 mm，是 2.0 个格，判得出来。第⑥条：算出来的行没有条长、不能当判据，它由同页写出的量算出。第⑦条：平均行没有条长、不能当判据，它只改散布不改台阶宽。第⑧条：归因行不能与测量行合并，杆长误差归千分尺、奇异位归代码约定，所以该行没有条长。第⑨条：离散计数与测试条件分行写，它们没有数字所以没有条长。第⑩条：这页必须同时出现判得出来的那条与判不出来的那条。第⑪条：条长按数字按比例画，格数即条长；行序与图注条序相同，每条内数字按文本出现顺序升序。第⑫条：图上不出现不属于图注的数字、不出现章节编号。">
+  <style>
+    .bar { fill: color-mix(in srgb, var(--c-accent) 20%, transparent); stroke: var(--c-accent); stroke-width: 1.5; }
+    .bar4 { fill: color-mix(in srgb, var(--c-danger) 16%, transparent); stroke: var(--c-danger); stroke-width: 1.5; }
+    .lbl { font: 13px/1.4 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .accent { fill: var(--c-accent); }
+    .danger { fill: var(--c-danger); }
+  </style>
+
+  <text class="lbl muted" x="40" y="26">第①条：千分尺给 0.005 mm（归因行的仪器）、量角器刻度盘给 0.5°、卷尺给 1 mm（判据的格由仪器给）；判定线 3 mm 是文档口径、只能写成上界</text>
+
+  <rect class="bar" x="40" y="40" width="48" height="16" />
+  <text class="lbl accent" x="40" y="74">第②条：千分尺复测那行读 0.020 mm，是 4.0 个格，判得出来</text>
+
+  <rect class="bar4" x="40" y="88" width="12" height="16" />
+  <text class="lbl danger" x="40" y="122">第③条：千分尺首读那行读 0.005 mm，是 1.0 个格，它等于 1 个格，所以判不出来</text>
+
+  <rect class="bar4" x="40" y="136" width="12" height="16" />
+  <text class="lbl danger" x="40" y="170">第④条：量角器那行读 0.5°，是 1.0 个格，它等于 1 个格，所以判不出来</text>
+
+  <rect class="bar" x="40" y="184" width="24" height="16" />
+  <text class="lbl accent" x="40" y="218">第⑤条：卷尺那行读 2 mm，是 2.0 个格，判得出来</text>
+
+  <text class="lbl muted" x="40" y="232">第⑥条：算出来的行没有条长、不能当判据，它由同页写出的量算出</text>
+  <text class="lbl muted" x="40" y="246">第⑦条：平均行没有条长、不能当判据，它只改散布不改台阶宽</text>
+  <text class="lbl muted" x="40" y="260">第⑧条：归因行不能与测量行合并，杆长误差归千分尺、奇异位归代码约定，所以该行没有条长</text>
+  <text class="lbl muted" x="40" y="274">第⑨条：离散计数与测试条件分行写，它们没有数字所以没有条长</text>
+  <text class="lbl muted" x="40" y="288">第⑩条：这页必须同时出现判得出来的那条与判不出来的那条</text>
+  <text class="lbl muted" x="40" y="302">第⑪条：条长按数字按比例画，格数即条长；行序与图注条序相同，每条内数字按文本出现顺序升序</text>
+  <text class="lbl muted" x="40" y="316">第⑫条：图上不出现不属于图注的数字、不出现章节编号</text>
+</svg>

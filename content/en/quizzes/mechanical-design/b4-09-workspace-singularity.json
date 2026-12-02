@@ -1,0 +1,83 @@
+{
+  "lesson": "b4-09-workspace-singularity",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why are the annulus boundaries of 30 mm and 270 mm written on the computed row rather than on a criterion row?",
+      "options": [
+        "Because they are computed from the 150 mm and the 120 mm written on this page, so no instrument gives them marks and that row has no bar length (from b2-12)",
+        "Because the micrometer gives 0.005 mm (from b2-10)",
+        "Because the judgement line of 3 mm can only be written as an upper bound (from b2-08)",
+        "Because the test condition row writes the number of runs (from b2-16)"
+      ],
+      "answer": 0,
+      "explain": "The computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page (from b2-12); 30 mm = 150 mm minus 120 mm and 270 mm = 150 mm plus 120 mm.",
+      "focus": "computed quantities have no bar length"
+    },
+    {
+      "id": "q2",
+      "question": "Why is the first reading of the micrometer, 0.005 mm, not judged?",
+      "options": [
+        "Because the micrometer is the instrument of the attribution row (from b2-18)",
+        "Because 0.005 mm is 1.0 marks and it is equal to 1 mark (from b2-06)",
+        "Because the average is 0.013 mm (from b2-12)",
+        "Because the judgement line of 3 mm can only be written as an upper bound (from b2-08)"
+      ],
+      "answer": 1,
+      "explain": "By the micrometer's own 0.005 mm, 0.005 mm is 1.0 marks, and it is equal to 1 mark, so it is not judged (from b2-06).",
+      "focus": "equal to 1 mark is not judged"
+    },
+    {
+      "id": "q3",
+      "question": "Why is the rerun row of the micrometer, reading 0.020 mm, equal to 4.0 marks?",
+      "options": [
+        "Because the protractor scale gives 0.5° (from b2-05)",
+        "Because the tape gives 1 mm",
+        "Because the judgement line of 3 mm (from b4-04)",
+        "Because the micrometer gives 0.005 mm, and the marks come from the instrument that measures it (from b2-10)"
+      ],
+      "answer": 3,
+      "explain": "0.020 / 0.005 = 4.0000, displayed as 4.0; the marks of this row are given by the micrometer and cannot borrow the tape's marks (from b2-10).",
+      "focus": "the marks of a criterion come from the instrument that measures it"
+    },
+    {
+      "id": "q4",
+      "question": "Why is the average 0.013 mm written on the average row rather than on a criterion row?",
+      "options": [
+        "Because the micrometer gives 0.005 mm (from b2-10)",
+        "Because the discrete count and the measurement criterion are written on separate rows (from b2-16)",
+        "Because it is computed from the 2 readings written on this page, so the average row has no bar length and cannot be a criterion (from b2-12)",
+        "Because the annulus boundaries are computed quantities (from b2-12)"
+      ],
+      "answer": 2,
+      "explain": "The average (0.020 + 0.005) / 2 = 0.0250 / 2 = 0.0125, displayed as 0.013; the average only changes the spread and not the width of a step (from b2-12).",
+      "focus": "the average only changes the spread, not the width of a step"
+    },
+    {
+      "id": "q5",
+      "question": "Why cannot the attribution row be merged with the measurement row?",
+      "options": [
+        "Because the test condition row writes the number of runs (from b2-16)",
+        "Because the attribution is written on 2 rows: the link length error goes to the micrometer and the singular place to the code convention (from b2-15)",
+        "Because the micrometer gives 0.005 mm (from b2-18)",
+        "Because the judgement line of 3 mm is a document convention (from b2-08)"
+      ],
+      "answer": 1,
+      "explain": "The attribution is written on 2 rows (from b2-15): no instrument gives the attribution row marks, so that row has no bar length.",
+      "focus": "the attribution is written on 2 rows"
+    },
+    {
+      "id": "q6",
+      "question": "Why must this page show the row that can be judged and the row that cannot be judged at the same time?",
+      "options": [
+        "Because there are 4 criterion rows (from b2-16)",
+        "Because the rerun row of the micrometer can be judged (from b2-10)",
+        "Because the average row has no bar length (from b2-12)",
+        "Because the criterion convention requires the judged row and the unjudgeable row to be present: when only the judged row is there, the convention collapses into an adjective"
+      ],
+      "answer": 3,
+      "explain": "This page must show the row that can be judged and the row that cannot be judged at the same time: items ② and ⑤ can be judged and items ③ and ④ cannot; the statement row has no bar length.",
+      "focus": "the judged row and the unjudgeable row must appear together"
+    }
+  ]
+}

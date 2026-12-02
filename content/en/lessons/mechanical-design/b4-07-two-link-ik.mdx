@@ -1,0 +1,98 @@
+---
+id: b4-07-two-link-ik
+title:
+  zh: 逆运动学给 2 组解、卷尺给残差；判定线 3 mm 是文档口径只能写成上界，肘上分支读 2 mm（2.0 个格）与 2.5 mm（2.5 个格）判得出来，3 mm（3.0 个格）正好等于上界判不出来，卡尺复测 0.10 mm（5.0 个格）判得出来，双解差 156.9° 是算出来的所以没有条长，图上 12 行
+  en: "Inverse Kinematics Gives 2 Solutions and the Tape Gives the Residual: the Judgement Line of 3 mm Is a Document Convention That Can Only Be Written as an Upper Bound, the Elbow-Up Branch Reads 2 mm (2.0 Marks) and 2.5 mm (2.5 Marks) and Can Be Judged, the 3 mm Reading (3.0 Marks) Is Exactly the Upper Bound So It Cannot Be Judged, the Caliper Rerun of 0.10 mm (5.0 Marks) Can Be Judged, and the Difference of the Paired Solutions at 156.9° Is Computed So That Row Has No Bar Length, and the Figure Draws 12 Lines"
+level: L2
+discipline: mechanical-design
+build: b4-gripper-arm
+stage: s3-inverse-kinematics
+prereqs: [b4-06-forward-kinematics-check]
+media:
+  - name: two-link-ik-two-branches
+    type: svg
+    src: assets/svg/mechanical-design/two-link-ik-two-branches.svg
+    caption: "Item ①: the caliper gives 0.02 mm and the tape gives 1 mm (the marks of a criterion come from the instrument that measures it); the judgement line of 3 mm is a document convention that can only be written as an upper bound; the 120 mm and the 150 mm are conversion conventions. Item ②: the row for the elbow-up branch reads 2 mm, which is 2.0 marks, so it can be judged. Item ③: the row for the elbow-down branch reads 2.5 mm, which is 2.5 marks, so it can be judged. Item ④: the row above the upper bound reads 3 mm, which is 3.0 marks, and it is exactly the upper bound, so it cannot be judged. Item ⑤: the row for the caliper rerun reads 0.10 mm, which is 5.0 marks, so it can be judged. Item ⑥: the computed quantities (the difference of the paired solutions and the joint angle) have no instrument giving them marks, so that row has no bar length. Item ⑦: the average row has no bar length and cannot be a criterion, because it only changes the spread and not the width of a step. Item ⑧: the attribution row cannot be merged with the measurement row, because the link-length error is attributed to the caliper and the pose offset to the branch flag, so that row has no bar length. Item ⑨: the discrete count and the test condition are written on separate rows, so those rows have no bar length. Item ⑩: this page must show the row that can be judged and the row that cannot be judged at the same time. Item ⑪: the bar length is drawn to scale with the numbers, so marks equal bar length, and the scale is written as prose rather than a pixel count. Item ⑫: the figure carries no number that is not in the caption and no chapter number."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/mechanical-design/b4-07-two-link-ik.json
+hands_on:
+  materials:
+    - "The caliper gives 0.02 mm (from b2-10, it governs the row for the hinge-hole centre distance) and the tape gives 1 mm (from b4-04, carried on in this batch, it governs the residual row)"
+    - "The judgement line of 3 mm (from b4-04) is a document convention that can only be written as an upper bound and is written on the judgement-line row; no instrument gives it marks, so that row has no bar length"
+    - "The 120 mm and the 150 mm are the conversion conventions of the 2 arms (from b2-14); the marks of a conversion convention are given by the instrument and the convention together"
+    - "The record table has 5 fields: test point, model solution, real pose, difference, attribution; the difference column and the average row are computed from quantities written on this page, so no instrument gives them marks (from b2-12)"
+    - "The test condition row writes the branch, the measuring method and the number of runs: 2 poses placed 1 time each, 10 runs in total, room temperature, no preload (from b2-16); the discrete count (5 plotted points) and the measurement criterion are written on separate rows"
+  steps:
+    - "Take 5 points inside the annulus (between 30 mm and 270 mm) and solve the inverse kinematics by hand, writing 2 solutions for each point; a point whose cos falls outside [−1, 1] is reported as unreachable, not as a false solution."
+    - "Place the 2 poses 1 time each and check the points against the tape: 2 mm is 2.0 marks, 2.5 mm is 2.5 marks, 3 mm is 3.0 marks (exactly the upper bound, so it cannot be judged, from b2-08)."
+    - "Switch the link-length deviation to the caliper for a rerun: it reads 0.10 mm, which is 5.0 marks, so it can be judged (from b2-10); the marks of this row are given by the caliper and cannot borrow the tape's marks."
+    - "Write the difference of the paired solutions, 156.9°, on the computed row, where it has no bar length and cannot be a criterion (from b2-12); the average 2.4 mm is computed from the 3 readings on this page and is written on the average row, where it only changes the spread and not the width of a step (from b2-12)."
+    - "Write the attribution row by row: the link-length error is attributed to the caliper and the pose offset to the branch flag, and what cannot be attributed is written as to be calibrated (from b2-15); the attribution row cannot be merged with the measurement row."
+    - "The test condition row writes the branch, the measuring method and the number of runs (10), so it has no number and no bar length on the figure (from b2-16)."
+  expected: "The tape gives 3 residuals of 2.0 marks, 2.5 marks and 3.0 marks (the last is exactly the upper bound, so it cannot be judged); the caliper reads 0.10 mm, which is 5.0 marks (it can be judged); the average 2.4 mm is written on the average row with no bar length (from b2-12); the difference of the paired solutions, 156.9°, is written on the computed row with no bar length (from b2-12). This page must show the row that can be judged and the row that cannot be judged at the same time. The figure draws 12 lines, of which 4 rows have a bar length."
+pitfalls:
+  - "Treating 1 passed check as a correct model: the 2 solutions of 1 point do not cover the annulus (from b2-16)."
+  - "Treating the average as a criterion: the average 2.4 mm only changes the spread and not the width of a step (from b2-12)."
+  - "Judging a reading that is exactly the upper bound as a pass: 3 mm is 3.0 marks and can only be written as an upper bound (from b2-08)."
+  - "Treating the difference of the paired solutions as an instrument reading: 156.9° is computed, so no instrument gives it marks (from b2-12)."
+  - "Mixing the quadrants of atan2 and arccos: arccos gives only 1 angle, and the mirror solution cannot be reached on the real machine (link interference)."
+  - "Writing unreachable as a solver failure and retrying: that is outside the annulus (only between 30 mm and 270 mm is reachable), and it is written on the count row rather than the measurement row (from b2-16)."
+citations:
+  - title: "Braccio robotico con Arduino（Wikimedia Commons 文件页 · Ilaria Maria Dalto · 同一台两连杆手臂在同一个目标点上的两种姿态——多解必须写成代码约定，选哪一支写在纸上而不是写在代码里）"
+    url: https://commons.wikimedia.org/wiki/File:Braccio_robotico_con_Arduino.webm
+    license: CC BY-SA 4.0
+status: published
+updated: 2026-12-02
+---
+
+## 1. One-sentence concept
+
+Inverse kinematics gives 2 solutions, and the tape gives the residual. At the 210 mm test point, (210² − 150² − 120²) / (2 × 150 × 120) = 0.2000 (shown as 0.200), so q2 = 78.4630° (shown as 78.5°), and the difference of the paired solutions is 2 × 78.4630 = 156.9260 (shown as 156.9°). These are computed quantities, so no instrument gives them marks and that row on the figure has no bar length and cannot be a criterion (from b2-12). The judgement line of 3 mm is a document convention that can only be written as an upper bound (from b2-08). The tape gives 3 residuals: the elbow-up branch reads 2 mm (2.0 marks, it can be judged), the elbow-down branch reads 2.5 mm (2.5 marks, it can be judged), and the row above the bound reads 3 mm (3.0 marks, exactly the upper bound, so it cannot be judged); the caliper rerun reads 0.10 mm (5.0 marks, it can be judged). This page must show the row that can be judged and the row that cannot be judged at the same time. The figure draws 12 lines.
+
+## 2. Why learn it
+
+The rule from b2-10 (the marks of a criterion come from the instrument that measures it) is applied to the residual row: the tape gives 1 mm, so 2 mm is 2.0 marks, 2.5 mm is 2.5 marks and 3 mm is 3.0 marks; the same rule is applied to the caliper row: the caliper gives 0.02 mm, so 0.10 mm is 5.0 marks. The rules from b2-06 (equal to 1 mark is not judged) and b2-08 (what can only be written as an upper bound cannot be a criterion) are applied to the row above the bound — 3.0 marks is exactly the upper bound, so it can only be written as an upper bound and cannot be judged. The rule from b2-12 is applied to the difference of the paired solutions at 156.9° and to the average 2.4 mm: both are quantities computed on this page, so no instrument gives them marks and those rows have no bar length. The rule from b2-14 (the marks of a conversion convention are given by the instrument and the convention together) is applied to the 2 arms at 120 mm and 150 mm. The rule from b2-15 (attribution is written on 2 separate rows) is applied to "the link-length error is attributed to the caliper and the pose offset to the branch flag". The rounding order is unchanged (multiply first, then round, keep the intermediate value to four places, display three): (210² − 150² − 120²) / (2 × 150 × 120) = 0.2000, acos gives 78.4630, shown as 78.5; 2 × 78.4630 = 156.9260, shown as 156.9; (2 + 2.5 + 3) / 3 = 2.4000, shown as 2.4.
+
+## 3. Core concepts
+
+**3.1 The reachability criterion is written before the solution**
+
+The inner boundary of the annulus is 150 mm minus 120 mm = 30 mm, and the outer boundary is 150 mm plus 120 mm = 270 mm (from b2-12, these 2 numbers are computed quantities, so that row on the figure has no bar length). The test point at 210 mm lies between 30 mm and 270 mm, so it gives 2 solutions; a row whose cos falls outside [−1, 1] cannot be written as a solver failure, it is written as unreachable.
+
+**3.2 atan2 and the quadrant**
+
+arccos gives only 1 angle, atan2 gives the quadrant; a wrong quadrant produces the mirror solution, which cannot be reached on the real machine (link interference and the limits). So the branch flag must occupy 1 field of the record table, rather than being hidden inside the code.
+
+**3.3 Which class of residual enters the model**
+
+A link-length error attributed to the caliper enters the fitting in s6; the row attributed to the branch flag is a code convention, not a physical quantity, so it is written on the attribution row with no bar length (from b2-15). This is the boundary between "the solutions are not unique" and "the residual can be attributed": choosing a solution produces no reading, a deviation of the pose produces a reading.
+
+## 4. Figure and interaction
+
+<Figure name="two-link-ik-two-branches" />
+
+The figure draws 12 lines: item ① is the instrument's resolution unit and the conversion convention, 4 items are criteria (item ④ is exactly the upper bound and cannot be judged), item ⑥ is a computed quantity so it has no bar length, item ⑦ is the average row with no bar length, item ⑧ is the attribution statement, item ⑨ is that the discrete count and the test condition are written on separate rows, item ⑩ is the statement that 2 rows must appear on this page at the same time, item ⑪ is the scale written as prose rather than a pixel count, item ⑫ is that the figure carries no number that is not in the caption. There are 4 bars: items ②③④⑤, drawn to scale with the numbers, so marks equal bar length. The row order on the figure matches the item order of the caption, and the numbers within an item are written in ascending order.
+
+## 5. The hands-on test
+
+<HandsOn />
+
+Run the record table 10 times: take 5 points inside the annulus, solve them by hand, place the 2 poses 1 time each and check every point with the tape. Write the residuals as marks of the tape (2.0, 2.5, 3.0 marks) and marks of the caliper (5.0 marks). Every row names the instrument that measures it and the number of runs. If any 1 item does not match, attribute it to 1 chapter of this stage and write it on the attribution row, not in an adjective. This page must show the row that can be judged and the row that cannot be judged at the same time — that contrast is the criterion convention of this chapter.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common pitfalls and troubleshooting
+
+- **Treating 1 passed check as a correct model**: the 2 solutions of 1 point do not cover the annulus (from b2-16).
+- **Treating the average as a criterion**: the average 2.4 mm only changes the spread and not the width of a step (from b2-12).
+- **Judging a reading that is exactly the upper bound as a pass**: 3 mm is 3.0 marks and can only be written as an upper bound (from b2-08).
+- **Treating the difference of the paired solutions as an instrument reading**: 156.9° is computed, so no instrument gives it marks (from b2-12).
+- **Mixing the quadrants of atan2 and arccos**: arccos gives only 1 angle, and the mirror solution cannot be reached on the real machine.
+- **Writing unreachable as a solver failure and retrying**: that is outside the annulus (only between 30 mm and 270 mm is reachable), written on the count row rather than the measurement row (from b2-16).
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figure and the experiment on this page are self-made under CC BY 4.0; external links are signposts and summaries only, the original text is not reproduced. The content date of that external file is 2022-06-06 and its first upload is 2022-06-15; the licence per the file page is CC BY-SA 4.0.

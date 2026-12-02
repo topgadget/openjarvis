@@ -1,0 +1,97 @@
+---
+id: b4-08-ik-branch-choice
+title:
+  zh: 分支锁是代码约定不是数学结论；量角器刻度盘给 0.5°、卷尺给 1 mm，近位行读 10.0°（20.0 个格）与中位行读 1.5°（3.0 个格）判得出来，判定线行读 1.0°（2.0 个格）正好等于上界只能写成上界，末位行读 0.5°（1.0 个格）等于 1 个格不算判得出来，图上 12 行
+  en: "Branch Lock Is a Code Convention Not a Mathematical Conclusion: the Protractor Scale Gives 0.5° and the Tape Gives 1 mm, the Row for the Near Pose Reads 10.0° (20.0 Marks) and the Row for the Middle Pose Reads 1.5° (3.0 Marks) and Can Be Judged, the Row for the Judgement Line Reads 1.0° (2.0 Marks) and Is Exactly the Upper Bound So It Can Only Be Written as an Upper Bound, the Row for the Far Pose Reads 0.5° (1.0 Marks) and Is Equal to 1 Mark So It Cannot Be Judged, and the Figure Draws 12 Lines"
+level: L2
+discipline: programming-control
+build: b4-gripper-arm
+stage: s3-inverse-kinematics
+prereqs: [b4-07-two-link-ik]
+media:
+  - name: branch-switch-flip
+    type: svg
+    src: assets/svg/programming-control/branch-switch-flip.svg
+    caption: "Item ①: the protractor scale gives 0.5° and the tape gives 1 mm (the marks of a criterion come from the instrument that measures it); the gain judgement line of 1° is a document convention that can only be written as an upper bound. Item ②: the row for the near pose reads 10.0°, which is 20.0 marks, so it can be judged. Item ③: the row for the middle pose reads 1.5°, which is 3.0 marks, so it can be judged. Item ④: the row for the judgement line reads 1.0°, which is 2.0 marks, and it is exactly the upper bound, so it can only be written as an upper bound and cannot be judged. Item ⑤: the row for the far pose reads 0.5°, which is 1.0 marks, and it is equal to 1 mark, so it is not judged. Item ⑥: the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page. Item ⑦: the average row has no bar length and cannot be a criterion, because it only changes the spread and not the width of a step. Item ⑧: the attribution row cannot be merged with the measurement row, because the branch flag is attributed to the code convention and the gain to the protractor, so that row has no bar length. Item ⑨: the test condition row writes the pose, the step and the number of runs, so it has no numbers and no bar length. Item ⑩: this page must show the row that can be judged and the row that cannot be judged at the same time. Item ⑪: the bar length is drawn to scale with the numbers, so marks equal bar length, and the scale is written as prose rather than a pixel count; the row order matches the item order of the caption, and the numbers within an item are written in ascending order. Item ⑫: the figure carries no number that is not in the caption and no chapter number."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/programming-control/b4-08-ik-branch-choice.json
+hands_on:
+  materials:
+    - "The protractor scale gives 0.5° (from b2-05), it governs the row for the gain; the tape gives 1 mm (from b4-04, carried on in this batch), it governs the row for the step"
+    - "The gain judgement line of 1° is a document convention (from b2-08), it can only be written as an upper bound and is written on the judgement-line row; no instrument gives it marks, so that row has no bar length"
+    - "The record table has 4 fields: pose, the angle change read, the step, the branch flag; the branch flag is a code convention, not an instrument reading, so it is written on the attribution row with no bar length"
+    - "The test condition row writes the pose, the step and the number of runs: 4 poses walked 1 time each, 4 runs in total, room temperature, no preload (from b2-16)"
+  steps:
+    - "Let the end-effector travel a straight line that passes near the singularity line, and record the angle change read at each pose: the near pose 10.0° (20.0 marks), the middle pose 1.5° (3.0 marks), the judgement-line row 1.0° (2.0 marks), the far pose 0.5° (1.0 marks)."
+    - "Write the judgement-line row as an upper bound rather than as a criterion: 1.0° is exactly the upper bound (from b2-08); the 0.5° of the far-pose row is equal to 1 mark, so it is not judged (from b2-06)."
+    - "Compare the two implementations: the one that allows the branch to change flips the elbow 1 time, the one that locks the branch goes round or reports an error; both results are recorded on the count row, which has no numbers and so no bar length (from b2-16)."
+    - "Write the gain ratio on the computed row (it is computed from the 10.0° and the 0.5° written on this page), where it has no bar length and cannot be a criterion (from b2-12); the average 3.25° is written on the average row, where it only changes the spread and not the width of a step (from b2-12)."
+    - "Write the attribution row by row: the branch flag is attributed to the code convention and the gain to the protractor, and what cannot be attributed is written as to be calibrated (from b2-15); the attribution row cannot be merged with the measurement row."
+    - "The test condition row writes the pose, the step and the number of runs (4), so it has no number and no bar length on the figure (from b2-16)."
+  expected: "The near-pose row of 20.0 marks and the middle-pose row of 3.0 marks can be judged; the judgement-line row of 2.0 marks is exactly the upper bound and can only be written as an upper bound; the far-pose row of 1.0 marks is equal to 1 mark, so it is not judged; the average 3.25° is written on the average row with no bar length (from b2-12); the gain ratio is written on the computed row with no bar length (from b2-12). This page must show the row that can be judged and the row that cannot be judged at the same time. The figure draws 12 lines, of which 4 rows have a bar length."
+pitfalls:
+  - "Treating the branch change as a mathematical conclusion: the branch flag is a code convention, it is written on the attribution row with no bar length (from b2-15)."
+  - "Treating a successful solve as executable: at the limits the angle the solver gives is not executable, it is written on the count row rather than the measurement row (from b2-16)."
+  - "Judging a reading that is exactly the upper bound as a pass: the judgement-line row reads 1.0°, which is 2.0 marks, and can only be written as an upper bound (from b2-08)."
+  - "Treating the gain ratio as an instrument reading: it is a quantity computed on this page, so no instrument gives it marks (from b2-12)."
+  - "The test path happens not to pass through the singular region: the criterion becomes empty, because the singularity line is only where sin is 0, and the path must be written as passing near it."
+  - "Changing the branch mid-path flips the elbow at once: 1 flip is a failed criterion, and the locked-branch implementation must make the home position the only moment to change the branch."
+citations:
+  - title: "Stratzenblitz-Arglin Linkage for Reversing Motion（Wikimedia Commons 文件页 · Thắng Nguyễn Đức · 同一个连杆机构在同一个输入角下输出方向相反——换向必须写成机构约定，中途换向在这里没有死点，所以臂上的换支规则只能由代码显式写出来）"
+    url: https://commons.wikimedia.org/wiki/File:Stratzenblitz-Arglin_Linkage_for_Reversing_Motion.webm
+    license: CC BY-SA 4.0
+status: published
+updated: 2026-12-02
+---
+
+## 1. One-sentence concept
+
+Branch selection is a software convention, not a mathematical conclusion: changing the branch mid-path flips the elbow at once, and when the path crosses the singularity line the 2 solutions merge, so "not changing the branch" must be an explicit rule. The protractor scale gives 0.5° and the tape gives 1 mm. The row for the near pose reads 10.0° (20.0 marks) and can be judged, the row for the middle pose reads 1.5° (3.0 marks) and can be judged, the row for the judgement line reads 1.0° (2.0 marks) and is exactly the upper bound so it can only be written as an upper bound, and the row for the far pose reads 0.5° (1.0 marks) and is equal to 1 mark so it is not judged. The gain ratio (the near pose over the far pose) is a computed quantity, so no instrument gives it marks and that row on the figure has no bar length and cannot be a criterion (from b2-12). This page must show the row that can be judged and the row that cannot be judged at the same time. The figure draws 12 lines.
+
+## 2. Why learn it
+
+Carried from b2-10 (the marks of a criterion come from the instrument that measures it) is applied to the gain row: the protractor gives 0.5°, so 10.0° is 20.0 marks, 1.5° is 3.0 marks, 1.0° is 2.0 marks and 0.5° is 1.0 marks; carried from b2-06 (being equal to 1 mark is not judged) is applied to the row for the far pose; carried from b2-08 (what can only be written as an upper bound cannot be a criterion) is applied to the row for the judgement line — 1.0° is exactly the upper bound. Carried from b2-12 is applied to the gain ratio and to the average 3.25°: both are computed from readings written on this page, so no instrument gives them marks and those rows have no bar length. Carried from b2-15 (the attribution is written on 2 rows) is applied to "the branch flag goes to the code convention and the gain to the protractor". Carried from b2-16 (the criterion row must write the number of runs) is applied to 4 runs. The order of rounding stays as it was (multiply first, then round, keep the intermediate value to four places, display three): the gain ratio = 10.0 / 0.5 = 20.0000, displayed as 20.0; the average (10.0 + 1.5 + 1.0 + 0.5) / 4 = 13.0000 / 4 = 3.2500, displayed as 3.25; these 2 numbers are both computed from readings written on this page, so those rows have no bar length.
+
+## 3. Core concepts
+
+**3.1 The branch lock is an explicit rule**
+
+The solver chooses the branch again at every call, so the same path can give 2 solutions. The branch lock records the current branch and forbids crossing the singularity line mid-path; the only legal moment to change the branch is the home position. The branch flag is not a reading, it is a code convention, so it is written on the attribution row with no bar length (from b2-15).
+
+**3.2 The solutions merge at a singularity**
+
+When sin is 0, det is 0, the solutions merge and the gain becomes infinite, which appears as a spike in the joint speed. This is where "the joint limits must not cross a singularity" comes from: the return-to-home path must avoid the singularity line, and this is written on the test condition row and the count row, not in an adjective (from b2-16).
+
+**3.3 Why the gain is steadier than the angle**
+
+The angle itself has no marks, and the marks of the gain come from the instrument that measures it (from b2-10). The criterion is written as "a step of 1 mm causes a joint change of more than 1°", where 1 mm is given by the tape and 1° by the protractor, and the 1° of the judgement line is a document convention that can only be written as an upper bound (from b2-08).
+
+## 4. Figure and interaction
+
+<Figure name="branch-switch-flip" />
+
+The figure draws 12 lines: item ① is the instrument's resolution unit and the document convention, 4 items are criteria (item ④ is exactly the upper bound and item ⑤ is equal to 1 mark, both cannot be judged), item ⑥ is the computed row so it has no bar length, item ⑦ is the average row with no bar length, item ⑧ is the attribution statement, item ⑨ is the test condition row, item ⑩ is the statement that 2 rows must appear on this page at the same time, item ⑪ is the scale written as prose rather than a pixel count, item ⑫ is that the figure carries no number that is not in the caption. There are 4 bars: items ②③④⑤, drawn to scale with the numbers, so marks equal bar length. The row order on the figure matches the item order of the caption, and the numbers within an item are written in ascending order.
+
+## 5. The hands-on test
+
+<HandsOn />
+
+Run the record table 4 times: let the end-effector travel a straight line that passes near the singularity line, walk each of the 4 poses 1 time, and record the angle change read (10.0°, 1.5°, 1.0°, 0.5°) and the number of flips. Both implementations — allowing the branch to change and locking the branch — must be run, and both results recorded. Every row names the instrument that measures it and the number of runs. If any 1 item does not match, attribute it to 1 chapter of this stage and write it on the attribution row, not in an adjective. This page must show the row that can be judged and the row that cannot be judged at the same time — that contrast is the criterion convention of this chapter.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common pitfalls and troubleshooting
+
+- **Treating the branch change as a mathematical conclusion**: the branch flag is a code convention, it is written on the attribution row with no bar length (from b2-15).
+- **Treating a successful solve as executable**: at the limits the angle the solver gives is not executable, it is written on the count row rather than the measurement row (from b2-16).
+- **Judging a reading that is exactly the upper bound as a pass**: the judgement-line row reads 1.0°, which is 2.0 marks, and can only be written as an upper bound (from b2-08).
+- **Treating the gain ratio as an instrument reading**: it is a quantity computed on this page, so no instrument gives it marks (from b2-12).
+- **The test path happens not to pass through the singular region**: the criterion becomes empty, and the path must be written as passing near the singularity line.
+- **Changing the branch mid-path flips the elbow at once**: 1 flip is a failed criterion, and the locked-branch implementation must make the home position the only moment to change the branch.
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figure and the experiment on this page are self-made under CC BY 4.0; external links are signposts and summaries only, the original text is not reproduced. The content date of that external file is 2021-10-14 and its first upload is 2022-04-30; the licence per the file page is CC BY-SA 4.0.

@@ -1,0 +1,83 @@
+{
+  "lesson": "b4-08-ik-branch-choice",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why is the branch flag written on the attribution row rather than on the measurement row?",
+      "options": [
+        "Because the branch flag is a code convention and the attribution is written on 2 rows (from b2-15)",
+        "Because the protractor gives 0.5° (from b2-10)",
+        "Because the judgement line of 1° can only be written as an upper bound (from b2-08)",
+        "Because the test condition row writes the number of runs (from b2-16)"
+      ],
+      "answer": 0,
+      "explain": "The branch flag is not a reading, it is a code convention, and the attribution is written on 2 rows (from b2-15), so the attribution row has no bar length.",
+      "focus": "the attribution is written on 2 rows"
+    },
+    {
+      "id": "q2",
+      "question": "Why cannot the judgement-line row be judged as a pass?",
+      "options": [
+        "Because the protractor gives 0.5° (from b2-10)",
+        "Because the near-pose row is 20.0 marks",
+        "Because it is exactly the upper bound and can only be written as an upper bound (from b2-08)",
+        "Because the average is 3.25° (from b2-12)"
+      ],
+      "answer": 2,
+      "explain": "The judgement line is a document convention that can only be written as an upper bound; a reading that is exactly the upper bound is not a criterion (from b2-08).",
+      "focus": "exactly the upper bound can only be written as an upper bound"
+    },
+    {
+      "id": "q3",
+      "question": "Why is the near-pose row reading 10.0° equal to 20.0 marks?",
+      "options": [
+        "Because the tape gives 1 mm",
+        "Because the gain judgement line is 1°",
+        "Because the average is 3.25°",
+        "Because the protractor gives 0.5°, and the marks come from the instrument that measures it (from b2-10)"
+      ],
+      "answer": 3,
+      "explain": "10.0° is 20.0 marks by the protractor's 0.5°; the marks of this row are given by the protractor and cannot borrow the tape's marks (from b2-10).",
+      "focus": "the marks of a criterion come from the instrument that measures it"
+    },
+    {
+      "id": "q4",
+      "question": "Why is the gain ratio of 20.0 written on the computed row rather than on a criterion row?",
+      "options": [
+        "Because 20.0 is computed from the 10.0° and the 0.5° written on this page, so no instrument gives it marks and it has no bar length (from b2-12)",
+        "Because the protractor gives 0.5° (from b2-10)",
+        "Because the judgement line of 1° is a document convention",
+        "Because the test condition row has no numbers and so no bar length (from b2-16)"
+      ],
+      "answer": 0,
+      "explain": "The computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page (from b2-12); 20.0 = 10.0 / 0.5.",
+      "focus": "computed quantities have no bar length"
+    },
+    {
+      "id": "q5",
+      "question": "Why is the average 3.25° written on the average row rather than on a criterion row?",
+      "options": [
+        "Because the average row has no bar length and cannot be a criterion (from b2-12)",
+        "Because it is computed from the 4 readings written on this page, so no instrument gives it marks and it has no bar length (from b2-12)",
+        "Because the protractor gives 0.5°",
+        "Because the average only changes the spread and not the width of a step"
+      ],
+      "answer": 1,
+      "explain": "The average 3.25° is computed from the 4 readings written on this page; the average row has no bar length and cannot be a criterion, because it only changes the spread and not the width of a step (from b2-12).",
+      "focus": "the average only changes the spread, not the width of a step"
+    },
+    {
+      "id": "q6",
+      "question": "Why must this page show the row that can be judged and the row that cannot be judged at the same time?",
+      "options": [
+        "Because the criterion convention requires the judged row and the unjudgeable row to be present: when only the judged row is there, the convention collapses into an adjective",
+        "Because there are 4 criterion rows (from b2-16)",
+        "Because the far-pose row is equal to 1 mark (from b2-06)",
+        "Because the gain ratio is computed (from b2-12)"
+      ],
+      "answer": 0,
+      "explain": "This page must show the row that can be judged and the row that cannot be judged at the same time: items ② and ③ can be judged and items ④ and ⑤ cannot; the statement row has no bar length.",
+      "focus": "the judged row and the unjudgeable row must appear together"
+    }
+  ]
+}

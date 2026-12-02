@@ -1,0 +1,83 @@
+{
+  "lesson": "b4-07-two-link-ik",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why does the row for the difference of the paired solutions at 156.9° have no bar length?",
+      "options": [
+        "Because the tape gives 1 mm",
+        "Because the caliper gives 0.02 mm",
+        "Because it is a quantity computed on this page, so no instrument gives it marks (from b2-12)",
+        "Because the judgement line of 3 mm is a document convention"
+      ],
+      "answer": 2,
+      "explain": "The difference of the paired solutions is computed from the cos value, so no instrument gives it marks (from b2-12), and that row on the figure has no bar length and cannot be a criterion.",
+      "focus": "computed quantities have no bar length"
+    },
+    {
+      "id": "q2",
+      "question": "Why cannot the row reading 3 mm (3.0 marks) be judged as a pass?",
+      "options": [
+        "Because it is exactly the upper bound of the judgement line and can only be written as 1 upper bound (from b2-08)",
+        "Because the tape gives 1 mm",
+        "Because it is larger than 2.0 marks",
+        "Because the caliper gives 0.02 mm"
+      ],
+      "answer": 0,
+      "explain": "The judgement line is a document convention that can only be written as an upper bound; a reading that is exactly the upper bound is not a criterion (from b2-08).",
+      "focus": "exactly the upper bound can only be written as an upper bound"
+    },
+    {
+      "id": "q3",
+      "question": "Why is the caliper row reading 0.10 mm equal to 5.0 marks?",
+      "options": [
+        "Because the tape gives 1 mm",
+        "Because the judgement line is 3 mm",
+        "Because the average is 2.4 mm",
+        "Because the caliper gives 0.02 mm, and the marks come from the instrument that measures it (from b2-10)"
+      ],
+      "answer": 3,
+      "explain": "0.10 mm is 5.0 marks by the caliper's 0.02 mm; the marks of this row are given by the caliper and cannot borrow the tape's marks (from b2-10).",
+      "focus": "the marks of a criterion come from the instrument that measures it"
+    },
+    {
+      "id": "q4",
+      "question": "Why is the average 2.4 mm written on the average row rather than on a criterion row?",
+      "options": [
+        "Because it is computed from the 3 readings written on this page, so no instrument gives it marks and it has no bar length (from b2-12)",
+        "Because the caliper gives 0.02 mm",
+        "Because the tape reads 2 mm",
+        "Because 3.0 marks is exactly the upper bound"
+      ],
+      "answer": 0,
+      "explain": "The average row has no bar length and cannot be a criterion, because it only changes the spread and not the width of a step (from b2-12).",
+      "focus": "the average only changes the spread, not the width of a step"
+    },
+    {
+      "id": "q5",
+      "question": "Why must the test condition row and the discrete count row be written separately?",
+      "options": [
+        "Because they have no numbers and so no bar length (from b2-16)",
+        "Because the tape gives 1 mm",
+        "Because 5 points are too few",
+        "Because the branch flag is a code convention"
+      ],
+      "answer": 0,
+      "explain": "The test condition row writes the branch, the measuring method and the number of runs (1 set of conditions run 10 times), and the discrete count row writes the number of plotted points (5); both kinds of row write different things, so they cannot be merged, and they have no numbers and so no bar length (from b2-16).",
+      "focus": "the discrete count and the measurement criterion are written on separate rows"
+    },
+    {
+      "id": "q6",
+      "question": "Why must this page show the row that can be judged and the row that cannot be judged at the same time?",
+      "options": [
+        "Because the caliper's marks differ from the tape's marks",
+        "Because the branch flag occupies 1 field of the record table",
+        "Because arccos gives only 1 angle",
+        "Because the criterion convention requires both to be present: when only the row that can be judged is there, the convention collapses into an adjective"
+      ],
+      "answer": 3,
+      "explain": "This page has 4 criterion rows (items ②③④⑤), of which 1 is exactly the upper bound, so it is written as an upper bound rather than as a criterion.",
+      "focus": "the judged row and the unjudgeable row must appear together"
+    }
+  ]
+}
