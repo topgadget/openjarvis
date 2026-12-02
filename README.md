@@ -15,9 +15,12 @@ npm run build      # 生产构建（含类型检查）；与 dev 共用 .next，
 npm start          # 用生产构建起服务器（当前可测试版就是这么跑的）
 npm run smoke      # 冒烟测试（48 条路由 + 84 项断言，含跨文件数字一致性）
 npm run velocity   # 由 git 时间戳与 diff 生成 docs/velocity-report.md
+npm run log        # 由 git 提交与 name-status 生成 docs/log.md（工作日志，不能手写）
 ```
 
-已交付：17 章正文 + 47 张 SVG + 17 章题库（117 题）+ 74 条术语 + 项目页（BOM 17 行 · 三档预算）+ 知识图谱页 + 全文搜索 + PID 沙盘。四道闸门当前全绿（validate 0 警告 0 错误 · 引用 86 条 · 死链 0 · smoke 全过），`npx tsc --noEmit` 干净、`npm run build` 通过。
+已交付：17 章正文 + 47 张 SVG + 17 章题库（117 题）+ 74 条术语 + 项目页（BOM 17 行 · 三档预算）+ 知识图谱页 + 全文搜索 + PID 沙盘。四道闸门当时全绿（validate 0 警告 0 错误 · 引用 86 条 · 死链 0 · smoke 全过），`npx tsc --noEmit` 干净、`npm run build` 通过。
+
+进度（T2.2 批 14 · `942d9d5` · 2026-12-02）：8 条线大纲齐全，已产出 59 章（英文对照 59/59）· 103 张图示 · 74 条术语 · 45 个阶段页 · 192 条引用 · 死链 0。四道闸门读数（提交前全绿）：validate 59 章 · 警告 85（= 大纲章数，随批次下降）· 错误 0；sync-citations 192 条（外链 89 · 自制 103）；build-index 59 已产出 + 85 大纲 · 45 阶段 · 1 项目页（BOM 17 行）· 74 术语 · 192 引用 · 死链 0；smoke 187 条路由 + 431 条断言（共 618 项）全过。逐批流水见 [`docs/log.md`](./docs/log.md)（由 `npm run log` 生成），口径与固定数字见 [`EXECUTION.md`](./EXECUTION.md)。
 
 配色：6 色体系走 CSS 变量，深色模式跟随系统偏好（也可给 `<html>` 加 `.dark` 手动开关）；代码块是 Shiki 双主题输出，颜色由 `--code-ink` 决定。
 
@@ -29,7 +32,7 @@ npm run velocity   # 由 git 时间戳与 diff 生成 docs/velocity-report.md
 - T1.5 的第二个交互演示（H 桥电路仿真）排在 M3；11 个 Lab 全部排在 M3。
 - 部件百科、工具箱排在 M2；数据库、账户、后台排在 M4/M5。
 - TTS 音频与自制短视频推迟到 M2/M3（M1 只做 SVG + 外链视频）。
-- 已部署目标为 Vercel（尚未执行）；GitHub 远端尚未创建——M6 的 PR 修订流程需要先把内容仓库推到 GitHub。
+- 已部署目标为 Vercel（尚未执行）；GitHub 远端尚未创建——M6 的 PR 修订流程需要先把内容仓库推到 GitHub。这一步需要账号授权（本机没有 `gh` / `vercel` CLI，也没有 token），需要的是：GitHub 用户名 + 带 `repo` 权限的 token（建仓库并推），Vercel 的 `VERCEL_TOKEN`（`npx vercel link` + `npx vercel deploy --prod`）。授权前能做的准备工作已做完：`.gitignore` 已排除 `.env*` 与 `.vercel/`，`vercel.json` 写明框架与构建命令，`docs/log.md` 与 `docs/velocity-report.md` 的口径不依赖远端。
 
 ## 页面路由
 
@@ -53,8 +56,8 @@ src/
   app/assets/       媒体路由（读取 content/assets）
   components/       Card / Callout / MediaBlock / Quiz / Progress / TOC / HandsOn / PidSandbox
   lib/              content.ts（内容加载）, schema.ts（字段定义）, i18n.ts, mdx.tsx, slug.ts（7 段标题与锚点）
-docs/               design-spec.md（视觉与内容规范）、citations.csv（引用与许可登记）
-scripts/            validate.mjs（校验）, build-index.mjs（索引与依赖图）, sync-citations.mjs（引用登记）, smoke.mjs（冒烟测试）, velocity.mjs（耗时报告）
+docs/               design-spec.md（视觉与内容规范）、citations.csv（引用与许可登记，脚本生成）、velocity-report.md（耗时报告，脚本生成）、log.md（工作日志，脚本生成）
+scripts/            validate.mjs（校验）, build-index.mjs（索引与依赖图）, sync-citations.mjs（引用登记）, smoke.mjs（冒烟测试）, velocity.mjs（耗时报告）, log.mjs（工作日志）
 ```
 
 ## 章节的 7 段结构（固定）
