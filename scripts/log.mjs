@@ -55,8 +55,10 @@ const snapshot = {
 };
 
 // 4) 进度表（EXECUTION.md 是进度的单源，日志只引用它的最后一行，不另立进度）
+// 行号是批号：内容批是数字，非内容批（平台批 P1 这类）是 P+数字。两者都是进度行，
+// 只收数字会让"最后一行"读成上一批，把已经写进单源的进度丢掉。
 const ex = fs.readFileSync(path.join(process.cwd(), 'EXECUTION.md'), 'utf8').split(/\r?\n/);
-const rows = ex.filter((l) => /^\| \d+ \| /.test(l));
+const rows = ex.filter((l) => /^\| (?:\d+|P\d+) \| /.test(l));
 const lastRow = rows[rows.length - 1] ?? '（EXECUTION.md 的进度表里没有行）';
 const clean = git(['status', '--porcelain']).trim() === '';
 const lastCommit = commits[commits.length - 1];
@@ -74,6 +76,7 @@ L.push('- **单源分工**：口径与进度的单源是 `EXECUTION.md`；固定
 L.push('- **不能回填**：从批 9 起 commit message 必须写「闸门读数（提交前全绿）」段，脚本才能读到它。更早的提交没写，日志如实写"该提交未写闸门读数段"，这一列的空值是历史事实，不能事后补写。');
 L.push('- **与耗时报告的口径不混用**：`scripts/velocity.mjs` 的 `PREFIXES` 只收 `M0`/`M1`/`M2` 开头的提交，所以「批 N」不进它的墙钟表；本日志收全部提交。第 2 节那张表的「文件数」是 name-status 的行数（含改名与删除），与耗时报告的"新增内容文件"不是同一个数。');
 L.push('- **刷新时机**：每批四道闸门全绿后、commit 之前跑 `npm run log`，日志随该批一起提交。所以日志里最新的一条记录总是上一批，当前这一批要等下一次刷新才出现——这是口径，不是漏记。');
+L.push('- **进度行的行号**：批号是数字，非内容批（平台批这类）是 `P` + 数字。两者都是进度行，只收数字会把"最后一行"读成上一批、把已经写进单源的进度丢掉；按此改脚本（日志不能手写，所以改的是读它的工具）。');
 L.push('- **生成日志的那次提交本身会出现在下一次日志里**（这一条不排除，因为它只增加一条记录，不改变任何数字）。');
 L.push('- 快照列按**当前工作区文件**计，不是按累计 diff 计。');
 L.push('');
