@@ -1,0 +1,83 @@
+{
+  "lesson": "b4-04-frames-and-transforms",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Rotate-then-translate and translate-then-rotate differ by 150 mm at 90°, so why does that row have no bar?",
+      "options": [
+        "Because the tape cannot read the 150 mm",
+        "Because the 150 mm is a computed quantity with no instrument giving it marks (carried from b2-12)",
+        "Because 90° is a right angle",
+        "Because the judgement line of 3 mm is a document convention"
+      ],
+      "answer": 1,
+      "explain": "A calculated quantity has no instrument giving it marks, so that row has no bar and cannot be a criterion (carried from b2-12).",
+      "focus": "A computed quantity has no instrument giving it marks"
+    },
+    {
+      "id": "q2",
+      "question": "Why can point 3, which reads 3 mm (3.0 marks), not be judged?",
+      "options": [
+        "Because the tape gives 1 mm",
+        "Because 3.0 marks is bigger than 1 mark",
+        "Because it is exactly the upper bound of the judgement line, so it can only be written as an upper bound (carried from b2-08)",
+        "Because the number of times is not stated"
+      ],
+      "answer": 2,
+      "explain": "What can only be written as an upper bound cannot be a criterion, so the point that is exactly at the upper bound cannot be judged (carried from b2-08).",
+      "focus": "An upper bound can only be written as an upper bound"
+    },
+    {
+      "id": "q3",
+      "question": "Why is the judgement line of 3 mm written on the judgement line row rather than on a criterion row?",
+      "options": [
+        "Because no instrument gives it marks and it is a document convention (carried from b2-08)",
+        "Because the tape reads 3 points",
+        "Because point 1 reads 2 mm",
+        "Because the 120 mm and the 150 mm are conversion conventions"
+      ],
+      "answer": 0,
+      "explain": "The marks of a judgement line come from the instrument that measures it, and a document convention has no instrument giving it marks (carried from b2-08).",
+      "focus": "The judgement line is a document convention"
+    },
+    {
+      "id": "q4",
+      "question": "Why does the mean row have no bar?",
+      "options": [
+        "Because the mean is 2.5 mm",
+        "Because the tape gives 1 mm",
+        "Because the 3 points are too few",
+        "Because the mean is a computed quantity and it changes the spread only, not the width of a step (carried from b2-06)"
+      ],
+      "answer": 3,
+      "explain": "The mean changes the spread only, not the width of a step, and no instrument gives it marks, so that row has no bar and cannot be a criterion (carried from b2-06 and b2-12).",
+      "focus": "The mean changes the spread, not the width of a step"
+    },
+    {
+      "id": "q5",
+      "question": "When the zero point is not aligned, why does the whole prediction shift by 1 constant?",
+      "options": [
+        "Because the zero offset is attributed to a",
+        "Because the zero offset is attributed to theta, and it gives 1 constant rather than 1 spread (carried from b2-15)",
+        "Because 1° is 2.0 marks",
+        "Because the protractor scale gives 0.5°"
+      ],
+      "answer": 1,
+      "explain": "The constant enters the fit (b4-17) while the spread stays in the attribution row, so the attribution row cannot be merged with the measurement row (carried from b2-15).",
+      "focus": "The zero offset gives a constant, not a spread"
+    },
+    {
+      "id": "q6",
+      "question": "Why can the attribution row not be merged with the measurement row?",
+      "options": [
+        "Because the attribution row writes which parameter it is attributed to, while the measurement row writes the reading and the instrument (carried from b2-15)",
+        "Because the tape gives 1 mm",
+        "Because the judgement line of 3 mm can only be written as an upper bound",
+        "Because the test condition row has no numbers"
+      ],
+      "answer": 0,
+      "explain": "The attribution is written on 2 rows: the measurement item and the attribution item cannot be merged (carried from b2-15).",
+      "focus": "The attribution is written on 2 rows"
+    }
+  ]
+}

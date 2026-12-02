@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" role="img" aria-label="第①条：量角器刻度盘给 0.5°、卷尺给 1 mm（判据的格由仪器给）；判定线 3 mm 是文档口径、只能写成上界；120 mm 与 150 mm 是折算口径。第②条：近点那行读 2 mm，是 2.0 个格，判得出来。第③条：中点那行读 4 mm，是 4.0 个格，判得出来。第④条：远点那行读 1 mm，是 1.0 个格，等于 1 个格，不算判得出来。第⑤条：原点偏那行读 1.0°，按折算口径是 2.62 mm，是 2.62 个格，它由 150 mm 口径与卷尺共同给，判得出来。第⑥条：归因行不能与测量行合并，杆长误差归 a、原点偏归 theta，所以该行没有条长。第⑦条：平均行没有条长、不能当判据，它只改散布不改台阶宽。第⑧条：测试条件行写姿态、量法与次数，它没有数字所以没有条长。第⑨条：这页必须同时出现判得出来的那条与判不出来的那条。第⑩条：条长按数字按比例画，格数即条长。第⑪条：行序与图注条序相同，每条内数字按升序。第⑫条：图上不出现不属于图注的数字、不出现章节编号。">
+  <style>
+    .bar { fill: color-mix(in srgb, var(--c-accent) 20%, transparent); stroke: var(--c-accent); stroke-width: 1.5; }
+    .bar4 { fill: color-mix(in srgb, var(--c-danger) 16%, transparent); stroke: var(--c-danger); stroke-width: 1.5; }
+    .lbl { font: 13px/1.4 ui-monospace, monospace; fill: var(--c-ink); }
+    .muted { fill: var(--c-muted); }
+    .accent { fill: var(--c-accent); }
+    .danger { fill: var(--c-danger); }
+  </style>
+
+  <text class="lbl muted" x="40" y="26">第①条：量角器刻度盘给 0.5°、卷尺给 1 mm（判据的格由仪器给）；判定线 3 mm 是文档口径、只能写成上界；120 mm 与 150 mm 是折算口径</text>
+
+  <rect class="bar" x="40" y="40" width="24" height="16" />
+  <text class="lbl accent" x="40" y="74">第②条：近点那行读 2 mm，是 2.0 个格，判得出来</text>
+
+  <rect class="bar" x="40" y="88" width="48" height="16" />
+  <text class="lbl accent" x="40" y="122">第③条：中点那行读 4 mm，是 4.0 个格，判得出来</text>
+
+  <rect class="bar4" x="40" y="136" width="12" height="16" />
+  <text class="lbl danger" x="40" y="170">第④条：远点那行读 1 mm，是 1.0 个格，等于 1 个格，不算判得出来</text>
+
+  <rect class="bar" x="40" y="184" width="31.4" height="16" />
+  <text class="lbl accent" x="40" y="218">第⑤条：原点偏那行读 1.0°，按折算口径是 2.62 mm，是 2.62 个格，它由 150 mm 口径与卷尺共同给，判得出来</text>
+
+  <text class="lbl muted" x="40" y="232">第⑥条：归因行不能与测量行合并，杆长误差归 a、原点偏归 theta，所以该行没有条长</text>
+  <text class="lbl muted" x="40" y="246">第⑦条：平均行没有条长、不能当判据，它只改散布不改台阶宽</text>
+  <text class="lbl muted" x="40" y="260">第⑧条：测试条件行写姿态、量法与次数，它没有数字所以没有条长</text>
+  <text class="lbl muted" x="40" y="274">第⑨条：这页必须同时出现判得出来的那条与判不出来的那条</text>
+  <text class="lbl muted" x="40" y="288">第⑩条：条长按数字按比例画，格数即条长</text>
+  <text class="lbl muted" x="40" y="302">第⑪条：行序与图注条序相同，每条内数字按升序</text>
+  <text class="lbl muted" x="40" y="316">第⑫条：图上不出现不属于图注的数字、不出现章节编号</text>
+</svg>

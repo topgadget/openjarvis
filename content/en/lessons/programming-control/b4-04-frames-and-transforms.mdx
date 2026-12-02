@@ -1,0 +1,97 @@
+---
+id: b4-04-frames-and-transforms
+title:
+  zh: 坐标系 = 原点加 3 个轴；先转后移与先移后转在 90° 上差 150 mm，这个差是算出来的所以图上那一行没有条长；卷尺读 3 个测试点得 2 mm（2.0 个格）、2.5 mm（2.5 个格）、3 mm（3.0 个格，正好等于上界所以判不出来），图上 11 行
+  en: "A Frame Is an Origin Plus 3 Axes: Rotate-then-Translate and Translate-then-Rotate Differ by 150 mm at 90°, and That Difference Is Computed so Its Line Has No Bar; the Tape Reads 3 Test Points as 2 mm (2.0 Marks), 2.5 mm (2.5 Marks) and 3 mm (3.0 Marks, Exactly the Upper Bound, So It Cannot Be Judged), and the Figure Draws 11 Lines"
+level: L2
+discipline: programming-control
+build: b4-gripper-arm
+stage: s2-frames-and-forward-kinematics
+prereqs: []
+media:
+  - name: frame-transform-hinge
+    type: svg
+    src: assets/svg/programming-control/frame-transform-hinge.svg
+    caption: "Item ①: the protractor scale gives 0.5° and the tape gives 1 mm (the marks of a criterion come from the instrument); the judgement line of 3 mm is a document convention and can only be written as an upper bound; the 120 mm and 150 mm are conversion conventions. Item ②: the difference between rotate-then-translate and translate-then-rotate is a computed quantity, no instrument gives it marks, so that row has no bar and cannot be a criterion - it is the item on this page that cannot be judged. Item ③: the row for point 1 reads 2 mm, which is 2.0 marks, so it can be judged. Item ④: the row for point 2 reads 2.5 mm, which is 2.5 marks, so it can be judged. Item ⑤: the row for point 3 reads 3 mm, which is 3.0 marks and is exactly the upper bound of the judgement line, so it can only be written as an upper bound and cannot be judged. Item ⑥: the mean row has no bar and cannot be a criterion, because it changes the spread only, not the width of a step. Item ⑦: the attribution row cannot be merged with the measurement row: the residual is attributed to the zero offset or to a link-length error, and a point that cannot be attributed is written as to be calibrated. Item ⑧: the test condition row writes the pose, the measuring method and the number of times; it has no numbers, so that row has no bar. Item ⑨: bar length is drawn to scale with the numbers, so marks equal bar length. Item ⑩: the line order matches the caption order, and the numbers inside each line are in ascending order. Item ⑪: the figure shows no number that is not in the caption and no chapter number."
+    source: 自制
+    license: CC BY 4.0
+quiz: en/quizzes/programming-control/b4-04-frames-and-transforms.json
+hands_on:
+  materials:
+    - "the tape (resolution unit 1 mm, newly registered in this batch) measures the straight-line distance of 3 test points; the protractor scale gives 0.5° (carried from b2-05), and it covers the angle row"
+    - "the judgement line of 3 mm is a document convention (carried from b2-08), it can only be written as an upper bound and is written on the judgement line row; no instrument gives it marks, so that row has no bar"
+    - "the 120 mm and the 150 mm are conversion conventions (carried from b2-14), and the marks of a converted row come from the instrument and the convention together"
+    - "the record table has 4 columns: pose, model prediction, measured value, difference; the mean row is computed from the quantities written on this page, so no instrument gives it marks (carried from b2-12)"
+  steps:
+    - "Set the origin of the base frame on the axis of the 1st hinge hole and write the positive direction on paper: viewed from above the base, counter-clockwise is positive. This convention must be written on paper and not only in the code, otherwise the 2nd person gets a different sign."
+    - "Set 3 poses and compute the end position by hand with atan2: multiply first, then round, keep the intermediate value to four places, display three."
+    - "Compute rotate-then-translate and translate-then-rotate 1 time each: at 90° the origin of link 1 is at (0, 150) mm in the first case and at (150, 0) mm in the second, a difference of 150 mm. The number on that row is computed, so that row on the figure has no bar and cannot be a criterion (carried from b2-12)."
+    - "Measure the straight-line distance of the 3 points with the tape, point by point: point 1 reads 2 mm, point 2 reads 2.5 mm, point 3 reads 3 mm. Point 3 is exactly the upper bound of the judgement line, so it can only be written as an upper bound and cannot be judged (carried from b2-08)."
+    - "Attribute each residual to the zero offset or to a link-length error, write it in the attribution row, and write a point that cannot be attributed as to be calibrated (carried from b2-15). The attribution row cannot be merged with the measurement row."
+    - "The test condition row writes the pose, the measuring method and the number of times: straight-line distance, 10 times, room temperature, no preload. That row has no numbers, so the figure has no bar for it (carried from b2-16)."
+  expected: "the tape reads the 3 points as 2 mm (2.0 marks, it can be judged), 2.5 mm (2.5 marks, it can be judged) and 3 mm (3.0 marks, exactly the upper bound of the judgement line, so it can only be written as an upper bound and cannot be judged). Rotate-then-translate and translate-then-rotate differ by 150 mm at 90°, and that is a computed quantity with no instrument giving it marks, so that row has no bar and cannot be a criterion. The mean row has no bar, it changes the spread only, not the width of a step (carried from b2-06). The same page must show both the item that can be judged and the item that cannot be judged. The figure draws 11 lines, 3 of which have a bar."
+pitfalls:
+  - "Treating the order difference as an instrument reading: the 150 mm is a computed quantity with no instrument giving it marks (carried from b2-12)."
+  - "Treating the judgement line as the marks of a criterion: the 3 mm is a document convention (carried from b2-08)."
+  - "Judging a point that is exactly at the upper bound as a pass: point 3 is 3.0 marks (carried from b2-08)."
+  - "Mixing angle units: atan2 returns radians, and the conversion constant 0.017453 belongs to s3 (carried from b2-05)."
+  - "Treating the base frame as absolute ground: it is the chosen reference point, and if the 2nd person changes 1 origin the whole prediction shifts as a constant (carried from b1-01)."
+  - "Merging the attribution: the attribution row cannot be merged with the measurement row (carried from b2-15)."
+citations:
+  - title: "Rigid transformations from euclidean space（Wikimedia Commons 文件页 · Diemydarlin.dog · 它画的是刚体变换里旋转与平移的差别，顺序换过来结果就不同）"
+    url: https://commons.wikimedia.org/wiki/File:Rigid_transformations_from_euclidean_space.webm
+    license: CC BY-SA 4.0
+status: published
+updated: 2026-12-02
+---
+
+## 1. One-sentence concept
+
+A frame is 1 origin plus 3 axes. Rotate-then-translate and translate-then-rotate differ by 150 mm at 90°: that difference is computed, so no instrument gives it marks and that row on the figure has no bar and cannot be a criterion. The tape reads the 3 test points as 2 mm (2.0 marks), 2.5 mm (2.5 marks) and 3 mm (3.0 marks, exactly the upper bound, so it cannot be judged). The figure draws 11 lines.
+
+## 2. Why learn it
+
+Carried from b2-12 (a calculated quantity has no instrument giving it marks, so that row has no bar and cannot be a criterion) is applied to the order difference - the 150 mm is computed, not read by the tape; carried from b2-06 (being equal to 1 mark is not judged) is applied to the 0.5 mm on re-measured point 1 (0.5 marks, smaller than 1 mark, so it cannot be judged); carried from b2-08 (what can only be written as an upper bound cannot be a criterion) is applied to the judgement line of 3 mm and to the row for point 3; carried from b2-14 (the marks of a converted row come from the instrument and the convention together) is applied to the 2 arms of 120 mm and 150 mm; carried from b2-16 (a criterion row must state the number of times) is applied to the 10 re-measurements; carried from b2-05 (the constant 0.017453) is applied to the conversion between degrees and radians. The order of rounding stays as it was (multiply first, then round, keep the intermediate value to four places, display three): 90 × 0.017453 = 1.5708, displayed as 1.571; 150 × 0.5 + 120 × (-1) = -45.000, displayed as -45.0 mm; 150 × 0.8660 + 120 × 0 = 129.900, displayed as 129.9 mm; (2 + 2.5 + 3) / 3 = 2.5, and these 3 numbers are all displayed values on this page, so the mean is computed from the numbers written on the same page. The same page must show both items at once: items ③ and ④ can be judged, while items ② and ⑤ cannot be judged.
+
+## 3. Core ideas
+
+**3.1 A frame is 1 origin plus 3 axes**
+
+The base frame is the reference point the arm chooses (carried from the reference-point convention of b1-01). It is not absolute ground: change 1 origin and the whole prediction shifts by 1 constant. The positive direction is fixed and written into the document - viewed from above the base, counter-clockwise is positive; when it is not written into the document, the 2nd person gets a set of results with the opposite sign.
+
+**3.2 Rotate-then-translate and translate-then-rotate**
+
+The transform is written as 4 elements: first rotate, then translate. At 90° the origin of link 1 is at (0, 150) mm in the first case and at (150, 0) mm in the second, a difference of 150 mm, which is a computed quantity with no instrument giving it marks, so that row on the figure has no bar and cannot be a criterion (carried from b2-12). What the tape reads is the straight-line distance at the end of each pose: point 1 reads 2 mm, point 2 reads 2.5 mm and point 3 reads 3 mm, and these 3 readings belong to the tape (carried from the convention of b2-10 that a reading is given by the instrument).
+
+**3.3 The zero point and the sign convention**
+
+When the zero point is not aligned, the whole prediction shifts by 1 constant: a zero offset of 1° is 2.62 mm through the 150 mm convention (the intermediate value 2.6180) and 2.09 mm through the 120 mm convention (the intermediate value 2.0943), and the marks of these 2 rows come from the tape and the conversion convention together (carried from b2-14). The constant 0.017453 belongs to s3 (carried from b2-05). The zero offset is attributed to theta and the link-length error to a, and the attribution row cannot be merged with the measurement row (carried from b2-15).
+
+## 4. Figure and interaction
+
+<Figure name="frame-transform-hinge" />
+
+The figure draws 11 lines: item ① is the instrument's resolution unit and the conversion convention, item ② is the computed order difference so it has no bar, 3 items are criteria (item ⑤ cannot be judged), item ⑥ is the mean row with no bar, item ⑦ is the attribution statement, item ⑧ is the test condition row, item ⑨ is the scale written as prose rather than a pixel count, item ⑩ is that the line order matches the caption order, and item ⑪ is that the figure carries no number that is not in the caption. There are 3 bars: items ③④⑤, drawn to scale with the numbers, so marks equal bar length. The row order on the figure matches the item order of the caption, and the numbers within an item are written in ascending order.
+
+## 5. The hands-on test
+
+<HandsOn />
+
+Run the 3 poses with the record table and 10 re-measurements: for each point write the model prediction, the measured value and the difference in 3 columns, write the mean on the calculated row and the attribution in the attribution row, and the 2 rows cannot be merged (carried from b2-15). If any 1 item does not match, attribute it to some 1 chapter of this stage, write it in the attribution row, not in an adjective. The same page must show both "the item that can be judged" and "the item that cannot be judged" - that contrast is the criterion convention of this chapter.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common traps and troubleshooting
+
+- **Treating the order difference as an instrument reading**: the 150 mm is a computed quantity (carried from b2-12).
+- **Treating the judgement line as the marks of a criterion**: the 3 mm is a document convention (carried from b2-08).
+- **Judging a point that is exactly at the upper bound as a pass**: point 3 is 3.0 marks (carried from b2-08).
+- **Mixing angle units**: atan2 returns radians (carried from b2-05).
+- **Treating the base frame as absolute ground**: it is the chosen reference point (carried from b1-01).
+- **Merging the attribution**: the attribution row cannot be merged with the measurement row (carried from b2-15).
+
+## 8. Sources and licence
+
+See the `citations` in the frontmatter. The figure and the test on this page are self-made under CC BY 4.0; external links are signposts and summaries only, the original is not reproduced. The content date and the first upload date of that external file are both 2023-09-14.

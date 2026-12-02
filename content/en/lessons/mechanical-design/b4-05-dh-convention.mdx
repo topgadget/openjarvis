@@ -1,0 +1,107 @@
+---
+id: b4-05-dh-convention
+title:
+  zh: DH 表把每个关节怎么装写成 4 个参数；卡尺读铰孔中心距的差是 1.0 个格（等于 1 个格，不算判得出来）与 2.0 个格（判得出来），零点偏 1.0° 按 150 mm 口径是 2.62 mm（2.62 个格），2 张图各画 11 行
+  en: "The DH Table Writes How Each Joint Is Mounted as 4 Parameters: the Caliper Reads the Difference of the Hinge Hole Centre Distance as 1.0 Mark (Equal to 1 Mark, So Not Judged) and 2.0 Marks (Judged), and a Zero Offset of 1.0° Is 2.62 mm Through the 150 mm Convention (2.62 Marks), and Each of the 2 Figures Draws 11 Lines"
+level: L2
+discipline: mechanical-design
+build: b4-gripper-arm
+stage: s2-frames-and-forward-kinematics
+prereqs: [b4-04-frames-and-transforms]
+media:
+  - name: dh-links-150-120
+    type: svg
+    src: assets/svg/mechanical-design/dh-links-150-120.svg
+    caption: "Item ①: the caliper gives 0.02 mm, the judgement line of 0.2 mm is a document convention, the protractor scale gives 0.5°, the tape gives 1 mm, and the 120 mm and the 150 mm are the a values and the conversion convention. Item ②: the row for the near link reads 0.02 mm, which is 1.0 marks, so it is equal to 1 mark and cannot be judged. Item ③: the row for the far link reads 0.04 mm, which is 2.0 marks, so it can be judged. Item ④: the row for alpha reads 0.5°, which is 1.0 marks, so it is equal to 1 mark and cannot be judged. Item ⑤: the row for theta reads 1.0°, which is 2.0 marks, so it can be judged. Item ⑥: the attribution row cannot be merged with the measurement row, because the link-length error is attributed to a and the zero offset to theta, so that row has no bar. Item ⑦: the mean row has no bar and cannot be a criterion, because it changes the spread only, not the width of a step. Item ⑧: the test condition row writes the pose, the measuring method and the number of times; it has no numbers, so that row has no bar. Item ⑨: the same page must show both the item that can be judged and the item that cannot be judged. Item ⑩: bar length is drawn to scale with the numbers, so marks equal bar length. Item ⑪: the figure shows no number that is not in the caption and no chapter number."
+    source: 自制
+    license: CC BY 4.0
+  - name: dh-zero-reference
+    type: svg
+    src: assets/svg/mechanical-design/dh-zero-reference.svg
+    caption: "Item ①: the judgement line of 0.2 mm is a document convention, the protractor scale gives 0.5°, the tape gives 1 mm, and the 120 mm and the 150 mm are conversion conventions. Item ②: the zero row reads 1.0°, which through the conversion convention is 2.62 mm, so it is 2.62 marks given by the 150 mm convention and the tape together, and it can be judged. Item ③: after the reference face is changed the zero row reads 0.5°, which through the conversion convention is 1.04 mm, so it is 1.04 marks given by the 120 mm convention and the tape together, and it can be judged. Item ④: the row for the protractor reads 0.5°, which is 1.0 marks, so it is equal to 1 mark and cannot be judged, and those 2 rows come from 2 instruments and cannot be merged. Item ⑤: the attribution row cannot be merged with the measurement row, because the zero offset is attributed to theta and the change of reference face to the measuring method, so that row has no bar. Item ⑥: the mean row has no bar and cannot be a criterion, because it changes the spread only, not the width of a step. Item ⑦: the test condition row writes the pose, the measuring method and the number of times; it has no numbers, so that row has no bar. Item ⑧: the same page must show both the item that can be judged and the item that cannot be judged. Item ⑨: bar length is drawn to scale with the numbers, so marks equal bar length. Item ⑩: the line order matches the caption order, and the numbers inside each line are in ascending order. Item ⑪: the figure shows no number that is not in the caption and no chapter number."
+    source: 自制
+    license: CC BY 4.0
+quiz: en/quizzes/mechanical-design/b4-05-dh-convention.json
+hands_on:
+  materials:
+    - "the vernier caliper (resolution unit 0.02 mm, carried from b2-10) measures the centre distance of the hinge holes rather than the outside length; the protractor scale gives 0.5° (carried from b2-05), and it covers the angle row; the tape gives 1 mm (newly registered in this batch), and it covers the converted millimetre row"
+    - "the judgement line of 0.2 mm is a document convention (carried from b2-08), it can only be written as an upper bound and is written on the judgement line row; no instrument gives it marks, so that row has no bar"
+    - "the 120 mm and the 150 mm are conversion conventions (carried from b2-14), and the marks of a converted row come from the instrument and the convention together, so the 2 arms are written on 2 rows"
+    - "the record table has 4 columns: parameter, drawing promise, measured value, marks; the mean row is computed from the quantities written on this page, so no instrument gives it marks (carried from b2-12)"
+  steps:
+    - "Measure the 2 hinge centre distances with the caliper and not the outside length: the near link reads 150 mm and the far link reads 120 mm, and the drawing promise of ±0.2 mm is a document convention (carried from b2-08), while the reading is what is measured (carried from b2-10)."
+    - "Write each difference as marks of the caliper: 0.02 mm is 1.0 marks and 0.04 mm is 2.0 marks, written on 2 separate rows; the row of 1.0 marks is not judged (carried from b2-06)."
+    - "Read the zero offset with the protractor: 1.0° is 2.0 marks (the protractor gives those marks). Convert it through the 150 mm convention into 2.62 mm, and the marks of that row come from the tape and the convention together (carried from b2-14)."
+    - "Change 1 reference face and read the zero point 1 more time: it reads 0.5°, which through the 120 mm convention is 1.04 mm (1.04 marks). These 2 rows come from 2 instruments and 2 reference faces, so they cannot be merged (carried from b2-18)."
+    - "Write the attribution in the attribution row: the link-length error goes to a, the zero offset to theta and the non-parallel mounting to alpha, and what cannot be attributed is written as to be calibrated (carried from b2-15). The attribution row cannot be merged with the measurement row."
+    - "The test condition row writes the pose, the measuring method and the number of times: straight-line distance and measurement along the arm in 2 columns, 10 times, room temperature, no preload. That row has no numbers, so the figure has no bar for it (carried from b2-16)."
+  expected: "the caliper reads the difference of the 2 hinge centre distances as 1.0 marks (not judged) and 2.0 marks (judged); the protractor reads the zero offset as 1.0 marks (not judged) and 2.0 marks (judged). The mean of 0.03 mm is written on the computed row, which has no bar and cannot be a criterion (carried from b2-12). The same page must show both the item that can be judged and the item that cannot be judged. The 2 figures draw 11 lines each, of which 4 rows and 3 rows have a bar."
+pitfalls:
+  - "Using the outside length as the link length: a is the hinge centre distance, and what the caliper reads is the difference of the centre distance (carried from b2-10)."
+  - "Treating the drawing promise as a measurement: ±0.2 mm is a document convention that can only be written as an upper bound (carried from b2-08)."
+  - "Treating 1.0 marks as judged: the 0.02 mm of the near link and the 0.5° of the protractor are both exactly 1.0 marks (carried from b2-06)."
+  - "Mixing the versions of the DH convention: the standard convention and the modified convention differ by 1 alpha, and the readings of the 2 sets of tables cannot be mixed in 1 row."
+  - "Writing the marks of a converted row as the marks of the instrument alone: the marks of the 2.62 mm come from the tape and the 150 mm convention together (carried from b2-14)."
+  - "Merging the attribution: the link-length error goes to a and the zero offset to theta, and those 2 rows cannot be merged (carried from b2-15)."
+citations:
+  - title: "Wooden anthropomorphic robotic arm（Wikimedia Commons 文件页 · Giacomo Alessandroni · 它画的是真机臂杆在装配里的样子——杆长是铰孔中心距而不是外观长度，图纸承诺与实测分行写）"
+    url: https://commons.wikimedia.org/wiki/File:Wooden_anthropomorphic_robotic_arm.webm
+    license: CC BY-SA 4.0
+status: published
+updated: 2026-12-02
+---
+
+## 1. One-sentence concept
+
+The DH table writes how each joint is mounted as 4 parameters (a, alpha, d, theta). The caliper reads the difference of the hinge centre distance: the near link reads 0.02 mm (1.0 marks, equal to 1 mark, so not judged) and the far link reads 0.04 mm (2.0 marks, judged). The protractor scale reads the zero offset: 1.0° is 2.62 mm through the 150 mm convention (2.62 marks of the tape, judged), and after the reference face is changed it reads 0.5°, which is 1.04 mm through the 120 mm convention (1.04 marks, judged). The judgement line of 0.2 mm is a document convention that can only be written as an upper bound, and no instrument gives it marks, so that row on the figure has no bar. The 2 figures draw 11 lines each.
+
+## 2. Why learn it
+
+Carried from b2-10 (the marks of a criterion come from the instrument that measures it) is applied to the link-length row: the caliper gives 0.02 mm, so the 0.02 mm difference is 1.0 marks and the 0.04 mm difference is 2.0 marks; carried from b2-05 (the constant 0.017453) is applied to the angle row: the protractor scale gives 0.5°, so 0.5° is 1.0 marks and 1.0° is 2.0 marks; carried from b2-14 (the marks of a converted row come from the instrument and the convention together) is applied to the 2 arms of 120 mm and 150 mm; carried from b2-08 (what can only be written as an upper bound cannot be a criterion) is applied to the judgement line of 0.2 mm; carried from b2-06 (being equal to 1 mark is not judged) is applied to the near-link row and the alpha row; carried from b2-15 (the attribution is written on 2 rows) is applied to "the link-length error goes to a and the zero offset to theta". The order of rounding stays as it was (multiply first, then round, keep the intermediate value to four places, display three): 1.0 × 0.017453 × 150 = 2.6180, displayed as 2.62 mm; 0.5 × 0.017453 × 120 = 1.0472, displayed as 1.04 mm; 0.04 / 0.02 = 2.0; 0.02 / 0.02 = 1.0; (0.02 + 0.04) / 2 = 0.03, and these 2 numbers are both displayed values on this page, so the mean is computed from the numbers written on the same page, and it changes the spread only, not the width of a step. The same page must show both items at once: the near-link row and the alpha row cannot be judged, while the far-link row and the theta row can be judged.
+
+## 3. Core ideas
+
+**3.1 4 Parameters and 4 Criterion Rows**
+
+Each of the 4 parameters covers 1 row: a covers the link length, alpha covers the arms not being parallel, d covers the offset along the axis, theta covers the zero point. The marks on the row of each parameter come from the instrument that measures it (carried from b2-10): the link-length row belongs to the caliper, the angle row to the protractor, and the converted millimetre row to the tape and the convention (carried from b2-14).
+
+**3.2 The Hinge Centre Distance Is the Link Length**
+
+What the caliper reads is the difference of the centre distance, not the outside length: the near link reads 0.02 mm, which is 1.0 marks (equal to 1 mark, so not judged, carried from b2-06), and the far link reads 0.04 mm, which is 2.0 marks, so it can be judged. The drawing promise of ±0.2 mm is a document convention (carried from b2-08): it can only be written as an upper bound and no instrument gives it marks, so that row on the figure has no bar.
+
+**3.3 The Zero Point and the Reference Face**
+
+The same zero offset on 2 instruments is 2 rows (carried from b2-18): the protractor reads 0.5°, which is 1.0 marks (not judged), and the tape reads the offset after the reference face is changed as 1.04 mm through the 120 mm convention (1.04 marks, judged). An offset of 1.0° is 2.62 mm through the 150 mm convention (2.62 marks, judged), which is bigger than the judgement line of 0.2 mm, so the zero point must be aligned first - that is not treating the judgement line as a criterion, but writing the 2 rows separately, and the judgement line row has no bar.
+
+## 4. Figure and interaction
+
+<Figure name="dh-links-150-120" />
+
+The figure draws 11 lines: item ① is the instrument's resolution unit and the conversion convention, 4 items are criteria (items ② and ④ cannot be judged), item ⑥ is the attribution statement, item ⑦ is the mean row with no bar, item ⑧ is the test condition row, item ⑨ is the statement that the 2 items must appear on the same page at once, item ⑩ is the scale written as prose rather than a pixel count, and item ⑪ is that the figure carries no number that is not in the caption. There are 4 bars: items ②③④⑤, drawn to scale with the numbers, so marks equal bar length. The row order on the figure matches the item order of the caption, and the numbers within an item are written in ascending order.
+
+<Figure name="dh-zero-reference" />
+
+The figure draws 11 lines: item ① is the instrument's resolution unit and the conversion convention, 3 items are criteria (item ④ cannot be judged), item ⑤ is the attribution statement, item ⑥ is the mean row with no bar, item ⑦ is the test condition row, item ⑧ is the statement that the 2 items must appear on the same page at once, item ⑨ is the scale written as prose rather than a pixel count, item ⑩ is that the line order matches the caption order, and item ⑪ is that the figure carries no number that is not in the caption. There are 3 bars: items ②③④, drawn to scale with the numbers, so marks equal bar length.
+
+## 5. The hands-on test
+
+<HandsOn />
+
+Run the record table 10 times: the link-length difference, the zero offset and the choice of reference face are written on 3 rows, and each row writes the instrument that measured it and the number of times. If any 1 item does not match, attribute it to some 1 chapter of this stage, write it in the attribution row, not in an adjective. The same page must show both "the item that can be judged" and "the item that cannot be judged" - that contrast is the criterion convention of this chapter.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common traps and troubleshooting
+
+- **Using the outside length as the link length**: a is the hinge centre distance (carried from b2-10).
+- **Treating the drawing promise as a measurement**: ±0.2 mm is a document convention (carried from b2-08).
+- **Treating 1.0 marks as judged**: the 0.02 mm of the near link and the 0.5° of the protractor (carried from b2-06).
+- **Mixing the versions of the DH convention**: the standard convention and the modified convention differ by 1 alpha (carried from b2-18).
+- **Writing the marks of a converted row as the marks of the instrument alone**: the marks of the 2.62 mm come from the tape and the 150 mm convention together (carried from b2-14).
+- **Merging the attribution**: the link-length error goes to a and the zero offset to theta (carried from b2-15).
+
+## 8. Sources and licence
+
+See the `citations` in the frontmatter. The figures and the test on this page are self-made under CC BY 4.0; external links are signposts and summaries only, the original is not reproduced. The first upload date of that external file is 2024-09-30, and the file page does not state a content date.

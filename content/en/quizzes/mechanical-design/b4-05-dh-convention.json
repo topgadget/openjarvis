@@ -1,0 +1,83 @@
+{
+  "lesson": "b4-05-dh-convention",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "The caliper reads the difference of the near link as 0.02 mm, so why does that row not count as judged?",
+      "options": [
+        "Because the resolution unit of the caliper is 0.02 mm",
+        "Because 0.02 mm is exactly 1.0 marks, and being equal to 1 mark is not judged (carried from b2-06)",
+        "Because the judgement line of 0.2 mm is a document convention",
+        "Because the far link reads 0.04 mm"
+      ],
+      "answer": 1,
+      "explain": "Being equal to 1 mark is not judged (carried from b2-06).",
+      "focus": "Being equal to 1 mark is not judged"
+    },
+    {
+      "id": "q2",
+      "question": "Why is the judgement line of 0.2 mm written on the judgement line row rather than on a criterion row?",
+      "options": [
+        "Because the caliper gives 0.02 mm",
+        "Because no instrument gives it marks and it is a document convention that can only be written as an upper bound (carried from b2-08)",
+        "Because the near link reads 0.02 mm, which is 1.0 marks",
+        "Because the row for theta reads 1.0°"
+      ],
+      "answer": 1,
+      "explain": "The marks of a judgement line come from the instrument that measures it, and a document convention has no instrument giving it marks, so that row has no bar (carried from b2-08).",
+      "focus": "The judgement line is a document convention"
+    },
+    {
+      "id": "q3",
+      "question": "A zero offset of 1.0° is 2.62 mm through the 150 mm convention, so who gives the marks of that row?",
+      "options": [
+        "Because the caliper gives 0.02 mm",
+        "Because the protractor scale gives 0.5°",
+        "Because the 150 mm is a conversion convention, so the marks of that row come from the tape and the convention together (carried from b2-14)",
+        "Because the mean of 0.03 mm is written on the computed row"
+      ],
+      "answer": 2,
+      "explain": "The marks of a row that involves a conversion convention come from the instrument and the convention together (carried from b2-14).",
+      "focus": "The marks of a converted row come from the instrument and the convention together"
+    },
+    {
+      "id": "q4",
+      "question": "Why is the same zero offset written on 2 rows?",
+      "options": [
+        "Because it is read on 2 instruments, so the attribution row cannot be merged with the measurement row (carried from b2-18)",
+        "Because the mean of 0.03 mm changes the spread only",
+        "Because 0.5° is 1.0 marks",
+        "Because the judgement line of 0.2 mm has no bar"
+      ],
+      "answer": 0,
+      "explain": "The attribution is written on 2 rows: the 2 instruments that read the same quantity cannot be merged (carried from b2-18).",
+      "focus": "The attribution is written on 2 rows"
+    },
+    {
+      "id": "q5",
+      "question": "Why does each of the 4 parameters of the DH table cover 1 row?",
+      "options": [
+        "Because the caliper reads 0.02 mm and the protractor reads 0.5°",
+        "Because the 2 arms are written on 2 rows (carried from b2-14)",
+        "Because a is the hinge centre distance and not the outside length",
+        "Because the marks on the row of each parameter come from the instrument that measures it (carried from b2-10)"
+      ],
+      "answer": 3,
+      "explain": "The link-length row belongs to the caliper, the angle row to the protractor and the converted millimetre row to the tape and the convention, so the 3 rows cannot be merged (carried from b2-14).",
+      "focus": "The marks of a criterion come from the instrument that measures it"
+    },
+    {
+      "id": "q6",
+      "question": "Why does the test condition row have no bar?",
+      "options": [
+        "Because the mean row has no bar (carried from b2-12)",
+        "Because the attribution row cannot be merged with the measurement row (carried from b2-15)",
+        "Because it writes the pose, the measuring method and the number of times, and it has no numbers (carried from b2-16)",
+        "Because the caliper gives 0.02 mm"
+      ],
+      "answer": 2,
+      "explain": "The test condition row states the number of times (10 times), and it has no numbers, so the figure has no bar for it (carried from b2-16).",
+      "focus": "The test condition row has no numbers, so it has no bar"
+    }
+  ]
+}
