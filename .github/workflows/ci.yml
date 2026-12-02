@@ -1,0 +1,46 @@
+name: gates
+
+# 四道闸门在 CI 里复跑（与提交前人工跑同一组脚本）。
+# 口径：CI 不信任工作区里"看起来已经绿"的生成文件——citations.csv 由脚本重算，
+# 与仓库里那份不一致就失败（那条规矩是"生成文件不能手改"，CI 是它的机器检查）。
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: gate 1 · validate
+        run: npm run validate
+
+      - name: gate 2 · sync-citations（重算后必须与仓库里那份一致）
+        run: |
+          npm run citations
+          git diff --exit-code docs/citations.csv
+
+      - name: gate 3 · build-index（死链 0）
+        run: npm run index
+
+      - name: gate 4 · build + smoke（对生产服务器跑，不跑 dev）
+        run: |
+          npm run build
+          npm start &
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:3000/zh > /dev/null; then break; fi
+            sleep 2
+          done
+          node scripts/smoke.mjs
+          kill %1
+
+      - name: 工作日志刷新（生成文件，不要求与仓库一致）
+        run: npm run log
