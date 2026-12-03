@@ -13,6 +13,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # 口径：log.mjs 的「提交 N」是它所跑在的那个 git 的读数。默认深度 1 只给 1 条提交，
+          # 所以 CI 里那条读数不是仓库历史的读数（读 1 条不等于历史上只有 1 条）。要它读同一份历史就
+          # 必须 fetch-depth: 0。
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           # Node 主版本与 .nvmrc、package.json engines 三处必须相等（见冒烟的那条断言）。
@@ -43,6 +48,11 @@ jobs:
           done
           node scripts/smoke.mjs
           kill %1
+
+      - name: 类型检查（第 5 个读数，不是四道闸门之一）
+        # 口径：CI 里 next build 自己也查类型，那是它自己的读数；这里用 npx tsc --noEmit 与本地用同一台仪器，
+        # 所以本地绿与 CI 绿的这一列可以对上。两个来源不能互相背书。
+        run: npx tsc --noEmit
 
       - name: 工作日志刷新（生成文件，不要求与仓库一致）
         run: npm run log
