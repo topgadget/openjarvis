@@ -31,7 +31,7 @@ for (const c of commits) {
   c.added = status.filter((l) => l.startsWith('A\t')).length;
   c.modified = status.filter((l) => l.startsWith('M\t')).length;
   c.deleted = status.filter((l) => l.startsWith('D\t')).length;
-  c.gateReading = (c.body.match(/闸门读数（提交前全绿）：[^\r\n]*/) ?? [null])[0];
+  c.gateReading = (c.body.match(/四?道?闸门读数（提交前全绿[^）]*）：[^\r\n]*/) ?? [null])[0];
   c.batch = (c.subject.match(/^批 (\d+)/) ?? c.subject.match(/^T2\.2 批次 (\d+)/) ?? [null, null])[1];
   c.phase = c.batch ? `批 ${c.batch}` : c.subject.split(/[\s·:]/)[0];}
 
@@ -74,6 +74,7 @@ L.push('');
 L.push('- **一条记录 = 一个 commit**。日志回答的是"做了哪一步、哪个提交、闸门当时读到什么"，不是"花了多久"（耗时是 `docs/velocity-report.md` 的口径）。');
 L.push('- **单源分工**：口径与进度的单源是 `EXECUTION.md`；固定数字与闸门读数的单源是 commit message。日志只逐字节转述它从 git 读到的段落，不产生新的数——所以日志里的数字与 `EXECUTION.md` 冲突时，以 `EXECUTION.md` 为准，日志是读错了（改脚本，不改日志）。');
 L.push('- **不能回填**：从批 9 起 commit message 必须写「闸门读数（提交前全绿）」段，脚本才能读到它。更早的提交没写，日志如实写"该提交未写闸门读数段"，这一列的空值是历史事实，不能事后补写。');
+L.push('- **标记的接受形式**：`四?道?闸门读数（提交前全绿…）：`——括号里可以有补充说明（如"与批 P1 一致，因为本条不改内容"），`四道` 前缀可省。之前只收不带补充说明的形式，于是用了变体的两条消息（`200e936`、`842d6bc`）读不到读数；读不到不是没写，所以改的是读它的工具，历史消息不改写。');
 L.push('- **与耗时报告的口径不混用**：`scripts/velocity.mjs` 的 `PREFIXES` 只收 `M0`/`M1`/`M2` 开头的提交，所以「批 N」不进它的墙钟表；本日志收全部提交。第 2 节那张表的「文件数」是 name-status 的行数（含改名与删除），与耗时报告的"新增内容文件"不是同一个数。');
 L.push('- **刷新时机**：每批四道闸门全绿后、commit 之前跑 `npm run log`，日志随该批一起提交。所以日志里最新的一条记录总是上一批，当前这一批要等下一次刷新才出现——这是口径，不是漏记。');
 L.push('- **进度行的行号**：批号是数字，非内容批（平台批这类）是 `P` + 数字。两者都是进度行，只收数字会把"最后一行"读成上一批、把已经写进单源的进度丢掉；按此改脚本（日志不能手写，所以改的是读它的工具）。');
