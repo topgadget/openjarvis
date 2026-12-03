@@ -1,0 +1,83 @@
+{
+  "lesson": "b4-10-deflection-and-stiffness",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why are I = 512 mm⁴ and the deflection of 1.26 mm written on the computed row rather than on a criterion row?",
+      "options": [
+        "Because they are computed from the 12 mm, the 8 mm and the 3500 N/mm² written on this page, so no instrument gives them marks and that row has no bar length (from b2-12)",
+        "Because the rule gives 0.05 mm (from b2-10)",
+        "Because the judged quantity of 0.5 mm can only be written as an upper bound (from b2-08)",
+        "Because the test condition row writes the number of runs of 10 (from b2-16)"
+      ],
+      "answer": 0,
+      "explain": "The computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page (from b2-12): 12 × 8³ / 12 = 512 mm⁴.",
+      "focus": "the computed row has no bar length"
+    },
+    {
+      "id": "q2",
+      "question": "Why is the row of the rule, reading 0.05 mm, not judged?",
+      "options": [
+        "Because the rule is the instrument of the attribution row (from b2-18)",
+        "Because 0.05 mm is 1.0 marks by the rule's own 0.05 mm, and it is equal to 1 mark (from b2-06)",
+        "Because the average is 0.018 mm (from b2-12)",
+        "Because the judged quantity of 0.5 mm can only be written as an upper bound (from b2-08)"
+      ],
+      "answer": 1,
+      "explain": "The resolution unit of the rule is 0.05 mm, so 0.05 mm is 1.0 marks, and being equal to 1 mark is not judged (from b2-06).",
+      "focus": "equal to 1 mark is not judged"
+    },
+    {
+      "id": "q3",
+      "question": "The rerun row of the micrometer, 0.020 mm, and the first-reading row, 0.015 mm, can both be judged, so why cannot the difference between them be judged?",
+      "options": [
+        "Because the micrometer gives 0.005 mm (from b2-18)",
+        "Because the average 0.018 mm is written on the average row (from b2-12)",
+        "Because the difference of 0.004 mm is 0.8 marks by the micrometer, and it is below 1 mark (from b2-06)",
+        "Because the test condition row writes standing still for 5 s (from b2-16)"
+      ],
+      "answer": 2,
+      "explain": "0.020 − 0.015 = 0.004 mm, which is 0.8 marks by the micrometer's 0.005 mm, and it is below 1 mark, so the difference between those 2 readings cannot be judged (from b2-06).",
+      "focus": "a difference below 1 mark cannot be judged"
+    },
+    {
+      "id": "q4",
+      "question": "Why cannot the average 0.018 mm be a criterion?",
+      "options": [
+        "Because it is computed from 2 readings (from b2-12)",
+        "Because the micrometer is the instrument of the attribution row (from b2-18)",
+        "Because the judged quantity of 0.5 mm can only be written as an upper bound (from b2-08)",
+        "Because the average only changes the spread and not the width of a step, and it is written on the average row with no bar length (from b2-12)"
+      ],
+      "answer": 3,
+      "explain": "(0.015 + 0.020) / 2 = 0.0175, displayed as 0.018; the average row has no bar length and cannot be a criterion, because it only changes the spread and not the width of a step (from b2-12).",
+      "focus": "the average row has no bar length"
+    },
+    {
+      "id": "q5",
+      "question": "By the micrometer, 1.26 mm is 252.0 marks, so why can that row only be written on the record table and not drawn on the figure?",
+      "options": [
+        "Because that row is the computed row and has no bar length (from b2-12)",
+        "Because drawing it to scale would need 3024 px, which exceeds the size of the figure, so that row can only be written on the record table (from b2-12)",
+        "Because the micrometer is the instrument of the attribution row (from b2-18)",
+        "Because the discrete count and the measurement criterion are written on separate rows (from b2-16)"
+      ],
+      "answer": 1,
+      "explain": "The bar length is drawn to scale with the numbers, so marks equal bar length, and 252.0 marks would need 3024 px, which exceeds the size of the figure, so it is written on the record table rather than on the figure (from b2-12).",
+      "focus": "a row that exceeds the figure does not go on the figure"
+    },
+    {
+      "id": "q6",
+      "question": "Why must this page show the row that can be judged and the row that cannot be judged at the same time?",
+      "options": [
+        "Because that contrast is the criterion convention of this chapter, and the criterion row must write the number of runs (10 runs, from b2-16)",
+        "Because the bar length is drawn to scale with the numbers (from b2-12)",
+        "Because being equal to 1 mark is not judged (from b2-06)",
+        "Because the attribution row cannot be merged with the measurement row (from b2-15)"
+      ],
+      "answer": 0,
+      "explain": "Without the row that cannot be judged, the relation between the width of a mark and the reading is not visible; the criterion row writes the instrument, the method and the number of runs of 10 (from b2-16).",
+      "focus": "2 rows must appear on the same page"
+    }
+  ]
+}

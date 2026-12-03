@@ -1,0 +1,83 @@
+{
+  "lesson": "b4-11-bearings-preload",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "The preload of 0.10 mm is 3 rows across 3 instruments, so why cannot it be written on 1 row?",
+      "options": [
+        "Because the feeler gives 0.05 mm, the calliper gives 0.02 mm and the micrometer gives 0.005 mm, so they are 3 different instruments (from b2-10)",
+        "Because the spread of 100 runs is written on the spread row (from b2-16)",
+        "Because the same reading on another instrument is another row: 2.00 marks by the feeler, 5.00 marks by the calliper and 20.0 marks by the micrometer, so it is written on 3 rows (from b2-18)",
+        "Because the average row has no bar length (from b2-12)"
+      ],
+      "answer": 2,
+      "explain": "The same reading on 3 instruments is 3 rows: 0.05 mm by the feeler is 2.00 marks, 0.02 mm by the calliper is 5.00 marks and 0.005 mm by the micrometer is 20.0 marks, so those 3 rows cannot be merged (from b2-18).",
+      "focus": "the same reading is written on 3 rows"
+    },
+    {
+      "id": "q2",
+      "question": "The first-reading row of the micrometer reads 0.005 mm, which is 1.0 marks, so why is it not judged?",
+      "options": [
+        "Because the micrometer is the instrument of the attribution row (from b2-18)",
+        "Because 0.005 mm by the micrometer's own 0.005 mm is 1.0 marks, and it is equal to 1 mark (from b2-06)",
+        "Because the row of the feeler reads 0.10 mm, which is 2.00 marks (from b2-07)",
+        "Because the criterion row writes the number of runs of 100 (from b2-16)"
+      ],
+      "answer": 1,
+      "explain": "The micrometer gives the resolution unit of 0.005 mm, so 0.005 mm is 1.0 marks, and being equal to 1 mark is not judged (from b2-06).",
+      "focus": "being equal to 1 mark is not judged"
+    },
+    {
+      "id": "q3",
+      "question": "Why is the preload angle of 0.1°, which is 0.2 marks by the protractor scale of 0.5°, written only on the converted row?",
+      "options": [
+        "Because 0.2 marks is computed (from b2-12)",
+        "Because the test condition row writes the number of runs of 100 (from b2-16)",
+        "Because the feeler gives 0.05 mm, so the row of preload goes to the feeler (from b2-07)",
+        "Because 0.2 marks is less than 1 mark, and the mark of the protractor (0.5°) is wider than the quantity to be judged (0.1°), so the resolution of a criterion must be better than the quantity it judges (from b2-06)"
+      ],
+      "answer": 3,
+      "explain": "0.2 marks is less than 1 mark, so it cannot be judged, and the mark of the instrument (0.5°) is wider than the quantity to be judged (0.1°), so 0.1° is written on the converted row and the criterion of preload goes to the row of the feeler, 2.00 marks (from b2-06, from b2-07).",
+      "focus": "the resolution of a criterion must be better than the quantity it judges"
+    },
+    {
+      "id": "q4",
+      "question": "Why are the increase of friction and the parallelism of the mounting face written on 2 rows?",
+      "options": [
+        "Because the attribution row cannot be merged with the measurement row: friction goes to the preload state and parallelism to the micrometer (from b2-15)",
+        "Because the micrometer gives 0.005 mm (from b2-18)",
+        "Because the 2 readings of the spring scale are written on the same row for comparison (from b2-15)",
+        "Because the spread of 100 runs is the criterion (from b2-16)"
+      ],
+      "answer": 0,
+      "explain": "The measurement row writes the reading (the rerun of the micrometer, 0.020 mm, which is 4.0 marks), and the attribution row writes that friction goes to the preload state and parallelism to the micrometer, so the attribution row has no bar length (from b2-15).",
+      "focus": "the attribution row cannot be merged with the measurement row"
+    },
+    {
+      "id": "q5",
+      "question": "Why is 'a tight feeling' not a criterion?",
+      "options": [
+        "Because it has no number of runs and no spread, so the criterion row must write the number of runs of 100 (from b2-01, from b2-16)",
+        "Because the row of the feeler reads 0.10 mm, which is 2.00 marks (from b2-07)",
+        "Because the first-reading row of the micrometer reads 0.005 mm, which is 1.0 marks (from b2-06)",
+        "Because the bar length is drawn to scale with the numbers (from b2-12)"
+      ],
+      "answer": 0,
+      "explain": "A criterion is a reading plus the method of measuring plus the number of runs: the spread of position over 100 runs is the criterion, so 'a tight feeling' can only be written as an adjective, and writing it on the criterion row is self-proving (from b2-01, from b2-16).",
+      "focus": "without a spread there is no criterion"
+    },
+    {
+      "id": "q6",
+      "question": "Why must this page show the row that can be judged and the row that cannot be judged at the same time?",
+      "options": [
+        "Because the bar length is drawn to scale with the numbers (from b2-12)",
+        "Because the micrometer is the instrument of the attribution row (from b2-18)",
+        "Because without the row that cannot be judged the relation between the width of a mark and the reading is not visible, and the criterion row writes the number of runs of 100 (from b2-16)",
+        "Because the discrete count and the measurement criterion are written on separate rows (from b2-16)"
+      ],
+      "answer": 2,
+      "explain": "This page shows 2 rows at the same time: the first-reading row of the micrometer, 1.0 marks, cannot be judged, and the row of the spring scale, 3.0 marks, can be judged; that contrast is the criterion convention of this chapter, and the criterion row writes the number of runs of 100 (from b2-06, from b2-16).",
+      "focus": "this page must show 2 rows"
+    }
+  ]
+}

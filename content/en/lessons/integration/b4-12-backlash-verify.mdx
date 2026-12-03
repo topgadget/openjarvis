@@ -1,0 +1,97 @@
+---
+id: b4-12-backlash-verify
+title:
+  zh: 死区表逐关节写、每个分项单独复现；千分尺给 0.005 mm（归因行）、卡尺给 0.02 mm、塞尺给 0.05 mm、弹簧秤给 0.1 N、量角器刻度盘给 0.5°，千分尺首读行读 0.005 mm（1.0 个格）等于 1 个格不算判得出来，塞尺行读 0.10 mm（2.00 个格）判得出来，千分尺复测行读 0.020 mm（4.0 个格）判得出来，卡尺行读 0.10 mm（5.00 个格）判得出来，同一个读数在 2 台仪器上是 2 行不能合并，图上 12 行
+  en: "The Deadband Table Is Written Joint by Joint and Each Item Is Reproduced on Its Own: the Micrometer Gives 0.005 mm (the Attribution Row), the Calliper Gives 0.02 mm, the Feeler Gives 0.05 mm, the Spring Scale Gives 0.1 N and the Protractor Scale Gives 0.5°, the First Reading of the Micrometer Row Reads 0.005 mm (1.0 Marks) and Is Equal to 1 Mark So It Is Not Judged, the Feeler Row Reads 0.10 mm (2.00 Marks) and Can Be Judged, the Rerun Row of the Micrometer Reads 0.020 mm (4.0 Marks) and Can Be Judged, the Calliper Row Reads 0.10 mm (5.00 Marks) and Can Be Judged, and the Same Reading on 2 Instruments Is 2 Rows That Cannot Be Merged, and the Figure Draws 12 Lines"
+level: L2
+discipline: integration
+build: b4-gripper-arm
+stage: s4-stiffness-and-bearings
+prereqs: [b4-11-bearings-preload, b4-03-position-error-budget]
+media:
+  - name: backlash-verify-3deg
+    type: svg
+    src: assets/svg/integration/backlash-verify-3deg.svg
+    caption: "Item ①: the micrometer gives 0.005 mm (the instrument of the attribution row), the calliper gives 0.02 mm, the feeler gives 0.05 mm, the spring scale gives 0.1 N and the protractor scale gives 0.5° (the marks of a criterion come from the instrument that measures it); the reading is written row by row per instrument, so 2 instruments are 2 rows and cannot be merged. Item ②: the first-reading row of the micrometer reads 0.005 mm, which is 1.0 marks, and it is equal to 1 mark, so it cannot be judged. Item ③: the row of the feeler reads 0.10 mm, which is 2.00 marks, so it can be judged. Item ④: the rerun row of the micrometer reads 0.020 mm, which is 4.0 marks, so it can be judged. Item ⑤: the row of the calliper reads 0.10 mm, which is 5.00 marks, so it can be judged. Item ⑥: the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page. Item ⑦: the average row has no bar length and cannot be a criterion, because it only changes the spread and not the width of a step. Item ⑧: the attribution row cannot be merged with the measurement row, because the deadband is attributed to the preload state and the jump to the reversal, so that row has no bar length. Item ⑨: the discrete count and the test condition are written on separate rows, so they have no numbers and no bar length. Item ⑩: this page must show the row that can be judged and the row that cannot be judged at the same time. Item ⑪: the bar length is drawn to scale with the numbers, so marks equal bar length; the row order matches the item order of the caption, and the numbers within an item are written in ascending order. Item ⑫: the figure carries no number that is not in the caption and no chapter number."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/integration/b4-12-backlash-verify.json
+hands_on:
+  materials:
+    - "The micrometer gives 0.005 mm (from b2-18, it governs the attribution row), the calliper gives 0.02 mm (from b2-10, it governs the total row), the feeler gives 0.05 mm (from b2-07), the spring scale gives 0.1 N (from b2-01) and the protractor scale gives 0.5° (from b2-05)"
+    - "The total from b4-03, 0.230 + 0.150 + 0.020 + 0.100 = 0.500 mm, is 25.0 marks by the calliper; it is a total computed from the quantities written on this page, so it is written on the computed row and has no bar length (from b2-12)"
+    - "The reversal jump of 3° = 6.28 mm is written on the exclusion row of the acceptance and does not enter the total (from b4-03); a single reversal is a discrete count and has no bar length (from b2-02)"
+    - "The record table has 6 rows (1 row per joint: the method, the reading, whether it is preloaded) and 4 fields (instrument, the quantity read, the marks, the number of runs); the discrete count and the measurement criterion are written on separate rows (from b2-16)"
+  steps:
+    - "Write the criterion first: a criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row on this page writes 100 runs and a single-direction approach (from b2-16)."
+    - "Measure the deadband joint by joint, 6 joints with 1 row each, and write the method, the reading and whether it is preloaded on every row; 1 reversal of the whole arm cannot be attributed to a joint, so it cannot replace the joint-by-joint measurement (from b2-15)."
+    - "The same reading of 0.10 mm is written on 2 rows: it is 2.00 marks by the feeler and 5.00 marks by the calliper (from b2-18, from b2-07)."
+    - "Run the micrometer 2 times: the first reading of 0.005 mm is 1.0 marks, which is equal to 1 mark, so it cannot be judged (from b2-06); the rerun of 0.020 mm is 4.0 marks, so it can be judged (from b2-10)."
+    - "Convert the 0.1° of the farthest joint by the constant 0.017453 and the arm length of 150 mm into 0.262 mm, and write it on the computed row (from b2-12, from b2-05); the same 0.1° by the arm length of 120 mm is 0.209 mm, and the ratio of the 2 numbers is 1.25 (from b2-12)."
+    - "Loosen the preload of 1 joint on purpose and look at the change of the spread at the end to verify the attribution (from b2-15); the test condition row writes the instrument, the method, the direction of approach and the number of runs (100), so it has no number and no bar length on the figure (from b2-16)."
+  expected: "The row of the calliper reads 0.10 mm, which is 5.00 marks (can be judged); the row of the feeler reads 0.10 mm, which is 2.00 marks (can be judged); the rerun row of the micrometer reads 0.020 mm, which is 4.0 marks (can be judged); the first-reading row of the micrometer reads 0.005 mm, which is 1.0 marks (equal to 1 mark, so it cannot be judged); the total of 0.500 mm is 25.0 marks and is written on the computed row with no bar length (from b2-12); the reversal jump of 3° = 6.28 mm is written on the exclusion row and does not enter the total (from b4-03). This page must show the row that can be judged and the row that cannot be judged at the same time. The 1 figure draws 12 lines, of which 4 rows have a bar length."
+pitfalls:
+  - "Replacing the joint-by-joint measurement with 1 reversal reading of the whole arm: it cannot be attributed to a joint (from b2-15)."
+  - "Treating the datasheet clearance as a measurement: without 100 records it is not a criterion (from b2-01, from b2-16)."
+  - "Writing the same reading on 1 row: 0.10 mm is 2.00 marks by the feeler and 5.00 marks by the calliper, so it is written on 2 rows (from b2-18)."
+  - "Judging a reading of 1.0 marks as a pass: the first reading of the micrometer, 0.005 mm, is equal to 1 mark (from b2-06)."
+  - "Writing the reversal jump into the total: 3° = 6.28 mm is written on the exclusion row and does not enter the total (from b4-03)."
+  - "Leaving out the direction of approach of the criterion: a single-direction approach and a reversal approach are 2 different quantities, so the criterion row must write the number of runs of 100 and the direction of approach (from b2-16)."
+citations:
+  - title: "Cycloidal drive disc wobbling in its pin ring animation（Wikimedia Commons 文件页 · Sebastian Hirnschall (planex2d.org) · 同一个圆盘在销环里的摆动——摆动量写在读数行、归因写在另一行，表里的逐关节行不合并）"
+    url: https://commons.wikimedia.org/wiki/File:Cycloidal_drive_disc_wobbling_in_its_pin_ring_animation.webm
+    license: CC BY-SA 4.0
+status: published
+updated: 2026-12-03
+---
+
+## 1. One-sentence concept
+
+The budget table must reproduce each of its items on its own: the total from b4-03, 0.230 + 0.150 + 0.020 + 0.100 = 0.500 mm, is 25.0 marks by the calliper, which gives 0.02 mm, so it can be judged, and it is computed from the quantities written on this page (from b2-12). The reversal jump is another matter: 3° = 6.28 mm is written on the exclusion row of the acceptance and does not enter the total (from b4-03). The marks of a criterion come from the instrument that measures it: the micrometer gives 0.005 mm (the attribution row), the calliper gives 0.02 mm, the feeler gives 0.05 mm, the spring scale gives 0.1 N and the protractor scale gives 0.5°. The first-reading row of the micrometer reads 0.005 mm (1.0 marks, and it is equal to 1 mark, so it cannot be judged), the row of the feeler reads 0.10 mm (2.00 marks, can be judged), the rerun row of the micrometer reads 0.020 mm (4.0 marks, can be judged) and the row of the calliper reads 0.10 mm (5.00 marks, can be judged). The same reading on 2 instruments is 2 rows and cannot be merged (from b2-18). This page must show the row that can be judged and the row that cannot be judged at the same time. The 1 figure draws 12 lines.
+
+## 2. Why learn it
+
+Carried from b2-10 (the marks of a criterion come from the instrument that measures it) is applied to the 4 reading rows: the calliper gives 0.02 mm, so 0.10 mm is 5.00 marks; the feeler gives 0.05 mm, so 0.10 mm is 2.00 marks; the micrometer gives 0.005 mm, so 0.020 mm is 4.0 marks and 0.005 mm is 1.0 marks. Carried from b2-06 (being equal to 1 mark is not judged) is applied to the first-reading row of the micrometer. Carried from b2-18 (the same reading on 2 instruments is 2 rows) is applied to those 2 rows of 0.10 mm. Carried from b2-12 is applied to the total of 0.500 mm, to the jump of 6.28 mm and to the converted 0.262 mm and 0.209 mm and to the ratio of 1.25: all of them are computed from quantities written on this page, so those rows have no bar length. Carried from b2-15 (the attribution is written on 2 rows) is applied to "the deadband goes to the preload state and the jump to the reversal". Carried from b2-16 (the criterion row must write the number of runs) is applied to 100 runs, and a criterion is a number plus the method of measuring plus the number of runs plus the direction of approach. The order of rounding stays as it was (multiply first, then round, keep the intermediate value to four places, display three): 0.1 × 0.017453 × 150 = 0.26180, the intermediate value is 0.2618, displayed as 0.262 mm; 0.1 × 0.017453 × 120 = 0.20944, the intermediate value is 0.2094, displayed as 0.209 mm; 0.2618 / 0.2094 = 1.2502, displayed as 1.25, while the displayed values give 1.2536, displayed as 1.254, so the difference in the 3rd place goes to the order of rounding (from b2-03).
+
+## 3. Core concepts
+
+**3.1 The deadband table: 6 rows, 1 row per joint**
+
+The table has 6 rows (1 row per joint), and every row writes the method, the reading and whether it is preloaded. 1 reversal of the whole arm gives only 1 number, and it cannot be attributed to a joint, so it is written on the exclusion row rather than on a criterion row (from b2-15). The reading rows of the joints get their marks from an instrument: the row of the micrometer is 4.0 marks and can be judged, and the first-reading row is 1.0 marks and cannot be judged (from b2-06).
+
+**3.2 Which joint affects the accuracy at the end most: the geometric leverage, not the clearance itself**
+
+The 0.1° of the farthest joint is 0.262 mm by the constant 0.017453 and the arm length of 150 mm, and 0.209 mm by the arm length of 120 mm, so the ratio is 1.25 (from b2-12). The same 1 mark is a larger number of millimetres when it is long at the end, so the deadband table is written joint by joint and not for the whole arm; the reading of 1 joint and the reading of the whole arm are written on 2 rows (from b2-15).
+
+**3.3 Telling the bearing clearance from the gear backlash: hold the output end and rock the input end**
+
+Hold the output end and rock the input end, and the number that rocking gives goes to the gear while the number that reading gives goes to the bearing (from b2-05). These 2 numbers are written on 2 rows and the attribution is written on another row (from b2-15). A single rock is a discrete count with no spread, so it cannot be judged (from b2-06); the criterion is written on the spread of 100 runs (from b2-16).
+
+## 4. Figure and interaction
+
+<Figure name="backlash-verify-3deg" />
+
+The figure draws 12 lines: item ① is the instrument's resolution unit and the statement that 2 rows cannot be merged, 4 items are criteria (item ② cannot be judged and items ③④⑤ can be judged), item ⑥ is the computed row so it has no bar length, item ⑦ is the average row with no bar length, item ⑧ is the attribution statement (the deadband goes to the preload state and the jump to the reversal), item ⑨ is the discrete count and the test condition written on separate rows, item ⑩ is the statement that 2 rows must appear on this page at the same time, item ⑪ is the scale written as prose rather than a pixel count (and it states that the row order matches the item order of the caption and that the numbers within an item are in ascending order), item ⑫ is that the figure carries no number that is not in the caption. There are 4 bars: items ②③④⑤, drawn to scale with the numbers, so marks equal bar length, and the bar lengths are 12, 24, 48 and 60.
+
+## 5. The hands-on test
+
+<HandsOn />
+
+Run the record table 100 times: measure the deadband joint by joint, 6 joints with 1 row each, and write the method, the reading and whether it is preloaded on every row, while the criterion row writes 100 runs and a single-direction approach. Loosen the preload of 1 joint on purpose and look at the change of the spread at the end, and write the verification of the attribution on the attribution row (from b2-15). The calliper reads 0.10 mm (5.00 marks), the feeler reads 0.10 mm (2.00 marks), the micrometer is run 2 times (the first reading 0.005 mm and the rerun 0.020 mm), the spring scale reads 0.3 N and the protractor reads the reversal jump of 3°. If any 1 item does not match, attribute it to 1 chapter of this stage and write it on the attribution row, not in an adjective. This page must show the row that can be judged and the row that cannot be judged at the same time — that contrast is the criterion convention of this chapter, and the judgement of the direction of approach cannot be left out.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common pitfalls and troubleshooting
+
+- **Replacing the joint-by-joint measurement with 1 reversal reading of the whole arm**: it cannot be attributed to a joint (from b2-15).
+- **Treating the datasheet clearance as a measurement**: without 100 records it is not a criterion (from b2-01, from b2-16).
+- **Writing the same reading on 1 row**: 0.10 mm is 2.00 marks by the feeler and 5.00 marks by the calliper, so it is written on 2 rows (from b2-18).
+- **Judging a reading of 1.0 marks as a pass**: the first reading of the micrometer, 0.005 mm, is equal to 1 mark (from b2-06).
+- **Writing the reversal jump into the total**: 3° = 6.28 mm is written on the exclusion row and does not enter the total (from b4-03).
+- **Leaving out the direction of approach of the criterion**: a single-direction approach and a reversal approach are 2 different quantities, so the criterion row must write the number of runs of 100 and the direction of approach (from b2-16).
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figure and the experiment on this page are self-made under CC BY 4.0; external links are signposts and summaries only, the original text is not reproduced. The content date of that external file and its first upload are both 2026-11-25, and the licence per the file page is CC BY-SA 4.0.

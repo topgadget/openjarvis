@@ -1,0 +1,83 @@
+{
+  "lesson": "b4-12-backlash-verify",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "The total from b4-03, 0.500 mm, is 25.0 marks, so why is it written on the computed row rather than on a criterion row?",
+      "options": [
+        "Because it is computed from the 0.230 mm, the 0.150 mm, the 0.020 mm and the 0.100 mm written on this page, so no instrument gives it marks and that row has no bar length (from b2-12)",
+        "Because the calliper gives 0.02 mm (from b2-10)",
+        "Because the reversal jump is written on the exclusion row of the acceptance (from b4-03)",
+        "Because the criterion row writes the number of runs of 100 (from b2-16)"
+      ],
+      "answer": 0,
+      "explain": "The computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page (from b2-12): 0.230 + 0.150 + 0.020 + 0.100 = 0.500 mm.",
+      "focus": "the computed row has no bar length"
+    },
+    {
+      "id": "q2",
+      "question": "Why is the same reading of 0.10 mm written on 2 rows?",
+      "options": [
+        "Because the feeler gives 0.05 mm and the calliper gives 0.02 mm, so they are 2 different instruments (from b2-10)",
+        "Because the test condition row writes the number of runs of 100 (from b2-16)",
+        "Because the same reading on another instrument is another row: 2.00 marks by the feeler and 5.00 marks by the calliper, so it is written on 2 rows (from b2-18)",
+        "Because the average row has no bar length (from b2-12)"
+      ],
+      "answer": 2,
+      "explain": "The same reading on 2 instruments is 2 rows: 2.00 marks by the feeler and 5.00 marks by the calliper, so it is written on 2 rows (from b2-18).",
+      "focus": "the same reading is written on 2 rows"
+    },
+    {
+      "id": "q3",
+      "question": "Why cannot 1 reversal reading of the whole arm replace the joint-by-joint measurement?",
+      "options": [
+        "Because the record table has 6 rows (from b2-16)",
+        "Because the 1 number of the whole arm cannot be attributed to a joint, and the attribution row cannot be merged with the measurement row (from b2-15)",
+        "Because the row of the calliper reads 0.10 mm, which is 5.00 marks (from b2-10)",
+        "Because a single reversal is a discrete count with no bar length (from b2-02)"
+      ],
+      "answer": 1,
+      "explain": "1 reversal of the whole arm gives only 1 number, and it cannot be attributed to a joint, so it is written on the exclusion row rather than on the criterion row (from b2-15).",
+      "focus": "the attribution row cannot be merged with the measurement row"
+    },
+    {
+      "id": "q4",
+      "question": "Why is the 0.1° of the farthest joint 0.262 mm rather than 0.209 mm?",
+      "options": [
+        "Because the calliper gives 0.02 mm (from b2-10)",
+        "Because the constant 0.017453 comes from s3 (from b2-05)",
+        "Because the criterion row writes the number of runs of 100 (from b2-16)",
+        "Because 0.1° by the constant 0.017453 and the arm length of 150 mm is 0.262 mm, and by the arm length of 120 mm it is 0.209 mm, so the ratio is 1.25 (from b2-12)"
+      ],
+      "answer": 3,
+      "explain": "The order of rounding stays as it was: 0.1 × 0.017453 × 150 = 0.26180, the intermediate value is 0.2618, displayed as 0.262 mm (from b2-03).",
+      "focus": "the geometric leverage and the order of rounding"
+    },
+    {
+      "id": "q5",
+      "question": "With the output end fixed and the input end rocked, why are those 2 numbers written on 2 rows?",
+      "options": [
+        "Because a single rock has no spread, so it cannot be judged (from b2-06)",
+        "Because the criterion is written on the spread of 100 runs (from b2-16)",
+        "Because the 1 number given by rocking goes to the gear and the 1 number given by reading goes to the bearing, and the attribution is written on another row (from b2-15, from b2-05)",
+        "Because the calliper gives 0.02 mm (from b2-10)"
+      ],
+      "answer": 2,
+      "explain": "Hold the output end and rock the input end: the number from rocking goes to the gear and the number from reading goes to the bearing (from b2-05); those 2 numbers are written on 2 rows and the attribution is written on another row (from b2-15).",
+      "focus": "telling the bearing clearance from the gear backlash"
+    },
+    {
+      "id": "q6",
+      "question": "This page must show 2 rows at the same time, so which 2 rows?",
+      "options": [
+        "The 2 rows drawn to scale with the numbers (from b2-12)",
+        "The first-reading row of the micrometer, 1.0 marks, cannot be judged and the row of the calliper, 5.00 marks, can be judged, so the criterion row writes the number of runs of 100 and the direction of approach (from b2-06, from b2-16)",
+        "The row of the feeler, 2.00 marks, and the rerun row of the micrometer, 4.0 marks (from b2-07, from b2-10)",
+        "The total of 0.500 mm, which is 25.0 marks, and the jump of 6.28 mm (from b2-12, from b4-03)"
+      ],
+      "answer": 1,
+      "explain": "This page shows 2 rows at the same time: the first-reading row of the micrometer, 1.0 marks, cannot be judged, and the row of the calliper, 5.00 marks, can be judged; that contrast is the criterion convention of this chapter, and the criterion row writes the number of runs of 100 and the direction of approach (from b2-06, from b2-16).",
+      "focus": "this page must show 2 rows"
+    }
+  ]
+}

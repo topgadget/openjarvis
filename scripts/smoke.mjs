@@ -177,6 +177,18 @@ const PAGES = [
   ['/assets/svg/mechanical-design/two-link-ik-two-branches.svg', [200]],
   ['/assets/svg/programming-control/branch-switch-flip.svg', [200]],
   ['/assets/svg/mechanical-design/workspace-annulus.svg', [200]],
+  ['/zh/builds/b4-gripper-arm/s4-stiffness-and-bearings', [200]],
+  ['/en/builds/b4-gripper-arm/s4-stiffness-and-bearings', [200]],
+  ['/zh/lesson/b4-10-deflection-and-stiffness', [200]],
+  ['/en/lesson/b4-10-deflection-and-stiffness', [200]],
+  ['/zh/lesson/b4-11-bearings-preload', [200]],
+  ['/en/lesson/b4-11-bearings-preload', [200]],
+  ['/zh/lesson/b4-12-backlash-verify', [200]],
+  ['/en/lesson/b4-12-backlash-verify', [200]],
+  ['/assets/svg/mechanical-design/deflection-formula-numbers.svg', [200]],
+  ['/assets/svg/mechanical-design/section-and-stiffness.svg', [200]],
+  ['/assets/svg/manufacturing/bearing-preload-arm.svg', [200]],
+  ['/assets/svg/integration/backlash-verify-3deg.svg', [200]],
   ['/zh/glossary', [200]],
   ['/zh/labs', [200]],
   ['/zh/labs/pid-sandbox', [200]],
@@ -1894,16 +1906,195 @@ for (const [name, ok] of b4s3Checks) {
   console.log(`${ok ? '✓' : '✗'} ${name}`);
 }
 
+// 批次 15（B4 s4 刚度、轴承与误差预算）：估计值不能当判据，判据是仪器给的那一个读数；
+// 判据的格由量它的那台仪器给（承 b2-10），等于 1 个格不算判得出来（承 b2-06），
+// 判定量 0.5 mm 是文档口径、只能写成上界所以那行没有条长（承 b2-08），
+// 算出来的量（I 512 mm⁴、挠度 1.26 mm、折算 0.209 mm 与 0.262 mm、比值 1.25、合计 0.500 mm、平均 0.018 mm）没有条长（承 b2-12），
+// 归因分 2 行写、不能与测量行合并（承 b2-15）、离散计数与测试条件分行写（承 b2-16）、同一个读数按仪器分行不能合并（承 b2-18），
+// 判据的分辨率必须优于要判定的量（所以 0.1° 的预压角只能写在折算行）；
+// 同一页必须同时出现"判得出来"的那条与"判不出来"的那条；4 张图各 12 行、各 4 条（第②③④⑤条），
+// 行序 = 图注条序、每条内数字按文本出现顺序升序、无条长的行不含数字、比例尺写成散文而不是 px 数。
+const b4s4Ids = ['b4-10-deflection-and-stiffness', 'b4-11-bearings-preload', 'b4-12-backlash-verify'];
+const b4s4Dirs = {
+  'b4-10-deflection-and-stiffness': 'mechanical-design',
+  'b4-11-bearings-preload': 'manufacturing',
+  'b4-12-backlash-verify': 'integration',
+};
+const b4s4Answers = ['0,1,2,3,1,0', '2,1,3,0,0,2', '0,2,1,3,2,1'];
+const b4s4Pages = {};
+const b4s4EnPages = {};
+const b4s4EnStatus = {};
+for (const id of b4s4Ids) {
+  b4s4Pages[id] = await (await fetch(BASE + `/zh/lesson/${id}`)).text();
+  const r = await fetch(BASE + `/en/lesson/${id}`);
+  b4s4EnStatus[id] = r.status;
+  b4s4EnPages[id] = await r.text();
+}
+const b4s4Stage = await (await fetch(BASE + '/zh/builds/b4-gripper-arm/s4-stiffness-and-bearings')).text();
+const b4s4EnStageStatus = (await fetch(BASE + '/en/builds/b4-gripper-arm/s4-stiffness-and-bearings')).status;
+const b4s4Files = [
+  'mechanical-design/deflection-formula-numbers',
+  'mechanical-design/section-and-stiffness',
+  'manufacturing/bearing-preload-arm',
+  'integration/backlash-verify-3deg',
+];
+const b4s4Svg = {};
+for (const f of b4s4Files) b4s4Svg[f] = await (await fetch(BASE + `/assets/svg/${f}.svg`)).text();
+const b4s4Captions = {};
+const b4s4EnCaptions = {};
+for (const side of ['lessons', 'en/lessons']) {
+  for (const id of b4s4Ids) {
+    const raw = fs.readFileSync(path.join(CONTENT, side, b4s4Dirs[id], `${id}.mdx`), 'utf8');
+    const fm = raw.slice(0, raw.indexOf('---', 3));
+    for (const m of fm.matchAll(/name: (\S+)\n[\s\S]*?src: (assets\/svg\/\S+\.svg)\n[\s\S]*?caption: "([^"]*)"/g)) {
+      const key = m[2].replace('assets/svg/', '').replace(/\.svg$/, '');
+      (side === 'lessons' ? b4s4Captions : b4s4EnCaptions)[key] = m[3];
+    }
+  }
+}
+// 图上的文本行必须逐字等于图注的对应那一条（行序 = 图注条序）
+const b4s4Lines = {};
+for (const f of b4s4Files) {
+  const body = b4s4Svg[f].replace(/<style>[\s\S]*?<\/style>/, '');
+  b4s4Lines[f] = [...body.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map((m) => m[1]);
+}
+const b4s4OrderOk = b4s4Files.every((f) => {
+  const parts = b4s4Captions[f].split('。').filter((p) => p !== '');
+  const lines = b4s4Lines[f];
+  return parts.length === lines.length && parts.every((p, i) => p === lines[i]
+    && nums6(p).every((n, k) => k === 0 || Number(nums6(p)[k - 1]) <= Number(n)));
+});
+// 条长 = 12 px/格；没有条长的行（仪器行除外）不得含数字，也不得含「个格」字样
+const b4s4BarRows = {};
+const b4s4BarWidths = {};
+const b4s4BarsOk = b4s4Files.every((f) => {
+  const body = b4s4Svg[f].replace(/<style>[\s\S]*?<\/style>/, '');
+  let bar = null;
+  const rows = [];
+  const widths = [];
+  for (const n of body.matchAll(/<rect[^>]*\/>|<text[^>]*>([^<]*)<\/text>/g)) {
+    if (n[1] === undefined) { bar = Number((n[0].match(/width="([\d.]+)"/) || [0, null])[1]); widths.push(bar); continue; }
+    if (bar === null) {
+      if (/^第[②③④⑤⑥⑦⑧⑨⑩⑪⑫]/.test(n[1]) && (/\d/.test(n[1]) || /个格|marks/.test(n[1]))) return false;
+      continue;
+    }
+    const marks = (n[1].match(/(\d+(?:\.\d+)?)(?:\s*(?:个格|marks))/g) || []).map((s) => Number(s.match(/\d+(?:\.\d+)?/)[0]));
+    if (!marks.some((m) => Math.abs(bar - 12 * m) < 0.6)) return false;
+    rows.push(n[1].slice(1, 2));
+    bar = null;
+  }
+  b4s4BarRows[f] = rows;
+  b4s4BarWidths[f] = widths;
+  return true;
+});
+const b4s4BarCounts = b4s4Files.map((f) => (b4s4Svg[f].match(/<rect/g) || []).length);
+const b4s4StageRaw = fs.readFileSync(path.join(CONTENT, 'stages', 'b4-gripper-arm', 's4-stiffness-and-bearings.md'), 'utf8');
+const b4s4Checks = [
+  ['阶段页渲染三章的 h3（大纲层与正文层同口径）且状态写成已产出（批 15）——渲染器把「状态」那行剥掉换成徽章与产出计数，所以这一条判 3 件事：文件里每章的状态行写「已产出（批 15）· L」、页面上有 3 个 h3 锚点、页面上的产出计数读成 3/3 已产出', b4s4Ids.every((id) => b4s4Stage.includes(`id="${id}"`)) && b4s4Ids.every((id) => b4s4StageRaw.includes('- 状态：已产出（批 15）· L')) && /3<!-- -->\/<!-- -->3<!-- --> <!-- -->已产出/.test(b4s4Stage)],
+  ['阶段页的口径规矩写「估计值不能当判据，判据是仪器给的那一个读数」（页面上渲染成 strong）＋判定量 0.5 mm 是文档口径、只能写成上界所以没有条长＋算出来的量（I 512 mm⁴ 与 3000 mm⁴、挠度 1.26 mm、折算 0.209 mm 与 0.262 mm、比值 1.25、合计 0.500 mm、平均 0.018 mm）没有仪器给格＋归因分 2 行写、不能与测量行合并，所以同一页必须同时出现判得出来与判不出来的两条', b4s4StageRaw.includes('这一阶段立的口径是：**估计值不能当判据，判据是仪器给的那一个读数**') && b4s4Stage.includes('<strong>估计值不能当判据，判据是仪器给的那一个读数</strong>') && b4s4StageRaw.includes('判定量 0.5 mm（承 b4-03）是文档口径、只能写成上界，所以它没有仪器给格、图上没有条长') && b4s4StageRaw.includes('算出来的量（I 512 mm⁴ 与 3000 mm⁴、挠度 1.26 mm、折算 0.209 mm 与 0.262 mm、比值 1.25、合计 0.500 mm、平均 0.018 mm）没有仪器给格，所以那几行没有条长') && b4s4StageRaw.includes('归因分 2 行写、不能与测量行合并（承 b2-15），同一个读数在几台仪器上是几行、不能合并（承 b2-18）')],
+  ['阶段页按仪器登记（千分尺 0.005 mm 承 b2-18 且它管归因行、卡尺 0.02 mm 承 b2-10 且它管合计行与壁厚的行、塞尺 0.05 mm 承 b2-07 且它管预压行的格、弹簧秤 0.1 N 承 b2-01 且它管负载行、量角器刻度盘 0.5° 承 b2-05 且它管散布行与折算行的角、直尺 0.05 mm 是本阶段立的口径且它管挠度读数行），并写明 4 张图各 12 行、各 4 条', b4s4Stage.includes('千分尺 0.005 mm（承 b2-18，它管归因行）、卡尺 0.02 mm（承 b2-10，它管合计行与壁厚的行）、塞尺 0.05 mm（承 b2-07，它管预压行的格）、弹簧秤 0.1 N（承 b2-01，它管负载行）、量角器刻度盘 0.5°（承 b2-05，它管散布行与折算行的角）、直尺 0.05 mm（本阶段立的口径，它管挠度读数行）') && b4s4Stage.includes('4 张图各 12 行、各 4 条（第②③④⑤条），12 px/格')],
+  ['阶段页的完成标准把本批锁定的数字写全（千分尺 4.0、1.0、3.0 个格、卡尺 5.00 个格、塞尺 2.00 个格、直尺 1.0 个格、弹簧秤 20.0、3.0、9.0 个格、量角器 0.2、8.4、6.4、2.8、3.6 个格、判定量 0.5 mm 是上界所以没有条长、算出来的量没有条长、图上 12、12、12、12 行）', b4s4Stage.includes('千分尺 0.005 mm 的 4.0、1.0、3.0 个格、卡尺 0.02 mm 的 5.00 个格、塞尺 0.05 mm 的 2.00 个格、直尺 0.05 mm（本阶段立的口径）的 1.0 个格、弹簧秤 0.1 N 的 20.0、3.0、9.0 个格、量角器刻度盘 0.5° 的 0.2、8.4、6.4、2.8、3.6 个格') && b4s4Stage.includes('判定量 0.5 mm 是文档口径只能写成上界，所以它那行没有条长') && b4s4Stage.includes('按计数比对一致（图上 12、12、12、12 行）')],
+  ['b4-10 取整顺序（先乘后取整、中间量四位、展示三位）：2.0 × 150³ / (3 × 3500 × 512) = 1.2556 展示 1.26 mm；按真值口径 1.962 N 是 1.2317 展示 1.23 mm，差 0.03 mm 归取整口径不归仪器，所以写在归因行、没有条长（承 b2-01、承 b2-12）', b4s4Pages[b4s4Ids[0]].includes('2.0 × 150³ / (3 × 3500 × 512) = 6750000 / 5376000 = 1.2556，展示 1.26 mm') && b4s4Pages[b4s4Ids[0]].includes('按真值口径 1.962 N 算是 1.2317，展示 1.23 mm，与 1.26 mm 差 0.03 mm——这 0.03 mm 归取整口径（承 b2-01），不归仪器，所以它写在归因行、没有条长')],
+  ['b4-10 承 b2-10 用在 4 个读数的行上（千分尺 4.0 与 3.0 个格、卡尺 5.00 个格、直尺 1.0 个格、弹簧秤 20.0 个格），承 b2-06 用在直尺行上（1.0 个格不算判得出来），承 b2-08 用在判定量 0.5 mm 上——它没有仪器给格所以判定线行没有条长', b4s4Pages[b4s4Ids[0]].includes('千分尺给 0.005 mm，所以 0.020 mm 是 4.0 个格、0.015 mm 是 3.0 个格') && b4s4Pages[b4s4Ids[0]].includes('直尺给 0.05 mm，所以 0.05 mm 是 1.0 个格') && b4s4Pages[b4s4Ids[0]].includes('承 b2-06（等于 1 个格不算判得出来）用在直尺行上') && b4s4Pages[b4s4Ids[0]].includes('承 b2-08（只能写成上界的不能当判据）用在判定量 0.5 mm（承 b4-03）上——判定量没有仪器给它格，所以判定线行没有条长')],
+  ['b4-10 极端条长仍按同一比例尺：1.26 mm 按千分尺是 252.0 个格、按比例画要 3024 px 超出图幅，所以那一行只能写在记录表；平均 (0.015 + 0.020) / 2 = 0.0175 展示 0.018 写在平均行、只改散布不改台阶宽（承 b2-12）', b4s4Pages[b4s4Ids[0]].includes('按千分尺的格，1.26 mm 是 252.0 个格；条长按数字按比例画、格数即条长，这一行按比例要 3024 px，超出图幅，所以它只能写在记录表、不能画在图上') && b4s4Pages[b4s4Ids[0]].includes('平均 (0.015 + 0.020) / 2 = 0.0175，展示 0.018 mm，写在平均行（承 b2-12）') && b4s4Pages[b4s4Ids[0]].includes('<strong>把平均 0.018 mm 当判据</strong>：平均只改散布不改台阶宽（承 b2-12）')],
+  ['b4-10 归因分 2 行写（各向异性归打印方向、取整差归取整口径，承 b2-15），且同一页必须同时出现判得出来与判不出来的 2 条；测试条件行写静止 5 秒与次数 10、它没有数字所以没有条长（承 b2-16）', b4s4Pages[b4s4Ids[0]].includes('用在&quot;各向异性归打印方向、取整差归取整口径&quot;') && b4s4Pages[b4s4Ids[0]].includes('测试条件行写仪器、量法与次数（10 次），它没有数字，所以图上没有条长（承 b2-16）') && b4s4Pages[b4s4Ids[0]].includes('这页必须同时出现&quot;判得出来&quot;与&quot;判不出来&quot;两条')],
+  ['b4-11 同一个读数 0.10 mm 按塞尺 2.00 个格、按卡尺 5.00 个格、按千分尺 20.0 个格，分 3 行写、不能合并（承 b2-18、承 b2-07）', b4s4Pages[b4s4Ids[1]].includes('同一个读数在 3 台仪器上是 3 行，不能合并（承 b2-18）') && b4s4Pages[b4s4Ids[1]].includes('同一个读数 0.10 mm 按塞尺是 2.00 个格、按卡尺是 5.00 个格、按千分尺是 20.0 个格，分 3 行写（承 b2-18）')],
+  ['b4-11 判据是 100 次的散布（承 b2-01）：无轴承 8.4、无预压 6.4、有预压 2.8 个格，有预压与无预压差 1.8°（3.6 个格）判得出来、归因写在另一行（承 b2-15）；「手感紧」没有次数与散布就不是判据', b4s4Pages[b4s4Ids[1]].includes('无轴承 4.2°（8.4 个格）、无预压 3.2°（6.4 个格）、有预压 1.4°（2.8 个格），按量角器刻度盘 0.5° 给格（承 b2-05）') && b4s4Pages[b4s4Ids[1]].includes('有预压与无预压差 1.8°（3.6 个格），判得出来（承 b2-15），归因写在另一行') && b4s4Pages[b4s4Ids[1]].includes('<strong>把「手感紧」当判据</strong>：没有 100 次循环的散布就不是判据（承 b2-01）')],
+  ['b4-11 判据的分辨率必须优于要判定的量：0.1° 按量角器 0.5° 是 0.2 个格（小于 1 个格、判不出来），所以预压角的判据归塞尺那 1 行，0.209 mm 写在算出来的行、没有条长（承 b2-06、承 b2-12）', b4s4Pages[b4s4Ids[1]].includes('0.1° 按量角器刻度盘 0.5° 是 0.2 个格，它小于 1 个格，所以判不出来（承 b2-06）') && b4s4Pages[b4s4Ids[1]].includes('判据的分辨率必须优于要判定的量，所以预压角的判据归塞尺那 1 行（2.00 个格），0.209 mm 写在算出来的行、没有条长（承 b2-12）') && b4s4Pages[b4s4Ids[1]].includes('0.1 × 0.017453 × 120 = 0.209436，中间量 0.2094，展示 0.209 mm')],
+  ['b4-12 承 b4-03 的合计 0.230 + 0.150 + 0.020 + 0.100 = 0.500 mm 是 25.0 个格、写在算出来的行没有条长（承 b2-12）；换向跳变 3° = 6.28 mm 写在验收排除行、不进合计（承 b4-03），单次换向是离散计数（承 b2-02）', b4s4Pages[b4s4Ids[2]].includes('承 b4-03 的合计 0.230 + 0.150 + 0.020 + 0.100 = 0.500 mm，按卡尺给 0.02 mm 的格是 25.0 个格，判得出来，它由同页写出的量算出（承 b2-12）') && b4s4Pages[b4s4Ids[2]].includes('3° = 6.28 mm 写在验收排除行，它不进合计（承 b4-03）')],
+  ['b4-12 逐关节死区表 6 行、每关节 1 行（方法、读数、是否预压），整臂 1 次换向不能归因到某个关节所以写在排除行而不是判据行（承 b2-15）；判据 = 数字 + 测量方法 + 次数 + 接近方向，判据行写 100 次与单向接近（承 b2-16）', b4s4Pages[b4s4Ids[2]].includes('表有 6 行（每关节 1 行），每行写方法、读数、是否预压') && b4s4Pages[b4s4Ids[2]].includes('整臂 1 次换向只给 1 个数，它不能归因到某个关节，所以它写在排除行而不是写在判据行（承 b2-15）') && b4s4Pages[b4s4Ids[2]].includes('判据 = 数字 + 测量方法 + 次数 + 接近方向，所以这一页的判据行写 100 次与单向接近（承 b2-16）')],
+  ['b4-12 几何杠杆（承 b2-12）：0.1° 按 150 mm 是 0.262 mm、按 120 mm 是 0.209 mm、比值 1.25，这 3 个数没有仪器给格所以那行没有条长；按展示值算 1.2536 展示 1.254，第 3 位的差归取整顺序（承 b2-03）；区分轴承游隙与齿轮间隙靠输出端固定、输入端微摇（承 b2-05），这 2 个数分 2 行写', b4s4Pages[b4s4Ids[2]].includes('0.1 × 0.017453 × 150 = 0.26180，中间量 0.2618，展示 0.262 mm') && b4s4Pages[b4s4Ids[2]].includes('0.2618 / 0.2094 = 1.2502，展示 1.25，按展示值算会得 1.2536，展示 1.254，第 3 位的差归取整顺序（承 b2-03）') && b4s4Pages[b4s4Ids[2]].includes('输出端固定、输入端微摇，摇出来的那 1 个数归齿轮，读出来的那 1 个数归轴承（承 b2-05）')],
+  ['4 张图示的图注、aria-label、图上文本三处数字按计数比对一致', b4s4Files.every((f) => {
+    const cap = numSet(b4s4Captions[f]);
+    const aria = numSet(b4s4Svg[f].match(/aria-label="([^"]+)"/)[1]);
+    const drawn = numSet([...b4s4Svg[f].replace(/<style>[\s\S]*?<\/style>/, '').matchAll(/>([^<]*)</g)].map((x) => x[1]).join(' '));
+    return JSON.stringify(cap) === JSON.stringify(aria) && extraNums(drawn, cap).length === 0 && extraNums(cap, drawn).length === 0;
+  })],
+  ['英文图注的数字集合与中文图注一致（按计数比对）', b4s4Files.every((f) => JSON.stringify([...numSet(b4s4Captions[f])].sort()) === JSON.stringify([...numSet(b4s4EnCaptions[f])].sort()))],
+  ['4 张图示的图注与图上文本都不出现中文数量词（仪器名「千分尺」不是数量词），英文镜像的图注也不出现数量词；中文用词形表达数、英文不得用数字镜像中文的数量词', b4s4Files.every((f) => cnWords(b4s4Captions[f]) && cnWords(b4s4EnCaptions[f]) && cnWords(b4s4Svg[f].replace(/<style>[\s\S]*?<\/style>/, '')) && enWords(b4s4EnCaptions[f]))],
+  ['4 张图示的比例尺写成散文而不是像素数（图上不出现 px 数）与章节编号', b4s4Files.every((f) => b4s4Captions[f].includes('按比例画') && !/(px|像素)/.test(b4s4Svg[f].replace(/<style>[\s\S]*?<\/style>/, '')) && !/b\d-\d\d/.test(b4s4Svg[f].replace(/<style>[\s\S]*?<\/style>/, '')))],
+  ['4 张图的文本行数与正文第 4 段写明的计数一致（12 / 12 / 12 / 12 行，中英都用数字计数），行序与图注条序一致、每条内数字按升序', [12, 12, 12, 12].every((n, i) => b4s4Lines[b4s4Files[i]].length === n) && [0, 0, 1, 2].every((j, i) => b4s4Pages[b4s4Ids[j]].includes(`图上 12 行`) && b4s4EnPages[b4s4Ids[j]].includes(`draws 12 lines`)) && b4s4Stage.includes('按计数比对一致（图上 12、12、12、12 行）') && b4s4OrderOk],
+  ['4 张图的条长按数字按比例画（12 px/格），没有条长的行不含数字也不含「个格」字样；条数 4 / 4 / 4 / 4 与正文的行分类相加对得上（1+4+1+1+1+1+1+1+1+1+1+1，无条长的行是算出来的行、平均行、归因行、离散计数与测试条件行、申明行、比例尺与行序与数字申明行），条长 48、12、240、36 / 12、12、48、60 / 12、24、48、36 / 12、24、48、60 与阶段页写出的那组一致', b4s4BarsOk && JSON.stringify(b4s4BarCounts) === JSON.stringify([4, 4, 4, 4]) && JSON.stringify(b4s4Files.map((f) => b4s4BarRows[f])) === JSON.stringify([['②', '③', '④', '⑤'], ['②', '③', '④', '⑤'], ['②', '③', '④', '⑤'], ['②', '③', '④', '⑤']]) && JSON.stringify(b4s4Files.map((f) => b4s4BarWidths[f])) === JSON.stringify([[48, 12, 240, 36], [12, 12, 48, 60], [12, 24, 48, 36], [12, 24, 48, 60]]) && ['条长 48、12、240、36', '条长 12、12、48、60', '条长 12、24、48、36', '条长 12、24、48、60'].every((s) => b4s4Stage.includes(s))],
+  ['三章的自测题库都渲染（题面出现在页面上）且答案下标与批次 15 锁定的那组一致（0,1,2,3,1,0 / 2,1,3,0,0,2 / 0,2,1,3,2,1），每题的解析都在', b4s4Ids.every((id) => {
+    const qz = JSON.parse(fs.readFileSync(path.join(CONTENT, 'quizzes', b4s4Dirs[id], `${id}.json`), 'utf8'));
+    const enqz = JSON.parse(fs.readFileSync(path.join(CONTENT, 'en', 'quizzes', b4s4Dirs[id], `${id}.json`), 'utf8'));
+    return b4s4Pages[id].includes(qz.questions[0].question)
+      && qz.questions.length === 6 && enqz.questions.length === 6
+      && qz.questions.map((q) => q.answer).join(',') === b4s4Answers[b4s4Ids.indexOf(id)]
+      && enqz.questions.map((q) => q.answer).join(',') === b4s4Answers[b4s4Ids.indexOf(id)]
+      && qz.questions.every((q) => q.explain && enqz.questions.every((e) => e.explain));
+  })],
+  ['三章的英文对照页都渲染（八段英文标题 + 同一组数字），英文对照页与英文阶段页都 HTTP 200', b4s4Ids.every((id) => b4s4EnPages[id].includes('One-sentence concept') && b4s4EnPages[id].includes('Sources and licence') && b4s4EnPages[id].includes('judgement')) && b4s4Ids.every((id) => b4s4EnStatus[id] === 200 && !b4s4EnPages[id].includes('__next_error__')) && b4s4EnStageStatus === 200],
+  ['英文对照页的数字与母版同集合（按集合比对，缺项与多项都算不一致）', b4s4Ids.every((id) => {
+    const raw = fs.readFileSync(path.join(CONTENT, 'lessons', b4s4Dirs[id], `${id}.mdx`), 'utf8');
+    const en = fs.readFileSync(path.join(CONTENT, 'en', 'lessons', b4s4Dirs[id], `${id}.mdx`), 'utf8');
+    const a = [...new Set(numSet(raw))].sort(), b = [...new Set(numSet(en))].sort();
+    const miss = a.filter((n) => !b.includes(n)), extra = b.filter((n) => !a.includes(n));
+    if (miss.length || extra.length) console.log(`  ${id}: 缺 ${miss.join(' ')} · 多 ${extra.join(' ')}`);
+    return miss.length === 0 && extra.length === 0;
+  })],
+  ['三章都同时出现「判得出来的那条」与「判不出来的那条」（同一页两条都要在）', b4s4Ids.every((id) => {
+    const p = b4s4Pages[id];
+    return p.includes('判得出来') && p.includes('判不出来');
+  })],
+  ['引用标题不含数字——判据只作用于标题本体与摘要段，作者段是专有名词（Sebastian Hirnschall (planex2d.org) 里的字符不是数字，不能为过闸改作者名），所以数字比对先把作者段去掉；日期写成句子放在第 8 段（2016-06-06、2016-11-15、2026-11-25）。三条都在 docs/citations.csv 登记在案，zh 与 en 的标题逐字节一致', (() => {
+    const csv = fs.readFileSync(path.join(process.cwd(), 'docs', 'citations.csv'), 'utf8');
+    const titles = b4s4Ids.map((id) => (fs.readFileSync(path.join(CONTENT, 'lessons', b4s4Dirs[id], `${id}.mdx`), 'utf8').match(/citations:\n  - title: "([^"]*)"/) || [])[1]);
+    const enTitles = b4s4Ids.map((id) => (fs.readFileSync(path.join(CONTENT, 'en', 'lessons', b4s4Dirs[id], `${id}.mdx`), 'utf8').match(/citations:\n  - title: "([^"]*)"/) || [])[1]);
+    return titles.every((t, i) => t && stripAuthor13(t) === stripAuthor13(enTitles[i]))
+      && titles.every((t) => !/\d/.test(stripAuthor13(t))) && titles.every((t) => csv.includes(t))
+      && b4s4Ids.every((id) => csv.includes(id))
+      && b4s4Pages[b4s4Ids[0]].includes('2016-06-06')
+      && b4s4Pages[b4s4Ids[1]].includes('2016-11-15')
+      && b4s4Pages[b4s4Ids[2]].includes('2026-11-25');
+  })()],
+  ['三章的 discipline 按 graph 登记（graph 是计划与依赖的唯一来源，正文不能改计划）：mechanical-design、manufacturing、integration，题库与图的路径都按它走；b4-12 的先修是 b4-11 与 b4-03', (() => {
+    const graph = JSON.parse(fs.readFileSync(path.join(CONTENT, 'graph', 'b4-gripper-arm.json'), 'utf8'));
+    return b4s4Ids.every((id) => {
+      const node = graph.nodes.find((n) => n.id === id);
+      const data = matter(fs.readFileSync(path.join(CONTENT, 'lessons', b4s4Dirs[id], `${id}.mdx`), 'utf8')).data;
+      return node.discipline === b4s4Dirs[id] && node.discipline === data.discipline
+        && node.level === data.level && data.quiz === `quizzes/${b4s4Dirs[id]}/${id}.json`
+        && data.media.every((m) => m.src === `assets/svg/${node.discipline}/${m.name}.svg`);
+    }) && JSON.stringify(graph.nodes.find((n) => n.id === 'b4-12-backlash-verify').prereqs) === JSON.stringify(['b4-11-bearings-preload', 'b4-03-position-error-budget']);
+  })()],
+  ['阶段页的 deliverable 未改口径（合计 0.5 mm 重复精度、编码器 0.23 mm、舵机定位 0.15 mm、挠度 0.02 mm（铝方管）、预压间隙 0.10 mm、PLA 12×8 截面挠度 1.26 mm 直接否决仍写在 build 页与阶段页上，且与文件逐字节一致）', (() => {
+    const build = fs.readFileSync(path.join(CONTENT, 'builds', 'b4-gripper-arm.md'), 'utf8');
+    const stage = fs.readFileSync(path.join(CONTENT, 'stages', 'b4-gripper-arm', 's4-stiffness-and-bearings.md'), 'utf8');
+    const block = (build.match(/- slug: s4-stiffness-and-bearings[\s\S]*?(?=\n  - slug:|\n## |\n\S)/) || [])[0] ?? '';
+    const line = (block.match(/^    deliverable: (.+)$/m) || [])[1];
+    const fm = stage.slice(0, stage.indexOf('---', 3));
+    return line !== undefined && line === (fm.match(/^deliverable: (.+)$/m) || [])[1]
+      && line.includes('0.5 mm') && line.includes('1.26 mm') && line.includes('直接否决');
+  })()],
+  ["三章的许可段把文件页读到的作者与许可写成口径（Habib M'henni、Joachim.denk、Sebastian Hirnschall），3 条许可按文件页是 CC BY 3.0 / CC BY-SA 3.0 / CC BY-SA 4.0 且逐字节登记在 docs/citations.csv，图示与实验的自制许可是 CC BY 4.0", (() => {
+    const csv = fs.readFileSync(path.join(process.cwd(), 'docs', 'citations.csv'), 'utf8');
+    return csv.includes("Habib M'henni") && csv.includes('Joachim.denk') && csv.includes('Sebastian Hirnschall')
+      && b4s4Ids.every((id) => {
+        const raw = fs.readFileSync(path.join(CONTENT, 'lessons', b4s4Dirs[id], `${id}.mdx`), 'utf8');
+        const en = fs.readFileSync(path.join(CONTENT, 'en', 'lessons', b4s4Dirs[id], `${id}.mdx`), 'utf8');
+        return raw.includes('source: 自制') && en.includes('source: self-made')
+          && raw.includes('license: CC BY 4.0') && en.includes('license: CC BY 4.0');
+      });
+  })()],
+  ['图示与图注的口径在第 4 段写成散文、且第 4 段写的行数与图上行数一致（b4-10 的 2 张图各 12 行、b4-11 与 b4-12 的 1 张图 12 行），阶段页的插图行也写同一组数（2 张 + 1 张 + 1 张 = figures 4）', b4s4StageRaw.includes('插图（2 张）') && b4s4StageRaw.includes('插图（1 张）') && (b4s4StageRaw.match(/插图（\d 张）/g) || []).length === 3 && /figures: 4/.test(b4s4StageRaw)],
+];
+for (const [name, ok] of b4s4Checks) {
+  if (!ok) fail++;
+  console.log(`${ok ? '✓' : '✗'} ${name}`);
+}
+
 // 图示文件名是单一来源：同名不能画两组数。这一条守的是第三批改名的三个文件
 // （duty-cycle-50-percent / rc-filter-1k-100uf / power-budget-board 分别让给 b3-03 与 b3-06），
 // 第四批的四张新图、第五批的三张新图（12 + 3 = 15），第六批的三张新图（15 + 3 = 18），
 // 第七批的四张新图（18 + 4 = 22）、第八批的三张新图（22 + 3 = 25）、第九批的三张新图（25 + 3 = 28），
 // 第十批的三张新图（28 + 3 = 31）、第十一批的三张新图（31 + 3 = 34）、第十二批的四张新图（34 + 4 = 38）、
-// 第十三批的四张新图（38 + 4 = 42）、第十四批的三张新图（42 + 3 = 45）。
-// 这 45 个名字都先与已有的 svg 文件比对过，无冲突（tolerance / fit / orientation 三个词此前只出现在
+// 第十三批的四张新图（38 + 4 = 42）、第十四批的三张新图（42 + 3 = 45）、第十五批的 4 张新图（45 + 4 = 49）。
+// 这 49 个名字都先与已有的 svg 文件比对过，无冲突（tolerance / fit / orientation 三个词此前只出现在
 // footprint-vs-part 里，不构成同名；批次 10 的 print-shrinkage-first-layer / press-fit-fastener-retention /
-// bearing-preload-and-misalignment 此前没有同名）。
-const figureNames = ['tolerance-chain', 'fit-types-clearance-press', 'print-orientation-strength', 'print-shrinkage-first-layer', 'press-fit-fastener-retention', 'bearing-preload-and-misalignment', 'gpio-source-sink', 'first-loop', 'duty-cycle-50-percent', 'rc-filter-1k-100uf', 'adc-steps', 'adc-reference-mismatch', 'power-budget-board', 'usb-current-limit', 'voltage-divider-meter-loading', 'potentiometer-wiper', 'averaging-histogram', 'first-signal-chain', 'breadboard-reference', 'b1-bom-template', 'acceptance-rerun', 'lever-moment', 'torque-speed-tradeoff', 'work-conservation', 'gear-train-three-stage', 'ratio-vs-teeth', 'backlash-deadband', 'efficiency-per-mesh', 'actuator-classes', 'servo-torque-curve', 'brownout-wiring-drop', 'torque-budget-acceptance', 'repeatability-measurement', 'b2-document-structure', 'joint-duty-cycle', 'encoder-arc-resolution', 'error-budget-bar', 'approach-direction', 'frame-transform-hinge', 'dh-links-150-120', 'dh-zero-reference', 'fk-residual-table', 'two-link-ik-two-branches', 'branch-switch-flip', 'workspace-annulus'];
+// bearing-preload-and-misalignment 此前没有同名；批次 15 的 bearing-preload-arm 与 backlash-verify-3deg
+// 与已有的 bearing-preload-and-misalignment、backlash-deadband 不同名，section-and-stiffness 此前没有同名）。
+const figureNames = ['tolerance-chain', 'fit-types-clearance-press', 'print-orientation-strength', 'print-shrinkage-first-layer', 'press-fit-fastener-retention', 'bearing-preload-and-misalignment', 'gpio-source-sink', 'first-loop', 'duty-cycle-50-percent', 'rc-filter-1k-100uf', 'adc-steps', 'adc-reference-mismatch', 'power-budget-board', 'usb-current-limit', 'voltage-divider-meter-loading', 'potentiometer-wiper', 'averaging-histogram', 'first-signal-chain', 'breadboard-reference', 'b1-bom-template', 'acceptance-rerun', 'lever-moment', 'torque-speed-tradeoff', 'work-conservation', 'gear-train-three-stage', 'ratio-vs-teeth', 'backlash-deadband', 'efficiency-per-mesh', 'actuator-classes', 'servo-torque-curve', 'brownout-wiring-drop', 'torque-budget-acceptance', 'repeatability-measurement', 'b2-document-structure', 'joint-duty-cycle', 'encoder-arc-resolution', 'error-budget-bar', 'approach-direction', 'frame-transform-hinge', 'dh-links-150-120', 'dh-zero-reference', 'fk-residual-table', 'two-link-ik-two-branches', 'branch-switch-flip', 'workspace-annulus', 'deflection-formula-numbers', 'section-and-stiffness', 'bearing-preload-arm', 'backlash-verify-3deg'];
 function walk(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
     e.isDirectory() ? walk(path.join(dir, e.name)) : (e.name.endsWith('.mdx') ? [path.join(dir, e.name)] : []));

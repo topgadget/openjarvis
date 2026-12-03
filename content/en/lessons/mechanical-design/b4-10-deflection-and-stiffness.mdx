@@ -1,0 +1,107 @@
+---
+id: b4-10-deflection-and-stiffness
+title:
+  zh: 刚度是偏多少不是断不断；千分尺给 0.005 mm、卡尺给 0.02 mm、直尺给 0.05 mm、弹簧秤给 0.1 N，千分尺复测行读 0.020 mm（4.0 个格）判得出来，直尺行读 0.05 mm（1.0 个格）等于 1 个格不算判得出来，弹簧秤行读 2.0 N（20.0 个格）判得出来，千分尺首读行读 0.015 mm（3.0 个格）判得出来，I 与挠度 1.26 mm 是算出来的所以没有条长，图上 12 行
+  en: "Stiffness Is How Much It Bends Not Whether It Breaks: the Micrometer Gives 0.005 mm, the Calliper Gives 0.02 mm, the Rule Gives 0.05 mm and the Spring Scale Gives 0.1 N, the Micrometer Rerun Row Reads 0.020 mm (4.0 Marks) and Can Be Judged, the Rule Row Reads 0.05 mm (1.0 Marks) and Is Equal to 1 Mark So It Is Not Judged, the Spring Scale Row Reads 2.0 N (20.0 Marks) and Can Be Judged, the First Reading of the Micrometer Row Reads 0.015 mm (3.0 Marks) and Can Be Judged, and I and the Deflection of 1.26 mm Are Computed So That Row Has No Bar Length, and the Figure Draws 12 Lines"
+level: L2
+discipline: mechanical-design
+build: b4-gripper-arm
+stage: s4-stiffness-and-bearings
+prereqs: [b4-03-position-error-budget]
+media:
+  - name: deflection-formula-numbers
+    type: svg
+    src: assets/svg/mechanical-design/deflection-formula-numbers.svg
+    caption: "Item ①: the micrometer gives 0.005 mm (the instrument of the attribution row), the calliper gives 0.02 mm, the rule gives 0.05 mm and the spring scale gives 0.1 N (the marks of a criterion come from the instrument that measures it); the judged quantity of 0.5 mm is a document convention that can only be written as an upper bound. Item ②: the rerun row of the micrometer reads 0.020 mm, which is 4.0 marks, so it can be judged. Item ③: the row of the rule reads 0.05 mm, which is 1.0 marks, and it is equal to 1 mark, so it cannot be judged. Item ④: the row of the spring scale reads 2.0 N, which is 20.0 marks, so it can be judged. Item ⑤: the first-reading row of the micrometer reads 0.015 mm, which is 3.0 marks, so it can be judged. Item ⑥: the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page. Item ⑦: the average row has no bar length and cannot be a criterion, because it only changes the spread and not the width of a step. Item ⑧: the attribution row cannot be merged with the measurement row, because the anisotropy is attributed to the print direction and the rounding difference to the rounding convention, so that row has no bar length. Item ⑨: the discrete count and the test condition are written on separate rows, so they have no numbers and no bar length. Item ⑩: this page must show the row that can be judged and the row that cannot be judged at the same time. Item ⑪: the bar length is drawn to scale with the numbers, so marks equal bar length; the row order matches the item order of the caption, and the numbers within an item are written in ascending order. Item ⑫: the figure carries no number that is not in the caption and no chapter number."
+    source: self-made
+    license: CC BY 4.0
+  - name: section-and-stiffness
+    type: svg
+    src: assets/svg/mechanical-design/section-and-stiffness.svg
+    caption: "Item ①: the micrometer gives 0.005 mm (the instrument of the attribution row), the calliper gives 0.02 mm and the rule gives 0.05 mm (the marks of a criterion come from the instrument that measures it); the judged quantity of 0.5 mm is a document convention that can only be written as an upper bound. Item ②: the first-reading row of the micrometer reads 0.005 mm, which is 1.0 marks, and it is equal to 1 mark, so it cannot be judged. Item ③: the row of the rule reads 0.05 mm, which is 1.0 marks, and it is equal to 1 mark, so it cannot be judged. Item ④: the row where the micrometer reruns the wall thickness reads 0.020 mm, which is 4.0 marks, so it can be judged. Item ⑤: the row of the calliper reads 0.10 mm, which is 5.00 marks, so it can be judged. Item ⑥: the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page. Item ⑦: the average row has no bar length and cannot be a criterion, because it only changes the spread and not the width of a step. Item ⑧: the attribution row cannot be merged with the measurement row, because the wall thickness deviation is attributed to the micrometer and the direction discount to the print direction, so that row has no bar length. Item ⑨: the discrete count and the test condition are written on separate rows, so they have no numbers and no bar length. Item ⑩: this page must show the row that can be judged and the row that cannot be judged at the same time. Item ⑪: the bar length is drawn to scale with the numbers, so marks equal bar length; the row order matches the item order of the caption, and the numbers within an item are written in ascending order. Item ⑫: the figure carries no number that is not in the caption and no chapter number."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/mechanical-design/b4-10-deflection-and-stiffness.json
+hands_on:
+  materials:
+    - "The micrometer gives 0.005 mm (from b2-18, it governs the attribution row), the calliper gives 0.02 mm (from b2-10), the rule gives 0.05 mm (from the 0.05 mm convention of this stage) and the spring scale gives 0.1 N (from b2-01)"
+    - "The judged quantity of 0.5 mm (from b4-03) is a document convention that can only be written as an upper bound, and it is written on the judgement-line row; no instrument gives it marks, so that row has no bar length"
+    - "I and L³ are computed quantities (from b2-12): the 512 mm⁴ and the 1.26 mm are computed from the quantities written on this page, so those rows have no bar length"
+    - "The record table has 4 fields: instrument, the quantity read, the marks, the number of runs; the discrete count and the measurement criterion are written on separate rows (from b2-16)"
+  steps:
+    - "The same load of 2.0 N is hung on the 150 mm cantilever, and each of the 2 samples is read 1 time for deflection, read only after it has stood still for 5 s (the row of the rule reads 0.05 mm)."
+    - "Rerun with the micrometer and read 0.020 mm, which is 4.0 marks, so it can be judged (from b2-10); the first reading of the micrometer reads 0.015 mm, which is 3.0 marks, so it can be judged (from b2-06)."
+    - "The row of the rule reads 0.05 mm, which is 1.0 marks, and it is equal to 1 mark, so it cannot be judged (from b2-06); the row of the spring scale reads 2.0 N, which is 20.0 marks, so it can be judged (from b2-10)."
+    - "Write I = 12 × 8³ / 12 = 512 mm⁴ on the computed row, because it is computed from the 12 mm, the 8 mm and the 3500 N/mm² written on this page, so it has no bar length and cannot be a criterion (from b2-12)."
+    - "Average the 2 readings of the micrometer: (0.015 + 0.020) / 2 = 0.0350 / 2 = 0.0175, displayed as 0.018, written on the average row, where it only changes the spread and not the width of a step (from b2-12)."
+    - "Write the attribution row item by item: the anisotropy is attributed to the print direction and the rounding difference to the rounding convention (from b2-01), and what cannot be attributed is written as to be calibrated (from b2-15); the test condition row writes the instrument, the method and the number of runs (10), so it has no number and no bar length on the figure (from b2-16)."
+  expected: "The row of the rule reads 0.05 mm, which is 1.0 marks (equal to 1 mark, so it is not judged); the rerun row of the micrometer reads 0.020 mm, which is 4.0 marks (can be judged); the first-reading row of the micrometer reads 0.015 mm, which is 3.0 marks (can be judged); the row of the spring scale reads 2.0 N, which is 20.0 marks (can be judged); the average 0.018 mm is written on the average row with no bar length (from b2-12); I and the deflection of 1.26 mm are written on the computed row with no bar length (from b2-12). This page must show the row that can be judged and the row that cannot be judged at the same time. The 2 figures draw 12 lines each, of which 4 rows have a bar length."
+pitfalls:
+  - "Treating the datasheet value of E as a measurement: 3500 N/mm² is a convention and no instrument gives it marks, so that row has no bar length (from b2-12)."
+  - "Mixing the static deflection with the dynamic vibration: the criterion is the reading taken after standing still for 5 s, and it is written on the test condition row (from b2-16)."
+  - "Judging a reading of 1.0 marks as a pass: the row of the rule reads 0.05 mm, which is equal to 1 mark (from b2-06)."
+  - "Treating the judged quantity of 0.5 mm as a criterion: it is a document convention that can only be written as an upper bound (from b2-08)."
+  - "Treating the average 0.018 mm as a criterion: the average only changes the spread and not the width of a step (from b2-12)."
+  - "Drawing the row of 252.0 marks on the figure: it exceeds the size of the figure, so that row can only be written on the record table (from b2-12)."
+citations:
+  - title: "Essai flexion poutre en béton armé（Wikimedia Commons 文件页 · Habib M'henni · 同一根梁在同一个载荷下的弯曲——载荷写在仪器行、挠度写在读数行，公式代入的那行没有条长）"
+    url: https://commons.wikimedia.org/wiki/File:Essai_flexion_poutre_en_b%C3%A9ton_arm%C3%A9.webm
+    license: CC BY 3.0
+status: published
+updated: 2026-12-03
+---
+
+## 1. One-sentence concept
+
+Strength is whether it breaks, stiffness is how much it bends: 2.0 N hung on a 150 mm cantilever, with a PLA section of 12 × 8 (I = 12 × 8³ / 12 = 12 × 512 / 12 = 512 mm⁴, and E taken from the datasheet as 3500 N/mm²) deflects by 1.26 mm, which is above the judged quantity of 0.5 mm, so that row is rejected at once. The aluminium square tube 15 × 15 × 2 has I = (15⁴ − 11⁴) / 12 = (50625 − 14641) / 12 = 35984 / 12 = 2998.6667, displayed as 3000 mm⁴, and by E of 69 GPa it deflects by 0.010874, displayed as 0.011 mm. The marks of a criterion come from the instrument that measures it: the micrometer gives 0.005 mm, the calliper gives 0.02 mm, the rule gives 0.05 mm and the spring scale gives 0.1 N. The rerun row of the micrometer reads 0.020 mm (4.0 marks, can be judged), the row of the rule reads 0.05 mm (1.0 marks, and it is equal to 1 mark, so it cannot be judged), the row of the spring scale reads 2.0 N (20.0 marks, can be judged) and the first-reading row of the micrometer reads 0.015 mm (3.0 marks, can be judged). This page must show the row that can be judged and the row that cannot be judged at the same time. The 2 figures draw 12 lines each.
+
+## 2. Why learn it
+
+Carried from b2-10 (the marks of a criterion come from the instrument that measures it) is applied to the 4 reading rows: the micrometer gives 0.005 mm, so 0.020 mm is 4.0 marks and 0.015 mm is 3.0 marks; the calliper gives 0.02 mm, so 0.10 mm is 5.00 marks; the rule gives 0.05 mm, so 0.05 mm is 1.0 marks; the spring scale gives 0.1 N, so 2.0 N is 20.0 marks. Carried from b2-06 (being equal to 1 mark is not judged) is applied to the row of the rule; the same reading on another instrument is another row and cannot be merged (from b2-18). Carried from b2-08 (what can only be written as an upper bound cannot be a criterion) is applied to the judged quantity of 0.5 mm (from b4-03) — no instrument gives the judged quantity marks, so the judgement-line row has no bar length. Carried from b2-12 is applied to I, to the deflection and to the average: all of them are computed from quantities written on this page, so those rows have no bar length. Carried from b2-15 (the attribution is written on 2 rows) is applied to "the anisotropy goes to the print direction and the rounding difference to the rounding convention". Carried from b2-16 (the criterion row must write the number of runs) is applied to 10 runs. The order of rounding stays as it was (multiply first, then round, keep the intermediate value to four places, display three): 2.0 × 150³ / (3 × 3500 × 512) = 6750000 / 5376000 = 1.2556, displayed as 1.26 mm; by the convention of the true value, 1.962 N gives 1.2317, displayed as 1.23 mm, and the difference with 1.26 mm is 0.03 mm — that 0.03 mm goes to the rounding convention (from b2-01), not to an instrument, so it is written on the attribution row and has no bar length.
+
+## 3. Core concepts
+
+**3.1 The leverage of L³: 150 mm to 200 mm is 2.37 times**
+
+(200 / 150)³ = 2.3704, displayed as 2.37; by the intermediate value, 2.0 × 200³ / (3 × 3500 × 512) = 16000000 / 5376000 = 2.9762, displayed as 2.98 mm; multiplying back from the displayed values gives 1.26 × 2.37 = 2.9862, displayed as 2.99 mm, so the 3rd place does not match, and that is a difference in the order of rounding, not an error in the material. Both 2.37 and 2.99 are computed quantities, so that row has no bar length (from b2-12).
+
+**3.2 I and the section: a wall 1 mm thinner is the account of the whole length**
+
+The I of 12 × 8 is 512 mm⁴; the I of the aluminium square tube 15 × 15 × 2 is 2998.6667, displayed as 3000 mm⁴, which is 5.86 times the I of the PLA (from b2-12; those 2 numbers have no instrument giving them marks). E is a convention given by the datasheet, and a printed part has an interlayer discount (from the "the direction is the strength" of b2-12), so 3500 N/mm² is written on the convention row and cannot be written as a measurement. The rule gives 0.05 mm, the micrometer gives 0.005 mm and the calliper gives 0.02 mm: those 3 numbers are given by instruments and are written on the instrument row.
+
+**3.3 Why the row of 252.0 marks does not fit**
+
+By the marks of the micrometer, 1.26 mm is 252.0 marks; the bar length is drawn to scale with the numbers, so marks equal bar length, and that row would need 3024 px to be drawn to scale, which exceeds the size of the figure, so it can only be written on the record table and cannot be drawn on the figure. What the figure draws is 4 criterion rows: 4.0, 1.0, 20.0 and 3.0 marks. The difference between 0.015 mm and 0.020 mm is 0.004 mm, which is 0.8 marks by the micrometer, and it is below 1 mark, so the difference between those 2 readings cannot be judged (from b2-06); the average (0.015 + 0.020) / 2 = 0.0175, displayed as 0.018 mm, is written on the average row (from b2-12).
+
+## 4. Figure and interaction
+
+<Figure name="deflection-formula-numbers" />
+
+The first figure draws 12 lines: item ① is the instrument's resolution unit and the document convention, 4 items are criteria (items ②④⑤ can be judged and item ③ cannot be judged), item ⑥ is the computed row so it has no bar length, item ⑦ is the average row with no bar length, item ⑧ is the attribution statement, item ⑨ is the discrete count and the test condition written on separate rows, item ⑩ is the statement that 2 rows must appear on this page at the same time, item ⑪ is the scale written as prose rather than a pixel count (and it states that the row order matches the item order of the caption and that the numbers within an item are in ascending order), item ⑫ is that the figure carries no number that is not in the caption. There are 4 bars: items ②③④⑤, drawn to scale with the numbers, so marks equal bar length, and the bar lengths are 48, 12, 240 and 36.
+
+<Figure name="section-and-stiffness" />
+
+The second figure draws 12 lines: item ① is the instrument's resolution unit and the document convention, 4 items are criteria (items ② and ③ cannot be judged and items ④ and ⑤ can be judged), item ⑥ is the computed row so it has no bar length, item ⑦ is the average row with no bar length, item ⑧ is the attribution statement (the wall thickness deviation goes to the micrometer and the direction discount to the print direction), item ⑨ is the discrete count and the test condition written on separate rows, item ⑩ is the statement that 2 rows must appear on this page at the same time, item ⑪ is the scale written as prose rather than a pixel count (and it states that the row order matches the item order of the caption and that the numbers within an item are in ascending order), item ⑫ is that the figure carries no number that is not in the caption. There are 4 bars: items ②③④⑤, drawn to scale with the numbers, so marks equal bar length, and the bar lengths are 12, 12, 48 and 60.
+
+## 5. The hands-on test
+
+<HandsOn />
+
+Run the record table 10 times: the same load of 2.0 N is hung on the 150 mm cantilever and the deflection is read 1 time on each of the 2 samples, read after standing still for 5 s. The micrometer is run 2 times (the first reading 0.015 mm and the rerun 0.020 mm), the rule reads 0.05 mm, the calliper reads 0.10 mm and the spring scale reads 2.0 N. Every row names the instrument that measures it and the number of runs, and the test condition row writes standing still for 5 s and the direction of approach. If any 1 item does not match, attribute it to 1 chapter of this stage and write it on the attribution row, not in an adjective. This page must show the row that can be judged and the row that cannot be judged at the same time — that contrast is the criterion convention of this chapter.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common pitfalls and troubleshooting
+
+- **Treating the datasheet value of E as a measurement**: 3500 N/mm² is a convention and no instrument gives it marks, so that row has no bar length (from b2-12).
+- **Mixing the static deflection with the dynamic vibration**: the criterion is the reading taken after standing still for 5 s, and it is written on the test condition row (from b2-16).
+- **Judging a reading of 1.0 marks as a pass**: the row of the rule reads 0.05 mm, which is equal to 1 mark (from b2-06).
+- **Treating the judged quantity of 0.5 mm as a criterion**: it is a document convention that can only be written as an upper bound (from b2-08).
+- **Treating the average 0.018 mm as a criterion**: the average only changes the spread and not the width of a step (from b2-12).
+- **Drawing the row of 252.0 marks on the figure**: it exceeds the size of the figure, so that row can only be written on the record table (from b2-12).
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figures and the experiment on this page are self-made under CC BY 4.0; external links are signposts and summaries only, the original text is not reproduced. The content date of that external file and its first upload are both 2016-06-06, and the licence per the file page is CC BY 3.0.
