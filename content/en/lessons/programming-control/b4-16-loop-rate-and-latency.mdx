@@ -1,0 +1,97 @@
+---
+id: b4-16-loop-rate-and-latency
+title:
+  zh: "20 ms 预算的 4 个分量分开写；逻辑分析仪给 100 µs、时间戳日志给 1 ms，时间戳日志那行读 1 ms（1.0 个格）判不出来，处理时间那行读 2.00 个格（200 µs）判得出来、重发路径那行读 4.00 个格（400 µs）判得出来、直方图最长条那行读 1.6 ms（16.0 个格）判得出来，P95 写在正文所以没有条长，图上 12 行"
+  en: "The 20 ms Budget Is Written as 4 Components Kept Apart: the Logic Analyser Gives 100 µs and the Timestamp Log Gives 1 ms, the Row of the Timestamp Log Reads 1 ms (1.0 Marks) and Cannot Be Judged, the Row of Processing Time Reads 2.00 Marks (200 µs) and Can Be Judged, the Row of the Resend Path Reads 4.00 Marks (400 µs) and Can Be Judged, the Row of the Tallest Bar Reads 1.6 ms (16.0 Marks) and Can Be Judged, and P95 Is Written in the Text So It Has No Bar Length, and the Figure Draws 12 Lines"
+level: L2
+discipline: programming-control
+build: b4-gripper-arm
+stage: s5-serial-protocol
+prereqs: [b4-13-serial-frame-and-baud, b4-14-checksum-and-retry]
+media:
+  - name: loop-timing-jitter
+    type: svg
+    src: assets/svg/programming-control/loop-timing-jitter.svg
+    caption: "Item ①: the timestamp log gives 1 ms and the logic analyser gives 100 µs (the marks of a criterion come from the instrument that measures it); the reading is written row by row per instrument and cannot be merged. Item ②: the row of the timestamp log reads 1 ms, which is 1.0 marks, and it is exactly equal to its resolution unit, so it cannot be judged. Item ③: the row of processing time of the logic analyser reads 2.00 marks (200 µs), so it can be judged. Item ④: the row of the resend path of the logic analyser reads 4.00 marks (400 µs), so it can be judged. Item ⑤: the row of the tallest bar reads 1.6 ms, which is 16.0 marks, so it can be judged. Item ⑥: the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page. Item ⑦: the average row has no bar length and cannot be a criterion, because it only changes the spread and not the width of a step. Item ⑧: the attribution row cannot be merged with the measurement row, because the jitter goes to the resend and the execution to the time to reach position, so that row has no bar length. Item ⑨: the discrete count and the test condition are written on separate rows, so they have no numbers and no bar length. Item ⑩: this page must show the row that can be judged and the row that cannot be judged at the same time. Item ⑪: the bar length is drawn to scale with the numbers, so marks equal bar length; the row order matches the item order of the caption, and the numbers within an item are written in ascending order. Item ⑫: the figure carries no number that is not in the caption and no chapter number."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/programming-control/b4-16-loop-rate-and-latency.json
+hands_on:
+  materials:
+    - "The logic analyser gives 100 µs and the timestamp log gives 1 ms (from b4-13); the same reading on 2 instruments is 2 rows and cannot be merged (from b2-18)"
+    - "The 20 ms budget written as 4 components (1.2 ms of transmission, 14 ms to reach position, 0.2 ms of processing and an upper bound of 4.6 ms for jitter); 15.4 and 20.0 are computed and written on the computed row with no bar length (from b2-12)"
+    - "The record table has 4 fields (instrument, the quantity read, the marks, the number of runs) and 2 conditions (1000 timestamps and 1 injected resend every 100 frames); the discrete count and the test condition are written on separate rows (from b2-16)"
+    - "The criterion row writes 1000 runs and the denominator; P95 and the maximum are percentiles, written in the text and not on the figure, so they have no bar length (from b2-12)"
+  steps:
+    - "Write the criterion first: a criterion is a number plus the method of measuring plus the number of runs plus the denominator, so the criterion row on this page writes 1000 runs (from b2-16)."
+    - "Run 1000 control cycles and draw the histogram: the row of processing time reads 200 µs and is 2.00 marks (can be judged), and the row of the resend path reads 400 µs and is 4.00 marks (can be judged) (from b2-10)."
+    - "The row of the timestamp log reads 1 ms and is 1.0 marks, exactly equal to its resolution unit, so it cannot be judged (from b2-06); the same 1 ms on the logic analyser is 10.0 marks, so it is written on 2 rows (from b2-18)."
+    - "The row of the tallest bar reads 1.6 ms and is 16.0 marks (can be judged), and it is written on the figure; P95 is 300 µs and the maximum is 500 µs, and these 2 percentiles are written in the text and not on the figure, so they have no bar length (from b2-12)."
+    - "Compute the budget by the intermediate value: 1.2 + 14 + 0.2 + 4.6 = 20.0, written on the computed row with no bar length (from b2-12)."
+    - "Inject 1 resend every 100 frames on purpose and see P95 move from 300 µs to 400 µs, and write the attribution on the attribution row with no bar length (from b2-15, from b2-16)."
+  expected: "The row of the resend path reads 4.00 marks (400 µs) and can be judged; the row of processing time reads 2.00 marks (200 µs) and can be judged; the row of the tallest bar reads 1.6 ms and is 16.0 marks (can be judged); the row of the timestamp log reads 1 ms and is 1.0 marks (equal to its resolution unit, so it cannot be judged); 15.4 and 20.0 are written on the computed row with no bar length (from b2-12); the 300 µs of P95 and the 500 µs of the maximum are written in the text and not on the figure, so they have no bar length. This page must show the row that can be judged and the row that cannot be judged at the same time. The 1 figure draws 12 lines, of which 4 rows have a bar length, and the bar lengths are 12, 24, 48 and 192."
+pitfalls:
+  - "Treating 'the average of 18 ms satisfies 20 ms' as a pass: when the average passes and P95 is over the bound the control loop is already chasing the noise, and this item goes to the average row and not to the measurement row (from b2-12)."
+  - "Counting the resend as an execution failure or counting the execution as a resend: these 2 attributions are written on 2 rows (from b2-15, from b4-14)."
+  - "Judging a reading of 1.0 marks as a pass: the timestamp log reads 1 ms, which is exactly its resolution unit (from b2-06)."
+  - "Treating P95 as a criterion drawn on the figure: it is a percentile with no instrument to give it marks, so that row on the figure has no bar length (from b2-12)."
+  - "Treating a 100 ms average window running on a 20 ms loop as free: 100 / 20 = 5.0 is a computed multiple, so that row has no bar length (from b2-12)."
+  - "Writing the attribution of jitter and the measurement on 1 row: the jitter goes to the resend and the execution to the time to reach position, so the attribution is written on another row (from b2-15)."
+citations:
+  - title: "Dynamical stabilization of a plane using a Gough Stewart platform（Wikimedia Commons 文件页 · Institut de Robòtica i Informàtica Industrial, CSIC-UPC · 控制环把平面稳住——每个周期单独计时、抖动归重发、执行归到位时间，这几类归因不能合并）"
+    url: https://commons.wikimedia.org/wiki/File:Dynamical_stabilization_of_a_plane_using_a_Gough_Stewart_platform.webm
+    license: CC BY-SA 4.0
+status: published
+updated: 2026-12-04
+---
+
+## 1. One-sentence concept
+
+A 50 Hz loop is a 20 ms budget written as 4 components kept apart: 1.2 ms of transmission, 14 ms to reach position, 0.2 ms of processing and an upper bound of 4.6 ms for jitter; 15.4 and 20.0 are computed, so they are written on the computed row with no bar length (from b2-12). The marks of a criterion come from the instrument that measures it: the logic analyser gives 100 µs and the timestamp log gives 1 ms (from b4-13). The row of the timestamp log reads 1 ms and is 1.0 marks — it is exactly equal to its resolution unit, so it cannot be judged (from b2-06) — while the row of processing time reads 2.00 marks (200 µs), the row of the resend path reads 4.00 marks (400 µs) and the row of the tallest bar reads 1.6 ms (16.0 marks), and those can be judged. This page must show the row that can be judged and the row that cannot be judged at the same time. The 1 figure draws 12 lines.
+
+## 2. Why learn it
+
+Carried from b2-10 (the marks of a criterion come from the instrument that measures it) is applied on the time side: the logic analyser gives 100 µs, so 200 µs is 2.00 marks, 400 µs is 4.00 marks and 1.6 ms is 16.0 marks; the timestamp log gives 1 ms, so 1 ms is 1.0 marks. Carried from b2-06 (being equal to 1 mark is not judged) is applied to the row of the timestamp log — the resolution of a criterion must be better than the quantity it judges, so a quantity of 1 ms cannot judge jitter at the level of 100 µs (from b2-06). Carried from b2-12 is applied to 15.4, 20.0, 5.0, P95 and the maximum: they have no instrument to give them marks, so those rows have no bar length. Carried from b2-08 is applied to the upper bound of 4.6 ms for jitter — an upper bound can only be written as an upper bound, so it has no bar length. Carried from b2-15 (the attribution is written on 2 rows) is applied to "the jitter goes to the resend and the execution to the time to reach position". Carried from b2-16 (the criterion row must write the number of runs) is applied to 1000 runs and 1 injection every 100 frames. The order of rounding stays as it was (multiply first, then round, keep the intermediate value to four places, display three): 1.2 + 14 + 0.2 + 4.6 = 20.0, displayed as 20.0; 100 / 20 = 5.0, displayed as 5.0 (from b2-03).
+
+## 3. Core concepts
+
+**3.1 The average does not represent the latency: the loop feels the tail latency**
+
+The average row has no bar length and cannot be a criterion, because it only changes the spread and not the width of a step (from b2-12). P95 is 300 µs and the maximum is 500 µs, and these 2 percentiles are written in the text and not on the figure, so they have no bar length; the 4 rows with a bar length on the figure are all the 4 rows given by an instrument.
+
+**3.2 The resolution convention on the time side: 2 instruments are 2 rows**
+
+The same 1 ms is 1.0 marks on the timestamp log and 10.0 marks on the logic analyser, so it is written on 2 rows and cannot be merged (from b2-18). The resolution of a criterion must be better than the quantity it judges (from b2-06), so the criterion for jitter belongs to the rows of the logic analyser, and the row of the timestamp log can only be written as 1.0 marks.
+
+**3.3 The filter window conflicts with the loop period: 100 / 20 = 5.0**
+
+Running a 100 ms average window on a 20 ms loop makes the loop lag: 100 / 20 = 5.0 is a computed multiple with no bar length (from b2-12). The window and the loop period are written on 2 rows; an upper bound and a reading are written on 2 rows, and an upper bound cannot be pushed onto an instrument (from b2-11).
+
+## 4. Figure and interaction
+
+<Figure name="loop-timing-jitter" />
+
+The figure draws 12 lines: item ① is the instrument's resolution unit and the statement that 2 rows cannot be merged, 4 items are criteria (item ② cannot be judged and items ③④⑤ can be judged), item ⑥ is the computed row so it has no bar length, item ⑦ is the average row with no bar length, item ⑧ is the attribution statement (the jitter goes to the resend and the execution to the time to reach position), item ⑨ is the discrete count and the test condition written on separate rows, item ⑩ is the statement that 2 rows must appear on this page at the same time, item ⑪ is the scale written as prose rather than a pixel count (and it states that the row order matches the item order of the caption and that the numbers within an item are in ascending order), item ⑫ is that the figure carries no number that is not in the caption. There are 4 bars: items ②③④⑤, drawn to scale with the numbers, so marks equal bar length, and the bar lengths are 12, 24, 48 and 192.
+
+## 5. The hands-on test
+
+<HandsOn />
+
+Run 1000 control cycles by the record table and draw the histogram: the row of processing time reads 200 µs (2.00 marks), the row of the resend path reads 400 µs (4.00 marks), the row of the tallest bar reads 1.6 ms (16.0 marks) and the row of the timestamp log reads 1 ms (1.0 marks, cannot be judged). Inject 1 resend every 100 frames on purpose, watch P95 move from 300 µs to 400 µs and verify that the attribution is written on the attribution row. If any 1 item does not match, attribute it to 1 chapter of this stage and write it on the attribution row, not in an adjective. This page must show the row that can be judged and the row that cannot be judged at the same time — that contrast is the judgement convention of this chapter, and the number of runs on the criterion row cannot be left out.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common pitfalls and troubleshooting
+
+- **Treating "the average of 18 ms satisfies 20 ms" as a pass**: when the average passes and P95 is over the bound, the control loop is already chasing the noise (from b2-12).
+- **Counting the resend as an execution failure or counting the execution as a resend**: these 2 attributions are written on 2 rows (from b2-15, from b4-14).
+- **Judging a reading of 1.0 marks as a pass**: the timestamp log reads 1 ms, which is exactly its resolution unit (from b2-06).
+- **Treating P95 as a criterion drawn on the figure**: it is a percentile with no instrument to give it marks, so that row on the figure has no bar length (from b2-12).
+- **Treating a 100 ms average window running on a 20 ms loop as free**: 100 / 20 = 5.0 is a computed multiple, so that row has no bar length (from b2-12).
+- **Writing the attribution of jitter and the measurement on 1 row**: the jitter goes to the resend and the execution to the time to reach position, so the attribution is written on another row (from b2-15).
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figure and the experiment on this page are self-made under CC BY 4.0; external links are signposts and summaries only, the original text is not reproduced. The content date of that external file is 2017-07-19 and its first upload is 2023-06-14, and the licence per the file page is CC BY-SA 4.0.

@@ -1,0 +1,97 @@
+---
+id: b4-15-power-for-six-servos
+title:
+  zh: "电源按瞬态算不按平均算；电压表给 0.01 V、电阻表给 0.1 Ω、电流表给 10 mA，电压表那行读 0.01 V（1.0 个格）判不出来，电阻表那行读 0.2 Ω（2.00 个格）判得出来，电流表那行读 10.0 个格与 13.0 个格判得出来，判定量 4.8 V 只能写成上界所以没有条长，3 台仪器是 3 行不能合并，图上 12 行"
+  en: "The Power Budget Is Computed on the Transient and Not on the Average: the Voltmeter Gives 0.01 V, the Ohmmeter Gives 0.1 Ω and the Ammeter Gives 10 mA, the Row of the Voltmeter Reads 0.01 V (1.0 Marks) and Cannot Be Judged, the Row of the Ohmmeter Reads 0.2 Ω (2.00 Marks) and Can Be Judged, the Rows of the Ammeter Read 10.0 Marks and 13.0 Marks and Can Be Judged, the Judged Quantity of 4.8 V Can Only Be Written as an Upper Bound So It Has No Bar Length, and 3 Instruments Are 3 Rows That Cannot Be Merged, and the Figure Draws 12 Lines"
+level: L2
+discipline: electrical-automation
+build: b4-gripper-arm
+stage: s5-serial-protocol
+prereqs: [b4-01-joint-servos-and-duty, b4-13-serial-frame-and-baud]
+media:
+  - name: power-budget-6-servos
+    type: svg
+    src: assets/svg/electrical-automation/power-budget-6-servos.svg
+    caption: "Item ①: the voltmeter gives 0.01 V, the ohmmeter gives 0.1 Ω and the ammeter gives 10 mA (the marks of a criterion come from the instrument that measures it); the reading is written row by row per instrument and cannot be merged. Item ②: the row of the voltmeter reads 0.01 V, which is 1.0 marks, and it is exactly equal to its resolution unit, so it cannot be judged. Item ③: the row of the ohmmeter reads 0.2 Ω, which is 2.00 marks, so it can be judged. Item ④: the row of the ammeter reads 10.0 marks, so it can be judged. Item ⑤: the row of the ammeter reads 13.0 marks, so it can be judged. Item ⑥: the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page. Item ⑦: the average row has no bar length and cannot be a criterion, because it only changes the spread and not the width of a step. Item ⑧: the attribution row cannot be merged with the measurement row, because the voltage drop goes to the line resistance and the reference point to the single-point connection, so that row has no bar length. Item ⑨: the discrete count and the test condition are written on separate rows, so they have no numbers and no bar length. Item ⑩: this page must show the row that can be judged and the row that cannot be judged at the same time. Item ⑪: the bar length is drawn to scale with the numbers, so marks equal bar length; the row order matches the item order of the caption, and the numbers within an item are written in ascending order. Item ⑫: the figure carries no number that is not in the caption and no chapter number."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/electrical-automation/b4-15-power-for-six-servos.json
+hands_on:
+  materials:
+    - "The voltmeter gives 0.01 V (from b1-04), the ohmmeter gives 0.1 Ω (from b2-09) and the ammeter gives 10 mA (from b1-05): these 3 instruments are 3 rows and cannot be merged (from b2-18)"
+    - "6 × 650 mA = 3.9 A is computed and written on the computed row with no bar length; by the ammeter it is 390 marks and drawn to scale it would need 4680 px and leave the frame, so that row can only be written on the record table (from b2-12)"
+    - "The record table has 4 fields (instrument, the quantity read, the marks, the number of runs) and 2 conditions (a line length of 200 mm and of 500 mm, and 5 seconds at rest); the discrete count and the test condition are written on separate rows (from b2-16)"
+    - "The criterion row writes 10 runs and 2 measurement points (the power end and the servo end); the judged quantity of 4.8 V is a document convention and can only be written as an upper bound, so it has no bar length (from b2-08)"
+  steps:
+    - "Write the criterion first: a criterion is a number plus the method of measuring plus the number of runs plus the measurement point, so the criterion row on this page writes 10 runs and 2 measurement points (from b2-16)."
+    - "The ohmmeter reads 0.2 Ω (2.00 marks, can be judged) and the voltmeter reads 0.01 V (1.0 marks, equal to its resolution unit, cannot be judged), and these 2 rows cannot be merged (from b2-18, from b2-06)."
+    - "The ammeter reads 100 mA at rest for a single joint (10.0 marks) and 130 mA at the start transient (13.0 marks), and the marks of these 2 rows are given by the ammeter (from b2-10)."
+    - "Compute by the intermediate value: 3.9 A × 0.2 Ω = 0.78 V, then 5 V − 0.78 V = 4.22 V, written on the computed row with no bar length (from b2-12)."
+    - "Rerun with the line changed from 200 mm to 500 mm: the same wire gauge gives a circuit of 0.5 Ω, which computes to 1.95 V and a terminal of 3.05 V, written on the computed row with no bar length (from b2-12, from b2-09)."
+    - "Write the average of 720 mA on the average row: 720 mA computes to 0.144 V, and an average only changes the spread and not the width of a step, so that row has no bar length (from b2-12)."
+  expected: "The row of the ohmmeter reads 0.2 Ω, which is 2.00 marks (can be judged); the rows of the ammeter read 10.0 marks and 13.0 marks (can be judged); the row of the voltmeter reads 0.01 V, which is 1.0 marks (equal to its resolution unit, so it cannot be judged); 3.9 A, 390 marks, 0.78 V, 4.22 V, 1.95 V, 3.05 V and 0.144 V are all computed quantities, so those rows have no bar length (from b2-12); the judged quantity of 4.8 V can only be written as an upper bound, so it has no bar length (from b2-08). This page must show the row that can be judged and the row that cannot be judged at the same time. The 1 figure draws 12 lines, of which 4 rows have a bar length, and the bar lengths are 12, 24, 120 and 156."
+pitfalls:
+  - "Treating the 500 mA of a USB port as the supply for the servo bank: after the current limit it is a brownout and not a blown fuse, and 500 mA against 3.9 A differs by 3400 mA, written on the computed row with no bar length (from b1-05, from b2-12)."
+  - "Treating the average of 720 mA as the supply criterion: an average only changes the spread and not the width of a step, so the start transient must be computed on the 650 mA of a stalled servo (from b2-12)."
+  - "Judging a reading of 1.0 marks as a pass: the voltmeter reads 0.01 V, which is exactly its resolution unit (from b2-06)."
+  - "Treating the judged quantity of 4.8 V as a criterion: it is a document convention and can only be written as an upper bound (from b2-08), so that row has no bar length."
+  - "Writing the 2 measurement points on 1 row: the power end and the servo end are 2 numbers of the same circuit, so they are written on 2 rows and the reference point goes to the single-point connection (from b2-18, from b2-15)."
+  - "Drawing the 390 marks to scale on the figure: drawn to scale it would need 4680 px and leave the frame, so that row can only be written on the record table (from b2-12)."
+citations:
+  - title: "Test of motor using arduino（Wikimedia Commons 文件页 · Wfalak · 单个电机加控制板的实测——电流写在读数行、压降写在算出来的行，读数行与算出来的行不能合并，参考点写在测试条件行）"
+    url: https://commons.wikimedia.org/wiki/File:Test_of_motor_using_arduino.ogv
+    license: CC BY-SA 3.0
+status: published
+updated: 2026-12-04
+---
+
+## 1. One-sentence concept
+
+The power budget is computed on the transient and not on the average: 6 × 650 mA = 3.9 A is a ledger entry, so it is written on the computed row with no bar length. The marks of a criterion come from the instrument that measures it: the voltmeter gives 0.01 V, the ohmmeter gives 0.1 Ω and the ammeter gives 10 mA (from b1-04, from b2-09, from b1-05). The row of the voltmeter reads 0.01 V and is 1.0 marks — it is exactly equal to its resolution unit, so it cannot be judged (from b2-06) — while the row of the ohmmeter reads 0.2 Ω and is 2.00 marks, and the rows of the ammeter read 10.0 marks and 13.0 marks and can be judged. These 3 instruments are 3 rows and cannot be merged (from b2-18). This page must show the row that can be judged and the row that cannot be judged at the same time. The 1 figure draws 12 lines.
+
+## 2. Why learn it
+
+Carried from b2-10 (the marks of a criterion come from the instrument that measures it) is applied to the 4 reading rows: the ohmmeter gives 0.1 Ω, so 0.2 Ω is 2.00 marks; the ammeter gives 10 mA, so 100 mA is 10.0 marks and 130 mA is 13.0 marks; the voltmeter gives 0.01 V, so 0.01 V is 1.0 marks. Carried from b2-06 (being equal to 1 mark is not judged) is applied to the row of the voltmeter — a reading of 1.0 marks cannot judge a voltage drop. Carried from b2-12 is applied to 3.9 A, 390 marks, 0.78 V, 4.22 V, 1.95 V, 3.05 V, 0.144 V and 3400 mA: all of them are computed from quantities written on this page, so those rows have no bar length. Carried from b2-08 is applied to the judged quantity of 4.8 V — it is a document convention and can only be written as an upper bound, so it has no bar length. Carried from b2-15 (the attribution is written on 2 rows) is applied to "the voltage drop goes to the line resistance and the reference point to the single-point connection". Carried from b2-16 (the criterion row must write the number of runs) is applied to 10 runs and 2 measurement points. The order of rounding stays as it was (multiply first, then round, keep the intermediate value to four places, display three): 3.9 × 0.2 = 0.78, the intermediate value to four places is 0.7800, displayed as 0.78 V; 5 − 0.78 = 4.22, displayed as 4.22 V; 720 mA × 0.2 Ω = 144 mV = 0.144 V, the intermediate value to four places is 0.1440, displayed as 0.144 V; 3900 mA / 10 mA = 390.0, displayed as 390 marks; the 4.22 V computed from the displayed values and the 4.2200 computed from the intermediate value agree in the 3rd place, so the total on this page is computed from the quantities written on this page (from b2-03).
+
+## 3. Core concepts
+
+**3.1 The transient and the average are 2 ledgers**
+
+6 × 650 mA = 3.9 A is the stalled convention and the average of 720 mA is another ledger: 720 mA computes to 0.144 V, written on the average row with no bar length, because an average only changes the spread and not the width of a step (from b2-12). The supply criterion is taken on the transient row and not on the average row.
+
+**3.2 A single reference point: 2 measurement points on 2 rows**
+
+The power end and the servo end are 2 numbers of the same circuit, so they are written on 2 rows and cannot be merged (from b2-18). The reference point goes to the single-point connection — the power ground and the signal ground allow 1 connection point only, so it is written on the attribution row with no bar length (from b2-15). The judged quantity of 4.8 V can only be written as an upper bound (from b2-08), and no instrument gives it marks, so the line row has no bar length; the upper bound and the reading are written on 2 rows, and an upper bound cannot be pushed onto an instrument (from b2-11).
+
+**3.3 Rerunning the line length: 0.5 Ω and 1.95 V**
+
+The 0.2 Ω of b2-09 is a line of 200 mm; when the line length is changed to 500 mm it reads 0.5 Ω, which computes to 1.95 V and a terminal of 3.05 V, written on the computed row with no bar length (from b2-12). The test condition row writes the line length, 5 seconds at rest and 10 runs, and it carries no reading, so that row on the figure has no bar length (from b2-16).
+
+## 4. Figure and interaction
+
+<Figure name="power-budget-6-servos" />
+
+The figure draws 12 lines: item ① is the instrument's resolution unit and the statement that 3 rows cannot be merged, 4 items are criteria (item ② cannot be judged and items ③④⑤ can be judged), item ⑥ is the computed row so it has no bar length, item ⑦ is the average row with no bar length, item ⑧ is the attribution statement (the voltage drop goes to the line resistance and the reference point to the single-point connection), item ⑨ is the discrete count and the test condition written on separate rows, item ⑩ is the statement that 2 rows must appear on this page at the same time, item ⑪ is the scale written as prose rather than a pixel count (and it states that the row order matches the item order of the caption and that the numbers within an item are in ascending order), item ⑫ is that the figure carries no number that is not in the caption. There are 4 bars: items ②③④⑤, drawn to scale with the numbers, so marks equal bar length, and the bar lengths are 12, 24, 120 and 156.
+
+## 5. The hands-on test
+
+<HandsOn />
+
+Run 10 runs by the record table: load all 6 joints into a stall and read once at the power end and once at the servo end (write the reference point clearly); the ohmmeter reads 0.2 Ω (2.00 marks), the ammeter reads 100 mA at rest for 1 joint (10.0 marks) and 130 mA at the start transient (13.0 marks), and the voltmeter reads 0.01 V (1.0 marks, cannot be judged). Change the line from 200 mm to 500 mm and rerun, and verify that the predictions of 1.95 V and 3.05 V are written on the computed row. If any 1 item does not match, attribute it to 1 chapter of this stage and write it on the attribution row, not in an adjective. This page must show the row that can be judged and the row that cannot be judged at the same time — that contrast is the judgement convention of this chapter, and the number of runs on the criterion row cannot be left out.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common pitfalls and troubleshooting
+
+- **Treating the 500 mA of a USB port as the supply for 6 servos**: after the current limit it is a brownout and not a blown fuse, and 500 mA against 3.9 A differs by 3400 mA, written on the computed row with no bar length (from b1-05, from b2-12).
+- **Treating the average of 720 mA as the supply criterion**: an average only changes the spread and not the width of a step, so the start transient must be computed on the 650 mA of a stalled servo (from b2-12).
+- **Judging a reading of 1.0 marks as a pass**: the voltmeter reads 0.01 V, which is exactly its resolution unit (from b2-06).
+- **Treating the judged quantity of 4.8 V as a criterion**: it is a document convention and can only be written as an upper bound (from b2-08), so that row has no bar length.
+- **Writing the 2 measurement points on 1 row**: the power end and the servo end are 2 numbers of the same circuit, so they are written on 2 rows and the reference point goes to the single-point connection (from b2-18, from b2-15).
+- **Drawing the 390 marks to scale on the figure**: drawn to scale it would need 4680 px and leave the frame, so that row can only be written on the record table (from b2-12).
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figure and the experiment on this page are self-made under CC BY 4.0; external links are signposts and summaries only, the original text is not reproduced. The content date of that external file is 2011-12-11 and its first upload is 2011-12-12, and the licence per the file page is CC BY-SA 3.0.

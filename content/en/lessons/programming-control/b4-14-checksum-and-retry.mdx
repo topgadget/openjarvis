@@ -1,0 +1,97 @@
+---
+id: b4-14-checksum-and-retry
+title:
+  zh: "错误分类靠 4 条计数线分开写；事件计数器给 1 次，无回应那行读 1 次（1.0 个格）判不出来，回应不符那行读 2 次（2.00 个格）判得出来，执行超时那行读 5 次（5.00 个格）判得出来，校验错那行读 10 次（10.0 个格）判得出来，重发归链路、超时归执行，归因行不能与测量行合并，图上 12 行"
+  en: "The Error Classification Is Written as 4 Counting Lines Kept Apart: the Event Counter Gives 1 Count, the No-Reply Row Reads 1 Count (1.0 Marks) and Cannot Be Judged, the Mismatch Row Reads 2 Counts (2.00 Marks) and Can Be Judged, the Execution-Timeout Row Reads 5 Counts (5.00 Marks) and Can Be Judged, the Checksum-Error Row Reads 10 Counts (10.0 Marks) and Can Be Judged, the Resend Goes to the Link and the Timeout to the Execution, and the Attribution Row Cannot Be Merged with the Measurement Row, and the Figure Draws 12 Lines"
+level: L2
+discipline: programming-control
+build: b4-gripper-arm
+stage: s5-serial-protocol
+prereqs: [b4-13-serial-frame-and-baud]
+media:
+  - name: checksum-vs-actuation
+    type: svg
+    src: assets/svg/programming-control/checksum-vs-actuation.svg
+    caption: "Item ①: the event counter gives 1 count (registered new in this batch, it governs the counting row); the reading is written row by row per instrument and cannot be merged. Item ②: the no-reply row reads 1 count, which is 1.0 marks, and it is exactly equal to its resolution unit, so it cannot be judged. Item ③: the mismatch row reads 2 counts, which is 2.00 marks, so it can be judged. Item ④: the execution-timeout row reads 5 counts, which is 5.00 marks, so it can be judged. Item ⑤: the checksum-error row reads 10 counts, which is 10.0 marks, so it can be judged. Item ⑥: the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page. Item ⑦: the average row has no bar length and cannot be a criterion, because it only changes the spread and not the width of a step. Item ⑧: the attribution row cannot be merged with the measurement row, because the checksum error goes to the receiver and the execution timeout to the mechanics, so that row has no bar length. Item ⑨: the discrete count and the test condition are written on separate rows, so they have no numbers and no bar length. Item ⑩: this page must show the row that can be judged and the row that cannot be judged at the same time. Item ⑪: the bar length is drawn to scale with the numbers, so marks equal bar length; the row order matches the item order of the caption, and the numbers within an item are written in ascending order. Item ⑫: the figure carries no number that is not in the caption and no chapter number."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/programming-control/b4-14-checksum-and-retry.json
+hands_on:
+  materials:
+    - "The event counter gives 1 count (registered new in this batch, it governs the counting row); the counting row and the measurement row are written separately and cannot be merged (from b2-10)"
+    - "4 counting lines take 1 field each (checksum error, no reply, mismatch, execution timeout); they are discrete counts with no spread, so the criterion is written on the number of counts (from b2-16)"
+    - "The record table has 4 fields (instrument, the quantity read, the marks, the number of runs) and 2 conditions (10 injected bad frames and 5 injected unreachable states); the discrete count and the test condition are written on separate rows (from b2-16)"
+    - "The criterion row writes 1000 runs and the denominator; the 18 counts added from the 4 counting lines are written on the computed row with no bar length (from b2-12)"
+  steps:
+    - "Write the criterion first: a criterion is a number plus the method of measuring plus the number of runs plus the denominator, so the criterion row on this page writes 1000 runs (from b2-16)."
+    - "Run 1000 commands with 10 injected bad frames and 5 injected unreachable states: the checksum-error row reads 10 counts, which is 10.0 marks (can be judged), and the execution-timeout row reads 5 counts, which is 5.00 marks (can be judged) (from b2-10)."
+    - "Merge 1 counting line into another and see what it cannot read: the mismatch row reads 2 counts, which is 2.00 marks (can be judged), and the no-reply row reads 1 count, which is 1.0 marks and exactly equal to its resolution unit, so it cannot be judged (from b2-06, from b2-18)."
+    - "Write the stop upper bound as 3 counts: an upper bound can only be written as an upper bound and cannot be a criterion, so that row has no bar length (from b2-08)."
+    - "Compute the time window by the intermediate value: 1.2 ms + 15 ms + 3.8 ms = 20.0 ms, written on the computed row with no bar length (from b2-12)."
+    - "Write the 1 byte checksum and the 4 byte CRC on 2 rows: 1 / 256 and 1 / 65536 are computed miss rates, so that row has no bar length (from b2-12)."
+  expected: "The checksum-error row reads 10 counts, which is 10.0 marks (can be judged); the execution-timeout row reads 5 counts, which is 5.00 marks (can be judged); the mismatch row reads 2 counts, which is 2.00 marks (can be judged); the no-reply row reads 1 count, which is 1.0 marks (equal to its resolution unit, so it cannot be judged); the 18 counts added from the 4 counting lines are written on the computed row with no bar length (from b2-12); 1000 runs is the denominator and is written on the criterion row. This page must show the row that can be judged and the row that cannot be judged at the same time. The 1 figure draws 12 lines, of which 4 rows have a bar length, and the bar lengths are 12, 24, 60 and 120."
+pitfalls:
+  - "Retransmitting a checksum failure as if it were an execution failure: the data itself is wrong, so resending the same content is meaningless, and this item goes to the receiver and not to the mechanics (from b2-15)."
+  - "Treating a failure rate of 1% as a criterion: without the denominator and the classification it is not a criterion, so the denominator of 1000 runs and the numerator of 18 counts must both be written on the criterion row (from b2-01, from b2-16)."
+  - "Judging a reading of 1.0 marks as a pass: the no-reply row reads 1 count, which is exactly equal to the resolution unit of the event counter (from b2-06)."
+  - "Treating the stop bound of 3 consecutive counts as a criterion: an upper bound can only be written as an upper bound (from b2-08), so that row has no bar length."
+  - "Counting the resend as an execution failure: the resend goes to the link and the execution to the mechanics, so these 2 attributions are written on 2 rows (from b2-15)."
+  - "Writing the 1 byte checksum and the 4 byte CRC on 1 row: 1 / 256 and 1 / 65536 are computed miss rates with no bar length, so they are written on 2 rows (from b2-12)."
+citations:
+  - title: "Internet Packet Switching Animation（Wikimedia Commons 文件页 · BWenk · 分组交换的动画——每个分组单独计数，链路与执行分行写、不能合并，所以错误分类不能合成一个失败率）"
+    url: https://commons.wikimedia.org/wiki/File:Internet_Packet_Switching_Animation.ogg
+    license: CC BY-SA 4.0
+status: published
+updated: 2026-12-04
+---
+
+## 1. One-sentence concept
+
+The error classification is written as 4 counting lines kept apart: the event counter gives 1 count, so the no-reply row reads 1 count and is 1.0 marks — it is exactly equal to its resolution unit, so it cannot be judged (from b2-06) — while the mismatch row reads 2 counts (2.00 marks), the execution-timeout row reads 5 counts (5.00 marks) and the checksum-error row reads 10 counts (10.0 marks), and those 3 can be judged. The resend solves the link and the timeout solves the execution, so these 2 criteria cannot be merged into a failure rate — merged, there is no denominator. This page must show the row that can be judged and the row that cannot be judged at the same time. The 1 figure draws 12 lines.
+
+## 2. Why learn it
+
+Carried from b2-10 (the marks of a criterion come from the instrument that measures it) is applied to the 4 counting lines: the event counter gives 1 count, so 1 count is 1.0 marks, 2 counts are 2.00 marks, 5 counts are 5.00 marks and 10 counts are 10.0 marks. Carried from b2-06 (being equal to 1 mark is not judged) is applied to the no-reply row. Carried from b2-12 is applied to the 18 counts, the 1.8%, the 1 / 256, the 1 / 65536 and the 20.0 ms: all of them are computed from quantities written on this page, so those rows have no bar length. Carried from b2-08 is applied to the stop bound of 3 counts and to the miss rate — an upper bound can only be written as an upper bound, so it has no bar length. Carried from b2-15 (the attribution is written on 2 rows) is applied to "the checksum error goes to the receiver and the execution timeout to the mechanics". Carried from b2-16 (the criterion row must write the number of runs) is applied to 1000 runs, and a criterion is a number plus the method of measuring plus the number of runs plus the denominator. The order of rounding stays as it was (multiply first, then round, keep the intermediate value to four places, display three): 18 / 1000 = 0.018, the intermediate value to four places is 0.0180, displayed as 1.8%; 1 / 256 = 0.0039063, the intermediate value to four places is 0.0039, displayed as 0.39% (from b2-03).
+
+## 3. Core concepts
+
+**3.1 The checksum turns "agreement" into a countable criterion**
+
+A 1 byte checksum computed over 256 values gives 1 / 256 = 0.0039063, the intermediate value to four places is 0.0039, displayed as 0.39% (from b2-03); a 4 byte CRC computed over 65536 values gives 1 / 65536, which is 256 times smaller than the first. These 2 miss rates have no instrument to give them marks, so they are written on the computed row with no bar length (from b2-12), while the 10 counts are a reading given by the event counter and have a bar length (from b2-10).
+
+**3.2 The resend and the timeout are 2 sets of logic: different denominators**
+
+The resend solves the link and the timeout solves the execution, so these 2 criteria are written on 2 rows and cannot be merged (from b2-15). The time window is computed from the quantities written on this page: 1.2 ms (from b4-13) + 15 ms to reach position + 3.8 ms of margin = 20.0 ms (from b2-12), written on the computed row with no bar length; 20.0 ms is the loop budget of b4-16, so it is a convention rather than a reading.
+
+**3.3 The stop upper bound: N consecutive failures must be reported rather than retransmitted for ever**
+
+3 consecutive failures stop the machine — 3 is an upper bound written into the document (from b2-08), it is not a reading, so that row has no bar length; the criteria are the 4 rows of counts the event counter gives. The upper bound and the reading are written on 2 rows, and an upper bound cannot be pushed onto an instrument (from b2-11).
+
+## 4. Figure and interaction
+
+<Figure name="checksum-vs-actuation" />
+
+The figure draws 12 lines: item ① is the instrument's resolution unit and the statement that 2 rows cannot be merged, 4 items are criteria (item ② cannot be judged and items ③④⑤ can be judged), item ⑥ is the computed row so it has no bar length, item ⑦ is the average row with no bar length, item ⑧ is the attribution statement (the checksum error goes to the receiver and the execution timeout to the mechanics), item ⑨ is the discrete count and the test condition written on separate rows, item ⑩ is the statement that 2 rows must appear on this page at the same time, item ⑪ is the scale written as prose rather than a pixel count (and it states that the row order matches the item order of the caption and that the numbers within an item are in ascending order), item ⑫ is that the figure carries no number that is not in the caption. There are 4 bars: items ②③④⑤, drawn to scale with the numbers, so marks equal bar length, and the bar lengths are 12, 24, 60 and 120.
+
+## 5. The hands-on test
+
+<HandsOn />
+
+Run 1000 runs by the record table with 10 injected bad frames and 5 injected unreachable states, and each of the 4 counting lines reads 1 count: the checksum-error row reads 10 counts (10.0 marks), the execution-timeout row reads 5 counts (5.00 marks), the mismatch row reads 2 counts (2.00 marks) and the no-reply row reads 1 count (1.0 marks, cannot be judged). Merge 1 counting line into another on purpose and see which 1 number cannot be read, and write the verification of the attribution on the attribution row. If any 1 item does not match, attribute it to 1 chapter of this stage and write it on the attribution row, not in an adjective. This page must show the row that can be judged and the row that cannot be judged at the same time — that contrast is the judgement convention of this chapter, and the number of runs on the criterion row cannot be left out.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common pitfalls and troubleshooting
+
+- **Retransmitting a checksum failure as if it were an execution failure**: the data itself is wrong, so resending the same content is meaningless, and this item goes to the receiver (from b2-15).
+- **Treating a failure rate of 1% as a criterion**: without the denominator and the classification it is not a criterion, so the denominator of 1000 runs and the numerator of 18 counts must both be written on the criterion row (from b2-01, from b2-16).
+- **Judging a reading of 1.0 marks as a pass**: the no-reply row reads 1 count, which is exactly equal to its resolution unit (from b2-06).
+- **Treating the stop bound of 3 consecutive counts as a criterion**: an upper bound can only be written as an upper bound (from b2-08), so that row has no bar length.
+- **Counting the resend as an execution failure**: the resend goes to the link and the execution to the mechanics, so these 2 attributions are written on 2 rows (from b2-15).
+- **Writing the 1 byte checksum and the 4 byte CRC on 1 row**: 1 / 256 and 1 / 65536 are computed miss rates with no bar length, so they are written on 2 rows (from b2-12).
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figure and the experiment on this page are self-made under CC BY 4.0; external links are signposts and summaries only, the original text is not reproduced. The content date of that external file and its first upload are both 2022-12-12, and the licence per the file page is CC BY-SA 4.0.

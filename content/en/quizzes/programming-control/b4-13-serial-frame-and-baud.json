@@ -1,0 +1,83 @@
+{
+  "lesson": "b4-13-serial-frame-and-baud",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why is the criterion 1.2 ms and not the computed 1.22 ms?",
+      "options": [
+        "Because 1.22 ms is a displayed value (from b2-03)",
+        "Because 1.2 ms is the reading the logic analyser gives (12.0 marks), while 1.22 ms is computed and has no bar length (from b2-12)",
+        "Because 1000 frames are written on the criterion row (from b2-16)",
+        "Because the timestamp log gives 1 ms (from b4-13)"
+      ],
+      "answer": 1,
+      "explain": "The marks come from the instrument that measures it (from b2-10 and from b2-12): the logic analyser gives 100 µs, so 1.2 ms is 12.0 marks, while 1.22 ms is computed from the quantities written on this page, so that row has no bar length.",
+      "focus": "the criterion is the 1 reading the instrument gives"
+    },
+    {
+      "id": "q2",
+      "question": "The row of the timestamp log reads 1 ms — why cannot it be judged?",
+      "options": [
+        "Because 1.0 marks is exactly its resolution unit (from b2-06)",
+        "Because the logic analyser gives 100 µs (from b4-13)",
+        "Because 1000 frames are written on the criterion row (from b2-16)",
+        "Because the row of the reply reads 0.4 ms, which is 4.00 marks"
+      ],
+      "answer": 0,
+      "explain": "Being equal to 1 mark is not judged (from b2-06), and the resolution of a criterion must be better than the quantity it judges.",
+      "focus": "equal to 1 mark is not judged"
+    },
+    {
+      "id": "q3",
+      "question": "Why does 10 bit per character make the baud rate an upper bound rather than a throughput?",
+      "options": [
+        "Because 14 bytes are written on the record table (from b2-12)",
+        "Because the row of the reply reads 0.4 ms, which is 4.00 marks",
+        "Because 1000 frames are written on the criterion row (from b2-16)",
+        "Because 10 bit carries 8 data bits, so 10 / 8 = 1.25 is a computed multiple and that row has no bar length (from b2-12)"
+      ],
+      "answer": 3,
+      "explain": "The stop bit is overhead: 10 / 8 = 1.25 is computed from the quantities written on this page, so that row has no bar length (from b2-12).",
+      "focus": "a computed multiple has no bar length"
+    },
+    {
+      "id": "q4",
+      "question": "Why is the same 1 ms written on 2 rows?",
+      "options": [
+        "Because 1000 frames are written on the criterion row (from b2-16)",
+        "Because 1.2 ms is 12.0 marks (from b2-10)",
+        "Because the same reading on 2 instruments is 2 rows: 1.0 marks and 10.0 marks (from b2-18)",
+        "Because 4096 / 256 = 16.0 (from b4-02)"
+      ],
+      "answer": 2,
+      "explain": "Carried from b2-18: the same reading on 2 instruments is 2 rows and cannot be merged, so the marks of that row are given by the instrument (from b2-10).",
+      "focus": "the same reading on 2 instruments is 2 rows"
+    },
+    {
+      "id": "q5",
+      "question": "Why can 6% only be written as an upper bound?",
+      "options": [
+        "Because 6% is a document convention and cannot be a criterion, so that row has no bar length (from b2-08)",
+        "Because 6.08% is the display of 1.2153 / 20 and a displayed value is the criterion (from b2-03)",
+        "Because the logic analyser gives 100 µs (from b4-13)",
+        "Because 1000 frames are written on the criterion row (from b2-16)"
+      ],
+      "answer": 0,
+      "explain": "An upper bound can only be written as an upper bound (from b2-08) and cannot be pushed onto an instrument (from b2-11).",
+      "focus": "an upper bound can only be written as an upper bound"
+    },
+    {
+      "id": "q6",
+      "question": "Why is 16.0 written on the computed row with no bar length?",
+      "options": [
+        "Because 4096 is a count of steps (from b2-02)",
+        "Because 4096 / 256 = 16.0 is computed from the quantities written on this page and no instrument gives it marks (from b2-12)",
+        "Because the logic analyser gives 100 µs (from b4-13)",
+        "Because the criterion row writes 1000 frames (from b2-16)"
+      ],
+      "answer": 1,
+      "explain": "The computed row has no bar length and cannot be a criterion (from b2-12).",
+      "focus": "a computed quantity has no instrument to give it marks"
+    }
+  ]
+}

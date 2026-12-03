@@ -1,0 +1,83 @@
+{
+  "lesson": "b4-14-checksum-and-retry",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why are the 18 counts written on the computed row with no bar length?",
+      "options": [
+        "Because the criterion row writes 1000 runs (from b2-16)",
+        "Because the event counter gives 1 count (from b4-14)",
+        "Because the 18 counts are added from the 4 counting lines written on this page and no instrument gives them marks (from b2-12)",
+        "Because 1.0 marks is exactly equal to the resolution unit (from b2-06)"
+      ],
+      "answer": 2,
+      "explain": "The computed row has no bar length and cannot be a criterion (from b2-12): the 10 counts, 5 counts, 2 counts and 1 count of the 4 lines are readings given by an instrument, and the added 18 counts are not.",
+      "focus": "a computed total has no bar length"
+    },
+    {
+      "id": "q2",
+      "question": "Why cannot the 1 count of the no-reply row be judged?",
+      "options": [
+        "Because 1000 runs are written on the criterion row (from b2-16)",
+        "Because the event counter gives 1 count (from b4-14)",
+        "Because the checksum-error row reads 10 counts, which is 10.0 marks",
+        "Because 1 count is 1.0 marks and is exactly equal to the resolution unit (from b2-06)"
+      ],
+      "answer": 3,
+      "explain": "Being equal to 1 mark is not judged (from b2-06): 1 count is both a reading and 1.0 marks.",
+      "focus": "equal to 1 mark is not judged"
+    },
+    {
+      "id": "q3",
+      "question": "Why does a checksum failure go to the receiver rather than to the mechanics?",
+      "options": [
+        "Because the data itself is wrong, so resending the same content is meaningless, and this item goes to the receiver (from b2-15)",
+        "Because the execution timeout goes to the mechanics, so the checksum error goes to the mechanics too (from b2-15)",
+        "Because the 18 counts added from the 4 counting lines have no bar length (from b2-12)",
+        "Because the criterion row writes 1000 runs (from b2-16)"
+      ],
+      "answer": 0,
+      "explain": "The attribution is written on 2 rows and cannot be merged with the measurement row (from b2-15), so the attribution row has no bar length.",
+      "focus": "the attribution row cannot be merged with the measurement row"
+    },
+    {
+      "id": "q4",
+      "question": "Why can the stop bound of 3 consecutive failures not be a criterion?",
+      "options": [
+        "Because the 3 counts are a reading given by an instrument (from b2-10)",
+        "Because 3 is an upper bound written into the document and can only be written as an upper bound, so that row has no bar length (from b2-08)",
+        "Because 1000 runs is the denominator (from b2-16)",
+        "Because 1 / 256 and 1 / 65536 are computed miss rates (from b2-12)"
+      ],
+      "answer": 1,
+      "explain": "An upper bound can only be written as an upper bound (from b2-08) and cannot be pushed onto an instrument (from b2-11).",
+      "focus": "an upper bound can only be written as an upper bound"
+    },
+    {
+      "id": "q5",
+      "question": "Why is a failure rate of 1% not a criterion?",
+      "options": [
+        "Because 1% is a displayed value (from b2-03)",
+        "Because 1000 runs are written on the criterion row (from b2-16)",
+        "Because the 18 counts are written on the computed row (from b2-12)",
+        "Because a criterion is a number plus the method of measuring plus the number of runs plus the denominator, so the denominator of 1000 runs and the numerator of 18 counts must both be written on the criterion row (from b2-01, from b2-16)"
+      ],
+      "answer": 3,
+      "explain": "18 / 1000 = 0.018, the intermediate value to four places is 0.0180, displayed as 1.8% (from b2-03, from b2-16).",
+      "focus": "the criterion row must write the number of runs and the denominator"
+    },
+    {
+      "id": "q6",
+      "question": "Why are the 1 byte checksum and the 4 byte CRC written on 2 rows?",
+      "options": [
+        "Because 1 / 256 is a reading given by an instrument (from b2-10)",
+        "Because 65536 is a count (from b2-02)",
+        "Because 1 / 256 and 1 / 65536 are computed miss rates with no instrument to give them marks, so that row has no bar length (from b2-12)",
+        "Because each of the 4 counting lines reads 1 count (from b2-16)"
+      ],
+      "answer": 2,
+      "explain": "The computed row has no bar length and cannot be a criterion (from b2-12), while the 10 counts are a reading given by the event counter and have a bar length (from b2-10).",
+      "focus": "a computed miss rate has no bar length"
+    }
+  ]
+}

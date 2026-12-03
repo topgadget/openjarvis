@@ -1,0 +1,83 @@
+{
+  "lesson": "b4-16-loop-rate-and-latency",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why is P95 written in the text and not on the figure, so it has no bar length?",
+      "options": [
+        "Because it is a percentile and no instrument gives it marks (from b2-12)",
+        "Because the criterion row writes 1000 runs (from b2-16)",
+        "Because the row of the resend path reads 4.00 marks (from b2-10)",
+        "Because the timestamp log gives 1 ms (from b4-13)"
+      ],
+      "answer": 0,
+      "explain": "A percentile has no instrument to give it marks, so that row on the figure has no bar length (from b2-12); the 4 rows with a bar length on the figure are all the 4 rows given by an instrument.",
+      "focus": "a percentile has no bar length"
+    },
+    {
+      "id": "q2",
+      "question": "Why is the average of 18 ms satisfying 20 ms not a pass?",
+      "options": [
+        "Because the criterion row writes 1000 runs (from b2-16)",
+        "Because 100 / 20 = 5.0 is a computed multiple (from b2-12)",
+        "Because P95 is 300 µs (from b2-12)",
+        "Because the average row has no bar length and cannot be a criterion, because it only changes the spread and not the width of a step (from b2-12)"
+      ],
+      "answer": 3,
+      "explain": "The average row has no bar length and cannot be a criterion (from b2-12); the criterion is the 4 rows given by an instrument, so when the average passes and P95 is over the bound the control loop is already chasing the noise.",
+      "focus": "the average row has no bar length"
+    },
+    {
+      "id": "q3",
+      "question": "Why is the same 1 ms written on 2 rows?",
+      "options": [
+        "Because the resolution of a criterion must be better than the quantity it judges (from b2-06)",
+        "Because 1.0 marks and 10.0 marks are 2 rows given by 2 instruments and cannot be merged (from b2-18)",
+        "Because the row of processing time reads 2.00 marks (from b2-10)",
+        "Because 20.0 is a computed total (from b2-12)"
+      ],
+      "answer": 1,
+      "explain": "Carried from b2-18: the same reading on 2 instruments is 2 rows; carried from b2-06 the row of the timestamp log can only be written as 1.0 marks.",
+      "focus": "the same reading on 2 instruments is 2 rows"
+    },
+    {
+      "id": "q4",
+      "question": "Why are the 4 components of the 20 ms budget written on the computed row with no bar length?",
+      "options": [
+        "Because the criterion row writes 1000 runs (from b2-16)",
+        "Because the upper bound of 4.6 ms for jitter can only be written as an upper bound (from b2-08)",
+        "Because 15.4 and 20.0 are computed from the quantities written on this page and no instrument gives them marks (from b2-12)",
+        "Because the row of the tallest bar reads 1.6 ms, which is 16.0 marks (from b2-10)"
+      ],
+      "answer": 2,
+      "explain": "The computed row has no bar length and cannot be a criterion (from b2-12); an upper bound can only be written as an upper bound (from b2-08) and cannot be pushed onto an instrument (from b2-11).",
+      "focus": "the computed row has no bar length"
+    },
+    {
+      "id": "q5",
+      "question": "After 1 resend is injected every 100 frames, on which row is the attribution of the jitter written?",
+      "options": [
+        "On the measurement row (from b2-10)",
+        "On the test condition row (from b2-16)",
+        "On the computed row (from b2-12)",
+        "On the attribution row, which cannot be merged with the measurement row (from b2-15)"
+      ],
+      "answer": 3,
+      "explain": "Carried from b2-15: the attribution is written on 2 rows with no bar length; P95 going from 300 µs to 400 µs is written in the text and not on the figure (from b2-12).",
+      "focus": "the attribution row cannot be merged with the measurement row"
+    },
+    {
+      "id": "q6",
+      "question": "Why does the 100 ms average window running on a 20 ms loop give 5.0 with no bar length?",
+      "options": [
+        "Because 100 / 20 = 5.0 is computed from the quantities written on this page and no instrument gives it marks (from b2-12)",
+        "Because the window is written on the test condition row and carries no reading (from b2-16)",
+        "Because 5.0 is a reading given by an instrument (from b2-10)",
+        "Because 1000 is the denominator (from b2-16)"
+      ],
+      "answer": 0,
+      "explain": "A computed multiple has no bar length and cannot be a criterion (from b2-12); the window and the loop period are written on 2 rows (from b2-18).",
+      "focus": "a computed multiple has no bar length"
+    }
+  ]
+}

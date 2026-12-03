@@ -1,0 +1,83 @@
+{
+  "lesson": "b4-15-power-for-six-servos",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why is the supply criterion taken on the transient row and not on the average row?",
+      "options": [
+        "Because 3.9 A is written on the computed row (from b2-12)",
+        "Because the ammeter gives 10 mA (from b1-05)",
+        "Because the judged quantity of 4.8 V can only be written as an upper bound (from b2-08)",
+        "Because the average row has no bar length and cannot be a criterion, because it only changes the spread and not the width of a step (from b2-12)"
+      ],
+      "answer": 3,
+      "explain": "The average of 720 mA computes to 0.144 V and is written on the average row with no bar length (from b2-12), while the marks of the transient row are given by the ammeter and have a bar length (from b2-10).",
+      "focus": "the average row has no bar length"
+    },
+    {
+      "id": "q2",
+      "question": "The row of the voltmeter reads 0.01 V — why cannot it be judged?",
+      "options": [
+        "Because 0.2 Ω is a reading given by the ohmmeter (from b2-09)",
+        "Because 0.01 V is 1.0 marks and is exactly equal to its resolution unit (from b2-06)",
+        "Because 3.9 A is written on the computed row (from b2-12)",
+        "Because the criterion row writes 10 runs and 2 measurement points (from b2-16)"
+      ],
+      "answer": 1,
+      "explain": "Being equal to 1 mark is not judged (from b2-06): 0.01 V is both a reading and 1.0 marks.",
+      "focus": "equal to 1 mark is not judged"
+    },
+    {
+      "id": "q3",
+      "question": "Why is 3.9 A written on the computed row with no bar length?",
+      "options": [
+        "Because 3.9 A is computed from 6 × 650 mA and no instrument gives it marks (from b2-12)",
+        "Because the ammeter gives 10 mA, so 100 mA is 10.0 marks (from b2-10)",
+        "Because the judged quantity of 4.8 V can only be written as an upper bound (from b2-08)",
+        "Because 390 marks drawn to scale would need 4680 px and leave the frame (from b2-12)"
+      ],
+      "answer": 0,
+      "explain": "The computed row has no bar length and cannot be a criterion (from b2-12), so the 390 marks can only be written on the record table.",
+      "focus": "a computed quantity has no instrument to give it marks"
+    },
+    {
+      "id": "q4",
+      "question": "Why can the judged quantity of 4.8 V not be a criterion?",
+      "options": [
+        "Because the voltmeter gives 0.01 V (from b1-04)",
+        "Because 4.22 V is computed (from b2-12)",
+        "Because 4.8 V is a document convention and can only be written as an upper bound, so that row has no bar length (from b2-08)",
+        "Because the criterion row writes 10 runs and 2 measurement points (from b2-16)"
+      ],
+      "answer": 2,
+      "explain": "An upper bound can only be written as an upper bound (from b2-08) and cannot be pushed onto an instrument (from b2-11).",
+      "focus": "an upper bound can only be written as an upper bound"
+    },
+    {
+      "id": "q5",
+      "question": "Why is the reference point written on the attribution row with no bar length?",
+      "options": [
+        "Because the power end and the servo end are 2 numbers of the same circuit (from b2-18)",
+        "Because the attribution is written on 2 rows and cannot be merged with the measurement row (from b2-15)",
+        "Because 0.78 V is computed (from b2-12)",
+        "Because 5 V − 0.78 V = 4.22 V is written on the computed row (from b2-12)"
+      ],
+      "answer": 1,
+      "explain": "The attribution row has no bar length and cannot be a criterion (from b2-15), so it cannot be merged with the measurement row (from b2-18).",
+      "focus": "the attribution row cannot be merged with the measurement row"
+    },
+    {
+      "id": "q6",
+      "question": "After the line is changed from 200 mm to 500 mm, why has 1.95 V no bar length?",
+      "options": [
+        "Because the ohmmeter gives 0.1 Ω (from b2-09)",
+        "Because 0.2 Ω is a reading given by an instrument, so that row has a bar length (from b2-10)",
+        "Because the test condition row writes the line length and the number of runs and carries no reading (from b2-16)",
+        "Because 0.5 Ω computes to 1.95 V and 3.05 V, and they are computed from the quantities written on this page with no instrument to give them marks (from b2-12)"
+      ],
+      "answer": 3,
+      "explain": "The computed row has no bar length and cannot be a criterion (from b2-12); the 4 rows with a bar length on the figure are all rows given by an instrument.",
+      "focus": "the computed row has no bar length"
+    }
+  ]
+}

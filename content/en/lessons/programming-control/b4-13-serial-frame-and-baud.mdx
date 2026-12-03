@@ -1,0 +1,97 @@
+---
+id: b4-13-serial-frame-and-baud
+title:
+  zh: "字节数决定时间：14 字节帧在 115200 波特下是 140 bit；逻辑分析仪给 100 µs、时间戳日志给 1 ms，时间戳日志那行读 1 ms（1.0 个格）判不出来、逻辑分析仪那行读 1.2 ms（12.0 个格）判得出来，同一个数在 2 台仪器上是 2 行不能合并，图上 12 行"
+  en: "The Byte Count Decides the Time: a 14-Byte Frame at 115200 Baud Is 140 Bit; the Logic Analyser Gives 100 µs and the Timestamp Log Gives 1 ms, the Row of the Timestamp Log Reads 1 ms (1.0 Marks) and Cannot Be Judged, the Row of the Logic Analyser Reads 1.2 ms (12.0 Marks) and Can Be Judged, and the Same Number on 2 Instruments Is 2 Rows That Cannot Be Merged, and the Figure Draws 12 Lines"
+level: L2
+discipline: programming-control
+build: b4-gripper-arm
+stage: s5-serial-protocol
+prereqs: [b4-02-absolute-encoder-resolution]
+media:
+  - name: frame-14-bytes
+    type: svg
+    src: assets/svg/programming-control/frame-14-bytes.svg
+    caption: "Item ①: the timestamp log gives 1 ms (registered new in this batch, it governs the reading row) and the logic analyser gives 100 µs (registered new in this batch, it governs the time reading row); the reading is written row by row per instrument and cannot be merged. Item ②: the row of the timestamp log reads 1 ms, which is 1.0 marks, and it is exactly equal to its resolution unit, so it cannot be judged. Item ③: the row of the logic analyser reads 1.2 ms, which is 12.0 marks, so it can be judged. Item ④: the row with the escape byte reads 1.3 ms, which is 13.0 marks, so it can be judged. Item ⑤: the row of the reply reads 0.4 ms, which is 4.00 marks, so it can be judged. Item ⑥: the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page. Item ⑦: the average row has no bar length and cannot be a criterion, because it only changes the spread and not the width of a step. Item ⑧: the attribution row cannot be merged with the measurement row, because the lost frame goes to the escape rule and the byte count to the counting, so that row has no bar length. Item ⑨: the discrete count and the test condition are written on separate rows, so they have no numbers and no bar length. Item ⑩: this page must show the row that can be judged and the row that cannot be judged at the same time. Item ⑪: the bar length is drawn to scale with the numbers, so marks equal bar length; the row order matches the item order of the caption, and the numbers within an item are written in ascending order. Item ⑫: the figure carries no number that is not in the caption and no chapter number."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/programming-control/b4-13-serial-frame-and-baud.json
+hands_on:
+  materials:
+    - "The logic analyser gives 100 µs (registered new in this batch, it governs the time reading row) and the timestamp log gives 1 ms (registered new in this batch, it governs the reading row): 2 instruments are 2 rows and cannot be merged (from b2-18)"
+    - "The byte count of the frame: 1 header byte + 6 joints × 2 bytes + 1 checksum byte = 14 bytes; it is written on the record table and does not take a line on the figure, so it has no bar length (from b2-12)"
+    - "The record table has 4 fields (instrument, the quantity read, the marks, the number of runs) and 2 conditions (no escape, with escape); the discrete count and the test condition are written on separate rows (from b2-16)"
+    - "The criterion row writes 1000 frames, single-direction reception and 10 bit per character (from b2-16); 1.2 ms is the reading the logic analyser gives, while 1.22 ms is computed and written on the computed row with no bar length (from b2-12)"
+  steps:
+    - "Write the criterion first: a criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row on this page writes 1000 frames and a single-direction approach (from b2-16)."
+    - "Send 1000 frames and record the byte count and the timestamp of every frame: the logic analyser reads 1.2 ms, which is 12.0 marks (can be judged), and the timestamp log reads 1 ms, which is 1.0 marks and is equal to its resolution unit, so it cannot be judged (from b2-06)."
+    - "Rewrite 1 data byte as the header value and watch the parsing shift: after the escape rule that row reads 1.3 ms, which is 13.0 marks (can be judged); the byte count is written on the counting row and the attribution on the attribution row (from b2-15)."
+    - "Compute by the intermediate value: 140 × 8.6806 µs = 1215.3 µs, the intermediate value is 1.2153, displayed as 1.22 ms, written on the computed row with no bar length (from b2-12)."
+    - "Test the 1 row of the reply on its own: 4 bytes = 40 bit, which gives 347.2 µs (written on the computed row), while the instrument reads 0.4 ms, which is 4.00 marks (from b2-18); the difference is 0.053 ms, smaller than 1 mark of the logic analyser, so that difference is not a criterion (from b2-06) and goes to the rounding convention (from b2-01), written on the attribution row with no bar length (from b2-15)."
+    - "Compare the 12 bit field with 1 byte: 4096 > 256 and 4096 / 256 = 16.0 (from b4-02), written on the computed row with no bar length; the field order is fixed first and the byte count afterwards, and writing it into the document is the protocol (from b2-16)."
+  expected: "The row of the logic analyser reads 1.2 ms, which is 12.0 marks (can be judged); the row with the escape byte reads 1.3 ms, which is 13.0 marks (can be judged); the row of the reply reads 0.4 ms, which is 4.00 marks (can be judged); the row of the timestamp log reads 1 ms, which is 1.0 marks (equal to its resolution unit, so it cannot be judged); 1.22 ms is written on the computed row with no bar length (from b2-12); 140 bit, 8.6806 µs, 16.0 and 6.08% are all computed quantities, so those rows have no bar length. This page must show the row that can be judged and the row that cannot be judged at the same time. The 1 figure draws 12 lines, of which 4 rows have a bar length, and the bar lengths are 12, 144, 156 and 48."
+pitfalls:
+  - "Treating the parsing shift caused by a data byte that is exactly the header value as an occasional fault: without the escape rule it is a random lost frame, and this item of the protocol layer goes to the escape rule and not to the line (from b2-15)."
+  - "Treating the baud rate as the throughput ceiling and ignoring the stop-bit overhead: of the 10 bit per character, 8 are data bits, so 10 / 8 = 1.25 is a computed multiple and that row has no bar length (from b2-12)."
+  - "Judging a reading of 1.0 marks as a pass: the timestamp log reads 1 ms, which is exactly its resolution unit (from b2-06)."
+  - "Treating the computed 1.22 ms as the criterion: the criterion is the 1 reading the logic analyser gives, 1.2 ms (12.0 marks) (from b2-01, from b2-12)."
+  - "Writing the link overhead of 6% as an expected value: 6% is a document convention and can only be written as an upper bound (from b2-08), so it has no bar length."
+  - "Writing the instrument reading and the computed time on 1 row: 0.4 ms (4.00 marks) is given by the instrument while 0.347 ms is computed, so they are written on 2 rows (from b2-18, from b2-12)."
+citations:
+  - title: "Fernschreiberprüfung（Wikimedia Commons 文件页 · Nightflyer · 电传打印机由测试字符发生器驱动——发字符与收字符分行写，字符数决定时间，丢帧归转义规则、字节数归计数）"
+    url: https://commons.wikimedia.org/wiki/File:Fernschreiberprüfung.webm
+    license: CC BY SA 4.0
+status: published
+updated: 2026-12-04
+---
+
+## 1. One-sentence concept
+
+The byte count decides the time: a 14-byte frame is 1 header byte + 6 joints × 2 bytes + 1 checksum byte, and 8N1 means 10 bit per character, so 14 × 10 = 140 bit, and at 115200 baud each bit is 8.6806 µs (four places as the intermediate value), displayed as 8.68 µs, so 140 × 8.6806 = 1215.3 µs, the intermediate value is 1.2153, displayed as 1.22 ms. The criterion is the 1 reading an instrument gives: the logic analyser gives 100 µs, so that row reads 1.2 ms and is 12.0 marks, and it can be judged; the timestamp log gives 1 ms, so that row reads 1 ms and is 1.0 marks, and it is exactly equal to its resolution unit, so it cannot be judged (from b2-06). This page must show the row that can be judged and the row that cannot be judged at the same time. The 1 figure draws 12 lines.
+
+## 2. Why learn it
+
+Carried from b2-10 (the marks of a criterion come from the instrument that measures it) is applied to the 2 time instruments: the logic analyser gives 100 µs, so 1.2 ms is 12.0 marks, 1.3 ms is 13.0 marks and 0.4 ms is 4.00 marks; the timestamp log gives 1 ms, so 1 ms is 1.0 marks and it is equal to 1 mark, so it cannot be judged (from b2-06). Carried from b2-18 is applied to the 2 rows of the same number: the same 1 ms is 1.0 marks on the timestamp log and 10.0 marks on the logic analyser, so it is written on 2 rows. Carried from b2-12 is applied to 140 bit, 8.6806 µs, 1215.3 µs, 1.2153 ms, 16.0, 10.0 and 6.08%: all of them are computed from quantities written on this page, so those rows have no bar length. Carried from b2-08 is applied to 6% — 6% is a document convention and can only be written as an upper bound, so it has no bar length; the upper bound and the reading are written on 2 rows, and an upper bound cannot be pushed onto an instrument (from b2-11). The order of rounding stays as it was (multiply first, then round, keep the intermediate value to four places, display three): 140 × 8.6806 = 1215.3, the intermediate value is 1.2153, displayed as 1.22 ms; 1.2153 / 20 = 6.0765, displayed as 6.08%; the displayed values give 1.22 / 20 = 6.10%, so the difference in the 3rd place goes to the order of rounding (from b2-03).
+
+## 3. Core concepts
+
+**3.1 The byte count decides the time, not the baud rate alone**
+
+The 10 bit per character comes from 8 data bits + 1 start bit + 1 stop bit, so the stop bit is overhead: 10 / 8 = 1.25, which is a computed multiple and has no bar length (from b2-12). 140 bit / 10 = 14 characters, and the total on this page is computed from the quantities written on this page (from b2-12).
+
+**3.2 The field is fixed first and the byte count afterwards: a 12 bit field does not fit in 1 byte**
+
+The 12 bit field of b4-02 is 4096 steps and 1 byte has only 256 values, so 4096 > 256 and 4096 / 256 = 16.0, written on the computed row with no bar length (from b2-12). Writing the field order into the document is the protocol, so the byte count and the field order are written on 2 rows (from b2-16).
+
+**3.3 The header and the escape: a header byte appearing inside the data**
+
+Without the escape rule, 1 data byte that is exactly the header value is a parsing shift and a random lost frame; after the escape rule that row reads 1.3 ms and is 13.0 marks (the reading is given by the instrument, so it has a bar length). The lost frame goes to the escape rule and the byte count to the counting, and the attribution is written on another row, so the attribution row has no bar length (from b2-15).
+
+## 4. Figure and interaction
+
+<Figure name="frame-14-bytes" />
+
+The figure draws 12 lines: item ① is the instrument's resolution unit and the statement that 2 rows cannot be merged, 4 items are criteria (item ② cannot be judged and items ③④⑤ can be judged), item ⑥ is the computed row so it has no bar length, item ⑦ is the average row with no bar length, item ⑧ is the attribution statement (the lost frame goes to the escape rule and the byte count to the counting), item ⑨ is the discrete count and the test condition written on separate rows, item ⑩ is the statement that 2 rows must appear on this page at the same time, item ⑪ is the scale written as prose rather than a pixel count (and it states that the row order matches the item order of the caption and that the numbers within an item are in ascending order), item ⑫ is that the figure carries no number that is not in the caption. There are 4 bars: items ②③④⑤, drawn to scale with the numbers, so marks equal bar length, and the bar lengths are 12, 144, 156 and 48.
+
+## 5. The hands-on test
+
+<HandsOn />
+
+Run 1000 frames by the record table and record the byte count and the timestamp of every frame: the logic analyser reads 1.2 ms (12.0 marks) and the timestamp log reads 1 ms (1.0 marks, cannot be judged). Rewrite 1 data byte as the header value, watch the parsing shift and the random lost frame, and reproduce it with the escape rule (that row reads 1.3 ms and is 13.0 marks). Test the 1 row of the reply on its own: 4 bytes = 40 bit, which gives 347.2 µs, while the instrument reads 0.4 ms (4.00 marks). If any 1 item does not match, attribute it to 1 chapter of this stage and write it on the attribution row, not in an adjective. This page must show the row that can be judged and the row that cannot be judged at the same time — that contrast is the judgement convention of this chapter, and the number of runs on the criterion row cannot be left out.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common pitfalls and troubleshooting
+
+- **Treating the parsing shift as an occasional fault**: without the escape rule it is a random lost frame, so this item goes to the escape rule and not to the line (from b2-15).
+- **Treating the baud rate as the throughput ceiling and ignoring the stop-bit overhead**: 10 / 8 = 1.25 is a computed multiple, so that row has no bar length (from b2-12).
+- **Judging a reading of 1.0 marks as a pass**: the timestamp log reads 1 ms, which is exactly its resolution unit (from b2-06).
+- **Treating the computed 1.22 ms as the criterion**: the criterion is the 1 reading the logic analyser gives, 1.2 ms (12.0 marks) (from b2-01, from b2-12).
+- **Writing the link overhead of 6% as an expected value**: 6% is a document convention and can only be written as an upper bound (from b2-08), so it has no bar length.
+- **Writing the instrument reading and the computed time on 1 row**: 0.4 ms (4.00 marks) is given by the instrument and 0.347 ms is computed, so they are written on 2 rows (from b2-18, from b2-12).
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figure and the experiment on this page are self-made under CC BY 4.0; external links are signposts and summaries only, the original text is not reproduced. The content date of that external file is 2018-06-30 and its first upload is 2018-07-25, and the licence per the file page is CC BY SA 4.0.
