@@ -1,0 +1,97 @@
+---
+id: b5-16-stereo-depth-resolution
+title:
+  zh: "块规台阶上的深度残差按卡尺的读数判、不能由平方律换算代替；卡尺给 0.02 mm（承 b2-10 口径），卡尺行读 0.02 mm（1.0 个格）等于 1 个格不算判得出来，读 0.10 mm（5.00 个格）判得出来、读 0.14 mm（7.00 个格）判得出来、读 0.20 mm（10.00 个格）判得出来，1.389 mm 与 5.556 mm 写在算出来的行、没有条长，1 张图 12 行"
+  en: "The Depth Residual on the Gauge Block Step Is Judged by the Reading of the Caliper and Cannot Be Replaced by the Square-Law Conversion: the Caliper Gives 0.02 mm (Carried from b2-10), the Row of the Caliper Reads 0.02 mm (1.0 Marks) and Is Equal to 1 Mark So It Is Not Judged, Reads 0.10 mm (5.00 Marks) and Can Be Judged, Reads 0.14 mm (7.00 Marks) and Can Be Judged, Reads 0.20 mm (10.00 Marks) and Can Be Judged, 1.389 mm and 5.556 mm Are Written on the Computed Row with No Bar Length, and the 1 Figure Draws 12 Lines"
+level: L3
+discipline: sensing
+build: b5-robot-vision
+stage: s5-depth-and-accuracy
+prereqs: [b5-07-pixels-to-mm-checkerboard, b5-12-eye-to-hand-hand-eye]
+media:
+  - name: depth-resolution-square-law
+    type: svg
+    src: assets/svg/sensing/depth-resolution-square-law.svg
+    caption: "Item ①: the caliper gives 0.02 mm (carried from an earlier batch) and the datasheet number is a document convention that can only be written as a judgement line, so that row has no bar length. Item ②: the row of the caliper reads 0.02 mm, which is 1.0 marks, and it is equal to 1 mark, so it cannot be judged. Item ③: the row of the caliper reads 0.10 mm, which is 5.00 marks, so it can be judged. Item ④: the row of the caliper reads 0.14 mm, which is 7.00 marks, so it can be judged. Item ⑤: the row of the caliper reads 0.20 mm, which is 10.00 marks, so it can be judged. Item ⑥: the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page. Item ⑦: the average row has no bar length and cannot be a criterion, because it only changes the spread and not the width of a step. Item ⑧: the attribution row cannot be merged with the measurement row, because the baseline error goes to the mount and to the instrument that read it and the parallax failure goes to the surface reflection and the viewing angle, so that row has no bar length. Item ⑨: the discrete count and the test condition are written on separate rows, so they have no numbers and no bar length. Item ⑩: this page must show the row that can be judged and the row that cannot be judged at the same time. Item ⑪: the bar length is drawn to scale with the numbers, so marks equal bar length; the row order matches the item order of the caption, and the numbers within an item are written in ascending order. Item ⑫: the figure carries no number that is not in the caption and no chapter number."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/sensing/b5-16-stereo-depth-resolution.json
+hands_on:
+  materials:
+    - "The caliper gives 0.02 mm (from b2-10, it governs the row of the baseline error); the event counter reads counts and not marks (from b4-14), so the 6 runs and the 10 verification points are written on the discrete count row with no bar length; the square-law conversion is not an instrument and has no marks, so that row has no bar length"
+    - "The gauge block is a reference part, it is not registered in this batch and it has no marks, so its 8 mm step can only be written in the body text and cannot be a criterion (carried from batch 19, because only a registered instrument has marks); the datasheet number is a document convention that can only be written as a judgement line, so it is written on the judgement line row with no bar length (from b2-08)"
+    - "A criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row writes 6 runs and a single-direction approach (from b2-16)"
+    - "The record table has 5 fields (marks counted, instrument, the quantity read, the test condition, attribution) and 4 fields for the criterion (instrument, the quantity read, the marks, the number of runs); the discrete count and the test condition are written on separate rows (from b2-16)"
+  steps:
+    - "Write the criterion first: a criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row on this page writes 6 runs and a single-direction approach (from b2-16)."
+    - "The same 1 stereo camera reads a baseline error of 0.02 mm by the caliper: it is 1.0 marks, and it is equal to 1 mark, so it cannot be judged (from b2-06)."
+    - "Move the mount to the 2nd position: the same row reads 0.10 mm, which is 5.00 marks, so it can be judged (from b2-10)."
+    - "Enlarge the baseline error further: the same row reads 0.14 mm, which is 7.00 marks, and reads 0.20 mm, which is 10.00 marks, so both can be judged (from b2-10)."
+    - "Write the 6 runs and the 10 verification points on the discrete count row and write the datasheet number on the judgement line row: those 2 rows have no bar length; the baseline error goes to the mount and to the instrument that read it, and the parallax failure goes to the surface reflection and the viewing angle, so they are written on the attribution row and cannot be merged with the measurement row (from b2-15, from b2-16)."
+    - "The average of the marks of the 4 readings, (1.0 + 5.00 + 7.00 + 10.00) / 4 = 23.00 / 4 = 5.75, is written on the average row with no bar length (from b2-12); the acceptance item is 10.00 marks of the row of the largest point of the caliper and not the average (from b4-17)."
+  expected: "The row of the caliper reads 0.02 mm, which is 1.0 marks (equal to 1 mark, so it cannot be judged); 0.10 mm are 5.00 marks (can be judged); 0.14 mm are 7.00 marks (can be judged); 0.20 mm are 10.00 marks (can be judged, and this item is the acceptance item written on the row of the largest point); 23.00 / 4 = 5.75 is written on the average row with no bar length (from b2-12). This page must show the row that can be judged and the row that cannot be judged at the same time. The 1 figure draws 12 lines, of which 4 rows have a bar length."
+pitfalls:
+  - "Treating the square-law conversion as a criterion: it is a computed quantity and no instrument gives it marks, so that row has no bar length (from b2-12)."
+  - "Judging a reading of 1.0 marks as a pass: the row of the caliper reads 0.02 mm, which is equal to 1 mark (from b2-06)."
+  - "Writing the datasheet number as a reading: it is a document convention that can only be written as a judgement line, so that row has no bar length (from b2-08)."
+  - "Treating the average 5.75 as a criterion: an average only changes the spread and not the width of a step, so the average row has no bar length (from b2-12)."
+  - "Writing the count of 6 runs on the reading row with a bar length: it is a count and no instrument gives it marks (from b4-14, from b2-16)."
+  - "Attributing the baseline error to the object measured: it goes to the mount and to the instrument that read it, and the parallax failure goes to the surface reflection and the viewing angle, so it is written on the attribution row and cannot be merged with the measurement row (from b2-15)."
+citations:
+  - title: "Diamond stereo animation（Wikimedia Commons 文件页 · Brian0918 · 同一对相机在同一目标上给出不同视差、视差随工作距离变化；条件没写的数字不能当判据，所以该条件写在测试条件行、不能与读数行合并）"
+    url: https://commons.wikimedia.org/wiki/File:Diamond_stereo_animation.ogv
+    license: Public domain
+status: published
+updated: 2026-12-04
+---
+
+## 1. One-sentence concept
+
+The depth residual on the gauge block step is read by the caliper (carried from b2-10) and cannot be replaced by the square-law conversion: the caliper gives 0.02 mm. That row reads 0.02 mm (1.0 marks, and it is equal to 1 mark, so it cannot be judged), reads 0.10 mm (5.00 marks, can be judged), reads 0.14 mm (7.00 marks, can be judged) and reads 0.20 mm (10.00 marks, can be judged). This page must show the row that can be judged and the row that cannot be judged at the same time, 2 items. The 1 figure draws 12 lines.
+
+## 2. Why learn it
+
+Carried from b2-06 (being equal to 1 mark is not judged) is applied to the row of the caliper: it gives 0.02 mm, so 0.02 mm is 1.0 marks and that item cannot be judged. Carried from b2-10 (the marks of a criterion come from the instrument that measures it) is applied to the same row: 0.10 mm are 5.00 marks, 0.14 mm are 7.00 marks and 0.20 mm are 10.00 marks, and the marks come from the caliper and not from the square-law conversion. The conversion is not an instrument and has no marks; the 6 runs and the 10 verification points are counts and no instrument gives them marks, so they are written on the discrete count row with no bar length (from b2-16). The average (1.0 + 5.00 + 7.00 + 10.00) / 4 = 23.00 / 4 = 5.75 is written on the average row with no bar length (from b2-12); the acceptance item is 10.00 marks of the row of the largest point of the caliper and not the average (from b4-17). The order of rounding stays as it was (multiply first, then round, keep the intermediate value to 4 places, display 3): for 23.00 / 4 the intermediate value is 5.7500 and the displayed value is 5.75, so that row is the average row (carried from the convention of this batch).
+
+## 3. Core concepts
+
+**3.1 The working distance is written into the criterion itself**
+
+Depth is computed by the square law: Z squared / (f_px times the baseline). f_px is 3000 (computed from the 6 mm and the 2 µm in the datasheet, and no instrument gives it marks) and the 60 mm baseline is a nominal value measured by the caliper. At 0.5 m the computation gives 1.389 mm (the intermediate value is 1.3889 and the displayed value is 1.389), and at 1 m it gives 5.556 mm (the intermediate value is 5.5556 and the displayed value is 5.556): 2 distances are 2 times and the depth is 4 times, because 2 times 2 is 4. These are computed quantities and are written on the computed row with no bar length (from b2-12); the datasheet number is a document convention that can only be written as a judgement line, so it is written on the judgement line row with no bar length (from b2-08) - it holds at 0.5 m, where 1.389 mm is below that line, and it does not hold at 1 m, where 5.556 mm is above that line, so the working distance must be written into the criterion itself. A single camera cannot give depth: the scale depends on the assumption of a known distance, which is another criterion written on the test condition row and cannot be merged with the reading row (from b2-16). The gauge block is a reference part, it is not registered in this batch and it has no marks, so its 8 mm step is written in the body text and cannot be a criterion (carried from batch 19, because only a registered reference part has marks).
+
+**3.2 The resolution of a criterion must be finer than the quantity being judged**
+
+The caliper gives 0.02 mm and the baseline error to be judged is 0.10 mm (5.00 marks), so the resolution of a criterion must be finer than the quantity being judged (from b2-06); if the spread of 1 run is coarser than 0.02 mm, that item cannot be judged (from b2-06).
+
+**3.3 Attribution is written on 2 rows**
+
+The baseline error goes to the mount and to the instrument that read it, and the parallax failure goes to the surface reflection and the viewing angle, so these 2 attributions are written on the attribution row and cannot be merged with the measurement row (from b2-15); the 6 runs and the 10 verification points are written on the discrete count row with no bar length, and a verification point cannot serve as both a calibration point and a verification point (from b5-09, from b2-16, from b4-14).
+
+## 4. Figure and interaction
+
+<Figure name="depth-resolution-square-law" />
+
+The 1 figure draws 12 lines: Item ① is the resolution unit of the instrument and the statement that it can only be written as a judgement line, 4 items are criteria (Item ② cannot be judged, Items ③④⑤ can be judged), Item ⑥ is the computed row so it has no bar length, Item ⑦ is the average row with no bar length, Item ⑧ is the attribution statement (the baseline error goes to the mount and to the instrument that read it, the parallax failure goes to the surface reflection and the viewing angle), Item ⑨ is the discrete count and the test condition written on separate rows, Item ⑩ is the statement that this page must show 2 items at the same time, Item ⑪ is the scale written as prose and not as a count of pixels (and it states that the row order matches the item order of the caption and that the numbers within an item ascend), Item ⑫ is that the figure carries no number that is not in the caption. 4 items have a bar length, Items ②③④⑤, drawn to scale with the numbers, so marks equal bar length, and the bar lengths are 12, 60, 84, 120.
+
+## 5. Hands-on experiment
+
+<HandsOn />
+
+Run 6 runs with a single-direction approach according to the record table: the criterion row writes 6 runs and a single-direction approach, and every row writes the instrument, the quantity read, the marks and the number of runs; the working distance condition and the reflection condition are written on separate rows (from b2-16). The caliper reads 0.02 mm (1.0 marks), 0.10 mm (5.00 marks), 0.14 mm (7.00 marks) and 0.20 mm (10.00 marks); write 5.75 on the average row, the datasheet number on the judgement line row, the 6 runs and the 10 verification points on the discrete count row, and 1.389 mm and 5.556 mm on the computed row, and none of those rows may have a bar length. Run 1 reflection experiment on purpose: replace the matte target with a reflective target and watch how the reading changes, and write the 2 attributions on the attribution row, not in an adjective. When any 1 item does not match, attribute it to some 1 chapter of this stage and write it on the attribution row, not in an adjective. The division on this page is the item that can be judged and the item that cannot be judged, and the direction of approach and the test condition of a criterion cannot be left out.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common traps and troubleshooting
+
+- **Treating the square-law conversion as a criterion**: it is a computed quantity and no instrument gives it marks, so that row has no bar length (from b2-12).
+- **Judging a reading of 1.0 marks as a pass**: the row of the caliper reads 0.02 mm, which is equal to 1 mark (from b2-06).
+- **Writing the datasheet number as a reading**: it is a document convention that can only be written as a judgement line, so that row has no bar length (from b2-08).
+- **Treating the average 5.75 as a criterion**: an average only changes the spread and not the width of a step, so the average row has no bar length (from b2-12).
+- **Writing the count of 6 runs on the reading row with a bar length**: it is a count and no instrument gives it marks (from b4-14, from b2-16).
+- **Attributing the baseline error to the object measured**: it goes to the mount and to the instrument that read it, and the parallax failure goes to the surface reflection and the viewing angle, so it is written on the attribution row and cannot be merged with the measurement row (from b2-15).
+
+## 8. Sources and licence
+
+See the `citations` in the frontmatter. The figure and the experiment on this page are self-made under CC BY 4.0; external links only jump and summarize, they do not reproduce the source. The content date of that external file is 2005-05-03 and the first upload is 2005-05-03, and the licence on the file page is Public domain.

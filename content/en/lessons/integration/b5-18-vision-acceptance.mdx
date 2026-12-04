@@ -1,0 +1,97 @@
+---
+id: b5-18-vision-acceptance
+title:
+  zh: "光照变化按照度计的读数判、不能由检出率代替；照度计给 1000 lux（承批 18 口径），照度计行读 1000 lux（1.0 个格）等于 1 个格不算判得出来，读 3000 lux（3.00 个格）判得出来、读 5000 lux（5.00 个格）判得出来、读 6000 lux（6.00 个格）判得出来，20% 与 3.75 写在算出来的行与平均行、没有条长，1 张图 12 行"
+  en: "The Change of Illumination Is Judged by the Reading of the Light Meter and Cannot Be Replaced by Precision: the Light Meter Gives 1000 lux (Carried from Batch 18), the Row of the Light Meter Reads 1000 lux (1.0 Marks) and Is Equal to 1 Mark So It Is Not Judged, Reads 3000 lux (3.00 Marks) and Can Be Judged, Reads 5000 lux (5.00 Marks) and Can Be Judged, Reads 6000 lux (6.00 Marks) and Can Be Judged, and 20% and 3.75 Are Written on the Computed Row and the Average Row with No Bar Length, and the 1 Figure Draws 12 Lines"
+level: L3
+discipline: integration
+build: b5-robot-vision
+stage: s5-depth-and-accuracy
+prereqs: [b5-10-precision-recall, b5-14-hand-eye-residual-test, b5-17-point-cloud-filtering]
+media:
+  - name: b5-document-structure
+    type: svg
+    src: assets/svg/integration/b5-document-structure.svg
+    caption: "Item ①: the light meter gives 1000 lux (carried from an earlier batch) and the change of illumination can only be written as an upper bound, so that row has no bar length. Item ②: the row of the light meter is 1.0 marks, and it is equal to 1 mark, so it cannot be judged, and the quantity read is 1000 lux. Item ③: the row of the light meter is 3.00 marks, so it can be judged, and the quantity read is 3000 lux. Item ④: the row of the light meter is 5.00 marks, so it can be judged, and the quantity read is 5000 lux. Item ⑤: the row of the light meter is 6.00 marks, so it can be judged, and the quantity read is 6000 lux. Item ⑥: the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page. Item ⑦: the average row has no bar length and cannot be a criterion, because it only changes the spread and not the width of a step. Item ⑧: the attribution row cannot be merged with the measurement row, because a missed detection goes to the threshold and to the lighting condition and a false positive goes to the surface reflection and to the instrument that read it, so that row has no bar length. Item ⑨: the discrete count and the test condition are written on separate rows, so they have no numbers and no bar length. Item ⑩: this page must show the row that can be judged and the row that cannot be judged at the same time. Item ⑪: the bar length is drawn to scale with the numbers, so marks equal bar length; the row order matches the item order of the caption, and the numbers within an item are written in ascending order. Item ⑫: the figure carries no number that is not in the caption and no chapter number."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/integration/b5-18-vision-acceptance.json
+hands_on:
+  materials:
+    - "The light meter gives 1000 lux (from batch 18, it governs the row of illumination); the event counter reads counts and not marks (from b4-14), so the 100 runs and the 2 failure classes are written on the discrete count row with no bar length; precision and the false-positive rate are computed quantities and have no marks, so that row has no bar length"
+    - "The upper bound of the change of illumination is a document convention that can only be written as a judgement line, so it is written on the judgement line row with no bar length (from b2-08); the 1000 lux of the light meter is its own 1 mark, so it is read by 1000 lux and that item cannot be judged (from b2-06)"
+    - "A criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row writes 100 runs and a single-direction approach (from b2-16)"
+    - "The record table has 5 fields (marks counted, instrument, the quantity read, the test condition, attribution) and 4 fields for the criterion (instrument, the quantity read, the marks, the number of runs); the dataset version is written on the document structure row with no bar length (from b2-12)"
+  steps:
+    - "Write the criterion first: a criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row on this page writes 100 runs and a single-direction approach (from b2-16)."
+    - "The same 1 light source reads a change of 1000 lux by the light meter: it is 1.0 marks, and it is equal to 1 mark, so it cannot be judged (from b2-06)."
+    - "Move the light source to 3000 lux: the same row is 3.00 marks, so it can be judged (from b2-10)."
+    - "Enlarge the change further: the same row is 5.00 marks (the quantity read is 5000 lux) and 6.00 marks (the quantity read is 6000 lux), so both can be judged (from b2-10)."
+    - "Write the 100 runs and the 2 failure classes on the discrete count row, the upper bound on the judgement line row and 950 and 50 on the computed row: those rows have no bar length; a missed detection goes to the threshold and to the lighting condition, and a false positive goes to the surface reflection and to the instrument that read it, so they are written on the attribution row and cannot be merged with the measurement row (from b2-15, from b2-16)."
+    - "The average of the marks of the 4 readings, (1.0 + 3.00 + 5.00 + 6.00) / 4 = 15.00 / 4 = 3.75, is written on the average row with no bar length (from b2-12); the acceptance item is 6.00 marks of the row of the largest point of the light meter and not the average (from b4-17)."
+  expected: "The row of the light meter reads 1000 lux, which is 1.0 marks (equal to 1 mark, so it cannot be judged); 3000 lux are 3.00 marks (can be judged); 5000 lux are 5.00 marks (can be judged); 6000 lux are 6.00 marks (can be judged, and this item is the acceptance item written on the row of the largest point); 15.00 / 4 = 3.75 is written on the average row with no bar length (from b2-12). This page must show the row that can be judged and the row that cannot be judged at the same time. The 1 figure draws 12 lines, of which 4 rows have a bar length."
+pitfalls:
+  - "Treating precision as a criterion: it is a computed quantity and no instrument gives it marks, so that row has no bar length (from b2-12)."
+  - "Judging a reading of 1.0 marks as a pass: the row of the light meter reads 1000 lux, which is equal to 1 mark (from b2-06)."
+  - "Writing an upper bound as a reading: it is a document convention that can only be written as a judgement line, so that row has no bar length (from b2-08)."
+  - "Treating the average 3.75 as a criterion: an average only changes the spread and not the width of a step, so the average row has no bar length (from b2-12)."
+  - "Writing the count of 100 runs on the reading row with a bar length: it is a count and no instrument gives it marks (from b4-14, from b2-16)."
+  - "Attributing a missed detection to the object measured: it goes to the threshold and to the lighting condition, and a false positive goes to the surface reflection and to the instrument that read it, so it is written on the attribution row and cannot be merged with the measurement row (from b2-15)."
+citations:
+  - title: "Color sorter coffeebeans（Wikimedia Commons 文件页 · AlexanderKlink · 同一台分选机在同一批豆子上给出不同的检出、光照条件写在测试条件行、不能与读数行合并；算出来的率写在算出来的行、没有条长）"
+    url: https://commons.wikimedia.org/wiki/File:Color_sorter_coffeebeans.webm
+    license: CC0
+status: published
+updated: 2026-12-04
+---
+
+## 1. One-sentence concept
+
+The change of illumination is read by the light meter (carried from batch 18) and cannot be replaced by precision: the light meter gives 1000 lux. That row is 1.0 marks (the quantity read is 1000 lux, and it is equal to 1 mark, so it cannot be judged), 3.00 marks (the quantity read is 3000 lux) can be judged, 5.00 marks (the quantity read is 5000 lux) can be judged and 6.00 marks (the quantity read is 6000 lux) can be judged. This page must show the row that can be judged and the row that cannot be judged at the same time, 2 items. The 1 figure draws 12 lines.
+
+## 2. Why learn it
+
+Carried from b2-06 (being equal to 1 mark is not judged) is applied to the row of the light meter: it gives 1000 lux, so 1000 lux is 1.0 marks and that item cannot be judged. Carried from b2-10 (the marks of a criterion come from the instrument that measures it) is applied to the same row: 3000 lux are 3.00 marks, 5000 lux are 5.00 marks and 6000 lux are 6.00 marks, and the marks come from the light meter and not from precision (precision is a computed quantity and has no marks). The 100 runs and the 2 failure classes are counts and no instrument gives them marks, so they are written on the discrete count row with no bar length (from b2-16). The average (1.0 + 3.00 + 5.00 + 6.00) / 4 = 15.00 / 4 = 3.75 is written on the average row with no bar length (from b2-12); the acceptance item is 6.00 marks of the row of the largest point of the light meter and not the average (from b4-17). The order of rounding stays as it was (multiply first, then round, keep the intermediate value to 4 places, display 3): for 15.00 / 4 the intermediate value is 3.7500 and the displayed value is 3.75, so that row is the average row (carried from the convention of this batch).
+
+## 3. Core concepts
+
+**3.1 The structure of an acceptance document: the criterion table and the record table are written in separate columns**
+
+The acceptance document writes 4 parts separately: the dataset version (written on the document structure row with no bar length), the criterion table (instrument, the quantity read, the marks, the number of runs), the record table (marks counted, instrument, the quantity read, the test condition, attribution) and the conditions of a rerun. The light meter reads 6000 lux, which is 6.00 marks, so it can be judged, so that row is a criterion (from b2-10); precision and the false-positive rate are computed from the 950 and the 50 on this page and are written on the computed row with no bar length (from b2-12), and a verification point cannot serve as both a fitting point and a verification point (from the leakage convention of b5-09).
+
+**3.2 The resolution of a criterion must be finer than the quantity being judged**
+
+The light meter gives 1000 lux and the change to be judged is 3000 lux (3.00 marks), so the resolution of a criterion must be finer than the quantity being judged (from b2-06); if the spread of 1 run is coarser than 1000 lux, that item cannot be judged (from b2-06). An upper bound is a document convention that can only be written as a judgement line, so it is written on the judgement line row with no bar length (from b2-08).
+
+**3.3 Attribution is written on 2 rows**
+
+A missed detection goes to the threshold and to the lighting condition, and a false positive goes to the surface reflection and to the instrument that read it, so these 2 attributions are written on the attribution row and cannot be merged with the measurement row (from b2-15); the 100 runs and the 2 failure classes are written on the discrete count row with no bar length, and those 2 failure classes cannot be merged with the reading row (from b2-16, from b4-14).
+
+## 4. Figure and interaction
+
+<Figure name="b5-document-structure" />
+
+The 1 figure draws 12 lines: Item ① is the resolution unit of the instrument and the statement that it can only be written as an upper bound, 4 items are criteria (Item ② cannot be judged, Items ③④⑤ can be judged), Item ⑥ is the computed row so it has no bar length, Item ⑦ is the average row with no bar length, Item ⑧ is the attribution statement (a missed detection goes to the threshold and to the lighting condition, a false positive goes to the surface reflection and to the instrument that read it), Item ⑨ is the discrete count and the test condition written on separate rows, Item ⑩ is the statement that this page must show 2 items at the same time, Item ⑪ is the scale written as prose and not as a count of pixels (and it states that the row order matches the item order of the caption and that the numbers within an item ascend), Item ⑫ is that the figure carries no number that is not in the caption. 4 items have a bar length, Items ②③④⑤, drawn to scale with the numbers, so marks equal bar length, and the bar lengths are 12, 36, 60, 72.
+
+## 5. Hands-on experiment
+
+<HandsOn />
+
+Run 100 runs with a single-direction approach according to the record table: the criterion row writes 100 runs and a single-direction approach, and every row writes the instrument, the quantity read, the marks and the number of runs; the lighting condition and the reflection condition are written on separate rows (from b2-16). The light meter reads 1000 lux (1.0 marks), 3000 lux (3.00 marks), 5000 lux (5.00 marks) and 6000 lux (6.00 marks); write 3.75 on the average row, the upper bound on the judgement line row, the 100 runs and the 2 failure classes on the discrete count row, and 950 and 50 on the computed row, and none of those rows may have a bar length. Run 1 lighting experiment on purpose: lower the light from 3000 lux to 1000 lux and watch how precision changes, and write the 2 attributions on the attribution row, not in an adjective. When any 1 item does not match, attribute it to some 1 chapter of this stage and write it on the attribution row, not in an adjective. The division on this page is the item that can be judged and the item that cannot be judged, and the direction of approach and the test condition of a criterion cannot be left out.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common traps and troubleshooting
+
+- **Treating precision as a criterion**: it is a computed quantity and no instrument gives it marks, so that row has no bar length (from b2-12).
+- **Judging a reading of 1.0 marks as a pass**: the row of the light meter reads 1000 lux, which is equal to 1 mark (from b2-06).
+- **Writing an upper bound as a reading**: it is a document convention that can only be written as a judgement line, so that row has no bar length (from b2-08).
+- **Treating the average 3.75 as a criterion**: an average only changes the spread and not the width of a step, so the average row has no bar length (from b2-12).
+- **Writing the count of 100 runs on the reading row with a bar length**: it is a count and no instrument gives it marks (from b4-14, from b2-16).
+- **Attributing a missed detection to the object measured**: it goes to the threshold and to the lighting condition, and a false positive goes to the surface reflection and to the instrument that read it, so it is written on the attribution row and cannot be merged with the measurement row (from b2-15).
+
+## 8. Sources and licence
+
+See the `citations` in the frontmatter. The figure and the experiment on this page are self-made under CC BY 4.0; external links only jump and summarize, they do not reproduce the source. The content date of that external file is 2023-09-13 and the first upload is 2023-10-07, and the licence on the file page is CC0.

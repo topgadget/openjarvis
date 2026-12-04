@@ -271,6 +271,17 @@ const PAGES = [
   ['/assets/svg/integration/ax-xb-pipeline.svg', [200]],
   ['/assets/svg/integration/hand-eye-residual-spectrum.svg', [200]],
   ['/assets/svg/integration/grasp-error-budget-chain.svg', [200]],
+  ['/zh/builds/b5-robot-vision/s5-depth-and-accuracy', [200]],
+  ['/en/builds/b5-robot-vision/s5-depth-and-accuracy', [200]],
+  ['/zh/lesson/b5-16-stereo-depth-resolution', [200]],
+  ['/en/lesson/b5-16-stereo-depth-resolution', [200]],
+  ['/zh/lesson/b5-17-point-cloud-filtering', [200]],
+  ['/en/lesson/b5-17-point-cloud-filtering', [200]],
+  ['/zh/lesson/b5-18-vision-acceptance', [200]],
+  ['/en/lesson/b5-18-vision-acceptance', [200]],
+  ['/assets/svg/sensing/depth-resolution-square-law.svg', [200]],
+  ['/assets/svg/sensing/point-cloud-noise-and-offset.svg', [200]],
+  ['/assets/svg/integration/b5-document-structure.svg', [200]],
   ['/zh/glossary', [200]],
   ['/zh/labs', [200]],
   ['/zh/labs/pid-sandbox', [200]],
@@ -3209,6 +3220,181 @@ for (const [name, ok] of b5s4Checks) {
   console.log(`${ok ? '✓' : '✗'} ${name}`);
 }
 
+// 批 22（B5 的 s5-depth-and-accuracy，b5-16 至 b5-18）：这一阶段的第一条口径是「判据的格来自量它的那台仪器、算出来的量与平均都不能当判据」。
+// 本批不新登记仪器、4 台全是承引用：卡尺 0.02 mm（承 b2-10）、方格板 1 格 = 25 mm（承批 19）、照度计 1000 lux（承批 18）、
+// 事件计数器 1 次（承 b4-14，它读的是次数不是格、所以次数行没有条长）。块规是基准件、本批没有登记、没有格，所以它的 8 mm 台阶只能写在正文、不能当判据（承批 19）。
+// 格数写在被测量的数字之前（承本批口径），所以 b5-17 与 b5-18 的第②③④⑤条读的是格数、括号里才是读得的量；只有卡尺那台仪器的格与读得的量同为毫米，所以卡尺行按读得的量在前写。
+// 行序 = 图注条序、每条内数字按文本出现顺序升序（这条写在正文第 4 段、不能写进图注）。
+const b5s5Ids = ['b5-16-stereo-depth-resolution', 'b5-17-point-cloud-filtering', 'b5-18-vision-acceptance'];
+// discipline 按 graph 登记（graph 是计划与依赖的唯一来源），所以 3 章不能共用一个目录：sensing、sensing、integration
+const b5s5Dirs = ['sensing', 'sensing', 'integration'];
+const b5s5Answers = ['1,3,2,0,3,1', '2,0,3,1,0,2', '3,1,0,2,1,3'];
+const b5s5Bars = [[12, 60, 84, 120], [12, 24, 36, 48], [12, 36, 60, 72]];
+const b5s5Runs = ['6', '7', '100'];
+const b5s5Files = ['sensing/depth-resolution-square-law', 'sensing/point-cloud-noise-and-offset', 'integration/b5-document-structure'];
+const b5s5Pages = {};
+const b5s5EnPages = {};
+const b5s5EnStatus = {};
+for (const id of b5s5Ids) {
+  b5s5Pages[id] = await (await fetch(BASE + `/zh/lesson/${id}`)).text();
+  const r = await fetch(BASE + `/en/lesson/${id}`);
+  b5s5EnStatus[id] = r.status;
+  b5s5EnPages[id] = await r.text();
+}
+const b5s5Stage = await (await fetch(BASE + '/zh/builds/b5-robot-vision/s5-depth-and-accuracy')).text();
+const b5s5EnStageStatus = (await fetch(BASE + '/en/builds/b5-robot-vision/s5-depth-and-accuracy')).status;
+const b5s5Svg = {};
+for (const f of b5s5Files) b5s5Svg[f] = await (await fetch(BASE + `/assets/svg/${f}.svg`)).text();
+const b5s5Captions = {};
+const b5s5EnCaptions = {};
+for (let i = 0; i < b5s5Ids.length; i++) {
+  for (const side of ['lessons', 'en/lessons']) {
+    const raw = fs.readFileSync(path.join(CONTENT, side, b5s5Dirs[i], `${b5s5Ids[i]}.mdx`), 'utf8');
+    const fm = raw.slice(0, raw.indexOf('---', 3));
+    for (const m of fm.matchAll(/name: (\S+)\n[\s\S]*?src: (assets\/svg\/\S+\.svg)\n[\s\S]*?caption: "([^"]*)"/g)) {
+      const key = m[2].replace('assets/svg/', '').replace(/\.svg$/, '');
+      (side === 'lessons' ? b5s5Captions : b5s5EnCaptions)[key] = m[3];
+    }
+  }
+}
+// 图上的文本行必须逐字等于图注的对应那一条（行序 = 图注条序）
+const b5s5Lines = {};
+for (const f of b5s5Files) {
+  const body = b5s5Svg[f].replace(/<style>[\s\S]*?<\/style>/, '');
+  b5s5Lines[f] = [...body.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map((m) => m[1]);
+}
+const b5s5OrderOk = b5s5Files.every((f) => {
+  const parts = b5s5Captions[f].split('。').filter((p) => p !== '');
+  const lines = b5s5Lines[f];
+  return parts.length === lines.length && parts.every((p, i) => p === lines[i]
+    && nums6(p).every((n, k) => k === 0 || Number(nums6(p)[k - 1]) <= Number(n)));
+});
+// 条长 = 12 px/格；没有条长的行（仪器行除外）不得含数字，也不得含「个格」字样
+const b5s5BarRows = {};
+const b5s5BarWidths = {};
+const b5s5BarsOk = b5s5Files.every((f) => {
+  const body = b5s5Svg[f].replace(/<style>[\s\S]*?<\/style>/, '');
+  let bar = null;
+  const rows = [];
+  const widths = [];
+  for (const n of body.matchAll(/<rect[^>]*\/>|<text[^>]*>([^<]*)<\/text>/g)) {
+    if (n[1] === undefined) { bar = Number((n[0].match(/width="([\d.]+)"/) || [0, null])[1]); widths.push(bar); continue; }
+    if (bar === null) {
+      if (/^第[②③④⑤⑥⑦⑧⑨⑩⑪⑫]/.test(n[1]) && (/\d/.test(n[1]) || /个格|marks/.test(n[1]))) return false;
+      continue;
+    }
+    const marks = (n[1].match(/(\d+(?:\.\d+)?)(?:\s*(?:个格|marks))/g) || []).map((s) => Number(s.match(/\d+(?:\.\d+)?/)[0]));
+    if (!marks.some((m) => Math.abs(bar - 12 * m) < 0.6)) return false;
+    rows.push(n[1].slice(1, 2));
+    bar = null;
+  }
+  b5s5BarRows[f] = rows;
+  b5s5BarWidths[f] = widths;
+  return true;
+});
+const b5s5BarCounts = b5s5Files.map((f) => (b5s5Svg[f].match(/<rect/g) || []).length);
+const b5s5StageRaw = fs.readFileSync(path.join(CONTENT, 'stages', 'b5-robot-vision', 's5-depth-and-accuracy.md'), 'utf8');
+const b5s5Raw = {};
+const b5s5EnRaw = {};
+for (let i = 0; i < b5s5Ids.length; i++) {
+  b5s5Raw[b5s5Ids[i]] = fs.readFileSync(path.join(CONTENT, 'lessons', b5s5Dirs[i], `${b5s5Ids[i]}.mdx`), 'utf8');
+  b5s5EnRaw[b5s5Ids[i]] = fs.readFileSync(path.join(CONTENT, 'en', 'lessons', b5s5Dirs[i], `${b5s5Ids[i]}.mdx`), 'utf8');
+}
+const b5s5Checks = [
+  ['阶段页渲染三章的 h3（大纲层与正文层同口径）且状态写成已产出（批 22）——渲染器把「状态」那行剥掉换成徽章与产出计数，所以这一条判 3 件事：文件里每章的状态行写「已产出（批 22）· L3」（3 章都是 L3，按 graph 登记）、页面上有 3 个 h3 锚点、页面上的产出计数读成 3/3 已产出', b5s5Ids.every((id) => b5s5Stage.includes(`id="${id}"`)) && b5s5Ids.every((id) => b5s5StageRaw.includes(`- 状态：已产出（批 22）· L3`)) && /3<!-- -->\/<!-- -->3<!-- --> <!-- -->已产出/.test(b5s5Stage)],
+  ['阶段页的第一条口径写「判据的格来自量它的那台仪器、算出来的量与平均都不能当判据」（页面上渲染成 strong）＋验收读数写在最大点那一条（承 b4-17、本批按第⑤条写）且条长不要求逐条上升＋同一个验证点挂在 2 台仪器上分 2 行写、只有给条长的仪器出现在图注上所以第二台仪器那行没有数字没有条长＋行序写在正文第 4 段、不能写进图注＋每页必须同时出现判得出来与判不出来的两条、等于 1 个格的那条不算判得出来', b5s5StageRaw.includes('**判据的格来自量它的那台仪器、算出来的量与平均都不能当判据**') && b5s5Stage.includes('<strong>判据的格来自量它的那台仪器、算出来的量与平均都不能当判据</strong>') && b5s5StageRaw.includes('验收读数写在最大点那一条（承 b4-17，本批按第⑤条写），条长不要求逐条上升') && b5s5StageRaw.includes('同一个验证点挂在 2 台仪器上分 2 行写、不能合并（承 b2-18），只有给条长的仪器出现在图注上，所以第二台仪器那行没有数字、没有条长') && b5s5StageRaw.includes('行序写在正文第 4 段、不能写进图注，行序与图注条序相同、每条内数字按文本出现顺序升序') && b5s5StageRaw.includes('3 张图各 12 行、各 4 条判据（第②③④⑤条），12 px/格') && b5s5StageRaw.includes('等于 1 个格的那条不算判得出来')],
+  ['阶段页按仪器登记写明本批不新登记仪器、全部承前批（卡尺 0.02 mm 承 b2-10 它管基线误差的行、方格板 1 格 = 25 mm 承批 19 它管质心位置的行、照度计 1000 lux 承批 18 它管光照变化的行、事件计数器 1 次承 b4-14 它读的是次数不是格所以次数行没有条长），且写明平方律换算、f_px、滤波半径、检出率与误判率是算出来的量、没有仪器给它们格所以写在算出来的行或平均行、没有条长，并写明取整顺序照旧（先乘后取整、中间量保留四位小数、展示取三位小数）与块规是基准件、没有格所以它的 8 mm 台阶只能写在正文、不能当判据（承批 19：登记过的基准件才有格）；这一条判据的分辨率必须优于要判定的量：本批 3 台判据仪器的格（0.02 mm、25 mm、1000 lux）都优于各自要判定的量（0.10 mm、50 mm、3000 lux）', b5s5StageRaw.includes('仪器本批不新登记、全部承前批：卡尺 0.02 mm（承 b2-10，它管基线误差的行）、方格板 1 格 = 25 mm（承批 19，它管质心位置的行）、照度计 1000 lux（承批 18，它管光照变化的行）、事件计数器 1 次（承 b4-14，它读的是次数不是格、所以次数行没有条长）') && !/本批新登记/.test(b5s5StageRaw) && b5s5StageRaw.includes('是算出来的量、没有仪器给它们格，所以写在算出来的行或平均行、没有条长') && b5s5StageRaw.includes('取整顺序照旧（先乘后取整、中间量保留四位小数、展示取三位小数）') && b5s5StageRaw.includes('块规是基准件、本批没有登记、没有格，所以它的 8 mm 台阶只能写在正文、不能当判据（承批 19：登记过的基准件才有格）') && b5s5Ids.every((id) => b5s5Pages[id].includes('判据的分辨率必须优于要判定的量（承 b2-06）') && b5s5StageRaw.split(`### ${id}\n`)[1].includes('判据的分辨率必须优于要判定的量（承 b2-06）') && b5s5EnRaw[id].includes('The resolution of a criterion must be finer than the quantity being judged'))],
+  ['阶段页的完成标准把本批锁定的数字写全（验收读数写在最大点那一条、本批按第⑤条：b5-16 卡尺 10.00、b5-17 方格板 4.00、b5-18 照度计 6.00；承仪器的格：卡尺 0.02 mm 的 1.0、5.00、7.00、10.00，方格板 1 格 = 25 mm 的 1.0、2.00、3.00、4.00，照度计 1000 lux 的 1.0、3.00、5.00、6.00；算出来的量 1.389 mm、5.556 mm、0.20、20%、950 与 50 与平均 5.75、2.50、3.75 没有条长；图上 12、12、12 行；条长 3 组）', b5s5StageRaw.includes('b5-16 是卡尺行的 10.00 个格、b5-17 是方格板行的 4.00 个格、b5-18 是照度计行的 6.00 个格') && b5s5StageRaw.includes('卡尺 0.02 mm 的 1.0、5.00、7.00、10.00 个格、方格板 1 格 = 25 mm 的 1.0、2.00、3.00、4.00 个格、照度计 1000 lux 的 1.0、3.00、5.00、6.00 个格') && b5s5StageRaw.includes('算出来的量（1.389 mm、5.556 mm、0.20、20%、950 与 50）与平均（5.75、2.50、3.75）写在算出来的行与平均行、没有条长、不能当判据') && b5s5StageRaw.includes('按计数比对一致（图上 12、12、12 行）') && b5s5StageRaw.includes('条长 12、60、84、120 / 12、24、36、48 / 12、36、60、72（12 px/格、12 × 该行的格数）') && b5s5Stage.includes('条长 12、60、84、120 / 12、24、36、48 / 12、36、60、72')],
+  ['阶段页的判定线按数据表数字读、不能按块规读（块规是基准件、没有格、它的 8 mm 台阶只能写在正文）：1.389 mm 在判定线 2 mm 以下（0.5 m 成立）、5.556 mm 在那条线以上（1 m 不成立），所以工作距离写进判据本身；点云的 2 mm 那一条是判定线、只能写成判定线、那一行没有条长（承 b2-08），它按卡尺读（卡尺 0.02 mm 优于 2 mm）、不能按方格板读（方格板 1 格 = 25 mm 比 2 mm 粗、所以这一条判不出来，承 b2-06），也不能与方格板的质心行合并（承 b2-18）；这一条把判定线（没有仪器给它格、那一行没有条长）与算出来的行（1.389 mm、5.556 mm、0.20、5.75、2.50、3.75 没有条长）分开，只有仪器读数的行有条长', b5s5StageRaw.includes('判定线按数据表数字读、不能按块规读：1.389 mm 在判定线 2 mm 以下（0.5 m 成立）、5.556 mm 在那条线以上（1 m 不成立），所以工作距离写进判据本身') && b5s5StageRaw.includes('它按卡尺读（卡尺 0.02 mm 优于 2 mm），不能按方格板读（方格板 1 格 = 25 mm 比 2 mm 粗、所以这一条判不出来，承 b2-06），也不能与方格板的质心行合并（承 b2-18）') && b5s5StageRaw.includes('方格板的 1 格 = 25 mm 判不出 10 mm 量级的 ToF 量级、所以 ToF 那一条按 2 mm 判定线写成不满足、不能写成读数（承 b2-08）') && b5s5Pages[b5s5Ids[0]].includes('它在 0.5 m 成立（1.389 mm 在那条线以下）、在 1 m 不成立（5.556 mm 在那条线以上），所以工作距离必须写进判据本身')],
+  ['阶段页的插图行写同一组数（1 张 ×3 = figures 3）且与图上的行数一致（三章各 1 张图 12 行）', (b5s5StageRaw.match(/插图（1 张）/g) || []).length === 3 && /figures: 3/.test(b5s5StageRaw) && b5s5Ids.every((id) => b5s5Pages[id].includes('1 张图 12 行')) && b5s5Ids.every((id) => b5s5EnPages[id].includes('draws 12 lines'))],
+  ['b5-16 承 b2-06 用在卡尺行上：0.02 mm 就是 1.0 个格、判不出来；承 b2-10 用在同一行上：5.00、7.00、10.00 个格由卡尺给、不由平方律换算给（换算不是仪器、没有格）；f_px 3000 与 1.389 mm、5.556 mm 是算出来的量、写在算出来的行、没有条长（承 b2-12）；数据表数字是文档口径、只能写成判定线、那一行没有条长（承 b2-08）；6 次跑与 10 个验证点写在离散计数行、没有条长且验证点不能既参与标定又当验证点（承 b5-09、承 b4-14）；平均 (1.0 + 5.00 + 7.00 + 10.00) / 4 = 23.00 / 4 = 5.75 写在平均行、验收项是最大点那一条（第⑤条）的 10.00 个格、不是平均值（承 b4-17）；同一页的次数与动手实验次数一致（判据行写 6 次、实验按 6 次跑）', b5s5Pages[b5s5Ids[0]].includes('它给 0.02 mm，所以 0.02 mm 就是 1.0 个格，这一条判不出来') && b5s5Pages[b5s5Ids[0]].includes('0.10 mm 是 5.00 个格、0.14 mm 是 7.00 个格、0.20 mm 是 10.00 个格，格由卡尺给，不由平方律换算给') && b5s5Pages[b5s5Ids[0]].includes('中间量是 5.7500、展示 5.75，这一行是平均行（承本批口径）') && b5s5Pages[b5s5Ids[0]].includes('验收项是卡尺行最大点那一条的 10.00 个格、不是平均值（承 b4-17）') && b5s5Pages[b5s5Ids[0]].includes('f_px 是 3000（由数据表的 6 mm 与 2 µm 算出、没有仪器给它格）、基线 60 mm 是标称值，实测用卡尺') && b5s5Pages[b5s5Ids[0]].includes('把 6 次跑与 10 个验证点写在离散计数行、把数据表数字写在判定线行：这 2 行没有条长') && b5s5Pages[b5s5Ids[0]].includes('按记录表跑 6 次、单向接近') && b5s5Pages[b5s5Ids[0]].includes('判据行写 6 次与单向接近')],
+  ['b5-17 承 b2-06 用在方格板行上：25 mm 就是 1.0 个格、判不出来；承 b2-10 用在同一行上：2.00、3.00、4.00 个格由方格板给、不由滤波半径给（滤波半径不是仪器、没有格）；滤波半径 5 mm 按方格板是 0.20 个格（5 ÷ 25 = 0.2000、展示 0.20）是算出来的量、写在算出来的行、没有条长（承 b2-12），而且它比 1 个格还小、连判都判不出来；3σ 剔除是测试条件、剔除比例上界是文档口径、只能写成上界、那一行没有条长（承 b2-08、承 b2-16）；100 帧与 1000 点写在离散计数行、没有条长且那 1000 点不能既参与拟合又当验证点（承 b5-09）；平均 10.00 / 4 = 2.50 写在平均行、验收项是最大点那一条（第⑤条）的 4.00 个格、不是平均值（承 b4-17）；平均不消除系统偏移（承 B1），所以偏移那一条只能由方格板读；同一页的次数与动手实验次数一致（判据行写 7 次、实验按 7 次跑）', b5s5Pages[b5s5Ids[1]].includes('它给 25 mm，所以 25 mm 就是 1.0 个格，这一条判不出来') && b5s5Pages[b5s5Ids[1]].includes('50 mm 是 2.00 个格、75 mm 是 3.00 个格、100 mm 是 4.00 个格，格由方格板给，不由滤波半径给（滤波半径不是仪器、没有格）') && b5s5Pages[b5s5Ids[1]].includes('滤波半径 5 mm 按方格板是 0.20 个格（5 ÷ 25 = 0.2000、展示 0.20），它是算出来的量、没有仪器给它格，所以写在算出来的行、没有条长（承 b2-12），而且比 1 个格还小，连判都判不出来') && b5s5Pages[b5s5Ids[1]].includes('中间量是 2.5000、展示 2.50，这一行是平均行（承本批口径）') && b5s5Pages[b5s5Ids[1]].includes('验收项是方格板行最大点那一条的 4.00 个格、不是平均值（承 b4-17）') && b5s5Pages[b5s5Ids[1]].includes('承 B1 的口径在这里同样成立：平均不消除系统偏移，所以偏移那一条只能由方格板读') && b5s5Pages[b5s5Ids[1]].includes('把 100 帧与 1000 点写在离散计数行、把剔除比例上界写在判定线行、把 3σ 写在测试条件行：这 3 行没有条长') && b5s5Pages[b5s5Ids[1]].includes('按记录表跑 7 次、单向接近') && b5s5Pages[b5s5Ids[1]].includes('判据行写 7 次与单向接近')],
+  ['b5-18 承 b2-06 用在照度计行上：1000 lux 就是 1.0 个格、判不出来；承 b2-10 用在同一行上：3.00、5.00、6.00 个格由照度计给、不由检出率给（检出率是算出来的量、没有格）；检出率与误判率由同页写出的 950 与 50 算出、写在算出来的行、没有条长（承 b2-12）；稳定性变化的上界是文档口径、只能写成判定线、那一行没有条长（承 b2-08）；100 次跑与 2 类失败写在离散计数行、没有条长且那 2 类失败不能与读数行合并（承 b2-16、承 b4-14）；验收文档把 4 部分分开写、数据集版本写在文档结构行、没有条长；平均 15.00 / 4 = 3.75 写在平均行、验收项是最大点那一条（第⑤条）的 6.00 个格、不是平均值（承 b4-17）；同一页的次数与动手实验次数一致（判据行写 100 次、实验按 100 次跑）', b5s5Pages[b5s5Ids[2]].includes('它给 1000 lux，所以 1000 lux 就是 1.0 个格，这一条判不出来') && b5s5Pages[b5s5Ids[2]].includes('3000 lux 是 3.00 个格、5000 lux 是 5.00 个格、6000 lux 是 6.00 个格，格由照度计给，不由检出率给（检出率是算出来的量、没有格）') && b5s5Pages[b5s5Ids[2]].includes('检出率与误判率由同页的 950 与 50 算出、写在算出来的行、没有条长（承 b2-12）') && b5s5Pages[b5s5Ids[2]].includes('中间量是 3.7500、展示 3.75，这一行是平均行（承本批口径）') && b5s5Pages[b5s5Ids[2]].includes('验收项是照度计行最大点那一条的 6.00 个格、不是平均值（承 b4-17）') && b5s5Pages[b5s5Ids[2]].includes('把 100 次跑与 2 类失败写在离散计数行、把上界写在判定线行、把 950 与 50 写在算出来的行：这几行没有条长') && b5s5Pages[b5s5Ids[2]].includes('数据集版本写在文档结构行、没有条长（承 b2-12）') && b5s5Pages[b5s5Ids[2]].includes('按记录表跑 100 次、单向接近') && b5s5Pages[b5s5Ids[2]].includes('判据行写 100 次与单向接近')],
+  ['三章的判据行次数与动手实验次数逐章一致（6 / 7 / 100 次或 100 帧，按文件串与渲染后的串都读一遍）；那些次数是计数、没有仪器给它格、所以写在离散计数行、没有条长（承 b4-14、承 b2-16）', b5s5Ids.every((id) => {
+    const n = b5s5Runs[b5s5Ids.indexOf(id)];
+    return b5s5Raw[id].includes(`判据行写 ${n} 次与单向接近`) && b5s5Raw[id].includes(`按记录表跑 ${n} 次、单向接近`) && b5s5Pages[id].includes(`按记录表跑 ${n} 次、单向接近`) && b5s5EnRaw[id].includes(`Run ${n} runs`);
+  })],
+  ['3 张图示的图注、aria-label、图上文本三处数字按计数比对一致', b5s5Files.every((f) => {
+    const cap = numSet(b5s5Captions[f]);
+    const aria = numSet(b5s5Svg[f].match(/aria-label="([^"]+)"/)[1]);
+    const drawn = numSet([...b5s5Svg[f].replace(/<style>[\s\S]*?<\/style>/, '').matchAll(/>([^<]*)</g)].map((x) => x[1]).join(' '));
+    return JSON.stringify(cap) === JSON.stringify(aria) && extraNums(drawn, cap).length === 0 && extraNums(cap, drawn).length === 0;
+  })],
+  ['英文图注的数字多重集与中文图注一致（按计数比对），且中文图注与图上文本不出现中文数量词、英文图注不出现 numeral words；中文第⑧条写「读到的仪器」而不写「那 1 台仪器」，所以归因行不带数字（承 b2-15）', b5s5Files.every((f) => JSON.stringify([...numSet(b5s5Captions[f])].sort()) === JSON.stringify([...numSet(b5s5EnCaptions[f])].sort()) && cnWords(b5s5Captions[f]) && cnWords(b5s5EnCaptions[f]) && cnWords(b5s5Svg[f].replace(/<style>[\s\S]*?<\/style>/, '')) && enWords(b5s5EnCaptions[f]) && /归因行不能与测量行合并/.test(b5s5Captions[f]) && /归因行不能与测量行合并/.test(b5s5Svg[f].replace(/<style>[\s\S]*?<\/style>/, '')))],
+  ['3 张图示的比例尺写成散文而不是像素数（图上不出现 px 数）与章节编号；图上的第①行写仪器分辨单位与只能写成上界或判定线的申明；这一条同时判本批口径「格数写在被测量的数字之前」：b5-17 与 b5-18 的第②③④⑤条读的是格数、括号里才是读得的量，只有卡尺那台仪器的格与读得的量同为毫米所以卡尺行按读得的量在前写', b5s5Files.every((f) => b5s5Captions[f].includes('按比例画') && b5s5Captions[f].includes('只能写成') && !/(px|像素)/.test(b5s5Svg[f].replace(/<style>[\s\S]*?<\/style>/, '')) && !/pixel/i.test(b5s5Svg[f].replace(/<style>[\s\S]*?<\/style>/, '')) && !/b\d-\d\d/.test(b5s5Svg[f].replace(/<style>[\s\S]*?<\/style>/, '')) && /^第①条：.*（承前批口径）/.test(b5s5Lines[f][0])) && b5s5StageRaw.includes('所以格数写在被测量的数字之前') && b5s5StageRaw.includes('只有卡尺那台仪器的格与读得的量同为毫米，所以卡尺行按「读得的量在前、格数在后」写') && /^第②条：方格板那行是 1\.0 个格/.test(b5s5Lines[b5s5Files[1]][1]) && /^第②条：照度计那行是 1\.0 个格/.test(b5s5Lines[b5s5Files[2]][1]) && /^第②条：卡尺那行读 0\.02 mm，是 1\.0 个格/.test(b5s5Lines[b5s5Files[0]][1])],
+  ['3 张图的文本行数与正文第 4 段写明的计数一致（12 / 12 / 12 行，中英都用数字计数），行序与图注条序一致、每条内数字按文本出现顺序升序（non-decreasing）——本批 3 张图的格数都写在被测量的数字之前或与之相等（仪器行除外），「12 行」的计数写在正文与阶段页、不写在图注里', b5s5Files.every((f) => b5s5Lines[f].length === 12) && b5s5Ids.every((id) => b5s5Pages[id].includes('图上 12 行') && b5s5EnPages[id].includes('draws 12 lines')) && b5s5Stage.includes('按计数比对一致（图上 12、12、12 行）') && b5s5OrderOk],
+  ['3 张图的条长按数字按比例画（12 px/格），没有条长的行不含数字也不含「个格」字样（第①条仪器行除外）；条数各 4 与正文的行分类相加对得上（1+4+1+1+1+1+1+1+1+1+1+1，无条长的行是仪器行、算出来的行、平均行、归因行、离散计数与测试条件行、申明行、比例尺与行序与数字申明行），条长 12、60、84、120 / 12、24、36、48 / 12、36、60、72 与阶段页写出的那组一致，且第⑤条的条长不超出 viewBox 900 的宽（条长不要求逐条上升：3 组都按格数画出来，b5-17 与 b5-18 的最大条长是第⑤条的 48 与 72）', b5s5BarsOk && JSON.stringify(b5s5BarCounts) === JSON.stringify([4, 4, 4]) && JSON.stringify(b5s5Files.map((f) => b5s5BarRows[f])) === JSON.stringify([['②', '③', '④', '⑤'], ['②', '③', '④', '⑤'], ['②', '③', '④', '⑤']]) && JSON.stringify(b5s5Files.map((f) => b5s5BarWidths[f])) === JSON.stringify(b5s5Bars) && b5s5Files.every((f) => b5s5Svg[f].includes('viewBox="0 0 900 330"')) && (40 + Math.max(...b5s5Bars.flat())) <= 900 && b5s5Ids.every((id) => b5s5Pages[id].includes(`条长 ${b5s5Bars[b5s5Ids.indexOf(id)].join('、')}`) && b5s5EnPages[id].includes(`the bar lengths are ${b5s5Bars[b5s5Ids.indexOf(id)].join(', ')}`) && b5s5StageRaw.split(`### ${id}\n`)[1].includes(`条长 ${b5s5Bars[b5s5Ids.indexOf(id)].join('、')}`))],
+  ['三章的自测题库都渲染（题面出现在页面上）且答案下标与批次 22 锁定的那组一致（1,3,2,0,3,1 / 2,0,3,1,0,2 / 3,1,0,2,1,3），每题的解析都在；每章 6 题的 focus 按题序逐字节出现在阶段文件那一章的「自测焦点」行里（按文件串读、不是按渲染后的串，阶段文件是中文单源，所以这一条只读中文侧）；这一条同时判答案与解析不矛盾：每题的 answer 指向的那个选项就是该题解析写的那条口径，且正确选项逐字节含该题的 focus（承批 20 补条）', b5s5Ids.every((id) => {
+    const dir = b5s5Dirs[b5s5Ids.indexOf(id)];
+    const qz = JSON.parse(fs.readFileSync(path.join(CONTENT, 'quizzes', dir, `${id}.json`), 'utf8'));
+    const enqz = JSON.parse(fs.readFileSync(path.join(CONTENT, 'en', 'quizzes', dir, `${id}.json`), 'utf8'));
+    const seg = b5s5StageRaw.split(`### ${id}\n`)[1] ?? '';
+    const focusLine = (seg.split('\n').find((l) => l.startsWith('- 自测焦点：')) ?? '');
+    return b5s5Pages[id].includes(qz.questions[0].question)
+      && qz.questions.length === 6 && enqz.questions.length === 6
+      && qz.questions.every((q) => q.options.length === 4 && enqz.questions.every((e) => e.options.length === 4))
+      && qz.questions.map((q) => q.answer).join(',') === b5s5Answers[b5s5Ids.indexOf(id)]
+      && enqz.questions.map((q) => q.answer).join(',') === b5s5Answers[b5s5Ids.indexOf(id)]
+      && qz.questions.every((q) => q.explain && enqz.questions.every((e) => e.explain))
+      && qz.questions.every((q) => q.options[q.answer].startsWith(q.focus) || q.options[q.answer].includes(q.focus))
+      && qz.questions.every((q, i) => focusLine.includes(q.focus) && focusLine.indexOf(q.focus) < (i < 5 ? focusLine.indexOf(qz.questions[i + 1].focus) : focusLine.length));
+  })],
+  ['三章的英文对照页都渲染（八段英文标题 + 同一组数字 + judgement 那条口径），英文对照页与英文阶段页都 HTTP 200', b5s5Ids.every((id) => b5s5EnPages[id].includes('One-sentence concept') && b5s5EnPages[id].includes('Sources and licence') && b5s5EnPages[id].includes('judgement')) && b5s5Ids.every((id) => b5s5EnStatus[id] === 200 && !b5s5EnPages[id].includes('__next_error__')) && b5s5EnStageStatus === 200],
+  ['三章的数字与母版同集合（按集合比对，缺项与多项都算不一致）', b5s5Ids.every((id) => {
+    const a = [...new Set(numSet(b5s5Raw[id]))].sort(), b = [...new Set(numSet(b5s5EnRaw[id]))].sort();
+    const miss = a.filter((n) => !b.includes(n)), extra = b.filter((n) => !a.includes(n));
+    if (miss.length || extra.length) console.log(`  ${id}: 缺 ${miss.join(' ')} · 多 ${extra.join(' ')}`);
+    return miss.length === 0 && extra.length === 0;
+  })],
+  ['三章都同时出现「判得出来的那条」与「判不出来的那条」（同一页两条都要在），等于 1 个格的那条不算判得出来；三章的第②条都写成「它等于 1 个格，所以判不出来」，而第③④⑤条都写成判得出来，第⑤条就是写在最大点那一条的验收读数（承 b4-17）', b5s5Ids.every((id) => {
+    const p = b5s5Pages[id];
+    const f = b5s5Files[b5s5Ids.indexOf(id)];
+    return p.includes('判得出来') && p.includes('判不出来') && p.includes('等于 1 个格')
+      && b5s5Lines[f][1].includes('它等于 1 个格，所以判不出来')
+      && [2, 3, 4].every((i) => b5s5Lines[f][i].includes('判得出来'));
+  })],
+  ['引用标题不含数字——判据只作用于标题本体与摘要段，作者段是专有名词，所以数字比对先把作者段去掉；日期写成句子放在第 8 段（2005-05-03 与 2005-05-03、2025-08-01 与 2026-06-09、2023-09-13 与 2023-10-07）。三条都在 docs/citations.csv 登记在案，zh 与 en 的标题逐字节一致，许可按文件页是 Public domain / CC BY-SA 4.0 / CC0；登记表按文件页 URL 只有 1 行，所以同一文件不能有两个标题，这 3 个文件页本批自己核实过、不与已登记的 246 行重名（承批 21 第一条）', (() => {
+    const csv = fs.readFileSync(path.join(process.cwd(), 'docs', 'citations.csv'), 'utf8');
+    const titles = b5s5Ids.map((id) => (b5s5Raw[id].match(/\n  - title: "([^"]*)"/) || [])[1]);
+    const enTitles = b5s5Ids.map((id) => (b5s5EnRaw[id].match(/\n  - title: "([^"]*)"/) || [])[1]);
+    return titles.every((t, i) => t && t === enTitles[i] && stripAuthor13(t) === stripAuthor13(enTitles[i]))
+      && titles.every((t) => !/\d/.test(stripAuthor13(t))) && titles.every((t) => csv.includes(t))
+      && b5s5Ids.every((id) => csv.includes(id))
+      && b5s5Pages[b5s5Ids[0]].includes('2005-05-03')
+      && b5s5Pages[b5s5Ids[1]].includes('2025-08-01') && b5s5Pages[b5s5Ids[1]].includes('2026-06-09')
+      && b5s5Pages[b5s5Ids[2]].includes('2023-09-13') && b5s5Pages[b5s5Ids[2]].includes('2023-10-07');
+  })()],
+  ['三章的外链只做跳转与摘要（3 个文件页出现在页面上，本批自己核实；链接是跳转不是转载，所以摘要写在引用段而不是抄原文）', b5s5Ids.every((id) => b5s5Pages[id].includes('commons.wikimedia.org/wiki/File:')) && b5s5Pages[b5s5Ids[0]].includes('Diamond_stereo_animation.ogv') && b5s5Pages[b5s5Ids[1]].includes('Denoising_Diffusion_Wave_Animation.webm') && b5s5Pages[b5s5Ids[2]].includes('Color_sorter_coffeebeans.webm')],
+  ['三章的 discipline 按 graph 登记（graph 是计划与依赖的唯一来源，正文不能改计划）：b5-16 与 b5-17 是 sensing、b5-18 是 integration，所以题库与图的路径按章走、不能共用一个目录；b5-16 的先修是 b5-07 与 b5-12、b5-17 的先修是 b5-16、b5-18 的先修是 b5-10、b5-14 与 b5-17；3 章都是 L3', (() => {
+    const graph = JSON.parse(fs.readFileSync(path.join(CONTENT, 'graph', 'b5-robot-vision.json'), 'utf8'));
+    return b5s5Ids.every((id) => {
+      const node = graph.nodes.find((n) => n.id === id);
+      const dir = b5s5Dirs[b5s5Ids.indexOf(id)];
+      const data = matter(b5s5Raw[id]).data;
+      return node.discipline === dir && node.discipline === data.discipline
+        && node.level === data.level && node.level === 'L3' && data.stage === 's5-depth-and-accuracy'
+        && data.quiz === `quizzes/${dir}/${id}.json`
+        && data.media.every((m) => m.src === `assets/svg/${node.discipline}/${m.name}.svg`);
+    }) && JSON.stringify(graph.nodes.find((n) => n.id === 'b5-16-stereo-depth-resolution').prereqs) === JSON.stringify(['b5-07-pixels-to-mm-checkerboard', 'b5-12-eye-to-hand-hand-eye'])
+      && JSON.stringify(graph.nodes.find((n) => n.id === 'b5-17-point-cloud-filtering').prereqs) === JSON.stringify(['b5-16-stereo-depth-resolution'])
+      && JSON.stringify(graph.nodes.find((n) => n.id === 'b5-18-vision-acceptance').prereqs) === JSON.stringify(['b5-10-precision-recall', 'b5-14-hand-eye-residual-test', 'b5-17-point-cloud-filtering'])
+      && b5s5Ids.every((id) => b5s5EnRaw[id].includes(`quiz: en/quizzes/${b5s5Dirs[b5s5Ids.indexOf(id)]}/${id}.json`));
+  })()],
+  ['阶段页的 deliverable 未改口径（0.5 m 处双目深度分辨率 1.4 mm/像素、1 m 处增长到 5.6 mm/像素（平方律）、点云 10 点用块规复核 ≤ 2 mm、ToF 约 10 mm 量级不满足该判据、方法选择由判据决定而不是由成本决定）且与 build 页逐字节一致；这里的 1.4 mm/像素与 5.6 mm/像素是算出来的量、没有仪器给它格、所以写在算出来的行、没有条长，而 ≤ 2 mm 是判定线、只能写成判定线、那一行没有条长（承 b2-08），块规是基准件、没有格、它的 8 mm 台阶只能写在正文、不能当判据（承批 19）', (() => {
+    const build = fs.readFileSync(path.join(CONTENT, 'builds', 'b5-robot-vision.md'), 'utf8');
+    const block = (build.match(/- slug: s5-depth-and-accuracy[\s\S]*?(?=\n  - slug:|\n## |\n\S)/) || [])[0] ?? '';
+    const line = (block.match(/^    deliverable: (.+)$/m) || [])[1];
+    const fm = b5s5StageRaw.slice(0, b5s5StageRaw.indexOf('---', 3));
+    return line !== undefined && line === (fm.match(/^deliverable: (.+)$/m) || [])[1]
+      && b5s5StageRaw.includes('只能写成界线或判定线、那一行没有条长')
+      && b5s5StageRaw.includes('条长不要求逐条上升');
+  })()],
+];
+for (const [name, ok] of b5s5Checks) {
+  if (!ok) fail++;
+  console.log(`${ok ? '✓' : '✗'} ${name}`);
+}
+
 // 图示文件名是单一来源：同名不能画两组数。这一条守的是第三批改名的三个文件
 // （duty-cycle-50-percent / rc-filter-1k-100uf / power-budget-board 分别让给 b3-03 与 b3-06），
 // 第四批的四张新图、第五批的三张新图（12 + 3 = 15），第六批的三张新图（15 + 3 = 18），
@@ -3228,7 +3414,10 @@ for (const [name, ok] of b5s4Checks) {
 // 此前只出现在 encoder-arc-resolution 与 rc-filter-1k-100uf 里，不构成同名）。批次 19 的 hysteresis-window-histogram、
 // blob-area-centroid-criteria、checkerboard-pixel-to-mm 此前没有同名（window 与 histogram 两个词此前只出现在
 // depth-of-field-window 与 averaging-histogram 里，不构成同名）。批次 20 的 4 张新图（65 + 4 = 69），其中 stress、leakage、workpoint 三个词此前没有同名，budget 此前只出现在 power-budget-board、grasp-force-budget、exposure-blur-budget 与 error-budget-bar 里、不构成同名。
-const figureNames = ['tolerance-chain', 'fit-types-clearance-press', 'print-orientation-strength', 'print-shrinkage-first-layer', 'press-fit-fastener-retention', 'bearing-preload-and-misalignment', 'gpio-source-sink', 'first-loop', 'duty-cycle-50-percent', 'rc-filter-1k-100uf', 'adc-steps', 'adc-reference-mismatch', 'power-budget-board', 'usb-current-limit', 'voltage-divider-meter-loading', 'potentiometer-wiper', 'averaging-histogram', 'first-signal-chain', 'breadboard-reference', 'b1-bom-template', 'acceptance-rerun', 'lever-moment', 'torque-speed-tradeoff', 'work-conservation', 'gear-train-three-stage', 'ratio-vs-teeth', 'backlash-deadband', 'efficiency-per-mesh', 'actuator-classes', 'servo-torque-curve', 'brownout-wiring-drop', 'torque-budget-acceptance', 'repeatability-measurement', 'b2-document-structure', 'joint-duty-cycle', 'encoder-arc-resolution', 'error-budget-bar', 'approach-direction', 'frame-transform-hinge', 'dh-links-150-120', 'dh-zero-reference', 'fk-residual-table', 'two-link-ik-two-branches', 'branch-switch-flip', 'workspace-annulus', 'deflection-formula-numbers', 'section-and-stiffness', 'bearing-preload-arm', 'backlash-verify-3deg', 'frame-14-bytes', 'checksum-vs-actuation', 'power-budget-6-servos', 'loop-timing-jitter', 'grid-25-points', 'residual-before-after', 'grasp-force-budget', 'teleop-mapping-loop', 'b4-document-structure', 'fov-and-pixel-resolution', 'depth-of-field-window', 'exposure-blur-budget', 'lighting-and-filter-pair', 'hysteresis-window-histogram', 'blob-area-centroid-criteria', 'checkerboard-pixel-to-mm', 'detection-stress-tests', 'dataset-splits-leakage', 'precision-recall-workpoint', 'inference-latency-budget', 'eye-to-hand-vs-hand-eye', 'ax-xb-pipeline', 'hand-eye-residual-spectrum', 'grasp-error-budget-chain'];
+const figureNames = ['tolerance-chain', 'fit-types-clearance-press', 'print-orientation-strength', 'print-shrinkage-first-layer', 'press-fit-fastener-retention', 'bearing-preload-and-misalignment', 'gpio-source-sink', 'first-loop', 'duty-cycle-50-percent', 'rc-filter-1k-100uf', 'adc-steps', 'adc-reference-mismatch', 'power-budget-board', 'usb-current-limit', 'voltage-divider-meter-loading', 'potentiometer-wiper', 'averaging-histogram', 'first-signal-chain', 'breadboard-reference', 'b1-bom-template', 'acceptance-rerun', 'lever-moment', 'torque-speed-tradeoff', 'work-conservation', 'gear-train-three-stage', 'ratio-vs-teeth', 'backlash-deadband', 'efficiency-per-mesh', 'actuator-classes', 'servo-torque-curve', 'brownout-wiring-drop', 'torque-budget-acceptance', 'repeatability-measurement', 'b2-document-structure', 'joint-duty-cycle', 'encoder-arc-resolution', 'error-budget-bar', 'approach-direction', 'frame-transform-hinge', 'dh-links-150-120', 'dh-zero-reference', 'fk-residual-table', 'two-link-ik-two-branches', 'branch-switch-flip', 'workspace-annulus', 'deflection-formula-numbers', 'section-and-stiffness', 'bearing-preload-arm', 'backlash-verify-3deg', 'frame-14-bytes', 'checksum-vs-actuation', 'power-budget-6-servos', 'loop-timing-jitter', 'grid-25-points', 'residual-before-after', 'grasp-force-budget', 'teleop-mapping-loop', 'b4-document-structure', 'fov-and-pixel-resolution', 'depth-of-field-window', 'exposure-blur-budget', 'lighting-and-filter-pair', 'hysteresis-window-histogram', 'blob-area-centroid-criteria', 'checkerboard-pixel-to-mm', 'detection-stress-tests', 'dataset-splits-leakage', 'precision-recall-workpoint', 'inference-latency-budget', 'eye-to-hand-vs-hand-eye', 'ax-xb-pipeline', 'hand-eye-residual-spectrum', 'grasp-error-budget-chain', 'depth-resolution-square-law', 'point-cloud-noise-and-offset', 'b5-document-structure'];
+// 批次 22 的 3 张新图（73 + 3 = 76），其中 depth、resolution、point、noise、offset、structure 六个词此前没有同名：depth 只出现在
+// depth-of-field-window、point 只出现在 grid-25-points 与 precision-recall-workpoint、resolution 只出现在 encoder-arc-resolution
+// 与 fov-and-pixel-resolution，都不构成同名；b5-document-structure 与已登记的 b2-document-structure、b4-document-structure 是不同名。
 // 批次 21 的 4 张新图（69 + 4 = 73），其中 eye、hand、xb、pipeline、spectrum 五个词此前没有同名；residual、chain、budget、grasp
 // 四个词此前只出现在 fk-residual-table、residual-before-after、tolerance-chain、grasp-force-budget、power-budget-board、
 // error-budget-bar、inference-latency-budget 与 power-budget-6-servos 里，都不构成同名（hand-eye-residual-spectrum 与

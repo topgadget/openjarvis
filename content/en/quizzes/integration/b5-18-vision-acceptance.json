@@ -1,0 +1,83 @@
+{
+  "lesson": "b5-18-vision-acceptance",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why cannot Item ② be judged while Item ③ can be judged?",
+      "options": [
+        "Because the average 3.75 is written on the average row with no bar length (from b2-12)",
+        "Because precision is a computed quantity and has no marks (from b2-12)",
+        "Because the change of illumination can only be written as an upper bound and is written on the judgement line row with no bar length (from b2-08)",
+        "Because the marks of a criterion come from the instrument that measures it (from b2-10)"
+      ],
+      "answer": 3,
+      "explain": "The marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the light meter and not from precision, so Item ② cannot be judged and Item ③ can be judged.",
+      "focus": "the marks of a criterion come from the instrument that measures it"
+    },
+    {
+      "id": "q2",
+      "question": "Why cannot the reading of 1000 lux on the light meter row be judged?",
+      "options": [
+        "Because the light meter gives 1000 lux (from batch 18)",
+        "Because being equal to 1 mark is not judged (from b2-06)",
+        "Because the 100 runs are written on the discrete count row (from b4-14)",
+        "Because the average 3.75 is written on the average row (from b2-12)"
+      ],
+      "answer": 1,
+      "explain": "1000 lux is 1.0 marks, and it is equal to 1 mark, so it cannot be judged (from b2-06); the marks the light meter gives are its own 1000 lux (from batch 18).",
+      "focus": "being equal to 1 mark is not judged"
+    },
+    {
+      "id": "q3",
+      "question": "Why cannot the quantity computed from 950 and 50 be a criterion?",
+      "options": [
+        "Because the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page and no instrument gives it marks (from b2-12)",
+        "Because the marks come from the light meter (from b2-10)",
+        "Because being equal to 1 mark is not judged (from b2-06)",
+        "Because an upper bound can only be written as a judgement line (from b2-08)"
+      ],
+      "answer": 0,
+      "explain": "The computed row has no bar length: 950 and 50 are counts and 3.75 is an average, and no instrument gives them marks (from b2-12).",
+      "focus": "the computed row has no bar length"
+    },
+    {
+      "id": "q4",
+      "question": "On which row are the 100 runs and the 2 failure classes written, and why does that row have no bar length?",
+      "options": [
+        "On the average row, because an average only changes the spread and not the width of a step (from b2-12)",
+        "On the attribution row, because a missed detection goes to the threshold and to the lighting condition (from b2-15)",
+        "On the discrete count row, because the discrete count and the test condition are written on separate rows and the event counter reads counts and not marks and has no reading (from b4-14, from b2-16)",
+        "On the judgement line row, because it is a document convention and can only be written as an upper bound (from b2-08)"
+      ],
+      "answer": 2,
+      "explain": "The discrete count and the test condition are written on separate rows: the 100 runs and the 2 failure classes are written on the discrete count row, which has no reading and therefore no bar length (from b2-16).",
+      "focus": "the discrete count and the test condition are written on separate rows"
+    },
+    {
+      "id": "q5",
+      "question": "Where do a missed detection and a false positive go?",
+      "options": [
+        "Both are written on the reading row and can have a bar length (from b2-10)",
+        "Because the attribution row cannot be merged with the measurement row: a missed detection goes to the threshold and to the lighting condition, and a false positive goes to the surface reflection and to the instrument that read it (from b2-15)",
+        "A missed detection goes to the light meter and a false positive goes to the threshold (from b2-15)",
+        "Both are written on the attribution row and merged with the measurement row (from b2-15)"
+      ],
+      "answer": 1,
+      "explain": "The attribution row cannot be merged with the measurement row: a missed detection goes to the threshold and to the lighting condition, and a false positive goes to the surface reflection and to the instrument that read it (from b2-15).",
+      "focus": "the attribution row cannot be merged with the measurement row"
+    },
+    {
+      "id": "q6",
+      "question": "What is the division on this page?",
+      "options": [
+        "2 instruments must appear at the same time (from batch 13)",
+        "3.75 and 6.00 must appear at the same time (from batch 13)",
+        "An upper bound and a judgement line must appear at the same time (from batch 13)",
+        "Because the same page must show 2 items, and the item that can be judged and the item that cannot be judged are 1.0 marks and 6.00 marks (from batch 13)"
+      ],
+      "answer": 3,
+      "explain": "The same page must show 2 items: 1.0 marks cannot be judged and 6.00 marks can be judged (from batch 13).",
+      "focus": "the same page must show 2 items"
+    }
+  ]
+}

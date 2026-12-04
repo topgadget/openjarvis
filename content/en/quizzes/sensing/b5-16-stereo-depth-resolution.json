@@ -1,0 +1,83 @@
+{
+  "lesson": "b5-16-stereo-depth-resolution",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why cannot Item ② be judged while Item ③ can be judged?",
+      "options": [
+        "Because the average 5.75 is written on the average row with no bar length (from b2-12)",
+        "Because the marks of a criterion come from the instrument that measures it (from b2-10)",
+        "Because the square-law conversion is not an instrument and has no marks (from b2-12)",
+        "Because the datasheet number can only be written as a judgement line and is written on the judgement line row with no bar length (from b2-08)"
+      ],
+      "answer": 1,
+      "explain": "The marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the caliper and not from the square-law conversion, so Item ② cannot be judged and Item ③ can be judged.",
+      "focus": "the marks of a criterion come from the instrument that measures it"
+    },
+    {
+      "id": "q2",
+      "question": "Why cannot the reading of 0.02 mm in Item ② be judged?",
+      "options": [
+        "Because the caliper gives 0.02 mm (from b2-10)",
+        "Because the 6 runs are written on the discrete count row (from b4-14)",
+        "Because the average 5.75 is written on the average row (from b2-12)",
+        "Because being equal to 1 mark is not judged (from b2-06)"
+      ],
+      "answer": 3,
+      "explain": "0.02 mm is 1.0 marks, and it is equal to 1 mark, so it cannot be judged (from b2-06); the marks the caliper gives are its own 0.02 mm (from b2-10).",
+      "focus": "being equal to 1 mark is not judged"
+    },
+    {
+      "id": "q3",
+      "question": "Why cannot 1.389 mm and 5.556 mm be a criterion?",
+      "options": [
+        "Because the marks come from the caliper (from b2-10)",
+        "Because being equal to 1 mark is not judged (from b2-06)",
+        "Because the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page and no instrument gives it marks (from b2-12)",
+        "Because the datasheet number can only be written as a judgement line (from b2-08)"
+      ],
+      "answer": 2,
+      "explain": "The computed row has no bar length: 1.389 mm and 5.556 mm are computed from the 3000 and the 60 mm written on this page, and no instrument gives them marks (from b2-12).",
+      "focus": "the computed row has no bar length"
+    },
+    {
+      "id": "q4",
+      "question": "On which row are the 6 runs and the 10 verification points written, and why does that row have no bar length?",
+      "options": [
+        "On the discrete count row, because the discrete count and the test condition are written on separate rows and the event counter reads counts and not marks and has no reading (from b4-14, from b2-16)",
+        "On the average row, because an average only changes the spread and not the width of a step (from b2-12)",
+        "On the attribution row, because the baseline error goes to the mount and to the instrument that read it (from b2-15)",
+        "On the judgement line row, because it is a document convention and can only be written as a judgement line (from b2-08)"
+      ],
+      "answer": 0,
+      "explain": "The discrete count and the test condition are written on separate rows: the 6 runs and the 10 verification points are written on the discrete count row, which has no reading and therefore no bar length (from b2-16).",
+      "focus": "the discrete count and the test condition are written on separate rows"
+    },
+    {
+      "id": "q5",
+      "question": "Where do the baseline error and the parallax failure go?",
+      "options": [
+        "Both are written on the reading row and can have a bar length (from b2-10)",
+        "The baseline error goes to the object measured and the parallax failure goes to the caliper (from b2-15)",
+        "The baseline error goes to the instrument that read it and the parallax failure goes to the mount (from b2-15)",
+        "Because the attribution row cannot be merged with the measurement row: the baseline error goes to the mount and to the instrument that read it, and the parallax failure goes to the surface reflection and the viewing angle (from b2-15)"
+      ],
+      "answer": 3,
+      "explain": "The attribution row cannot be merged with the measurement row: the baseline error goes to the mount and to the instrument that read it, and the parallax failure goes to the surface reflection and the viewing angle (from b2-15).",
+      "focus": "the attribution row cannot be merged with the measurement row"
+    },
+    {
+      "id": "q6",
+      "question": "What is the division on this page?",
+      "options": [
+        "2 instruments must appear at the same time (from batch 13)",
+        "Because the same page must show 2 items, and the item that can be judged and the item that cannot be judged are 1.0 marks and 10.00 marks (from batch 13)",
+        "5.75 and 10.00 must appear at the same time (from batch 13)",
+        "An upper bound and a judgement line must appear at the same time (from batch 13)"
+      ],
+      "answer": 1,
+      "explain": "The same page must show 2 items: 1.0 marks cannot be judged and 10.00 marks can be judged (from batch 13).",
+      "focus": "the same page must show 2 items"
+    }
+  ]
+}
