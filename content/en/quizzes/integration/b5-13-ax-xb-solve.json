@@ -1,0 +1,83 @@
+{
+  "lesson": "b5-13-ax-xb-solve",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why cannot Item ② be judged while Item ③ can be judged?",
+      "options": [
+        "Because the average 5.50 is written on the average row with no bar length (from b2-12)",
+        "Because the condition number is written on the computed row with no bar length (from b2-12)",
+        "Because the 6 solves are written on the discrete count row (from b4-14)",
+        "Because the marks of a criterion come from the instrument that measures it (from b2-10)"
+      ],
+      "answer": 3,
+      "explain": "The marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the micrometer and not from the condition number, so Item ② cannot be judged and Item ③ can be judged.",
+      "focus": "the marks of a criterion come from the instrument that measures it"
+    },
+    {
+      "id": "q2",
+      "question": "Why cannot the row of the micrometer reading 0.005 mm be judged?",
+      "options": [
+        "Because the micrometer gives 0.005 mm (from b2-18)",
+        "Because being equal to 1 mark is not judged (from b2-06)",
+        "Because the condition number 14.00 is written on the computed row (from b2-12)",
+        "Because the degeneracy line can only be written as a bound and is written on the judgement line row (from b2-08)"
+      ],
+      "answer": 1,
+      "explain": "0.005 mm is 1.0 marks, and it is equal to 1 mark, so it cannot be judged (from b2-06); the marks given by the micrometer are its own 0.005 mm (from b2-18).",
+      "focus": "being equal to 1 mark is not judged"
+    },
+    {
+      "id": "q3",
+      "question": "Why cannot the condition number 14.00 be a criterion?",
+      "options": [
+        "Because the marks come from the micrometer (from b2-10)",
+        "Because being equal to 1 mark is not judged (from b2-06)",
+        "Because the computed row has no bar length and cannot be a criterion: it is computed from the quantities written on this page and no instrument gives it marks (from b2-12)",
+        "Because the 6 solves are written on the discrete count row (from b4-14)"
+      ],
+      "answer": 2,
+      "explain": "The computed row has no bar length: 14.00 is computed from the 70 mm and the 5 mm written on this page and no instrument gives it marks (from b2-12).",
+      "focus": "the computed row has no bar length"
+    },
+    {
+      "id": "q4",
+      "question": "On which row are the 6 solves and the 2 removed poses written, and why does that row have no bar length?",
+      "options": [
+        "On the discrete count row, because the discrete count and the test condition are written on separate rows and the event counter reads counts and not marks and it has no reading (from b4-14, from b2-16)",
+        "On the average row, because an average only changes the spread and not the width of a step (from b2-12)",
+        "On the attribution row, because the residual goes to the solve and to the instrument that read it (from b2-15)",
+        "On the judgement line row, because it is a documented convention and can only be written as a bound (from b2-08)"
+      ],
+      "answer": 0,
+      "explain": "The discrete count and the test condition are written on separate rows: the 6 solves and the 2 removed poses are written on the discrete count row, which has no reading so it has no bar length (from b2-16).",
+      "focus": "the discrete count and the test condition are written on separate rows"
+    },
+    {
+      "id": "q5",
+      "question": "Where do the residual and the degeneracy go?",
+      "options": [
+        "Both are written on the reading row and can have a bar length (from b2-10)",
+        "The residual goes to the pose distribution and the degeneracy goes to the solve (from b2-15)",
+        "Both are written on the attribution row and merged with the measurement row (from b2-15)",
+        "The residual goes to the solve and to the instrument that read it, and the degeneracy goes to the pose distribution and the singular position, so they are written on the attribution row and the attribution row cannot be merged with the measurement row (from b2-15)"
+      ],
+      "answer": 3,
+      "explain": "The attribution row cannot be merged with the measurement row: the residual goes to the solve and to the instrument that read it, and the degeneracy goes to the pose distribution and the singular position (from b2-15).",
+      "focus": "the attribution row cannot be merged with the measurement row"
+    },
+    {
+      "id": "q6",
+      "question": "What is the division on this page?",
+      "options": [
+        "It must show 2 instruments at the same time (from batch 13)",
+        "The same page must show 2 items, and the row that can be judged and the row that cannot be judged are 1.0 marks and 10.00 marks (from batch 13)",
+        "It must show 5.50 and 10.00 at the same time (from batch 13)",
+        "It must show an upper bound and a judgement line at the same time (from batch 13)"
+      ],
+      "answer": 1,
+      "explain": "The same page must show 2 items: the 1.0 marks of 0.005 mm cannot be judged and the 10.00 marks of 0.050 mm can be judged (from batch 13).",
+      "focus": "the same page must show 2 items"
+    }
+  ]
+}
