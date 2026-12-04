@@ -3462,7 +3462,24 @@ const nodeMajor = (() => {
   const ci = (fs.readFileSync(path.join(process.cwd(), '.github', 'workflows', 'ci.yml'), 'utf8').match(/node-version:\s*(\d+)/) || [])[1];
   return { engines, nvmrc, ci };
 })();
+const statusReading = (() => {
+  const ids = new Set(walk(path.join(CONTENT, 'lessons')).map((f) => path.basename(f).replace(/\.mdx$/, '')));
+  const walkMd = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory() ? walkMd(path.join(d, e.name)) : (e.name.endsWith('.md') ? [path.join(d, e.name)] : []));
+  let total = 0, agree = 0, lagging = 0;
+  for (const file of walkMd(path.join(CONTENT, 'stages'))) {
+    for (const chunk of fs.readFileSync(file, 'utf8').split(/^### /m).slice(1)) {
+      const id = chunk.split('\n')[0].trim();
+      const line = chunk.split('\n').find((l) => l.startsWith('- 状态：'));
+      if (!line) continue;
+      total += 1;
+      if (line.includes('已产出') === ids.has(id)) agree += 1; else lagging += 1;
+    }
+  }
+  return { total, agree, lagging };
+})();
 const platformChecks = [
+  [`状态行只有一个读数（按内容文件算）：${statusReading.total} 条状态行、与文件一致 ${statusReading.agree} 条、滞后 ${statusReading.lagging} 条（滞后必须 0）——手写的状态行是第二个读数，它不能与仪器的读数打架`, () => statusReading.total > 0 && statusReading.lagging === 0 && statusReading.agree === statusReading.total],
   ['路径单源：运行时不写死 process.cwd() 读内容（只有 src/lib/paths.ts 写它，位置由 env 给）', (() => {
     const runtime = ['src/lib/content.ts', 'src/components/MediaBlock.tsx', 'src/app/assets/[...path]/route.ts', 'src/app/healthz/route.ts'];
     return runtime.every((f) => !fs.readFileSync(path.join(process.cwd(), f), 'utf8').includes('process.cwd()'))
