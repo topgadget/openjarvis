@@ -1,0 +1,83 @@
+{
+  "lesson": "b5-08-template-vs-feature-detection",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why cannot Item ② be judged while Item ③ can be judged?",
+      "options": [
+        "Because the 10 samples are written on the discrete count row with no bar length (from b2-16)",
+        "Because the marks of a criterion come from the instrument that measures it (from b2-10)",
+        "Because the average is written on the average row with no bar length (from b2-12)",
+        "Because the pass line is written on the judgement line row with no bar length (from b2-08)"
+      ],
+      "answer": 1,
+      "explain": "The marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the protractor dial and not from the hit rate, so Item ② cannot be judged and Item ③ can be judged.",
+      "focus": "the marks of a criterion come from the instrument that measures it"
+    },
+    {
+      "id": "q2",
+      "question": "Why cannot the row of the protractor dial reading 0.5 degrees be judged?",
+      "options": [
+        "Because the protractor dial gives 0.5 degrees (from b2-05)",
+        "Because the 10 samples are written on the discrete count row with no bar length (from b2-16)",
+        "Because the average is written on the average row with no bar length (from b2-12)",
+        "Because being equal to 1 mark is not judged (from b2-06)"
+      ],
+      "answer": 3,
+      "explain": "0.5 degrees is 1.0 marks, and it is equal to 1 mark, so it cannot be judged (from b2-06); the marks given by the protractor dial are its own 0.5 degrees (from b2-05).",
+      "focus": "being equal to 1 mark is not judged"
+    },
+    {
+      "id": "q3",
+      "question": "Why cannot the hit rate be a criterion?",
+      "options": [
+        "Because the marks come from the protractor dial (from b2-10)",
+        "Because being equal to 1 mark is not judged (from b2-06)",
+        "Because without a set threshold there is not even a judgement line (from b2-08)",
+        "Because the computed row has no bar length: the hit rate is a computed quantity and no instrument gives it marks (from b2-12)"
+      ],
+      "answer": 3,
+      "explain": "The computed row has no bar length: the hit rate is computed from the hits and the false alarms written on this page, and no instrument gives it marks (from b2-12).",
+      "focus": "the computed row has no bar length"
+    },
+    {
+      "id": "q4",
+      "question": "Which row are the 10 samples written on, and why does that row have no bar length?",
+      "options": [
+        "On the average row, because an average only changes the spread and not the width of a step (from b2-12)",
+        "On the attribution row, because the deviation goes to the rotation setting (from b2-15)",
+        "On the discrete count row, because the discrete count and the test condition are written on separate rows and it has no reading and no instrument gives it marks (from b2-16)",
+        "On the criterion row, because a criterion is a number plus the method of measuring plus the number of runs plus the direction of approach (from b2-16)"
+      ],
+      "answer": 2,
+      "explain": "The discrete count and the test condition are written on separate rows: the 10 samples are written on the discrete count row, which has no reading so it has no bar length (from b2-16).",
+      "focus": "the discrete count and the test condition are written on separate rows"
+    },
+    {
+      "id": "q5",
+      "question": "Where do the deviation and the difference in hits each go?",
+      "options": [
+        "Both on the reading row, where a bar length can be drawn (from b2-10)",
+        "The deviation goes to the rotation setting and to the 1 instrument that read it, and the difference in hits goes to the difference between template matching and feature detection, so they are written on the attribution row, and the attribution row cannot be merged with the measurement row (from b2-15)",
+        "The deviation goes to template matching and the difference in hits goes to the rotation setting (from b2-15)",
+        "Both on the attribution row, merged with the measurement row (from b2-15)"
+      ],
+      "answer": 1,
+      "explain": "The attribution row cannot be merged with the measurement row: the deviation goes to the rotation setting and to the 1 instrument that read it, and the difference in hits goes to the difference between template matching and feature detection (from b2-15).",
+      "focus": "the attribution row cannot be merged with the measurement row"
+    },
+    {
+      "id": "q6",
+      "question": "What is the division on this page?",
+      "options": [
+        "This page must show 2 items at the same time: the item that can be judged and the item that cannot be judged, 1.0 marks and 4.00 marks (from batch 13)",
+        "It must show 2 instruments at the same time (from batch 13)",
+        "It must show 10 samples and 45 degrees at the same time (from batch 13)",
+        "It must show the upper bound and the judgement line at the same time (from batch 13)"
+      ],
+      "answer": 0,
+      "explain": "This page must show 2 items at the same time: 0.5 degrees is 1.0 marks and cannot be judged, and 2.0 degrees is 4.00 marks and can be judged (from batch 13).",
+      "focus": "this page must show 2 items at the same time"
+    }
+  ]
+}

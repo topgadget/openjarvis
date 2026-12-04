@@ -1,0 +1,83 @@
+{
+  "lesson": "b5-09-dataset-and-splits",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why cannot Item ② be judged while Item ③ can be judged?",
+      "options": [
+        "Because the 70/20/10 split is written on the discrete count row with no bar length (from b2-16)",
+        "Because the marks of a criterion come from the instrument that measures it (from b2-10)",
+        "Because the average 4.25 is written on the average row with no bar length (from b2-12)",
+        "Because reading the test set once is written on the judgement line row with no bar length (from b2-08)"
+      ],
+      "answer": 1,
+      "explain": "The marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the ruler and not from the split ratio, so Item ② cannot be judged and Item ③ can be judged.",
+      "focus": "the marks of a criterion come from the instrument that measures it"
+    },
+    {
+      "id": "q2",
+      "question": "Why cannot the row of the ruler reading 0.05 mm be judged?",
+      "options": [
+        "Because the ruler gives 0.05 mm (from b4)",
+        "Because the 70/20/10 split is written on the discrete count row with no bar length (from b2-16)",
+        "Because the average 4.25 is written on the average row with no bar length (from b2-12)",
+        "Because being equal to 1 mark is not judged (from b2-06)"
+      ],
+      "answer": 3,
+      "explain": "0.05 mm is 1.0 marks, and it is equal to 1 mark, so it cannot be judged (from b2-06); the marks given by the ruler are its own 0.05 mm (from b4).",
+      "focus": "being equal to 1 mark is not judged"
+    },
+    {
+      "id": "q3",
+      "question": "Why cannot 0.801 mm and 16.02 marks be a criterion?",
+      "options": [
+        "Because the marks come from the ruler (from b2-10)",
+        "Because being equal to 1 mark is not judged (from b2-06)",
+        "Because reading the test set once is a document convention that can only be written as a bound (from b2-08)",
+        "Because the computed row has no bar length: those numbers are computed from the quantities written on this page and no instrument gives them marks (from b2-12)"
+      ],
+      "answer": 3,
+      "explain": "The computed row has no bar length: 0.801 mm is computed as 3 × 0.267 and 16.02 marks is a computed number of marks, so no instrument gives it marks (from b2-12).",
+      "focus": "the computed row has no bar length"
+    },
+    {
+      "id": "q4",
+      "question": "Which row is the 70/20/10 split written on, and why does that row have no bar length?",
+      "options": [
+        "On the average row, because an average only changes the spread and not the width of a step (from b2-12)",
+        "On the attribution row, because the leakage goes to the split convention (from b2-15)",
+        "On the discrete count row, because the discrete count and the test condition are written on separate rows and it has no reading and no instrument gives it marks (from b2-16)",
+        "On the judgement line row, because it is a document convention that can only be written as a bound (from b2-08)"
+      ],
+      "answer": 2,
+      "explain": "The discrete count and the test condition are written on separate rows: the 70/20/10 split is written on the discrete count row, which has no reading so it has no bar length (from b2-16).",
+      "focus": "the discrete count and the test condition are written on separate rows"
+    },
+    {
+      "id": "q5",
+      "question": "Where do the side-length difference and the leakage each go?",
+      "options": [
+        "Both on the reading row, where a bar length can be drawn (from b2-10)",
+        "The side-length difference goes to the labeler and to the instrument that read it, and the leakage goes to the split convention and to the consecutive frames of the same object, so they are written on the attribution row, and the attribution row cannot be merged with the measurement row (from b2-15)",
+        "The side-length difference goes to the split convention and the leakage goes to the labeler (from b2-15)",
+        "Both on the attribution row, merged with the measurement row (from b2-15)"
+      ],
+      "answer": 1,
+      "explain": "The attribution row cannot be merged with the measurement row: the side-length difference goes to the labeler and to the instrument that read it, and the leakage goes to the split convention and to the consecutive frames of the same object (from b2-15).",
+      "focus": "the attribution row cannot be merged with the measurement row"
+    },
+    {
+      "id": "q6",
+      "question": "What is the division on this page?",
+      "options": [
+        "This page must show 2 items at the same time: the item that can be judged and the item that cannot be judged, 1.0 marks and 5.00 marks (from batch 13)",
+        "It must show 2 instruments at the same time (from batch 13)",
+        "It must show the 70/20/10 split and 0.801 mm at the same time (from batch 13)",
+        "It must show the bound and the judgement line at the same time (from batch 13)"
+      ],
+      "answer": 0,
+      "explain": "This page must show 2 items at the same time: 0.05 mm is 1.0 marks and cannot be judged, and 0.25 mm is 5.00 marks and can be judged (from batch 13).",
+      "focus": "this page must show 2 items at the same time"
+    }
+  ]
+}

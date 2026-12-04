@@ -1,0 +1,97 @@
+---
+id: b5-08-template-vs-feature-detection
+title:
+  zh: "压力矩阵按量角器刻度盘的读数判、不能由命中率代替；量角器刻度盘给 0.5°（承 b2-05 口径），量角器刻度盘行读 0.5°（1.0 个格）等于 1 个格不算判得出来，读 2.0°（4.00 个格）判得出来、读 4.5°（9.00 个格）判得出来、读 9.0°（18.00 个格）判得出来，5 类变化每类 10 个样本写在离散计数行、没有条长，1 张图 12 行"
+  en: "The Stress Matrix Is Judged by the Reading of the Protractor Dial and Cannot Be Replaced by the Hit Rate: the Protractor Dial Gives 0.5 Degrees (Carried from b2-05), the Row of the Protractor Dial Reads 0.5 Degrees (1.0 Marks) and Is Equal to 1 Mark So It Is Not Judged, Reads 2.0 Degrees (4.00 Marks) and Can Be Judged, Reads 4.5 Degrees (9.00 Marks) and Can Be Judged, Reads 9.0 Degrees (18.00 Marks) and Can Be Judged, the 10 Samples of Each of 5 Change Categories Are Written on the Discrete Count Row with No Bar Length, and the 1 Figure Draws 12 Lines"
+level: L2
+discipline: ai
+build: b5-robot-vision
+stage: s3-detection
+prereqs: [b5-06-blob-criteria]
+media:
+  - name: detection-stress-tests
+    type: svg
+    src: assets/svg/ai/detection-stress-tests.svg
+    caption: "Item ①: the protractor dial gives 0.5 degrees (carried from an earlier batch), and the pass line 45 degrees of the rotation stress test is a document convention that can only be written as an upper bound, so that row has no bar length. Item ②: the row of the protractor dial reads 0.5 degrees, which is 1.0 marks, and it is equal to 1 mark, so it cannot be judged. Item ③: the row of the protractor dial reads 2.0 degrees, which is 4.00 marks, so it can be judged. Item ④: the row of the protractor dial reads 4.5 degrees, which is 9.00 marks, so it can be judged. Item ⑤: the row of the protractor dial reads 9.0 degrees, which is 18.00 marks, so it can be judged. Item ⑥: the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page. Item ⑦: the average row has no bar length and cannot be a criterion, because it only changes the spread and not the width of a step. Item ⑧: the attribution row cannot be merged with the measurement row, because the deviation goes to the rotation setting and to the instrument that read it, and the hits and the false alarms go to the difference between template matching and feature detection, so that row has no bar length. Item ⑨: the discrete count and the test condition are written on separate rows, so they have no numbers and no bar length. Item ⑩: this page must show the row that can be judged and the row that cannot be judged at the same time. Item ⑪: the bar length is drawn to scale with the numbers, so marks equal bar length; the row order matches the item order of the caption, and the numbers within an item are written in ascending order. Item ⑫: the figure carries no number that is not in the caption and no chapter number."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/ai/b5-08-template-vs-feature-detection.json
+hands_on:
+  materials:
+    - "The protractor dial gives 0.5 degrees (from b2-05, it governs the row of the rotation reading); the event counter reads counts and not marks (from b4-14), so the 10 samples are written on the discrete count row with no bar length; the hit rate is not an instrument and has no marks, so that row has no bar length"
+    - "The same target runs 10 samples under each of 5 change categories; the pass line 45 degrees is written on the judgement line row with no bar length (from b2-08)"
+    - "A criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row writes 10 samples per category and a single-direction approach (from b2-16)"
+    - "The record table has 5 fields (marks counted, instrument, the quantity read, the test condition, attribution) and 4 fields for the criterion (instrument, the quantity read, the marks, the number of runs); the discrete count and the test condition are written on separate rows (from b2-16)"
+  steps:
+    - "Write the criterion first: a criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row on this page writes 10 samples per category and a single-direction approach (from b2-16)."
+    - "Turn the same target by 0.5 degrees: the row of the protractor dial reads 0.5 degrees, which is 1.0 marks, and it is equal to 1 mark, so it cannot be judged (from b2-06)."
+    - "Enlarge the rotation setting to 2.0 degrees and run the same target again: the same row reads 2.0 degrees, which is 4.00 marks, so it can be judged (from b2-10)."
+    - "Enlarge the rotation setting further: the same row reads 4.5 degrees, which is 9.00 marks, and reads 9.0 degrees, which is 18.00 marks, so both can be judged (from b2-10)."
+    - "Run 10 samples under each of 5 change categories and count the hits and the false alarms separately: the hits and the false alarms are counts, so they are written on the discrete count row with no bar length (from b2-16); the deviation goes to the rotation setting and to the 1 instrument that read it, and the hits and the false alarms go to the difference between template matching and feature detection, so they are written on the attribution row and cannot be merged with the measurement row (from b2-15)."
+    - "The average of the marks of the 4 readings, (1.0 + 4.00 + 9.00 + 18.00) / 4 = 32.00 / 4 = 8.00, is written on the average row with no bar length (from b2-12); the acceptance item is 9.00 marks of the row of the protractor dial and not the average."
+  expected: "The row of the protractor dial reads 0.5 degrees, which is 1.0 marks (equal to 1 mark, so it cannot be judged); 2.0 degrees are 4.00 marks (can be judged); 4.5 degrees are 9.00 marks (can be judged); 9.0 degrees are 18.00 marks (can be judged); 32.00 / 4 = 8.00 is written on the average row with no bar length (from b2-12). This page must show the row that can be judged and the row that cannot be judged at the same time. The 1 figure draws 12 lines, of which 4 rows have a bar length."
+pitfalls:
+  - "Choosing the method after demonstrating on a single good sample: without the spread of 10 samples per category it is not a criterion, and the 10 samples are written on the discrete count row, which has no reading so it has no bar length (from b2-16)."
+  - "Treating the confidence score as a hit: it is a computed quantity and no instrument gives it marks, so that row has no bar length (from b2-12); when the threshold is not set there is not even a judgement line (from b2-08)."
+  - "Judging a reading of 1.0 marks as a pass: the row of the protractor dial reads 0.5 degrees, which is equal to 1 mark (from b2-06)."
+  - "Treating the average 8.00 as a criterion: an average only changes the spread and not the width of a step, so the average row has no bar length (from b2-12)."
+  - "Treating the pass line 45 degrees as a reading: it is a judgement line, it is written on the judgement line row with no bar length, and the resolution of a criterion must be finer than the quantity being judged (from b2-08, from b2-06)."
+  - "Treating the difference in hits as the method itself: it goes to the difference between template matching and feature detection, so it is written on the attribution row and cannot be merged with the measurement row (from b2-15)."
+citations:
+  - title: "Parallax scheme（Wikimedia Commons 文件页 · Talifero · 视差让同一点在视角变化下给出不同的读数，所以压力测试要按变化分档跑、格数写在读数行、算出来的行没有条长）"
+    url: https://commons.wikimedia.org/wiki/File:Parallax_scheme.webm
+    license: CC BY-SA 4.0
+status: published
+updated: 2026-12-04
+---
+
+## 1. One-sentence concept
+
+The judgement of the stress matrix is read by the protractor dial (carried from b2-05) and cannot be replaced by whether the target looks recognizable: the protractor dial gives 0.5 degrees. That row reads 0.5 degrees (1.0 marks, and it is equal to 1 mark, so it cannot be judged), reads 2.0 degrees (4.00 marks, can be judged), reads 4.5 degrees (9.00 marks, can be judged) and reads 9.0 degrees (18.00 marks, can be judged). This page must show the row that can be judged and the row that cannot be judged at the same time. The 1 figure draws 12 lines.
+
+## 2. Why learn it
+
+Carried from b2-06 (being equal to 1 mark is not judged) is applied to the row of the protractor dial: it gives 0.5 degrees, so 0.5 degrees is 1.0 marks and that item cannot be judged. Carried from b2-10 (the marks of a criterion come from the instrument that measures it) is applied to the same row: 2.0 degrees are 4.00 marks, 4.5 degrees are 9.00 marks and 9.0 degrees are 18.00 marks, and the marks come from the protractor dial and not from the hit rate. The hit rate and the confidence score are computed quantities and no instrument gives them marks, so that row has no bar length (from b2-12). The average (1.0 + 4.00 + 9.00 + 18.00) / 4 = 32.00 / 4 = 8.00 is written on the average row with no bar length (from b2-12). The order of rounding stays as it was (multiply first, then round, keep the intermediate value to four places, display three).
+
+## 3. Core concepts
+
+**3.1 The stress matrix is 5 change categories and each is 1 row of reading**
+
+Rotation, scale, lighting, partial occlusion and reflection are each 1 stress test, and each category runs 10 samples (carried from b2-16: the 10 samples are written on the discrete count row, which has no reading so it has no bar length). A criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row writes 10 samples per category and a single-direction approach, and the test condition is written on separate rows (from b2-16).
+
+**3.2 The cost of template matching is the search space and the cost of feature detection is the failure mode**
+
+Template matching must search a larger space under rotation and scale, so the time grows with it; feature detection carries the blob criterion of b5-06 and fails under partial occlusion. The 2 methods do not give the same kind of number on the same object, so the hits and the false alarms are counted separately and cannot be merged into 1 accuracy (from b2-12).
+
+**3.3 Attribution is written on 2 rows**
+
+The deviation goes to the rotation setting and to the 1 instrument that read it, and the hits and the false alarms go to the difference between template matching and feature detection, so these 2 attributions are written on the attribution row and cannot be merged with the measurement row (from b2-15). The resolution of a criterion must be finer than the quantity being judged (from b2-06): if the rotation setting is coarser than 0.5 degrees, that item cannot be judged.
+
+## 4. Figure and interaction
+
+<Figure name="detection-stress-tests" />
+
+The 1 figure draws 12 lines: Item ① is the resolution unit of the instrument and the document convention, 4 items are criteria (Item ② cannot be judged, Items ③④⑤ can be judged), Item ⑥ is the computed row so it has no bar length, Item ⑦ is the average row with no bar length, Item ⑧ is the attribution statement (the deviation goes to the rotation setting and to the 1 instrument that read it, the hits and the false alarms go to the difference between template matching and feature detection), Item ⑨ is the discrete count and the test condition written on separate rows, Item ⑩ is the statement that this page must show 2 items at the same time, Item ⑪ is the scale written as prose and not as a count of pixels (and it states that the row order matches the item order of the caption and that the numbers within an item ascend), Item ⑫ is that the figure carries no number that is not in the caption. 4 items have a bar length, Items ②③④⑤, drawn to scale with the numbers, so marks equal bar length, and the bar lengths are 12, 48, 108, 216.
+
+## 5. Hands-on experiment
+
+<HandsOn />
+
+Run the 5 change categories with 10 samples each according to the record table: the criterion row writes 10 samples per category and a single-direction approach, and every row writes the instrument, the quantity read, the marks and the number of runs; the lighting condition and the stand condition are written in the 4-field test condition, on separate rows (from b2-16). The protractor dial reads 0.5 degrees (1.0 marks), 2.0 degrees (4.00 marks), 4.5 degrees (9.00 marks) and 9.0 degrees (18.00 marks); write the 8.00 on the average row, the pass line 45 degrees on the judgement line row and the hits and the false alarms on the discrete count row, and none of those rows may have a bar length. When any 1 item does not match, attribute it to some 1 chapter of this stage and write it on the attribution row, not in an adjective. The division on this page is the item that can be judged and the item that cannot be judged, and the direction of approach and the test condition of a criterion cannot be left out.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common traps and troubleshooting
+
+- **Choosing the method after demonstrating on a single good sample**: without the spread of 10 samples per category it is not a criterion, and the 10 samples are written on the discrete count row, which has no reading so it has no bar length (from b2-16).
+- **Treating the confidence score as a hit**: it is a computed quantity and no instrument gives it marks, so that row has no bar length (from b2-12); when the threshold is not set there is not even a judgement line (from b2-08).
+- **Judging a reading of 1.0 marks as a pass**: the row of the protractor dial reads 0.5 degrees, which is equal to 1 mark (from b2-06).
+- **Treating the average 8.00 as a criterion**: an average only changes the spread and not the width of a step, so the average row has no bar length (from b2-12).
+- **Treating the pass line 45 degrees as a reading**: it is a judgement line, it is written on the judgement line row with no bar length, and the resolution of a criterion must be finer than the quantity being judged (from b2-08, from b2-06).
+- **Treating the difference in hits as the method itself**: it goes to the difference between template matching and feature detection, so it is written on the attribution row and cannot be merged with the measurement row (from b2-15).
+
+## 8. Sources and licence
+
+See the `citations` in the frontmatter. The figure and the experiment on this page are self-made under CC BY 4.0; external links only jump and summarize, they do not reproduce the source. The content date of that external file is 2015-04-02 and the first upload is 2015-04-02, and the licence on the file page is CC BY-SA 4.0.

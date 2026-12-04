@@ -1,0 +1,83 @@
+{
+  "lesson": "b5-11-inference-budget",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why cannot Item ② be judged while Item ③ can be judged?",
+      "options": [
+        "Because the average 24.00 is written on the average row with no bar length (from b2-12)",
+        "Because the marks of a criterion come from the instrument that measures it (from b2-10)",
+        "Because 10 Hz is written on the computed row with no bar length (from b2-12)",
+        "Because the latency budget can only be written as an upper bound and is written on the judgement line row with no bar length (from b2-08)"
+      ],
+      "answer": 1,
+      "explain": "The marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the timestamp log and not from the frame-rate target, so Item ② cannot be judged and Item ③ can be judged.",
+      "focus": "the marks of a criterion come from the instrument that measures it"
+    },
+    {
+      "id": "q2",
+      "question": "Why cannot the row of the timestamp log reading 1 ms be judged?",
+      "options": [
+        "Because the timestamp log gives 1 ms (from b4-13)",
+        "Because the count of 300 frames is written on the discrete count row (from b4-14)",
+        "Because the average 24.00 is written on the average row with no bar length (from b2-12)",
+        "Because being equal to 1 mark is not judged (from b2-06)"
+      ],
+      "answer": 3,
+      "explain": "1 ms is 1.0 marks, and it is equal to 1 mark, so it cannot be judged (from b2-06); the marks given by the timestamp log are its own 1 ms (from b4-13).",
+      "focus": "being equal to 1 mark is not judged"
+    },
+    {
+      "id": "q3",
+      "question": "Why cannot 41.667 and 10 Hz be a criterion?",
+      "options": [
+        "Because the marks come from the timestamp log (from b2-10)",
+        "Because being equal to 1 mark is not judged (from b2-06)",
+        "Because the latency budget can only be written as an upper bound and is written on the judgement line row (from b2-08)",
+        "Because the computed row has no bar length and cannot be a criterion: it is computed from the quantities written on this page and no instrument gives it marks (from b2-12)"
+      ],
+      "answer": 3,
+      "explain": "The computed row has no bar length: 41.667 is computed from 1000 ms and the average 24.00, and 10 Hz is computed from the latency on this page, so no instrument gives them marks (from b2-12).",
+      "focus": "the computed row has no bar length"
+    },
+    {
+      "id": "q4",
+      "question": "Which row is the count of 300 frames written on, and why does that row have no bar length?",
+      "options": [
+        "On the average row, because an average only changes the spread and not the width of a step (from b2-12)",
+        "On the attribution row, because the jitter goes to the exposure and the preprocessing (from b2-15)",
+        "On the discrete count row, because the discrete count and the test condition are written on separate rows and the event counter reads counts and not marks and it has no reading (from b4-14, from b2-16)",
+        "On the judgement line row, because it is a document convention that can only be written as an upper bound (from b2-08)"
+      ],
+      "answer": 2,
+      "explain": "The discrete count and the test condition are written on separate rows: the count of 300 frames is written on the discrete count row, which has no reading so it has no bar length (from b2-16).",
+      "focus": "the discrete count and the test condition are written on separate rows"
+    },
+    {
+      "id": "q5",
+      "question": "Where do the time and the jitter each go?",
+      "options": [
+        "Both on the reading row, where a bar length can be drawn (from b2-10)",
+        "The time goes to the frame and to the instrument that read it, and the jitter goes to the exposure and the preprocessing, so they are written on the attribution row, and the attribution row cannot be merged with the measurement row (from b2-15)",
+        "The time goes to the exposure and the jitter goes to the frame (from b2-15)",
+        "Both on the attribution row, merged with the measurement row (from b2-15)"
+      ],
+      "answer": 1,
+      "explain": "The attribution row cannot be merged with the measurement row: the time goes to the frame and to the instrument that read it, and the jitter goes to the exposure and the preprocessing (from b2-15).",
+      "focus": "the attribution row cannot be merged with the measurement row"
+    },
+    {
+      "id": "q6",
+      "question": "What is the division on this page?",
+      "options": [
+        "This page must show 2 items at the same time: the item that can be judged and the item that cannot be judged, 1.0 marks and 25.00 marks (from batch 13)",
+        "It must show 2 instruments at the same time (from batch 13)",
+        "It must show 10 Hz and 41.667 at the same time (from batch 13)",
+        "It must show the upper bound and the judgement line at the same time (from batch 13)"
+      ],
+      "answer": 0,
+      "explain": "This page must show 2 items at the same time: 1 ms is 1.0 marks and cannot be judged, and 25 ms is 25.00 marks and can be judged (from batch 13).",
+      "focus": "this page must show 2 items at the same time"
+    }
+  ]
+}
