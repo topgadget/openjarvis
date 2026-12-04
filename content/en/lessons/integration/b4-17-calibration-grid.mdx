@@ -1,0 +1,107 @@
+---
+id: b4-17-calibration-grid
+title:
+  zh: "标定吸得走常数项、吸不走随负载变的量；千分尺给 0.005 mm（归因行的仪器）、卡尺给 0.02 mm、卷尺给 1 mm（判据的格由仪器给），卡尺行读 0.30 mm（15.00 个格）判得出来，卡尺行读 0.16 mm（8.00 个格）判得出来，千分尺复测行读 0.015 mm（3.0 个格）判得出来，卷尺行读 1 mm（1.0 个格）等于 1 个格不算判得出来，残差上界 1 mm 只能写成上界，2 张图各 12 行"
+  en: "The Calibration Absorbs the Constant Terms and Cannot Absorb What Changes With Load: the Micrometer Gives 0.005 mm (the Attribution Row), the Calliper Gives 0.02 mm and the Tape Measure Gives 1 mm (the Marks of a Criterion Come from the Instrument), the Calliper Row Reads 0.30 mm (15.00 Marks) and Can Be Judged, the Calliper Row Reads 0.16 mm (8.00 Marks) and Can Be Judged, the Rerun Row of the Micrometer Reads 0.015 mm (3.0 Marks) and Can Be Judged, the Tape Measure Row Reads 1 mm (1.0 Marks) and Is Equal to 1 Mark So It Is Not Judged, the Residual Upper Bound of 1 mm Can Only Be Written as an Upper Bound, and the 2 Figures Draw 12 Lines Each"
+level: L2
+discipline: integration
+build: b4-gripper-arm
+stage: s6-calibration-and-acceptance
+prereqs: [b4-06-forward-kinematics-check, b4-02-absolute-encoder-resolution]
+media:
+  - name: grid-25-points
+    type: svg
+    src: assets/svg/integration/grid-25-points.svg
+    caption: "Item ①: the micrometer gives 0.005 mm (the instrument of the attribution row), the calliper gives 0.02 mm and the tape measure gives 1 mm (the marks of a criterion come from the instrument that measures it); the upper bound of the residual, 1 mm, is a document convention and can only be written as an upper bound. Item ②: the row of the tape measure reads 1 mm, which is 1.0 marks, and it is equal to 1 mark, so it cannot be judged. Item ③: the row of the calliper reads 0.30 mm, which is 15.00 marks, so it can be judged. Item ④: the row of the calliper reads 0.16 mm, which is 8.00 marks, so it can be judged. Item ⑤: the rerun row of the micrometer reads 0.015 mm, which is 3.0 marks, so it can be judged. Item ⑥: the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page. Item ⑦: the average row has no bar length and cannot be a criterion, because it only changes the spread and not the width of a step. Item ⑧: the attribution row cannot be merged with the measurement row, because the grid points are attributed to the coverage rule and the residual to the fitting parameters, so that row has no bar length. Item ⑨: the discrete count and the test condition are written on separate rows, so they have no numbers and no bar length. Item ⑩: this page must show the row that can be judged and the row that cannot be judged at the same time. Item ⑪: the bar length is drawn to scale with the numbers, so marks equal bar length; the row order matches the item order of the caption, and the numbers within an item are written in ascending order. Item ⑫: the figure carries no number that is not in the caption and no chapter number."
+    source: self-made
+    license: CC BY 4.0
+  - name: residual-before-after
+    type: svg
+    src: assets/svg/integration/residual-before-after.svg
+    caption: "Item ①: the micrometer gives 0.005 mm (the instrument of the attribution row), the calliper gives 0.02 mm and the tape measure gives 1 mm (the marks of a criterion come from the instrument that measures it); the upper bound of the residual, 1 mm, is a document convention and can only be written as an upper bound. Item ②: the row of the tape measure reads 1 mm, which is 1.0 marks, and it is equal to 1 mark, so it cannot be judged. Item ③: the row of the calliper reads 0.34 mm before the fit, which is 17.00 marks, so it can be judged. Item ④: the row of the calliper reads 0.10 mm after the fit, which is 5.00 marks, so it can be judged. Item ⑤: the rerun row of the micrometer reads 0.015 mm, which is 3.0 marks, so it can be judged. Item ⑥: the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page. Item ⑦: the average row has no bar length and cannot be a criterion, because it only changes the spread and not the width of a step. Item ⑧: the attribution row cannot be merged with the measurement row, because the constant terms are attributed to the fitting and what changes with load to the deflection, so that row has no bar length. Item ⑨: the discrete count and the test condition are written on separate rows, so they have no numbers and no bar length. Item ⑩: this page must show the row that can be judged and the row that cannot be judged at the same time. Item ⑪: the bar length is drawn to scale with the numbers, so marks equal bar length; the row order matches the item order of the caption, and the numbers within an item are written in ascending order. Item ⑫: the figure carries no number that is not in the caption and no chapter number."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/integration/b4-17-calibration-grid.json
+hands_on:
+  materials:
+    - "The micrometer gives 0.005 mm (from b2-18, it governs the attribution row), the calliper gives 0.02 mm (from b2-10, it governs the residual row) and the tape measure gives 1 mm (from b4-05, kept in this batch, it governs the row of the grid span)"
+    - "The grid of 25 points (5 × 5, spacing 30 mm); the span of 120 mm is computed from the quantities written on this page (from b2-12), so that row has no bar length; the grid must include points near the singular position and at the inner boundary (from b4-09)"
+    - "The 5 fitting parameters (3 zero offsets + 2 link lengths) and the 20 degrees of freedom (25 − 5) are written on the computed row with no bar length (from b2-12)"
+    - "The record table has 5 fields (point number, prediction, measurement, residual, attribution) and 4 fields for the criterion (instrument, the quantity read, the marks, the number of runs); the discrete count and the test condition are written on separate rows (from b2-16)"
+  steps:
+    - "Write the criterion first: a criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row on this page writes 25 points and a single-direction approach (from b2-16)."
+    - "When the fitting runs on 25 points, keep 5 validation points out of the fit, because the same group of data cannot be both fitted and accepted (from b2-16); the largest residual among the validation points, 0.16 mm, is 8.00 marks by the calliper and can be judged (from b2-10)."
+    - "Run the largest residual point on its own 3 times to confirm that the method of measuring is not the problem: the micrometer reads 0.015 mm, which is 3.0 marks, so it can be judged (from b2-18); the tape measure reads 1 mm, which is 1.0 marks and is equal to 1 mark, so it cannot be judged (from b2-06)."
+    - "The residual before the fit, 0.34 mm, is 17.00 marks by the calliper, and the residual of the same point after the fit, 0.10 mm, is 5.00 marks by the calliper, so those 2 numbers are written on 2 rows and cannot be merged (from b2-18)."
+    - "Write the average 0.187 mm on the average row with no bar length (from b2-12); the acceptance item is the largest residual, 0.30 mm, which is 15.00 marks, and not the average."
+    - "The constant terms (the zero offsets and the link lengths) are written on the fitting row and what changes with load is written on the attribution row (from b2-15); the deflection cannot be absorbed by the fitting because it changes with load (from b4-10)."
+  expected: "The row of the calliper reads 0.30 mm, which is 15.00 marks (can be judged); the row of the calliper reads 0.16 mm, which is 8.00 marks (can be judged); the rerun row of the micrometer reads 0.015 mm, which is 3.0 marks (can be judged); the row of the tape measure reads 1 mm, which is 1.0 marks (equal to 1 mark, so it cannot be judged); the average 0.187 mm is written on the average row with no bar length (from b2-12); the span of 120 mm and the 20 degrees of freedom are written on the computed row with no bar length (from b2-12). This page must show the row that can be judged and the row that cannot be judged at the same time. The 2 figures draw 12 lines each, of which 4 rows have a bar length."
+pitfalls:
+  - "Drawing the whole grid in the centre of the workspace: it cannot cover the boundary or the singular position, so the criterion becomes void (from b4-09)."
+  - "Treating the fitting set as the acceptance set: the same group of data cannot be both fitted and accepted, so at least 5 validation points must be left aside (from b2-16)."
+  - "Using the average 0.187 mm as the criterion: an average only changes the spread and not the width of a step, so the average row has no bar length (from b2-12)."
+  - "Judging a reading of 1.0 marks as a pass: the row of the tape measure reads 1 mm, which is equal to 1 mark (from b2-06)."
+  - "Using the residual upper bound of 1 mm as a criterion: no instrument gives the upper bound marks, so it can only be written as an upper bound and that row has no bar length (from b2-08)."
+  - "Writing what changes with load as absorbable: the deflection item changes with load, so the fitting cannot absorb it and it is written on the attribution row (from b2-15, from b4-10)."
+citations:
+  - title: "Aerra's Films of the Ordinary III -- Imperial and Metric Tape Imperial（Wikimedia Commons 文件页 · Aerra Carnicom · 同一把卷尺在英制与公制刻度上的读数——读数写在读数行、格数写在格数行，上界写在只能写成上界的那一行）"
+    url: https://commons.wikimedia.org/wiki/File:Aerra%27s_Films_of_the_Ordinary_III_--_Imperial_and_Metric_Tape_Imperial.webm
+    license: CC BY-SA 4.0
+status: published
+updated: 2026-12-04
+---
+
+## 1. One-sentence concept
+
+The calibration absorbs the constant terms into the model parameters and cannot absorb what changes with load: the deflection item from b4-10 changes with load, so the fitting cannot absorb it and it is written on the attribution row (from b2-15). The micrometer gives 0.005 mm (the instrument of the attribution row), the calliper gives 0.02 mm and the tape measure gives 1 mm (the marks of a criterion come from the instrument that measures it); the row of the calliper reads 0.30 mm (15.00 marks, can be judged), the row of the calliper reads 0.16 mm (8.00 marks, can be judged), the rerun row of the micrometer reads 0.015 mm (3.0 marks, can be judged) and the row of the tape measure reads 1 mm (1.0 marks, and it is equal to 1 mark, so it cannot be judged). This page must show the row that can be judged and the row that cannot be judged at the same time. The 2 figures draw 12 lines each.
+
+## 2. Why learn it
+
+Carried from b2-10 (the marks of a criterion come from the instrument that measures it) is applied to the residual rows: the calliper gives 0.02 mm, so 0.30 mm is 15.00 marks, 0.16 mm is 8.00 marks and 0.10 mm is 5.00 marks; the micrometer gives 0.005 mm, so 0.015 mm is 3.0 marks. Carried from b2-06 (being equal to 1 mark is not judged) is applied to the row of the tape measure: the tape measure gives 1 mm, so 1 mm is 1.0 marks — that also shows that the residual upper bound of 1 mm is exactly 1.0 marks by the tape measure, so it can only be written as an upper bound and cannot be a criterion (from b2-08). Carried from b2-12 is applied to the average of 0.187 mm, to the span of 120 mm and to the 20 degrees of freedom: all of them are computed from quantities written on this page, so those rows have no bar length. Carried from b2-15 (the attribution is written on 2 rows) is applied to "the constant terms go to the fitting and what changes with load to the deflection (from b4-10)". Carried from b2-16 (the criterion row must write the number of runs) is applied to 25 points and a single-direction approach (from the convention of 5 representative points of b4-09). The residual table of b4-06 becomes a record written point by point here: point number, prediction, measurement, residual, attribution (from b2-16). The resolution of the encoder from b4-02 is a unit that instrument gives by itself; it gives the prediction and cannot give the residual, because the residual is given by the instrument that measures it (from b2-10). The order of rounding stays as it was (multiply first, then round, keep the intermediate value to four places, display three): 0.30 / 0.02 = 15.0000, displayed as 15.00; 0.16 / 0.02 = 8.0000, displayed as 8.00; (0.30 + 0.16 + 0.10) / 3 = 0.5600 / 3 = 0.18667, the intermediate value is 0.1867, displayed as 0.187 mm.
+
+## 3. Core concepts
+
+**3.1 The rule of grid coverage: the 25 points must include the boundary and the neighbourhood of the singular position**
+
+The grid is 5 × 5 with 25 points, a spacing of 30 mm and a span of 120 mm (from b2-12, because it is computed from quantities written on this page, so that row has no bar length). The convention of 5 representative points from b4-09 is applied here: the grid must include points near the singular position and at the inner boundary, and a grid drawn only in the centre of the workspace cannot cover the boundary, so the criterion becomes void.
+
+**3.2 The fitting absorbs the constant terms and cannot absorb what changes with load**
+
+There are 5 fitting parameters (3 zero offsets + 2 link lengths) and 20 degrees of freedom (25 − 5), written on the computed row with no bar length (from b2-12). The zero offsets and the link lengths are constant terms, so the fitting absorbs them; the deflection changes with load, so it is not absorbed and is written on the attribution row rather than in the parameters (from b2-15, from b4-10). The largest residual, 0.30 mm, is 15.00 marks by the calliper and can be judged; the average 0.187 mm is written on the average row with no bar length (from b2-12), because an average only changes the spread and not the width of a step.
+
+**3.3 Separate the fitting set from the acceptance set: keep at least 5 validation points**
+
+The fitting uses 20 points and the acceptance uses 5 validation points, and the same group of data cannot be both fitted and accepted (from b2-16). The largest residual among the validation points, 0.16 mm, is 8.00 marks by the calliper and can be judged (from b2-10). The largest residual point is run on its own 3 times: the micrometer reads 0.015 mm, which is 3.0 marks (from b2-18), and that row can be judged — what it confirms is the method of measuring and not the model itself; the row of the tape measure reads 1 mm, which is 1.0 marks, so it cannot be judged (from b2-06). The residual of the same point before the fit, 0.34 mm, is 17.00 marks by the calliper and after the fit 5.00 marks, so those 2 numbers are written on 2 rows and cannot be merged (from b2-18).
+
+## 4. Figure and interaction
+
+<Figure name="grid-25-points" />
+
+The first figure draws 12 lines: item ① is the instrument's resolution unit and the document convention, 4 items are criteria (item ② cannot be judged and items ③④⑤ can be judged), item ⑥ is the computed row so it has no bar length, item ⑦ is the average row with no bar length, item ⑧ is the attribution statement (the grid points go to the coverage rule and the residual to the fitting parameters), item ⑨ is the discrete count and the test condition written on separate rows, item ⑩ is the statement that 2 rows must appear on this page at the same time, item ⑪ is the scale written as prose rather than a pixel count (and it states that the row order matches the item order of the caption and that the numbers within an item are in ascending order), item ⑫ is that the figure carries no number that is not in the caption. There are 4 bars: items ②③④⑤, drawn to scale with the numbers, so marks equal bar length, and the bar lengths are 12, 180, 96 and 36.
+
+<Figure name="residual-before-after" />
+
+The second figure draws 12 lines: item ① is the instrument's resolution unit and the document convention, 4 items are criteria (item ② cannot be judged and items ③④⑤ can be judged), item ⑥ is the computed row so it has no bar length, item ⑦ is the average row with no bar length, item ⑧ is the attribution statement (the constant terms go to the fitting and what changes with load to the deflection), item ⑨ is the discrete count and the test condition written on separate rows, item ⑩ is the statement that 2 rows must appear on this page at the same time, item ⑪ is the scale written as prose rather than a pixel count (and it states that the row order matches the item order of the caption and that the numbers within an item are in ascending order), item ⑫ is that the figure carries no number that is not in the caption. There are 4 bars: items ②③④⑤, drawn to scale with the numbers, so marks equal bar length, and the bar lengths are 12, 204, 60 and 36.
+
+## 5. The hands-on test
+
+<HandsOn />
+
+Run the 25 points by the record table: the fitting uses 20 points and 5 validation points are kept aside, and every point writes the instrument, the quantity read, the marks and the number of runs, while the criterion row writes 25 points and a single-direction approach. Run the largest residual point on its own 3 times: the calliper reads 0.30 mm (15.00 marks), 0.16 mm (8.00 marks) and 0.10 mm (5.00 marks), the micrometer reads 0.015 mm (3.0 marks) and the tape measure reads 1 mm (1.0 marks). If any 1 item does not match, attribute it to 1 chapter of this stage and write it on the attribution row, not in an adjective. This page must show the row that can be judged and the row that cannot be judged at the same time — that contrast is the criterion convention of this chapter, and the judgement of the direction of approach cannot be left out.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common pitfalls and troubleshooting
+
+- **Drawing the whole grid in the centre of the workspace**: it cannot cover the boundary or the singular position, so the criterion becomes void (from b4-09).
+- **Treating the fitting set as the acceptance set**: the same group of data cannot be both fitted and accepted, so at least 5 validation points must be left aside (from b2-16).
+- **Using the average 0.187 mm as the criterion**: an average only changes the spread and not the width of a step, so the average row has no bar length (from b2-12).
+- **Judging a reading of 1.0 marks as a pass**: the row of the tape measure reads 1 mm, which is equal to 1 mark (from b2-06).
+- **Using the residual upper bound of 1 mm as a criterion**: no instrument gives the upper bound marks, so it can only be written as an upper bound and that row has no bar length (from b2-08).
+- **Writing what changes with load as absorbable**: the deflection item changes with load, so the fitting cannot absorb it and it is written on the attribution row (from b2-15, from b4-10).
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figures and the experiment on this page are self-made under CC BY 4.0; external links are signposts and summaries only, the original text is not reproduced. The content date of that external file is 2025-07-16 and its first upload is 2025-08-13, and the licence per the file page is CC BY-SA 4.0.

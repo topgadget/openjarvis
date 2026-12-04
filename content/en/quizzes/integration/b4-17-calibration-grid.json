@@ -1,0 +1,83 @@
+{
+  "lesson": "b4-17-calibration-grid",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why can the average 0.187 mm of the 25 points not be a criterion?",
+      "options": [
+        "Because the calliper gives 0.02 mm and it gives the marks, not the criterion (from b2-12)",
+        "Because the average row has no instrument to give it marks (from b2-10)",
+        "Because an average only changes the spread and not the width of a step, so the average row has no bar length (from b2-12)",
+        "Because the criterion row must write the number of runs (from b2-16)"
+      ],
+      "answer": 2,
+      "explain": "The average 0.187 mm is written on the average row with no bar length: an average only changes the spread and not the width of a step (from b2-12).",
+      "focus": "the average row has no bar length"
+    },
+    {
+      "id": "q2",
+      "question": "Why is 0.30 mm 15.00 marks and not 30.00 marks?",
+      "options": [
+        "Because the calliper gives 0.02 mm and the marks of a criterion come from the instrument that measures it (from b2-10)",
+        "Because the micrometer gives 0.005 mm (from b2-18)",
+        "Because the tape measure gives 1 mm (from b4-05)",
+        "Because the average row has no bar length (from b2-12)"
+      ],
+      "answer": 0,
+      "explain": "0.30 mm divided by 0.02 mm is 15.0000, displayed as 15.00 marks; the marks come from the calliper, not from the average (from b2-10).",
+      "focus": "the marks of a criterion come from the instrument that measures it"
+    },
+    {
+      "id": "q3",
+      "question": "Why can the row of the tape measure reading 1 mm not be judged?",
+      "options": [
+        "Because the tape measure gives 1 mm (from b4-05)",
+        "Because it is equal to 1 mark: being equal to 1 mark is not judged (from b2-06)",
+        "Because the calliper gives 0.02 mm (from b2-10)",
+        "Because no instrument gives the upper bound marks (from b2-08)"
+      ],
+      "answer": 1,
+      "explain": "The tape measure gives 1 mm, so 1 mm is 1.0 marks; being equal to 1 mark is not judged (from b2-06).",
+      "focus": "being equal to 1 mark is not judged"
+    },
+    {
+      "id": "q4",
+      "question": "Why is 120 mm written on the computed row and not on the criterion row?",
+      "options": [
+        "Because the marks of a criterion come from the instrument that measures it (from b2-10)",
+        "Because the tape measure gives 1 mm (from b4-05)",
+        "Because the average row has no bar length (from b2-12)",
+        "Because it is computed from the 30 mm and the 4 written on this page, so no instrument gives it marks and that row has no bar length (from b2-12)"
+      ],
+      "answer": 3,
+      "explain": "120 mm is 30 mm times 4, so it is computed from the quantities written on this page and is written on the computed row with no bar length (from b2-12).",
+      "focus": "the computed row has no bar length"
+    },
+    {
+      "id": "q5",
+      "question": "Why is 'the constant terms go to the fitting and what changes with load to the deflection' written on the attribution row?",
+      "options": [
+        "Because the attribution row cannot be merged with the measurement row and has no bar length (from b2-15)",
+        "Because the calliper gives 0.02 mm (from b2-10)",
+        "Because the average row has no bar length (from b2-12)",
+        "Because the criterion row must write the number of runs (from b2-16)"
+      ],
+      "answer": 0,
+      "explain": "The attribution row cannot be merged with the measurement row (from b2-15): the constant terms go to the fitting and what changes with load to the deflection (from b4-10), so the attribution row has no bar length.",
+      "focus": "the attribution row cannot be merged with the measurement row"
+    },
+    {
+      "id": "q6",
+      "question": "This page must show 2 rows at the same time — which 2 are they?",
+      "options": [
+        "The 2 rows drawn to scale with the numbers (from b2-12)",
+        "The fitting row and the attribution row (from b2-15)",
+        "The rerun row of the micrometer reads 0.015 mm, which is 3.0 marks and can be judged, and the row of the tape measure reads 1 mm, which is 1.0 marks and cannot be judged (from b2-06)",
+        "The row of the calliper reads 0.34 mm before the fit and the row of the calliper reads 0.10 mm after the fit (from b2-18)"
+      ],
+      "answer": 2,
+      "explain": "This page must show the row that can be judged and the row that cannot be judged at the same time: the rerun row of the micrometer, 3.0 marks, and the row of the tape measure, 1.0 marks (from b2-06).",
+      "focus": "2 rows must appear on the same page"
+    }
+  ]
+}

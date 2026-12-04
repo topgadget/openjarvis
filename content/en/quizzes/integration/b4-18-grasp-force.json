@@ -1,0 +1,83 @@
+{
+  "lesson": "b4-18-grasp-force",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why cannot 'it can grip' be a criterion?",
+      "options": [
+        "Because the marks of a criterion come from the instrument that measures it (from b2-10)",
+        "Because a criterion is a number plus the method of measuring plus the number of runs, and 'it can grip' has neither a reading nor a count of runs (from b2-16)",
+        "Because being equal to 1 mark is not judged (from b2-06)",
+        "Because the attribution row cannot be merged with the measurement row (from b2-15)"
+      ],
+      "answer": 1,
+      "explain": "A criterion is a number plus the method of measuring plus the number of runs plus the preload state: the criterion row writes 100 runs and no preload, and 'it can grip' has no reading and no count of runs, so it is not a criterion (from b2-16).",
+      "focus": "the criterion row must write the number of runs"
+    },
+    {
+      "id": "q2",
+      "question": "How many efficiency discounts are there between the fingertip force and the joint command torque?",
+      "options": [
+        "Because the stall in a data sheet is a convention and cannot be a criterion when the conditions are not written (from b2-08)",
+        "Because the spring scale gives 0.1 N (from b2-01)",
+        "Because the average row has no bar length (from b2-12)",
+        "Because every transmission stage has its efficiency discount 0.729 that must be counted in, with one reading row for each stage, so ideal transmission cannot be assumed (from b2-04)"
+      ],
+      "answer": 3,
+      "explain": "The efficiency discount 0.729 of each stage must be counted in the transmission account (from b2-04), so what the fingertip gets is the reading after the stage-by-stage discount, not the stall in the data sheet (from b2-08); the discount attributed to the transmission stage is written on the attribution row with no bar length (from b2-15).",
+      "focus": "one reading row per transmission stage"
+    },
+    {
+      "id": "q3",
+      "question": "Why does the row without preload read 0.3 N, which is 3.0 marks?",
+      "options": [
+        "Because the average row has no bar length and an average only changes the spread and not the width of a step (from b2-12)",
+        "Because being equal to 1 mark is not judged (from b2-06)",
+        "Because the spring scale gives 0.1 N and the marks of a criterion come from the instrument that measures it, so 0.3 N is 3.0 marks (from b2-10)",
+        "Because a judgement line can only be written as an upper bound (from b2-08)"
+      ],
+      "answer": 2,
+      "explain": "0.3 N divided by 0.1 N is 3.0000, displayed as 3.0 marks; the marks come from the spring scale, not from the average row (from b2-10, from b2-12).",
+      "focus": "the marks of a criterion come from the instrument that measures it"
+    },
+    {
+      "id": "q4",
+      "question": "Why can the judgement line of 5 N only be written as an upper bound and not as a criterion?",
+      "options": [
+        "Because the judgement line has no instrument to give it marks, so that row has no bar length (from b2-08)",
+        "Because the spring scale gives 0.1 N (from b2-01)",
+        "Because the average 0.300 N can be a criterion (from b2-12)",
+        "Because 0.25 N·m is written on the computed row (from b2-12)"
+      ],
+      "answer": 0,
+      "explain": "The judgement line of 5 N has no instrument to give it marks (from b2-08), so it can only be written as an upper bound and that row has no bar length; 0.25 N·m is computed from the quantities written on this page, so it is written on the computed row with no bar length as well (from b2-12).",
+      "focus": "what can only be written as an upper bound cannot be a criterion"
+    },
+    {
+      "id": "q5",
+      "question": "Why are the efficiency discount attributed to the transmission stage and the gripping force to the preload state written on the attribution row and not on the reading row?",
+      "options": [
+        "Because the discrete count row has no numbers and no bar length (from b2-16)",
+        "Because the average row has no bar length (from b2-12)",
+        "Because the marks of a criterion come from the instrument that measures it (from b2-10)",
+        "Because the attribution row cannot be merged with the measurement row, so the attribution row has no bar length (from b2-15)"
+      ],
+      "answer": 3,
+      "explain": "The efficiency discount goes to the transmission stage (from b2-04) and the gripping force to the preload state, and these 2 attributions are written on the attribution row and cannot be merged with the measurement row, so that row has no bar length (from b2-15).",
+      "focus": "the attribution row cannot be merged with the measurement row"
+    },
+    {
+      "id": "q6",
+      "question": "Why can the row of the spring scale reading 0.1 N not be judged?",
+      "options": [
+        "Because that row is the attribution row and has no bar length (from b2-15)",
+        "Because 0.1 N is exactly 1.0 marks, and being equal to 1 mark is not judged (from b2-06)",
+        "Because no instrument gives the spring scale marks (from b2-08)",
+        "Because the average row has no bar length (from b2-12)"
+      ],
+      "answer": 1,
+      "explain": "The spring scale gives 0.1 N, so 0.1 N is exactly 1.0 marks; being equal to 1 mark is not judged (from b2-06).",
+      "focus": "being equal to 1 mark is not judged"
+    }
+  ]
+}

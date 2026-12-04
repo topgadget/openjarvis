@@ -1,0 +1,83 @@
+{
+  "lesson": "b4-20-acceptance-and-docs",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Which row is left out most often, and why?",
+      "options": [
+        "The attribution row, because it has no bar length (from b2-15)",
+        "The test condition row, because a criterion is a number plus the method of measuring plus the number of runs plus the condition, so the criterion row writes 10 runs and the direction of approach (from b2-16)",
+        "The computed row, because the 16 fields have no instrument to give them marks (from b2-12)",
+        "The average row, because it only changes the spread and not the width of a step (from b2-12)"
+      ],
+      "answer": 1,
+      "explain": "The direction of approach and the preload state are test conditions, written on the test condition row and not merged with the reading row; a criterion is a number plus the method of measuring plus the number of runs plus the condition, so the criterion row writes 10 runs and the direction of approach (from b2-16).",
+      "focus": "the criterion row must write the number of runs and the condition"
+    },
+    {
+      "id": "q2",
+      "question": "Why do the 16 fields (4 times 4) have no bar length?",
+      "options": [
+        "Because the calliper gives 0.02 mm (from b2-10)",
+        "Because being equal to 1 mark is not judged (from b2-06)",
+        "Because they are computed from the quantities written on this page and have no instrument to give them marks, so they are written on the computed row with no bar length (from b2-12)",
+        "Because the average 0.030 mm is written on the average row with no bar length (from b2-12)"
+      ],
+      "answer": 2,
+      "explain": "The 16 fields come from 4 times 4, and have no instrument to give them marks, so they are written on the computed row with no bar length (from b2-12); the average 0.030 mm is written on the average row, because it only changes the spread and not the width of a step (from b2-12).",
+      "focus": "the computed row has no bar length"
+    },
+    {
+      "id": "q3",
+      "question": "Why is the row of the micrometer reading 0.010 mm 2.00 marks and judged?",
+      "options": [
+        "Because the micrometer gives 0.005 mm, and 0.010 mm divided by 0.005 mm is 2.0000, displayed as 2.00 marks, and the marks come from the instrument that measures them (from b2-10)",
+        "Because an acceptance item can only be written as an upper bound (from b2-08)",
+        "Because the attribution row cannot be merged with the measurement row (from b2-15)",
+        "Because the average row has no bar length (from b2-12)"
+      ],
+      "answer": 0,
+      "explain": "The micrometer gives 0.005 mm, so 0.010 mm is 2.00 marks (from b2-10); the calliper gives 0.02 mm, the spring scale gives 0.1 N and the event counter gives 1 run, each governing its own reading row.",
+      "focus": "the marks of a criterion come from the instrument that measures it"
+    },
+    {
+      "id": "q4",
+      "question": "Why cannot the row of the calliper reading 0.02 mm be judged?",
+      "options": [
+        "Because the calliper gives 0.02 mm (from b2-10)",
+        "Because the 16 fields are written on the computed row (from b2-12)",
+        "Because the event counter gives 1 run (from b4-14)",
+        "Because it is exactly 1.00 marks, and being equal to 1 mark is not judged (from b2-06)"
+      ],
+      "answer": 3,
+      "explain": "The calliper gives 0.02 mm, so 0.02 mm is exactly 1.00 marks; being equal to 1 mark is not judged (from b2-06), so this row is written on the row that cannot be judged.",
+      "focus": "being equal to 1 mark is not judged"
+    },
+    {
+      "id": "q5",
+      "question": "Why are the differences attributed to the document item written on the attribution row with no bar length?",
+      "options": [
+        "Because the marks of a criterion come from the instrument that measures them (from b2-10)",
+        "Because the test condition writes the direction of approach and the preload state (from b2-16)",
+        "Because the attribution row cannot be merged with the measurement row and has no bar length (from b2-15); the differences go to 1 item of the document and the reading goes to the instrument (from b2-10)",
+        "Because what can only be written as an upper bound cannot be a criterion (from b2-08)"
+      ],
+      "answer": 2,
+      "explain": "The attribution is written on 2 rows and cannot be merged with the measurement row, so the attribution row has no bar length (from b2-15); the differences go to 1 item of the document and the reading goes to the instrument (from b2-10).",
+      "focus": "the attribution row cannot be merged with the measurement row"
+    },
+    {
+      "id": "q6",
+      "question": "Why is 'it ran through' not an acceptance?",
+      "options": [
+        "Because the attribution row has no bar length (from b2-15)",
+        "Because without the number of runs and the spread it cannot be distinguished from noise, so the criterion row writes 10 runs (from b2-16); the number of failures is written on the discrete count row, so it has no numbers and no bar length (from b2-16)",
+        "Because the calliper gives 0.02 mm (from b2-10)",
+        "Because the average 0.030 mm only changes the spread and not the width of a step (from b2-12)"
+      ],
+      "answer": 1,
+      "explain": "Running 1 time has no number of runs and no spread, so it cannot be distinguished from noise and is not a criterion (from b2-16); the number of failures is written on the discrete count row, so it has no numbers and no bar length (from b2-16).",
+      "focus": "running through is not an acceptance (no number of runs and no spread)"
+    }
+  ]
+}

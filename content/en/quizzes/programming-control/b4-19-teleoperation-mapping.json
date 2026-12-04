@@ -1,0 +1,83 @@
+{
+  "lesson": "b4-19-teleoperation-mapping",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Which field of the mapping table decides the direction consistency?",
+      "options": [
+        "The dead zone field, because the dead zone can only be written as an upper bound (from b2-08)",
+        "The discrete count row (from b2-16)",
+        "The sign convention field: the direction consistency is attributed to the sign convention (from b4-04), written on the attribution row and not merged with the measurement row (from b2-15)",
+        "The average row has no bar length (from b2-12)"
+      ],
+      "answer": 2,
+      "explain": "The sign convention field of the mapping table decides the direction consistency (from b4-04); the direction consistency attributed to the sign convention is written on the attribution row and cannot be merged with the measurement row (from b2-15).",
+      "focus": "which field decides the direction consistency"
+    },
+    {
+      "id": "q2",
+      "question": "Why is 'the operator should be careful' not a criterion, and why can the ratio and the dead zone of the mapping table only be written as an upper bound?",
+      "options": [
+        "Because a document convention has no instrument to give it marks, so it cannot be a criterion and that row has no bar length (from b2-08)",
+        "Because the tape measure gives 1 mm (from b4-05)",
+        "Because being equal to 1 mark is not judged (from b2-06)",
+        "Because the attribution row cannot be merged with the measurement row (from b2-15)"
+      ],
+      "answer": 0,
+      "explain": "The ratio and the dead zone of the mapping table are a document convention with no instrument to give them marks, so they can only be written as an upper bound and that row has no bar length (from b2-08); the marks of a criterion come from the instrument that measures it, and the tape measure and the logic analyser each govern their own reading row (from b2-10, from b4-13).",
+      "focus": "what can only be written as an upper bound cannot be a criterion"
+    },
+    {
+      "id": "q3",
+      "question": "Why can the row of the tape measure reading 1 mm not be judged?",
+      "options": [
+        "Because the tape measure gives 1 mm (from b4-05)",
+        "Because the 5 mm after limiting is 5.00 marks (from b2-10)",
+        "Because the computed row has no bar length (from b2-12)",
+        "Because it is equal to 1 mark: being equal to 1 mark is not judged (from b2-06)"
+      ],
+      "answer": 3,
+      "explain": "The tape measure gives 1 mm, so 1 mm is exactly 1.0 marks; being equal to 1 mark is not judged (from b2-06).",
+      "focus": "being equal to 1 mark is not judged"
+    },
+    {
+      "id": "q4",
+      "question": "Why can the row of the logic analyser reading 4.00 marks (400 µs) be judged?",
+      "options": [
+        "Because the average row has no bar length (from b2-12)",
+        "Because the logic analyser gives 100 µs, so 400 µs is 4.00 marks, and the marks come from the instrument that measures them (from b4-13, from b2-10)",
+        "Because what the operator feels is the worst latency and not the average (from b4-16)",
+        "Because being equal to 1 mark is not judged (from b2-06)"
+      ],
+      "answer": 1,
+      "explain": "The logic analyser gives 100 µs, and 400 µs divided by 100 µs is 4.0000, displayed as 4.00 marks, so it can be judged (from b4-13, from b2-10).",
+      "focus": "the marks of a criterion come from the instrument that measures it"
+    },
+    {
+      "id": "q5",
+      "question": "Why is 10 counts times 0.5 mm per count giving 5 mm written on the computed row with no bar length?",
+      "options": [
+        "Because it is computed from the quantities written on this page and has no instrument to give it marks, so it has no bar length (from b2-12)",
+        "Because the tape measure gives 1 mm and the measured 5 mm is written on the reading row as 5.00 marks (from b4-05, from b2-10)",
+        "Because an average only changes the spread and not the width of a step (from b2-12)",
+        "Because the test condition and the reading are written on separate rows (from b2-16)"
+      ],
+      "answer": 0,
+      "explain": "10 counts times 0.5 mm per count gives 5 mm, which is computed from the quantities written on this page and has no instrument to give it marks, so it is written on the computed row with no bar length (from b2-12); the measured 5 mm is written on the reading row as 5.00 marks (from b4-05, from b2-10).",
+      "focus": "the computed row has no bar length"
+    },
+    {
+      "id": "q6",
+      "question": "Why is the compensating oscillation attributed to the operator written on the attribution row and not as a count written as a number?",
+      "options": [
+        "Because the marks of a criterion come from the instrument that measures it (from b2-10)",
+        "Because what can only be written as an upper bound cannot be a criterion (from b2-08)",
+        "Because the attribution row cannot be merged with the measurement row and has no bar length (from b2-15), and the number of compensating actions is written on the discrete count row, which has no numbers and no bar length (from b2-16)",
+        "Because the average row has no bar length (from b2-12)"
+      ],
+      "answer": 2,
+      "explain": "The direction consistency goes to the sign convention (from b4-04) and the compensating oscillation to the operator (from b2-15), so the attribution row has no bar length; the number of compensating actions is written on the discrete count row (from b2-16).",
+      "focus": "the attribution row cannot be merged with the measurement row"
+    }
+  ]
+}
