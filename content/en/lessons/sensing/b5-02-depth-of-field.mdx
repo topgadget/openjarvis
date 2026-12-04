@@ -1,0 +1,97 @@
+---
+id: b5-02-depth-of-field
+title:
+  zh: "景深是沿光轴的窗口、不能由画面清不清晰代替；千分尺给 0.005 mm（承 b2-18）、卡尺给 0.02 mm（承 b2-10）、栅尺给 1 mm（本批登记），千分尺行读 0.005 mm（1.0 个格）等于 1 个格不算判得出来，千分尺行读 0.03 mm（6.00 个格）判得出来，卡尺行读 0.10 mm（5.00 个格）判得出来，栅尺行读 8 mm（8.00 个格）判得出来，景深窗口上界 2 mm 是文档口径、只能写成上界，1 张图 12 行"
+  en: "The Depth of Field Is a Window Along the Optical Axis and Cannot Be Replaced by Whether the Picture Looks Sharp: the Micrometer Gives 0.005 mm (from b2-18), the Calliper Gives 0.02 mm (from b2-10) and the Grid Gives 1 mm (Registered in This Batch), the Micrometer Row Reads 0.005 mm (1.0 Marks) and Is Equal to 1 Mark So It Is Not Judged, the Micrometer Row Reads 0.03 mm (6.00 Marks) and Can Be Judged, the Calliper Row Reads 0.10 mm (5.00 Marks) and Can Be Judged, the Grid Row Reads 8 mm (8.00 Marks) and Can Be Judged, the Depth of Field Window Upper Bound of 2 mm Can Only Be Written as an Upper Bound, and the 1 Figure Draws 12 Lines"
+level: L2
+discipline: sensing
+build: b5-robot-vision
+stage: s1-sensor-optics-and-light
+prereqs: [b5-01-sensor-size-fov-resolution]
+media:
+  - name: depth-of-field-window
+    type: svg
+    src: assets/svg/sensing/depth-of-field-window.svg
+    caption: "Item ①: the micrometer gives 0.005 mm, the calliper gives 0.02 mm and the grid gives 1 mm (the marks of a criterion come from the instrument); the depth of field window upper bound of 2 mm is a document convention and can only be written as an upper bound. Item ②: the row of the micrometer reads 0.005 mm, which is 1.0 marks, and it is equal to 1 mark, so it cannot be judged. Item ③: the row of the micrometer reads 0.03 mm, which is 6.00 marks, so it can be judged. Item ④: the row of the calliper reads 0.10 mm, which is 5.00 marks, so it can be judged. Item ⑤: the row of the grid reads 8 mm, which is 8.00 marks, so it can be judged. Item ⑥: the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page. Item ⑦: the average row has no bar length and cannot be a criterion, because it only changes the spread and not the width of a step. Item ⑧: the attribution row cannot be merged with the measurement row, because the depth of field is attributed to the aperture and the circle of confusion and the spot to the test card, so that row has no bar length. Item ⑨: the discrete count and the test condition are written on separate rows, so they have no numbers and no bar length. Item ⑩: this page must show the row that can be judged and the row that cannot be judged at the same time. Item ⑪: the bar length is drawn to scale with the numbers, so marks equal bar length; the row order matches the item order of the caption, and the numbers within an item are written in ascending order. Item ⑫: the figure carries no number that is not in the caption and no chapter number."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/sensing/b5-02-depth-of-field.json
+hands_on:
+  materials:
+    - "The micrometer gives 0.005 mm (from b2-18, it governs the circle of confusion row), the calliper gives 0.02 mm (from b2-10, it governs the row of the edge transition width) and the grid gives 1 mm (registered in this batch, it governs the row of counting squares on the test card); the stopwatch is only a tool and has no bar length"
+    - "The feature of 1 square on the test card is 1.0 marks by the grid and the feature of 8 squares is 8.00 marks by the grid; the depth of field is written on the computed row with no bar length (from b2-12)"
+    - "A criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row writes 20 frames and a single-direction approach (from b2-16)"
+    - "The record table has 5 fields (squares counted, instrument, the quantity read, the spot, attribution) and 4 fields for the criterion (instrument, the quantity read, the marks, the number of runs); the discrete count and the test condition are written on separate rows (from b2-16)"
+  steps:
+    - "Write the criterion first: a criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row on this page writes 20 frames and a single-direction approach (from b2-16)."
+    - "Photograph at 500 mm at f/8: the circle of confusion is 1.0 marks by the micrometer, and it is equal to 1 mark, so it cannot be judged (from b2-06)."
+    - "Change the test card to the feature of 8 squares, which is 8.00 marks by the grid, so it can be judged (from the convention of this batch)."
+    - "The spot diameter 20 mm after the focus reads 0.03 mm by the micrometer, which is 6.00 marks, so it can be judged (from b2-10, from b2-18)."
+    - "The edge transition width reads 0.10 mm by the calliper, which is 5.00 marks, so it can be judged (from b2-10)."
+    - "The average of the marks of the 4 readings, (1.0 + 6.00 + 5.00 + 8.00) / 4 = 20.00 / 4 = 5.00, is written on the average row with no bar length (from b2-12); the acceptance item is 8.00 marks of the row of the grid and not the average."
+  expected: "The row of the micrometer reads 0.005 mm, which is 1.0 marks (equal to 1 mark, so it cannot be judged); the row of the micrometer reads 0.03 mm, which is 6.00 marks (can be judged); the row of the calliper reads 0.10 mm, which is 5.00 marks (can be judged); the row of the grid reads 8 mm, which is 8.00 marks (can be judged); the depth of field 555.6 mm, 277.8 mm, 22.2 mm and the average 5.00 are written on the computed row and the average row with no bar length (from b2-12). This page must show the row that can be judged and the row that cannot be judged at the same time. The 1 figure draws 12 lines, of which 4 rows have a bar length."
+pitfalls:
+  - "Taking what looks sharp as the depth of field criterion: no instrument gives it marks, so it is not a criterion (from b2-01)."
+  - "Judging the circle of confusion line of 0.005 mm as a pass: the row of the micrometer reads 0.005 mm, which is equal to 1 mark (from b2-06, from b2-08)."
+  - "Using the depth of field 555.6 mm as a criterion: it is computed from the quantities written on this page, so it is written on the computed row with no bar length (from b2-12)."
+  - "Writing the document upper bound of 2 mm as the reading at 500 mm: 2 mm only holds at the 30 mm working distance (from the convention correction of this batch)."
+  - "Using the average 5.00 as a criterion: an average only changes the spread and not the width of a step, so the average row has no bar length (from b2-12)."
+  - "Writing the aperture and the circle of confusion into the reading row: the attribution row cannot be merged with the measurement row (from b2-15)."
+citations:
+  - title: "Schärfentiefe (Tischversuch)（Wikimedia Commons 文件页 · Rhetos · 桌面试验里焦点前后的清晰窗口——景深写在算出来的行、斑点直径写在读数行、算出来的行没有条长）"
+    url: https://commons.wikimedia.org/wiki/File:Sch%C3%A4rfentiefe_(Tischversuch).webm
+    license: CC BY-SA 4.0
+status: published
+updated: 2026-12-04
+---
+
+## 1. One-sentence concept
+
+The depth of field is a window along the optical axis, and it cannot be replaced by whether the picture looks sharp: the micrometer gives 0.005 mm (from b2-18), the calliper gives 0.02 mm (from b2-10) and the grid gives 1 mm (registered in this batch). The row of the micrometer reads 0.005 mm (1.0 marks, and it is equal to 1 mark, so it cannot be judged), the row of the micrometer reads 0.03 mm (6.00 marks, can be judged), the row of the calliper reads 0.10 mm (5.00 marks, can be judged) and the row of the grid reads 8 mm (8.00 marks, can be judged). This page must show the row that can be judged and the row that cannot be judged at the same time. The 1 figure draws 12 lines.
+
+## 2. Why learn it
+
+Carried from b2-06 (being equal to 1 mark is not judged) is applied to the row of the circle of confusion: the micrometer gives 0.005 mm, so the judgement line of 0.005 mm is 1.0 marks, and it is equal to 1 mark, so it cannot be judged (from b2-08). Carried from b2-10 (the marks of a criterion come from the instrument that measures it) is applied to the reading rows: the micrometer gives 0.005 mm, so 0.03 mm is 6.00 marks; the calliper gives 0.02 mm, so 0.10 mm is 5.00 marks; the grid gives 1 mm, so 8 mm is 8.00 marks. Carried from b2-12 is applied to the depth of field: 2 × 8 × 0.005 × 500 × 500 / 6 / 6 = 555.5556, displayed as 555.6 mm; at f/4 it is 277.8 mm; at the 100 mm working distance it is 22.2 mm; only at 30 mm is it 2 mm. These 4 rows are all computed from quantities written on this page, so those rows have no bar length and cannot be a criterion. The average (1.0 + 6.00 + 5.00 + 8.00) / 4 = 20.00 / 4 = 5.00 is written on the average row with no bar length (from b2-12). The order of rounding stays as it was (multiply first, then round, keep the intermediate value to four places, display three).
+
+## 3. Core concepts
+
+**3.1 The depth of field is a window, not an adjective**
+
+The focus is at 500 mm, the aperture is f/8 and the circle of confusion is 0.005 mm, so the window is 555.6 mm (from b2-12, it is computed from quantities written on this page, so that row has no bar length). The document upper bound of 2 mm only holds at the 30 mm working distance (from the convention correction of this batch), and it can only be written as an upper bound because no instrument gives it marks (from b2-08). The picture looking sharp is not a criterion, because sharpness gives no instrument marks to count (from b2-01).
+
+**3.2 Sharpness must be a reading**
+
+Sharpness is written either as the spot diameter (0.03 mm by the micrometer is 6.00 marks, from b2-18) or as the edge transition width (0.10 mm by the calliper is 5.00 marks, from b2-10); these 2 numbers are written on 2 rows and cannot be merged (from b2-18). The row of the grid reads 8 mm, which is 8.00 marks, and it can be judged, because the resolution of a criterion must be better than the quantity it judges (from b2-10).
+
+**3.3 Between f/8 and f/11, which criterion fails first**
+
+Closing down 1 stop widens the depth of field by the formula (from b2-12, the computed row has no bar length), while the same criterion needs 4 times the illuminance, so the exposure fails first (from b2-16). The criterion row writes 20 frames and a single-direction approach; the f number in the test condition is written on the test condition row and cannot be merged with the reading row (from b2-16).
+
+## 4. Figure and interaction
+
+<Figure name="depth-of-field-window" />
+
+The figure draws 12 lines — Item ① is the resolution unit of the instruments and the document convention, 4 items are criteria (Item ② cannot be judged, Items ③④⑤ can be judged), Item ⑥ is the computed row so it has no bar length, Item ⑦ is the average row with no bar length, Item ⑧ is the attribution statement (the depth of field goes to the aperture and the circle of confusion, the spot to the test card), Item ⑨ is the discrete count and the test condition written on separate rows, Item ⑩ is the statement that this page must show 2 rows, Item ⑪ is the scale written as prose rather than as a number of pixels (and it states that the row order matches the item order of the caption and that the numbers within an item are in ascending order), Item ⑫ is that the figure carries no number that is not in the caption. There are 4 bar lengths, Items ②③④⑤, drawn to scale with the numbers, so marks equal bar length: the bar lengths are 12, 72, 60, 96.
+
+## 5. Hands-on experiment
+
+<HandsOn />
+
+Run 20 frames according to the record table: the criterion row writes 20 frames and a single-direction approach, and every row writes the instrument, the quantity read, the marks and the number of runs. The micrometer reads 0.005 mm (1.0 marks) and 0.03 mm (6.00 marks), the calliper reads 0.10 mm (5.00 marks) and the grid reads 8 mm (8.00 marks); the depth of field 555.6 mm, 277.8 mm, 22.2 mm and the average 5.00 are written on the computed row and on the average row, and those rows must not draw a bar length. If any item does not match, attribute it to a chapter of this stage and write it on the attribution row, not in an adjective. The judgement on this page sits on the boundary between the row that can be judged and the row that cannot be judged, and the direction of approach and the test condition of a criterion cannot be left out.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common traps and troubleshooting
+
+- **Taking what looks sharp as the depth of field criterion**: no instrument gives it marks, so it is not a criterion (from b2-01).
+- **Judging the circle of confusion line of 0.005 mm as a pass**: the row of the micrometer reads 0.005 mm, which is equal to 1 mark (from b2-06, from b2-08).
+- **Using the depth of field 555.6 mm as a criterion**: it is computed from the quantities written on this page, so it is written on the computed row with no bar length (from b2-12).
+- **Writing the document upper bound of 2 mm as the reading at 500 mm**: 2 mm only holds at the 30 mm working distance (from the convention correction of this batch).
+- **Using the average 5.00 as a criterion**: an average only changes the spread and not the width of a step, so the average row has no bar length (from b2-12).
+- **Writing the aperture and the circle of confusion into the reading row**: the attribution row cannot be merged with the measurement row (from b2-15).
+
+## 8. Sources and licence
+
+See the `citations` in the frontmatter. The figure and the experiment on this page are self-made under CC BY 4.0; external links are only a jump and a summary, and the original text is not reproduced. The content date of that external file is 2026-11-24 and the first upload is 2026-11-25, and the licence according to the file page is CC BY-SA 4.0.

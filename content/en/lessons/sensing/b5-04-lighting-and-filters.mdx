@@ -1,0 +1,97 @@
+---
+id: b5-04-lighting-and-filters
+title:
+  zh: "照度判据由照度计读出、不能由画面亮不亮代替；照度计给 1000 lux（本批登记），照度计行读 1000 lux（1.0 个格）等于 1 个格不算判得出来，照度计行读 3000 lux（3.00 个格）判得出来、读 5000 lux（偏振片后、5.00 个格）判得出来、读 10000 lux（10.00 个格）判得出来，直方图双峰写在归因行、没有条长，1 张图 12 行"
+  en: "The Light Judgement Is Read by the Lux Meter and Cannot Be Replaced by Whether the Picture Looks Bright: the Lux Meter Gives 1000 lux (Registered in This Batch), the Row of the Lux Meter Reads 1000 lux (1.0 Marks) and Is Equal to 1 Mark So It Is Not Judged, the Same Row Reads 3000 lux (3.00 Marks) and Can Be Judged, Reads 5000 lux (After the Filter, 5.00 Marks) and Can Be Judged, Reads 10000 lux (10.00 Marks) and Can Be Judged, the Two Peaks of the Histogram Are Written on the Attribution Row with No Bar Length, and the 1 Figure Draws 12 Lines"
+level: L2
+discipline: sensing
+build: b5-robot-vision
+stage: s1-sensor-optics-and-light
+prereqs: [b5-03-exposure-and-motion-blur]
+media:
+  - name: lighting-and-filter-pair
+    type: svg
+    src: assets/svg/sensing/lighting-and-filter-pair.svg
+    caption: "Item ①: the lux meter gives 1000 lux (the marks of a criterion come from the instrument); a judgement line can only be written as an upper bound, so that row has no bar length. Item ②: the row of the lux meter reads 1000 lux, which is 1.0 marks, and it is equal to 1 mark, so it cannot be judged. Item ③: the row of the lux meter reads 3000 lux, which is 3.00 marks, so it can be judged. Item ④: the row of the lux meter reads 5000 lux after the filter, which is 5.00 marks, so it can be judged. Item ⑤: the row of the lux meter reads 10000 lux, which is 10.00 marks, so it can be judged. Item ⑥: the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page. Item ⑦: the average row has no bar length and cannot be a criterion, because it only changes the spread and not the width of a step. Item ⑧: the attribution row cannot be merged with the measurement row, because the peaks of the histogram go to the lighting condition and the spread of the threshold to the leakage of ambient light, so that row has no bar length. Item ⑨: the discrete count and the test condition are written on separate rows, so they have no numbers and no bar length. Item ⑩: this page must show the row that can be judged and the row that cannot be judged at the same time. Item ⑪: the bar length is drawn to scale with the numbers, so marks equal bar length; the row order matches the item order of the caption, and the numbers within an item are written in ascending order. Item ⑫: the figure carries no number that is not in the caption and no chapter number."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/sensing/b5-04-lighting-and-filters.json
+hands_on:
+  materials:
+    - "The lux meter gives 1000 lux (registered in this batch, it governs the row of the illuminance reading); the polarizing filter is a judgement tool and has no marks; the stopwatch is only a tool and has no bar length"
+    - "The feature of 1 square on the test card reads 1.0 marks by the lux meter and the feature of 3 squares reads 3.00 marks by the lux meter; the wavelength and the pass band of the filter are written on the registration row with no bar length"
+    - "A criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row writes 10 frames and a single-direction approach (from b2-16)"
+    - "The record table has 5 fields (squares counted, instrument, the quantity read, the lighting condition, attribution) and 4 fields for the criterion (instrument, the quantity read, the marks, the number of runs); the discrete count and the test condition are written on separate rows (from b2-16)"
+  steps:
+    - "Write the criterion first: a criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row on this page writes 10 frames and a single-direction approach (from b2-16)."
+    - "Run the test card in a dark closed room: the row of the lux meter reads 1000 lux, which is 1.0 marks, and it is equal to 1 mark, so it cannot be judged (from b2-06)."
+    - "Set the lighting to 3000 lux and run the same test card once more: the row of the lux meter is 3.00 marks, so it can be judged (from the convention of this batch)."
+    - "Add 1 polarizing filter and run again: the reading falls to 5000 lux, which is 5.00 marks, so it can be judged; the filter is only a judgement tool and has no marks, so the pass band is written on the registration row with no bar length (from b2-12)."
+    - "Run the lit condition and the dark condition 10 frames each: the two peaks of the histogram are written on the attribution row and cannot be merged with the measurement row (from b2-15); the 10 frames are written on the discrete count row, which has no numbers so it has no bar length (from b2-16)."
+    - "The average of the marks of the 4 readings, (1.0 + 3.00 + 5.00 + 10.00) / 4 = 19.00 / 4 = 4.75, is written on the average row with no bar length (from b2-12); the acceptance item is 5.00 marks of the row of the lux meter and not the average."
+  expected: "The row of the lux meter reads 1000 lux, which is 1.0 marks (equal to 1 mark, so it cannot be judged); the row of the lux meter reads 3000 lux, which is 3.00 marks (can be judged); the row of the lux meter reads 5000 lux after the filter, which is 5.00 marks (can be judged); the row of the lux meter reads 10000 lux, which is 10.00 marks (can be judged); 19.00 / 4 = 4.75 is written on the average row with no bar length (from b2-12). This page must show the row that can be judged and the row that cannot be judged at the same time. The 1 figure draws 12 lines, of which 4 rows have a bar length."
+pitfalls:
+  - "Writing the reading of the lux meter on the average row: an average only changes the spread and not the width of a step, so the average row has no bar length (from b2-12)."
+  - "Judging a reading of 1.0 marks as a pass: the row of the lux meter reads 1000 lux, which is equal to 1 mark (from b2-06)."
+  - "Treating the polarizing filter as the source of a criterion: it is a judgement tool with no marks, so the marks of a criterion come from the lux meter (from b2-10)."
+  - "Treating the two peaks of the histogram as the object measured: they go to the lighting condition, so they are written on the attribution row and cannot be merged with the measurement row (from b2-15)."
+  - "Writing the frames of the lit run and the dark run on the reading row: the discrete count and the test condition are written on separate rows, so they have no numbers and no bar length (from b2-16)."
+  - "Counting the leakage of ambient light inside the illuminance reading: it is written on the test condition row and cannot be merged with the attribution row (from b2-16)."
+citations:
+  - title: "Why half of photons get through a polarizing filter（Wikimedia Commons 文件页 · Matthew Francis · 偏振片前后的照度按同一台仪器读数、通带写在登记行、算出来的行没有条长）"
+    url: https://commons.wikimedia.org/wiki/File:Why_half_of_photons_get_through_a_polarizing_filter.webm
+    license: CC BY 3.0
+status: published
+updated: 2026-12-04
+---
+
+## 1. One-sentence concept
+
+The light judgement is read by the lux meter and cannot be replaced by whether the picture looks bright: the lux meter gives 1000 lux (registered in this batch). The row of the lux meter reads 1000 lux (1.0 marks, and it is equal to 1 mark, so it cannot be judged), reads 3000 lux (3.00 marks, can be judged), reads 5000 lux after the filter (5.00 marks, can be judged) and reads 10000 lux (10.00 marks, can be judged). This page must show the row that can be judged and the row that cannot be judged at the same time. The 1 figure draws 12 lines.
+
+## 2. Why learn it
+
+Carried from b2-06 (being equal to 1 mark is not judged) is applied to the row of the lux meter: it gives 1000 lux, so 1000 lux is 1.0 marks, and that item cannot be judged. Carried from b2-10 (the marks of a criterion come from the instrument that measures it) is applied to the same row: 3000 lux is 3.00 marks, 5000 lux is 5.00 marks and 10000 lux is 10.00 marks, and the marks come from the lux meter and not from the polarizing filter. Carried from b2-12 is applied to the pass band: the filter is only a judgement tool with no marks, so the pass band is written on the registration row and has no bar length. Carried from b2-08 is applied to the judgement line: no instrument gives it marks, so it can only be written as an upper bound and that row has no bar length. The average (1.0 + 3.00 + 5.00 + 10.00) / 4 = 19.00 / 4 = 4.75 is written on the average row with no bar length (from b2-12). The order of rounding stays as it was (multiply first, then round, keep the intermediate value to four places, display three).
+
+## 3. Core concepts
+
+**3.1 Illuminance is read, it is not an adjective**
+
+The criterion writes the illuminance reading converted into marks by the lux meter (from b2-10): 1000 lux is its own 1.0 marks, so that item cannot be judged (from b2-06); 3000 lux is 3.00 marks, 5000 lux is 5.00 marks and 10000 lux is 10.00 marks, and these 4 numbers are written on the reading rows and can draw a bar length.
+
+**3.2 Wavelength and pass band are written on the registration row**
+
+The pass band of a filter and its wavelength are registration content, not a reading: no instrument gives them marks, so they are written on the registration row with no bar length (from b2-12). The filter brings the reading down from 10000 lux to 5000 lux, and that fall is read by the instrument, so it is written on the reading row, while the pass band itself is written on the registration row (from b2-12).
+
+**3.3 The two peaks of the histogram are written on the attribution row**
+
+The two peaks of the histogram come from the lighting condition, the direct light and the diffuse light, and the spread of the threshold comes from the leakage of ambient light, so these 2 attributions are written on the attribution row and cannot be merged with the measurement row (from b2-15). The lighting condition is written in the four parts of the test condition and has no bar length (from b2-16).
+
+## 4. Figure and interaction
+
+<Figure name="lighting-and-filter-pair" />
+
+The figure draws 12 lines — Item ① is the resolution unit of the instrument and the document convention, 4 items are criteria (Item ② cannot be judged, Items ③④⑤ can be judged), Item ⑥ is the computed row so it has no bar length, Item ⑦ is the average row with no bar length, Item ⑧ is the attribution statement (the two peaks of the histogram go to the lighting condition, the spread of the threshold to the leakage of ambient light), Item ⑨ is the discrete count and the test condition written on separate rows, Item ⑩ is the statement that this page must show 2 rows, Item ⑪ is the scale written as prose rather than as a number of pixels (and it states that the row order matches the item order of the caption and that the numbers within an item are in ascending order), Item ⑫ is that the figure carries no number that is not in the caption. There are 4 bar lengths, Items ②③④⑤, drawn to scale with the numbers, so marks equal bar length: the bar lengths are 12, 36, 60, 120.
+
+## 5. Hands-on experiment
+
+<HandsOn />
+
+Run 10 frames according to the record table: the criterion row writes 10 frames and a single-direction approach, and every row writes the instrument, the quantity read, the marks and the number of runs. The judgement on this page sits on the boundary between the row that can be judged and the row that cannot be judged: the lux meter reads 1000 lux (1.0 marks), 3000 lux (3.00 marks), 5000 lux after the filter (5.00 marks) and 10000 lux (10.00 marks); 4.75 is written on the average row and the pass band on the registration row, and those rows must not draw a bar length. If any 1 item does not match, attribute it to 1 chapter of this stage and write it on the attribution row, not in an adjective. The direction of approach and the test condition of a criterion cannot be left out.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common traps and troubleshooting
+
+- **Writing the reading of the lux meter on the average row**: an average only changes the spread and not the width of a step, so the average row has no bar length (from b2-12).
+- **Judging a reading of 1.0 marks as a pass**: the row of the lux meter reads 1000 lux, which is equal to 1 mark (from b2-06).
+- **Treating the polarizing filter as the source of a criterion**: it is a judgement tool with no marks, so the marks of a criterion come from the lux meter (from b2-10).
+- **Treating the two peaks of the histogram as the object measured**: they go to the lighting condition, so they are written on the attribution row and cannot be merged with the measurement row (from b2-15).
+- **Writing the frames of the lit run and the dark run on the reading row**: the discrete count and the test condition are written on separate rows, so they have no numbers and no bar length (from b2-16).
+- **Counting the leakage of ambient light inside the illuminance reading**: it is written on the test condition row and cannot be merged with the attribution row (from b2-16).
+
+## 8. Sources and licence
+
+See the `citations` in the frontmatter. The figure and the experiment on this page are self-made under CC BY 4.0; external links are only a jump and a summary, and the original text is not reproduced. The content date of that external file is 2014-01-29 and the first upload is 2018-06-20, and the licence according to the file page is CC BY 3.0.

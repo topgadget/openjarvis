@@ -1,0 +1,83 @@
+{
+  "lesson": "b5-02-depth-of-field",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why is the spot diameter of 0.03 mm 6.00 marks by the micrometer and 1.50 marks by the calliper?",
+      "options": [
+        "Because the calliper gives 0.02 mm (from b2-10)",
+        "Because the marks of a criterion come from the instrument that measures it: this row is measured by the micrometer, so 0.03 mm becomes 6.00 marks through 0.005 mm (from b2-10, from b2-18)",
+        "Because the grid gives 1 mm (registered in this batch)",
+        "Because the average row has no bar length (from b2-12)"
+      ],
+      "answer": 1,
+      "explain": "This row is measured by the micrometer, so its marks come from the 0.005 mm of the micrometer; the 0.02 mm of the calliper cannot give the marks of this row (from b2-10, from b2-18).",
+      "focus": "the marks of a criterion come from the instrument that measures it"
+    },
+    {
+      "id": "q2",
+      "question": "Why cannot the circle of confusion line of 0.005 mm be judged?",
+      "options": [
+        "Because the micrometer gives 0.005 mm (from b2-18)",
+        "Because the depth of field is written on the computed row (from b2-12)",
+        "Because an upper bound has no instrument giving it marks (from b2-08)",
+        "Because being equal to 1 mark is not judged (from b2-06)"
+      ],
+      "answer": 3,
+      "explain": "The micrometer gives 0.005 mm, so 0.005 mm is 1.0 marks, and being equal to 1 mark is not judged (from b2-06).",
+      "focus": "being equal to 1 mark is not judged"
+    },
+    {
+      "id": "q3",
+      "question": "Why is the depth of field of 555.6 mm written on the computed row with no bar length?",
+      "options": [
+        "Because it is computed from the 2, the 8, the 0.005, the 500 and the 6 written on this page, so no instrument gives it marks and that row has no bar length (from b2-12)",
+        "Because the micrometer gives 0.005 mm (from b2-18)",
+        "Because the calliper gives 0.02 mm (from b2-10)",
+        "Because the average row has no bar length (from b2-12)"
+      ],
+      "answer": 0,
+      "explain": "2 × 8 × 0.005 × 500 × 500 / 6 / 6 = 555.5556, displayed as 555.6 mm, so it is computed from the quantities written on this page and that row has no bar length (from b2-12).",
+      "focus": "the computed row has no bar length"
+    },
+    {
+      "id": "q4",
+      "question": "Why cannot the average 5.00 be a criterion?",
+      "options": [
+        "Because the row of the grid reads 8 mm and is 8.00 marks, so it can be judged (from the convention of this batch)",
+        "Because the acceptance item is 8.00 marks of the row of the grid (from b2-12)",
+        "Because an average only changes the spread and not the width of a step, so the average row has no bar length (from b2-12)",
+        "Because the spot size given by the test card is not an instrument and gives it no marks (from b2-10)"
+      ],
+      "answer": 2,
+      "explain": "(1.0 + 6.00 + 5.00 + 8.00) / 4 = 20.00 / 4 = 5.00 is written on the average row with no bar length, and an average only changes the spread and not the width of a step (from b2-12).",
+      "focus": "the average row has no bar length"
+    },
+    {
+      "id": "q5",
+      "question": "Why is 'the depth of field goes to the aperture and the circle of confusion and the spot to the test card' written on the attribution row?",
+      "options": [
+        "Because the calliper gives 0.02 mm (from b2-10)",
+        "Because the average row has no bar length (from b2-12)",
+        "Because a criterion row must write the number of runs (from b2-16)",
+        "Because the attribution row cannot be merged with the measurement row and has no bar length (from b2-15)"
+      ],
+      "answer": 3,
+      "explain": "The attribution row cannot be merged with the measurement row (from b2-15): the depth of field goes to the aperture and the circle of confusion and the spot to the test card (from b2-12), so the attribution row has no bar length.",
+      "focus": "the attribution row cannot be merged with the measurement row"
+    },
+    {
+      "id": "q6",
+      "question": "Which 2 criteria must this page show at the same time?",
+      "options": [
+        "The row of the calliper reads 0.10 mm and the row of the grid reads 8 mm (from b2-10)",
+        "The row of the micrometer reads 0.005 mm and is 1.0 marks so it cannot be judged, and the row of the grid reads 8 mm and is 8.00 marks so it can be judged (from b2-06)",
+        "The row of the micrometer reads 0.03 mm (6.00 marks) and the row of the calliper reads 0.10 mm (5.00 marks) (from b2-18)",
+        "The 2 items drawn to scale with the numbers (from b2-12)"
+      ],
+      "answer": 1,
+      "explain": "This page must show the row that can be judged and the row that cannot be judged at the same time: the 1.0 marks of the row of the micrometer and the 8.00 marks of the row of the grid (from b2-06).",
+      "focus": "the same page must show 2 items"
+    }
+  ]
+}

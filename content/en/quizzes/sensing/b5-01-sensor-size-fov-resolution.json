@@ -1,0 +1,83 @@
+{
+  "lesson": "b5-01-sensor-size-fov-resolution",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why is 0.06 mm 3.00 marks by the calliper and 1.20 marks by the straight ruler?",
+      "options": [
+        "Because the calliper gives 0.02 mm (from b2-10)",
+        "Because the straight ruler gives 0.05 mm (from the convention of b4)",
+        "Because the marks of a criterion come from the instrument that measures it: this row is measured by the calliper, so 0.06 mm becomes 3.00 marks through 0.02 mm (from b2-10)",
+        "Because the average row has no bar length (from b2-12)"
+      ],
+      "answer": 2,
+      "explain": "This row is measured by the calliper, so its marks come from the 0.02 mm of the calliper; the 0.05 mm of the straight ruler cannot give the marks of this row (from b2-10).",
+      "focus": "the marks of a criterion come from the instrument that measures it"
+    },
+    {
+      "id": "q2",
+      "question": "Why cannot the row of the grid reading 1 mm be judged?",
+      "options": [
+        "Because being equal to 1 mark is not judged (from b2-06)",
+        "Because the grid gives 1 mm (registered in this batch)",
+        "Because the calliper gives 0.02 mm (from b2-10)",
+        "Because an upper bound has no instrument giving it marks (from b2-08)"
+      ],
+      "answer": 0,
+      "explain": "The grid gives 1 mm, so 1 mm is 1.0 marks, and being equal to 1 mark is not judged (from b2-06).",
+      "focus": "being equal to 1 mark is not judged"
+    },
+    {
+      "id": "q3",
+      "question": "Why is the field of view of 0.513 m written on the computed row with no bar length?",
+      "options": [
+        "Because the marks of a criterion come from the instrument (from b2-10)",
+        "Because the straight ruler gives 0.05 mm (from the convention of b4)",
+        "Because the average row has no bar length (from b2-12)",
+        "Because it is computed from the 6.16 mm, the 6 mm and the 500 mm written on this page, so no instrument gives it marks and that row has no bar length (from b2-12)"
+      ],
+      "answer": 3,
+      "explain": "0.513 m is 6.16 mm times 500 mm divided by 6 mm, so it is computed from the quantities written on this page and is written on the computed row with no bar length (from b2-12).",
+      "focus": "the computed row has no bar length"
+    },
+    {
+      "id": "q4",
+      "question": "Why cannot the quantity of 0.5 mm (about 1.9 pixels) be judged?",
+      "options": [
+        "Because the calliper gives 0.02 mm (from b2-10)",
+        "Because the resolution of a criterion must be better than the quantity it judges: 1 mark is the 1.0 marks of the grid itself, and 0.5 mm is less than 1 mark, so this item cannot be judged (from b2-10, from b2-06)",
+        "Because the grid gives 1 mm (registered in this batch)",
+        "Because the attribution row has no bar length (from b2-15)"
+      ],
+      "answer": 1,
+      "explain": "0.5 mm divided by 1 mm is 0.5000, which is smaller than 1 mark, so the resolution of this criterion is not better than the quantity it judges (from b2-10, from b2-06).",
+      "focus": "the resolution of a criterion must be better than the quantity it judges"
+    },
+    {
+      "id": "q5",
+      "question": "Why is 「the squares go to the instrument and the conversion to the working distance and the focal length」 written on the attribution row?",
+      "options": [
+        "Because the calliper gives 0.02 mm (from b2-10)",
+        "Because the average row has no bar length (from b2-12)",
+        "Because the attribution row cannot be merged with the measurement row and has no bar length (from b2-15)",
+        "Because a criterion row must write the number of runs (from b2-16)"
+      ],
+      "answer": 2,
+      "explain": "The attribution row cannot be merged with the measurement row (from b2-15): the squares go to the instrument and the conversion to the working distance and the focal length (from b2-12), so the attribution row has no bar length.",
+      "focus": "the attribution row cannot be merged with the measurement row"
+    },
+    {
+      "id": "q6",
+      "question": "Which 2 criteria must this page show at the same time?",
+      "options": [
+        "The row of the grid reads 1 mm, which is 1.0 marks and equal to 1 mark so it cannot be judged, and the row of the calliper reads 0.06 mm, which is 3.00 marks so it can be judged (from b2-06)",
+        "The row of the calliper reads 0.06 mm and the row of the straight ruler reads 0.25 mm (from b2-10)",
+        "The row of the straight ruler reads 0.25 mm (5.00 marks) and the row of the grid reads 10 mm (10.00 marks) (from b2-18)",
+        "The 2 items drawn to scale with the numbers (from b2-12)"
+      ],
+      "answer": 0,
+      "explain": "This page must show the row that can be judged and the row that cannot be judged at the same time: the 1.0 marks of the row of the grid and the 3.00 marks of the row of the calliper (from b2-06).",
+      "focus": "the same page must show 2 items"
+    }
+  ]
+}

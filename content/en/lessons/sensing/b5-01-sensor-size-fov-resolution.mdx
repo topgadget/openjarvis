@@ -1,0 +1,97 @@
+---
+id: b5-01-sensor-size-fov-resolution
+title:
+  zh: "视场由传感器宽度、工作距离与焦距算出、不能由像素总数代替；卡尺给 0.02 mm（承 b2-10）、直尺给 0.05 mm（承 b4 的口径）、栅尺给 1 mm（本批登记，1 格就是 1 mm），栅尺行读 1 mm（1.0 个格）等于 1 个格不算判得出来，卡尺行读 0.06 mm（3.00 个格）判得出来，直尺行读 0.25 mm（5.00 个格）判得出来，栅尺行读 10 mm（10.00 个格）判得出来，换算写在算出来的行、没有条长，1 张图 12 行"
+  en: "The Field of View Comes From the Sensor Width, the Working Distance and the Focal Length and Cannot Be Replaced by the Total Number of Pixels: the Calliper Gives 0.02 mm (from b2-10), the Straight Ruler Gives 0.05 mm (from the Convention of b4) and the Grid Gives 1 mm (Registered in This Batch, 1 Mark Is 1 mm), the Grid Row Reads 1 mm (1.0 Marks) and Is Equal to 1 Mark So It Is Not Judged, the Calliper Row Reads 0.06 mm (3.00 Marks) and Can Be Judged, the Straight Ruler Row Reads 0.25 mm (5.00 Marks) and Can Be Judged, the Grid Row Reads 10 mm (10.00 Marks) and Can Be Judged, the Conversion Is Written on the Computed Row with No Bar Length, and the Figure Draws 12 Lines"
+level: L2
+discipline: sensing
+build: b5-robot-vision
+stage: s1-sensor-optics-and-light
+prereqs: []
+media:
+  - name: fov-and-pixel-resolution
+    type: svg
+    src: assets/svg/sensing/fov-and-pixel-resolution.svg
+    caption: "Item ①: the calliper gives 0.02 mm, the straight ruler gives 0.05 mm and the grid gives 1 mm (the marks of a criterion come from the instrument); the pixel pitch is written on the computed row and a judgement line can only be written as an upper bound, so that row has no bar length. Item ②: the row of the grid reads 1 mm, which is 1.0 marks, and it is equal to 1 mark, so it cannot be judged. Item ③: the row of the calliper reads 0.06 mm, which is 3.00 marks, so it can be judged. Item ④: the row of the straight ruler reads 0.25 mm, which is 5.00 marks, so it can be judged. Item ⑤: the row of the grid reads 10 mm, which is 10.00 marks, so it can be judged. Item ⑥: the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page. Item ⑦: the average row has no bar length and cannot be a criterion, because it only changes the spread and not the width of a step. Item ⑧: the attribution row cannot be merged with the measurement row, because the marks are attributed to the instrument and the conversion to the working distance and the focal length, so that row has no bar length. Item ⑨: the discrete count and the test condition are written on separate rows, so they have no numbers and no bar length. Item ⑩: this page must show the row that can be judged and the row that cannot be judged at the same time. Item ⑪: the bar length is drawn to scale with the numbers, so marks equal bar length; the row order matches the item order of the caption, and the numbers within an item are written in ascending order. Item ⑫: the figure carries no number that is not in the caption and no chapter number."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/sensing/b5-01-sensor-size-fov-resolution.json
+hands_on:
+  materials:
+    - "The calliper gives 0.02 mm (from b2-10, it governs the reading row), the straight ruler gives 0.05 mm (from the convention of b4, it governs the row of the edge transition width) and the grid gives 1 mm (registered in this batch, 1 mark is 1 mm, it governs the row of counting squares on the test card); the stopwatch is only a tool and has no bar length"
+    - "The feature of 1 square on the test card is 1.0 marks by the grid and the feature of 10 squares is 10.00 marks by the grid; the pixel pitch 0.0032 mm and 0.267 mm per pixel are written on the computed row with no bar length (from b2-12)"
+    - "A criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row writes 20 frames and a single-direction approach (from b2-16)"
+    - "The record table has 5 fields (squares counted, instrument, the quantity read, the number of pixels, attribution) and 4 fields for the criterion (instrument, the quantity read, the marks, the number of runs); the discrete count and the test condition are written on separate rows (from b2-16)"
+  steps:
+    - "Write the criterion first: a criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row on this page writes 20 frames and a single-direction approach (from b2-16)."
+    - "Photograph the test card of 1 square at 500 mm: 1 square is 1.0 marks by the grid, and it is equal to 1 mark, so it cannot be judged (from b2-06)."
+    - "Change the test card to the feature of 10 squares, which is 10.00 marks by the grid, so it can be judged (from the convention of this batch); the same feature is 37.5 pixels by 0.267 mm per pixel, and it is written on the computed row with no bar length (from b2-12)."
+    - "The edge transition width reads 0.25 mm by the straight ruler, which is 5.00 marks, so it can be judged (from the convention of b4); the pixel pitch 0.0032 mm cannot be read by the calliper, because it is less than 1 mark, so the pixel pitch is written on the computed row and cannot be a criterion (from b2-10, from b2-06)."
+    - "Enlarge the feature of 1 square to 2 squares: 2 squares is 2.00 marks by the grid, so it can be judged, because the resolution of a criterion must be better than the quantity it judges (from b2-10, from b2-06)."
+    - "The average of the marks of the 4 readings, (1.0 + 3.00 + 5.00 + 10.00) / 4 = 19.00 / 4 = 4.75, is written on the average row with no bar length (from b2-12); the acceptance item is 10.00 marks of the row of the grid and not the average."
+  expected: "The row of the grid reads 1 mm, which is 1.0 marks (equal to 1 mark, so it cannot be judged); the row of the calliper reads 0.06 mm, which is 3.00 marks (can be judged); the row of the straight ruler reads 0.25 mm, which is 5.00 marks (can be judged); the row of the grid reads 10 mm, which is 10.00 marks (can be judged); the pixel pitch 0.0032 mm, 0.267 mm per pixel, the field of view 0.513 m and the average 4.75 are written on the computed row and the average row with no bar length (from b2-12). This page must show the row that can be judged and the row that cannot be judged at the same time. The 1 figure draws 12 lines, of which 4 rows have a bar length."
+pitfalls:
+  - "Taking the field of view angle from the data sheet as the actual field of view: it does not write the working distance and the focal length, so the criterion cannot be computed (from b2-12)."
+  - "Writing the working distance in the document without locking it: with 1 different distance the whole set of criteria is recomputed, and the number of pixels is written on the computed row with no bar length (from b2-16)."
+  - "Judging a reading of 1.0 marks as a pass: the row of the grid reads 1 mm, which is equal to 1 mark (from b2-06)."
+  - "Using 37.5 pixels as a criterion: it is computed from the quantities written on this page, so it is written on the computed row with no bar length (from b2-12)."
+  - "Using the pixel pitch 0.0032 mm as a criterion: the calliper cannot read it, it is less than 1 mark, and no instrument gives it marks (from b2-10, from b2-06)."
+  - "Using the average 4.75 as a criterion: an average only changes the spread and not the width of a step, so the average row has no bar length (from b2-12)."
+citations:
+  - title: "ShadingNetMoiree（Wikimedia Commons 文件页 · Etan J. Tal · 同一张测试卡在栅格与走样上的读数——格数写在读数行、换算写在算出来的行、算出来的行没有条长）"
+    url: https://commons.wikimedia.org/wiki/File:ShadingNetMoiree.webm
+    license: CC BY-SA 4.0
+status: published
+updated: 2026-12-04
+---
+
+## 1. One-sentence concept
+
+The field of view comes from the sensor width, the working distance and the focal length, and it cannot be replaced by the word "resolution": the calliper gives 0.02 mm (from b2-10), the straight ruler gives 0.05 mm (from the convention of b4) and the grid gives 1 mm (registered in this batch, 1 mark is 1 mm). The row of the grid reads 1 mm (1.0 marks, and it is equal to 1 mark, so it cannot be judged), the row of the calliper reads 0.06 mm (3.00 marks, can be judged), the row of the straight ruler reads 0.25 mm (5.00 marks, can be judged) and the row of the grid reads 10 mm (10.00 marks, can be judged). This page must show the row that can be judged and the row that cannot be judged at the same time. The figure draws 12 lines.
+
+## 2. Why learn it
+
+Carried from b2-06 (being equal to 1 mark is not judged) is applied to the row of the grid: the grid gives 1 mm, so 1 mm is 1.0 marks, and a feature of 1 square on the test card cannot be a criterion. Carried from b2-10 (the marks of a criterion come from the instrument that measures it) is applied to the reading rows: the calliper gives 0.02 mm, so 0.06 mm is 3.00 marks; the straight ruler gives 0.05 mm, so 0.25 mm is 5.00 marks; the grid gives 1 mm, so 10 mm is 10.00 marks. Carried from b2-12 is applied to the pixel pitch and the conversion: 6.16 / 1920 = 0.0032083, the intermediate value is 0.0032 mm, displayed as 3.21 µm; 0.0032 × 500 / 6 = 0.26667, the intermediate value is 0.2667, displayed as 0.267 mm; 6.16 × 500 / 6 = 513.3333, displayed as 513.3 mm, which is 0.513 m — all these rows are computed from quantities written on this page, so they have no bar length. The pixel pitch 0.0032 mm is less than 1 mark on the calliper and cannot be read, so it can only be written on the computed row and cannot be a criterion (from b2-10, from b2-06). The resolution of a criterion must be better than the quantity it judges (from b2-10): a judgement quantity of 0.5 mm is 1.8727 by 0.267 mm, displayed as 1.87 pixels, which is less than 2 pixels, so it cannot be judged; to judge it the quantity must be raised to 2.67 mm, which is 10 pixels, written on the computed row. The average (1.0 + 3.00 + 5.00 + 10.00) / 4 = 19.00 / 4 = 4.75 is written on the average row with no bar length (from b2-12). The order of rounding stays as it was (multiply first, then round, keep the intermediate value to four places, display three).
+
+## 3. Core concepts
+
+**3.1 The field of view is a geometric quantity, not "resolution"**
+
+The sensor width is 6.16 mm, the focal length is 6 mm and the working distance is 500 mm, so the field of view is 513.3 mm (from b2-12, it is computed from quantities written on this page, so that row has no bar length). "The total number of pixels" does not tell you how many millimetres a pixel covers, because it lacks the working distance and the focal length (from b2-12). The 0.267 mm per pixel gets worse linearly with the working distance (from b2-12).
+
+**3.2 The marks of a criterion come from the grid, and a conversion cannot be a criterion**
+
+The grid is the scale printed on the test card, and 1 mark is 1 mm (registered in this batch). A feature of 1 square reads 1.0 marks, which is equal to 1 mark, so it cannot be judged (from b2-06); a feature of 10 squares reads 10.00 marks, so it can be judged. The same feature is 37.5 pixels by 0.267 mm per pixel — it is computed from quantities written on this page, so it is written on the computed row with no bar length (from b2-12). The marks are attributed to the instrument and the conversion to the working distance and the focal length, written on the attribution row and not merged with the measurement row (from b2-15).
+
+**3.3 The criterion row must write the number of runs and the test condition**
+
+A criterion is a number plus the method of measuring plus the number of runs plus the direction of approach (from b2-16), so the criterion row on this page writes 20 frames and a single-direction approach. The working distance in the test condition is the denominator of the whole set of criteria; it is written on the test condition row and cannot be merged with the reading row (from b2-16). The discrete count (20 frames) and the test condition are written on separate rows, so they have no numbers and no bar length — this rule applies to the caption and to the text drawn on the figure (from b2-16).
+
+## 4. Figure and interaction
+
+<Figure name="fov-and-pixel-resolution" />
+
+The figure draws 12 lines — Item ① is the resolution unit of the instruments and the document convention, 4 items are criteria (Item ② cannot be judged, Items ③④⑤ can be judged), Item ⑥ is the computed row so it has no bar length, Item ⑦ is the average row with no bar length, Item ⑧ is the attribution statement (the marks go to the instrument and the conversion to the working distance and the focal length), Item ⑨ is the discrete count and the test condition written on separate rows, Item ⑩ is the statement that this page must show 2 rows, Item ⑪ is the scale written as prose rather than as a number of pixels (and it states that the row order matches the item order of the caption and that the numbers within an item are in ascending order), Item ⑫ is that the figure carries no number that is not in the caption. There are 4 bar lengths, Items ②③④⑤, drawn to scale with the numbers, so marks equal bar length: the bar lengths are 12, 36, 60, 120.
+
+## 5. Hands-on experiment
+
+<HandsOn />
+
+Run 20 frames according to the record table: the criterion row writes 20 frames and a single-direction approach, and every row writes the instrument, the quantity read, the marks and the number of runs. The grid reads 1 mm (1.0 marks) and 10 mm (10.00 marks), the calliper reads 0.06 mm (3.00 marks) and the straight ruler reads 0.25 mm (5.00 marks); the pixel pitch 0.0032 mm, 0.267 mm per pixel, the field of view 0.513 m and the average 4.75 are written on the computed row and on the average row, and those rows must not draw a bar length. If any 1 item does not match, attribute it to 1 chapter of this stage and write it on the attribution row, not in an adjective. The judgement on this page sits on the boundary between the row that can be judged and the row that cannot be judged, and the direction of approach and the test condition of a criterion cannot be left out.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common traps and troubleshooting
+
+- **Taking the field of view angle from the data sheet as the actual field of view**: it does not write the working distance and the focal length, so the criterion cannot be computed (from b2-12).
+- **Writing the working distance in the document without locking it**: with 1 different distance the whole set of criteria is recomputed (from b2-16).
+- **Judging a reading of 1.0 marks as a pass**: the row of the grid reads 1 mm, which is equal to 1 mark (from b2-06).
+- **Using 37.5 pixels as a criterion**: it is computed from quantities written on this page, so it is written on the computed row with no bar length (from b2-12).
+- **Using the pixel pitch 0.0032 mm as a criterion**: the calliper cannot read it and it is less than 1 mark (from b2-10, from b2-06).
+- **Using the average 4.75 as a criterion**: an average only changes the spread and not the width of a step, so the average row has no bar length (from b2-12).
+
+## 8. Sources and licence
+
+See the `citations` in the frontmatter. The figure and the experiment on this page are self-made under CC BY 4.0; external links are only a jump and a summary, and the original text is not reproduced. The content date of that external file is 2024-01-01 and the first upload is 2024-02-02, and the licence according to the file page is CC BY-SA 4.0.

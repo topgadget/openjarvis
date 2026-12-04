@@ -1,0 +1,83 @@
+{
+  "lesson": "b5-04-lighting-and-filters",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why is 5000 lux 5.00 marks and not converted through the pass band of the polarizing filter?",
+      "options": [
+        "Because the marks of a criterion come from the instrument that measures it, and the lux meter gives 1000 lux, so 5000 lux is 5.00 marks (from b2-10)",
+        "Because the polarizing filter is a judgement tool and has no marks (from b2-12)",
+        "Because the average row has no bar length (from b2-12)",
+        "Because the lux meter reads illuminance and not marks (from b2-06)"
+      ],
+      "answer": 0,
+      "explain": "The marks come from the 1000 lux of the lux meter, so 5000 lux is 5.00 marks; the filter only changes the reading and does not give marks (from b2-10).",
+      "focus": "the marks of a criterion come from the instrument that measures it"
+    },
+    {
+      "id": "q2",
+      "question": "Why cannot the row of the lux meter reading 1000 lux be judged?",
+      "options": [
+        "Because the lux meter gives 1000 lux (registered in this batch)",
+        "Because a judgement line can only be written as an upper bound (from b2-08)",
+        "Because being equal to 1 mark is not judged (from b2-06)",
+        "Because the average row has no bar length (from b2-12)"
+      ],
+      "answer": 2,
+      "explain": "The lux meter gives 1000 lux, so 1000 lux is 1.0 marks, and being equal to 1 mark is not judged (from b2-06).",
+      "focus": "being equal to 1 mark is not judged"
+    },
+    {
+      "id": "q3",
+      "question": "Why do the 2 rows for the 10 frames of the lit run and the dark run have no bar length?",
+      "options": [
+        "Because the lux meter gives 1000 lux (registered in this batch)",
+        "Because the discrete count and the test condition are written on separate rows, so they have no numbers and no bar length (from b2-16)",
+        "Because the row of the lux meter reads 3000 lux and is 3.00 marks, so it can be judged (from the convention of this batch)",
+        "Because the attribution row cannot be merged with the measurement row (from b2-15)"
+      ],
+      "answer": 1,
+      "explain": "The 10 frames are written on the discrete count row and the lighting condition on the test condition row: these 2 rows have no instrument giving them marks, so they have no bar length (from b2-16, from b2-15).",
+      "focus": "the discrete count and the test condition are written on separate rows and the computed row has no bar length"
+    },
+    {
+      "id": "q4",
+      "question": "Why cannot the average 4.75 be a criterion?",
+      "options": [
+        "Because the row of the lux meter reads 5000 lux after the filter and is 5.00 marks, so it can be judged (from the convention of this batch)",
+        "Because the acceptance item is 5.00 marks of the row of the lux meter (from b2-12)",
+        "Because the lux meter gives 1000 lux (registered in this batch)",
+        "Because an average only changes the spread and not the width of a step, so the average row has no bar length (from b2-12)"
+      ],
+      "answer": 3,
+      "explain": "(1.0 + 3.00 + 5.00 + 10.00) / 4 = 19.00 / 4 = 4.75 is written on the average row with no bar length (from b2-12).",
+      "focus": "the average row has no bar length"
+    },
+    {
+      "id": "q5",
+      "question": "Why is 'the peaks of the histogram go to the lighting condition and the spread of the threshold to the leakage of ambient light' written on the attribution row?",
+      "options": [
+        "Because the lux meter gives 1000 lux (registered in this batch)",
+        "Because the average row has no bar length (from b2-12)",
+        "Because the attribution row cannot be merged with the measurement row and has no bar length (from b2-15)",
+        "Because a criterion row must write the number of runs (from b2-16)"
+      ],
+      "answer": 2,
+      "explain": "The attribution row cannot be merged with the measurement row (from b2-15): the peaks of the histogram go to the lighting condition and the spread of the threshold to the leakage of ambient light (from b2-12), so the attribution row has no bar length.",
+      "focus": "the attribution row cannot be merged with the measurement row"
+    },
+    {
+      "id": "q6",
+      "question": "Which 2 criteria must this page show at the same time?",
+      "options": [
+        "The row of the lux meter reads 1000 lux and is 1.0 marks so it cannot be judged, and it reads 5000 lux after the filter and is 5.00 marks so it can be judged (from b2-06)",
+        "The row of the lux meter reads 3000 lux (3.00 marks) and reads 10000 lux (10.00 marks) (from b2-10)",
+        "The 2 items drawn to scale with the numbers (from b2-12)",
+        "The average 4.75 and the 5.00 marks of the acceptance item (from b2-12)"
+      ],
+      "answer": 0,
+      "explain": "This page must show the row that can be judged and the row that cannot be judged at the same time: the 1.0 marks and the 5.00 marks of the row of the lux meter (from b2-06).",
+      "focus": "the same page must show 2 items"
+    }
+  ]
+}
