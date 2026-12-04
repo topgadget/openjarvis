@@ -1,5 +1,5 @@
 import { LANGS } from './i18n';
-import { LABS, listBuilds, listLessons, listProjects, listStages } from './content';
+import { LABS, listAssetPaths, listBuilds, listLessons, listProjects, listStages } from './content';
 
 /**
  * 预渲染清单（迁移准备）：路由清单从内容算，不另立一份可改的清单。
@@ -36,4 +36,15 @@ export function projectParams() {
 
 export function labParams() {
   return langs.flatMap((p) => LABS.map((lab) => ({ ...p, slug: lab.slug })));
+}
+
+/**
+ * 资产路径（`/assets/[...path]`）：从内容目录算，不手写第二份清单。
+ * 口径·`listAssetPaths()` 的相对路径就是 URL 里 `/assets/` 之后那几段（它相对 `content/assets`），
+ * 所以这里不能再补 `assets/`——补了就与路由里的 `assets/` 前缀数两遍。
+ * 这条清单只给路径；文件从哪来按跑法不同（Vercel 靠 next.config 的 tracing include 随产物走，
+ * 自托管靠 scripts/pack.mjs 复制），所以两条跑法读的是同一组文件，清单只能有一处算法。
+ */
+export function assetParams() {
+  return listAssetPaths().map((rel) => ({ path: rel.split('/') }));
 }

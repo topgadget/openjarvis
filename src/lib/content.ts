@@ -149,6 +149,29 @@ export function readAsset(rel: string): Buffer | null {
   return got;
 }
 
+/**
+ * 资产路径清单（由内容目录算出）。口径：预渲染清单不能另立一份可改的清单，
+ * 所以 `/assets/*` 路由要预渲染的路径也从这里读，与冒烟断言读的是同一组文件。
+ * 返回值相对 `content/assets`（不是相对内容根）：`/assets/` 这一段是路由本身，
+ * 所以 URL 段 = 这里的相对路径；写成相对内容根会把 `assets/` 数两遍（实测：产物落在
+ * `assets/assets/...`，真实请求读不到，线上 404）。
+ * 两种跑法的文件来源不同（所以读数分开记）：自托管在请求时读 CONTENT_DIR（实测本地 `.next` 有 134 份产物）；
+ * Vercel 把这条路由判为函数（实测 manifest：assets 条目 `type=lambda`、`prerender` 为空），
+ * 函数里只带 import 图里的文件，所以 `content/` 要靠 next.config 的 tracing include 随产物走。
+ * 两条跑法读的是同一组文件，所以清单只能有一处算法。
+ */
+export function listAssetPaths(): string[] {
+  const dir = path.join(CONTENT_DIR, 'assets');
+  if (!fs.existsSync(dir)) return [];
+  const walk = (d: string): string[] =>
+    fs.readdirSync(d, { withFileTypes: true }).flatMap((e) =>
+      e.isDirectory()
+        ? walk(path.join(d, e.name))
+        : [path.relative(dir, path.join(d, e.name)).split(path.sep).join('/')],
+    );
+  return walk(dir).sort();
+}
+
 export function listBuilds(): Build[] {
   const dir = path.join(CONTENT_DIR, 'builds');
   if (!fs.existsSync(dir)) return [];

@@ -872,6 +872,9 @@ const b2s2Svg = {};
 const b2s2Files = ['mechanical-design/gear-train-three-stage', 'mechanical-design/ratio-vs-teeth', 'mechanical-design/backlash-deadband', 'mechanical-design/efficiency-per-mesh'];
 for (const f of b2s2Files) b2s2Svg[f] = await (await fetch(BASE + `/assets/svg/${f}.svg`)).text();
 const numSet = (s) => (s.match(/\d+(?:\.\d+)?/g) ?? []).sort();
+// 读不到内容时必须把它写成读数，不能崩在解析上：资产响应在某种跑法下可能非 200
+//（Vercel 的函数只带 import 图里的文件，所以 content/ 要靠 next.config 的 tracing include 随产物走）。
+const ariaOf = (s) => ((String(s).match(/aria-label="([^"]+)"/) || [])[1] ?? '');
 const extraNums = (a, b) => { const c = [...b]; return a.filter((n) => { const i = c.indexOf(n); if (i === -1) return true; c.splice(i, 1); return false; }); };
 const b2s2Captions = {};
 for (const id of b2s2Ids) {
@@ -902,7 +905,7 @@ const b2s2Checks = [
   ['b2-06 等于一个分辨单位不算判得出来（8 圈温升 1.0 个格）', b2s2Pages[b2s2Ids[2]].includes('2.672 J 给 0.103 K（1.0 个格，等于一个分辨单位，按口径不算判得出来）')],
   ['四张图示的图注、aria-label、图上文字三处数字集合一致（按计数比对）', b2s2Files.every((f) => {
     const cap = numSet(b2s2Captions[f]);
-    const aria = numSet(b2s2Svg[f].match(/aria-label="([^"]+)"/)[1]);
+    const aria = numSet(ariaOf(b2s2Svg[f]));
     const drawn = numSet([...b2s2Svg[f].replace(/<style>[\s\S]*?<\/style>/, '').matchAll(/>([^<]*)</g)].map((x) => x[1]).join(' '));
     return JSON.stringify(cap) === JSON.stringify(aria) && extraNums(drawn, cap).length === 0 && extraNums(cap, drawn).length === 0;
   })],
@@ -987,7 +990,7 @@ const b2s3Checks = [
   ['b2-09 上界的两条口径（电动势 5 V 给 16.250 J、端子电压 4.87 V 给 15.828 J，差 0.422 J = 0.016 K = 0.16 个格，判不出来）', b2s3Pages[b2s3Ids[2]].includes('按电动势 5 V 算是 16.250 J、按端子电压 4.87 V 算是 15.828 J，差 0.422 J')],
   ['三张图示的图注、aria-label、图上文字三处数字集合一致（按计数比对）', b2s3Files.every((f) => {
     const cap = numSet(b2s3Captions[f]);
-    const aria = numSet(b2s3Svg[f].match(/aria-label="([^"]+)"/)[1]);
+    const aria = numSet(ariaOf(b2s3Svg[f]));
     const drawn = numSet([...b2s3Svg[f].replace(/<style>[\s\S]*?<\/style>/, '').matchAll(/>([^<]*)</g)].map((x) => x[1]).join(' '));
     return JSON.stringify(cap) === JSON.stringify(aria) && extraNums(drawn, cap).length === 0 && extraNums(cap, drawn).length === 0;
   })],
@@ -1100,7 +1103,7 @@ const b2s4Checks = [
   ['b2-12 口径与读数分 2 条写（按 1/3 预测 4.000 N、读数 4.2 N、差 0.200 N = 2 个格，自证不算验收）', b2s4Pages[b2s4Ids[2]].includes('12.0 / 3 = 4.000 N。读数 4.2 N 与预测差 0.200 N，是 2 个格，判得出来') && b2s4Pages[b2s4Ids[2]].includes('自证不算验收')],
   ['三张图示的图注、aria-label、图上文字三处数字按计数比对一致', b2s4Files.every((f) => {
     const cap = numSet(b2s4Captions[f]);
-    const aria = numSet(b2s4Svg[f].match(/aria-label="([^"]+)"/)[1]);
+    const aria = numSet(ariaOf(b2s4Svg[f]));
     const drawn = numSet([...b2s4Svg[f].replace(/<style>[\s\S]*?<\/style>/, '').matchAll(/>([^<]*)</g)].map((x) => x[1]).join(' '));
     return JSON.stringify(cap) === JSON.stringify(aria) && extraNums(drawn, cap).length === 0 && extraNums(cap, drawn).length === 0;
   })],
@@ -1252,7 +1255,7 @@ const b2s5Checks = [
   ['b2-15 同一个 0.2 mm 在 2 个直径上是 2 个判定（20 mm 上 1.1 个格判得出来、40 mm 上 0.57 个格判不出来）', b2s5Pages[b2s5Ids[2]].includes('同一个偏斜在不同直径上是 2 个判定，所以必须按直径分开写（承 b2-12）：20 mm 上 1.1 个格判得出来，40 mm 上 0.57 个格判不出来')],
   ['三张图示的图注、aria-label、图上文本三处数字按计数比对一致', b2s5Files.every((f) => {
     const cap = numSet(b2s5Captions[f]);
-    const aria = numSet(b2s5Svg[f].match(/aria-label="([^"]+)"/)[1]);
+    const aria = numSet(ariaOf(b2s5Svg[f]));
     const drawn = numSet([...b2s5Svg[f].replace(/<style>[\s\S]*?<\/style>/, '').matchAll(/>([^<]*)</g)].map((x) => x[1]).join(' '));
     return JSON.stringify(cap) === JSON.stringify(aria) && extraNums(drawn, cap).length === 0 && extraNums(cap, drawn).length === 0;
   })],
@@ -1413,7 +1416,7 @@ const b2s6Checks = [
   ['b2-18 归因分 2 行（承 b2-15 的预压差 1.8° = 3.6 个格归仪器、装配偏斜归塞尺）与替代型号登记「进入计算的量」而不是型号名', b2s6Pages[b2s6Ids[2]].includes('预压差是 3.6 个格归仪器（承 b2-15 的 1.8°，量角器给 0.5° 的格），装配偏斜归塞尺（承 b2-07 的 0.05 mm）') && b2s6Pages[b2s6Ids[2]].includes('登记的量必须是「进入计算的量」（额定扭矩、游隙、材料等级），不是型号名（承 b2-08）')],
   ['三张图示的图注、aria-label、图上文本三处数字按计数比对一致', b2s6Files.every((f) => {
     const cap = numSet(b2s6Captions[f]);
-    const aria = numSet(b2s6Svg[f].match(/aria-label="([^"]+)"/)[1]);
+    const aria = numSet(ariaOf(b2s6Svg[f]));
     const drawn = numSet([...b2s6Svg[f].replace(/<style>[\s\S]*?<\/style>/, '').matchAll(/>([^<]*)</g)].map((x) => x[1]).join(' '));
     return JSON.stringify(cap) === JSON.stringify(aria) && extraNums(drawn, cap).length === 0 && extraNums(cap, drawn).length === 0;
   })],
@@ -1594,7 +1597,7 @@ const b4s1Checks = [
   ['b4-03 同一个读数与同一个来源在 2 台仪器上是 2 行：预压 0.100 mm 按卡尺 5.00 个格、按塞尺 0.05 mm 是 2.00 个格（承 b2-07）；归因行不能合并——编码器的行归编码器、装配的行归卡尺（承 b2-15）', b4s1Pages[b4s1Ids[2]].includes('预压 0.100 mm 是 5.00 个格（卡尺），按塞尺 0.05 mm 是 2.00 个格（承 b2-07）——这 2 个格数来自同一台机器上的 2 台仪器，写 2 行') && b4s1Pages[b4s1Ids[2]].includes('编码器那条归编码器（1 个计数是它给的格，承 b4-02）；定位、挠度、预压 3 条归卡尺（承 b2-10）')],
   ['四张图示的图注、aria-label、图上文本三处数字按计数比对一致', b4s1Files.every((f) => {
     const cap = numSet(b4s1Captions[f]);
-    const aria = numSet(b4s1Svg[f].match(/aria-label="([^"]+)"/)[1]);
+    const aria = numSet(ariaOf(b4s1Svg[f]));
     const drawn = numSet([...b4s1Svg[f].replace(/<style>[\s\S]*?<\/style>/, '').matchAll(/>([^<]*)</g)].map((x) => x[1]).join(' '));
     return JSON.stringify(cap) === JSON.stringify(aria) && extraNums(drawn, cap).length === 0 && extraNums(cap, drawn).length === 0;
   })],
@@ -1756,7 +1759,7 @@ const b4s2Checks = [
   ['b4-06 平均 2.333 mm 写在算出来的行、没有条长、不能当判据（承 b2-12），它只改散布不改台阶宽；挠度行归千分尺（0.005 mm），它不会被 DH 参数吸收，所以写在归因行、没有条长（承 b2-15）', b4s2Pages[b4s2Ids[2]].includes('平均 2.333 mm 写在算出来的行，它没有条长、不能当判据（承 b2-12）') && b4s2Pages[b4s2Ids[2]].includes('挠度行归千分尺（0.005 mm），它不会被 DH 参数吸收，所以它写在归因行、没有条长（承 b2-15）') && b4s2Pages[b4s2Ids[2]].includes('(2 + 4 + 1) / 3 = 2.3333 展示 2.333 mm')],
   ['四张图示的图注、aria-label、图上文本三处数字按计数比对一致', b4s2Files.every((f) => {
     const cap = numSet(b4s2Captions[f]);
-    const aria = numSet(b4s2Svg[f].match(/aria-label="([^"]+)"/)[1]);
+    const aria = numSet(ariaOf(b4s2Svg[f]));
     const drawn = numSet([...b4s2Svg[f].replace(/<style>[\s\S]*?<\/style>/, '').matchAll(/>([^<]*)</g)].map((x) => x[1]).join(' '));
     return JSON.stringify(cap) === JSON.stringify(aria) && extraNums(drawn, cap).length === 0 && extraNums(cap, drawn).length === 0;
   })],
@@ -1921,7 +1924,7 @@ const b4s3Checks = [
   ['b4-09 环带边界 30 mm 与 270 mm 写在算出来的行、没有条长、不能当判据（承 b2-12），它由同页写出的 150 mm 与 120 mm 算出；千分尺复测行 4.0 个格判得出来、首读行 1.0 个格等于 1 个格不算判得出来（承 b2-06）、量角器行 1.0 个格判不出来、卷尺行 2.0 个格判得出来；平均 0.013 mm 写在平均行没有条长', b4s3Pages[b4s3Ids[2]].includes('内边界是 150 mm 减 120 mm = 30 mm，外边界是 150 mm 加 120 mm = 270 mm') && b4s3Pages[b4s3Ids[2]].includes('千分尺复测行读 0.020 mm（4.0 个格，判得出来）') && b4s3Pages[b4s3Ids[2]].includes('(0.020 + 0.005) / 2 = 0.0250 / 2 = 0.0125，展示 0.013')],
   ['三张图示的图注、aria-label、图上文本三处数字按计数比对一致', b4s3Files.every((f) => {
     const cap = numSet(b4s3Captions[f]);
-    const aria = numSet(b4s3Svg[f].match(/aria-label="([^"]+)"/)[1]);
+    const aria = numSet(ariaOf(b4s3Svg[f]));
     const drawn = numSet([...b4s3Svg[f].replace(/<style>[\s\S]*?<\/style>/, '').matchAll(/>([^<]*)</g)].map((x) => x[1]).join(' '));
     return JSON.stringify(cap) === JSON.stringify(aria) && extraNums(drawn, cap).length === 0 && extraNums(cap, drawn).length === 0;
   })],
@@ -2099,7 +2102,7 @@ const b4s4Checks = [
   ['b4-12 几何杠杆（承 b2-12）：0.1° 按 150 mm 是 0.262 mm、按 120 mm 是 0.209 mm、比值 1.25，这 3 个数没有仪器给格所以那行没有条长；按展示值算 1.2536 展示 1.254，第 3 位的差归取整顺序（承 b2-03）；区分轴承游隙与齿轮间隙靠输出端固定、输入端微摇（承 b2-05），这 2 个数分 2 行写', b4s4Pages[b4s4Ids[2]].includes('0.1 × 0.017453 × 150 = 0.26180，中间量 0.2618，展示 0.262 mm') && b4s4Pages[b4s4Ids[2]].includes('0.2618 / 0.2094 = 1.2502，展示 1.25，按展示值算会得 1.2536，展示 1.254，第 3 位的差归取整顺序（承 b2-03）') && b4s4Pages[b4s4Ids[2]].includes('输出端固定、输入端微摇，摇出来的那 1 个数归齿轮，读出来的那 1 个数归轴承（承 b2-05）')],
   ['4 张图示的图注、aria-label、图上文本三处数字按计数比对一致', b4s4Files.every((f) => {
     const cap = numSet(b4s4Captions[f]);
-    const aria = numSet(b4s4Svg[f].match(/aria-label="([^"]+)"/)[1]);
+    const aria = numSet(ariaOf(b4s4Svg[f]));
     const drawn = numSet([...b4s4Svg[f].replace(/<style>[\s\S]*?<\/style>/, '').matchAll(/>([^<]*)</g)].map((x) => x[1]).join(' '));
     return JSON.stringify(cap) === JSON.stringify(aria) && extraNums(drawn, cap).length === 0 && extraNums(cap, drawn).length === 0;
   })],
@@ -2284,7 +2287,7 @@ const b4s5Checks = [
   ['b4-16 归因分 2 行写（抖动归重发、执行归到位时间，承 b2-15）：人为注入每 100 帧 1 次重发后 P95 从 300 µs 变到 400 µs，写在正文与归因行、没有条长；测试条件行写每 100 帧注入 1 次（承 b2-16）', b4s5Pages[b4s5Ids[3]].includes('看 P95 从 300 µs 变到 400 µs，验证归因写在归因行') && b4s5Raw[b4s5Ids[3]].includes('记录表 4 栏（仪器、读得的量、格数、次数）与 2 组条件（1000 个时间戳、每 100 帧注入 1 次重发）；离散计数与测试条件分行写（承 b2-16）') && b4s5Pages[b4s5Ids[3]].includes('承 b2-15（归因分 2 行写）用在&quot;抖动归重发、执行归到位时间&quot;')],
   ['4 张图示的图注、aria-label、图上文本三处数字按计数比对一致', b4s5Files.every((f) => {
     const cap = numSet(b4s5Captions[f]);
-    const aria = numSet(b4s5Svg[f].match(/aria-label="([^"]+)"/)[1]);
+    const aria = numSet(ariaOf(b4s5Svg[f]));
     const drawn = numSet([...b4s5Svg[f].replace(/<style>[\s\S]*?<\/style>/, '').matchAll(/>([^<]*)</g)].map((x) => x[1]).join(' '));
     return JSON.stringify(cap) === JSON.stringify(aria) && extraNums(drawn, cap).length === 0 && extraNums(cap, drawn).length === 0;
   })],
@@ -2460,7 +2463,7 @@ const b4s6Checks = [
   ['b4-20 16 栏（4 × 4）由同页写出的量算出、没有仪器给它格，所以写在算出来的行、没有条长（承 b2-12）；事件计数器给 1 次、它给的是次数不是格，1 次就是 1.0 个格所以次数行没有条长（承 b4-14、承 b2-06）；"跑通了"不是验收——没有次数与散布就不能与噪声区分（承 b2-16）', b4s6Pages[b4s6Ids[3]].includes('16 栏（4 × 4）由同页写出的量算出、没有仪器给它格，所以写在算出来的行、没有条长（承 b2-12）') && b4s6Pages[b4s6Ids[3]].includes('承 b4-14 的事件计数器给 1 次，它给的是次数、不是格：1 次就是 1.0 个格，所以次数行没有条长（承 b2-06）') && b4s6Pages[b4s6Ids[3]].includes('&quot;跑通了&quot;不是验收：没有次数与散布就不能与噪声区分（承 b2-16）')],
   ['5 张图示的图注、aria-label、图上文本三处数字按计数比对一致', b4s6Files.every((f) => {
     const cap = numSet(b4s6Captions[f]);
-    const aria = numSet(b4s6Svg[f].match(/aria-label="([^"]+)"/)[1]);
+    const aria = numSet(ariaOf(b4s6Svg[f]));
     const drawn = numSet([...b4s6Svg[f].replace(/<style>[\s\S]*?<\/style>/, '').matchAll(/>([^<]*)</g)].map((x) => x[1]).join(' '));
     return JSON.stringify(cap) === JSON.stringify(aria) && extraNums(drawn, cap).length === 0 && extraNums(cap, drawn).length === 0;
   })],
@@ -2628,7 +2631,7 @@ const b5s1Checks = [
   ['b5-04 承 b2-10 用在照度计行上：格由照度计给、不由偏振片给（偏振片是判定工具、没有格）；承 b2-12 用在通带上——通带与波长写在登记行、没有条长；10 帧写在离散计数行、它没有数字所以没有条长（承 b2-16）；直方图双峰归照明条件、阈值散布归环境光泄漏写在归因行、不能与测量行合并（承 b2-15）；平均 4.75 写在平均行、验收项是 5.00 个格、不是平均值', b5s1Pages[b5s1Ids[3]].includes('3000 lux 是 3.00 个格、5000 lux 是 5.00 个格、10000 lux 是 10.00 个格，格由照度计给，不由偏振片给') && b5s1Pages[b5s1Ids[3]].includes('偏振片只是判定工具、没有格，所以通带写在登记行、没有条长') && b5s1Raw[b5s1Ids[3]].includes('10 帧写在离散计数行、没有数字所以没有条长（承 b2-16）') && b5s1Raw[b5s1Ids[3]].includes('把 4 条读数的格数平均 (1.0 + 3.00 + 5.00 + 10.00) / 4 = 19.00 / 4 = 4.75，写在平均行、没有条长（承 b2-12）；验收项是照度计行的 5.00 个格、不是平均值')],
   ['4 张图示的图注、aria-label、图上文本三处数字按计数比对一致', b5s1Files.every((f) => {
     const cap = numSet(b5s1Captions[f]);
-    const aria = numSet(b5s1Svg[f].match(/aria-label="([^"]+)"/)[1]);
+    const aria = numSet(ariaOf(b5s1Svg[f]));
     const drawn = numSet([...b5s1Svg[f].replace(/<style>[\s\S]*?<\/style>/, '').matchAll(/>([^<]*)</g)].map((x) => x[1]).join(' '));
     return JSON.stringify(cap) === JSON.stringify(aria) && extraNums(drawn, cap).length === 0 && extraNums(cap, drawn).length === 0;
   })],
@@ -2796,7 +2799,7 @@ const b5s2Checks = [
   ['b5-07 的取整顺序按本批口径写出：1 格按方格板 25 mm、按每像素 0.267 mm 折算是 93.6330 展示 93.633（这一条把大纲里的「25 mm 方格在 267 像素量级」改写成 93.633，承本批口径修正），25 × 5% = 1.2500 展示 1.250 mm 写在算出来的行、没有条长；同一个方格挂在 2 台仪器上分 2 行写、不能合并（承 b2-06、承 b2-18）；残差上界 5% 是文档口径、只能写成上界、那一行没有条长（承本批口径补条）；平均 4.25 写在平均行、验收项是直尺行的 5.00 个格、不是平均值', b5s2Pages[b5s2Ids[2]].includes('按每像素 0.267 mm 折算是 93.6330，展示 93.633') && b5s2Pages[b5s2Ids[2]].includes('把阶段大纲里的「25 mm 方格在 267 像素量级」改写成 93.633，因为 267 是大纲里的口算约数、不是按本页取整顺序从每像素 0.267 mm 算出的展示值（承本批口径修正）') && b5s2StageRaw.includes('把大纲里的"25 mm 方格在 267 像素量级"改写成 93.633') && b5s2Pages[b5s2Ids[2]].includes('25 × 5% = 1.2500，展示 1.250 mm，写在算出来的行、没有条长，它按直尺会读成 25.00 个格，但那是算出来的格数、没有仪器给它格，所以不能当判据（承 b2-12）') && b5s2StageRaw.includes('最大残差点单独复测 3 次确认不是测量方法问题（承 b4 的复测口径）') && b5s2Pages[b5s2Ids[2]].includes('平均 (1.0 + 4.00 + 5.00 + 7.00) / 4 = 17.00 / 4 = 4.25，写在平均行、没有条长（承 b2-12）；验收项是直尺行的 5.00 个格、不是平均值')],
   ['3 张图示的图注、aria-label、图上文本三处数字按计数比对一致', b5s2Files.every((f) => {
     const cap = numSet(b5s2Captions[f]);
-    const aria = numSet(b5s2Svg[f].match(/aria-label="([^"]+)"/)[1]);
+    const aria = numSet(ariaOf(b5s2Svg[f]));
     const drawn = numSet([...b5s2Svg[f].replace(/<style>[\s\S]*?<\/style>/, '').matchAll(/>([^<]*)</g)].map((x) => x[1]).join(' '));
     return JSON.stringify(cap) === JSON.stringify(aria) && extraNums(drawn, cap).length === 0 && extraNums(cap, drawn).length === 0;
   })],
@@ -2963,7 +2966,7 @@ const b5s3Checks = [
   ['b5-11 的口径按本批写出：10 Hz 是 1000 ms 除以延迟算出的量、没有仪器给它格、写在算出来的行、没有条长（承 b2-12）；延迟预算只能写成上界、写在判定线行、没有条长（承 b2-08）；直方图的形状不是仪器、没有格；取整顺序照旧（1000 ms 除以平均 24.00 的中间量 41.6667、展示 41.667）；平均 (1.0 + 10.00 + 25.00 + 60.00) / 4 = 96.00 / 4 = 24.00 写在平均行、验收项是时间戳日志行的 25.00 个格、不是平均值；同一页的次数与动手实验次数一致（判据行写 10 次、实验按 10 次跑）', b5s3Pages[b5s3Ids[3]].includes('10 Hz 是 1000 ms 除以延迟算出的量、没有仪器给它格，所以写在算出来的行、没有条长（承 b2-12）') && b5s3Pages[b5s3Ids[3]].includes('延迟预算只能写成上界、写在判定线行、没有条长（承 b2-08）') && b5s3StageRaw.includes('直方图的形状不是仪器、没有格') && b5s3Pages[b5s3Ids[3]].includes('中间量是 41.6667、展示 41.667，写在算出来的行、没有条长（承本批口径）') && b5s3Pages[b5s3Ids[3]].includes('平均 (1.0 + 10.00 + 25.00 + 60.00) / 4 = 96.00 / 4 = 24.00，写在平均行、没有条长（承 b2-12）；验收项是时间戳日志行的 25.00 个格、不是平均值') && b5s3Pages[b5s3Ids[3]].includes('按记录表跑 10 次、单向接近') && b5s3Pages[b5s3Ids[3]].includes('判据行写 10 次与单向接近')],
   ['4 张图示的图注、aria-label、图上文本三处数字按计数比对一致', b5s3Files.every((f) => {
     const cap = numSet(b5s3Captions[f]);
-    const aria = numSet(b5s3Svg[f].match(/aria-label="([^"]+)"/)[1]);
+    const aria = numSet(ariaOf(b5s3Svg[f]));
     const drawn = numSet([...b5s3Svg[f].replace(/<style>[\s\S]*?<\/style>/, '').matchAll(/>([^<]*)</g)].map((x) => x[1]).join(' '));
     return JSON.stringify(cap) === JSON.stringify(aria) && extraNums(drawn, cap).length === 0 && extraNums(cap, drawn).length === 0;
   })],
@@ -3141,7 +3144,7 @@ const b5s4Checks = [
   })],
   ['4 张图示的图注、aria-label、图上文本三处数字按计数比对一致', b5s4Files.every((f) => {
     const cap = numSet(b5s4Captions[f]);
-    const aria = numSet(b5s4Svg[f].match(/aria-label="([^"]+)"/)[1]);
+    const aria = numSet(ariaOf(b5s4Svg[f]));
     const drawn = numSet([...b5s4Svg[f].replace(/<style>[\s\S]*?<\/style>/, '').matchAll(/>([^<]*)</g)].map((x) => x[1]).join(' '));
     return JSON.stringify(cap) === JSON.stringify(aria) && extraNums(drawn, cap).length === 0 && extraNums(cap, drawn).length === 0;
   })],
@@ -3316,7 +3319,7 @@ const b5s5Checks = [
   })],
   ['3 张图示的图注、aria-label、图上文本三处数字按计数比对一致', b5s5Files.every((f) => {
     const cap = numSet(b5s5Captions[f]);
-    const aria = numSet(b5s5Svg[f].match(/aria-label="([^"]+)"/)[1]);
+    const aria = numSet(ariaOf(b5s5Svg[f]));
     const drawn = numSet([...b5s5Svg[f].replace(/<style>[\s\S]*?<\/style>/, '').matchAll(/>([^<]*)</g)].map((x) => x[1]).join(' '));
     return JSON.stringify(cap) === JSON.stringify(aria) && extraNums(drawn, cap).length === 0 && extraNums(cap, drawn).length === 0;
   })],
@@ -3469,6 +3472,16 @@ const platformChecks = [
     const c = fs.readFileSync(path.join(process.cwd(), 'src/lib/content.ts'), 'utf8');
     const m = fs.readFileSync(path.join(process.cwd(), 'src/components/MediaBlock.tsx'), 'utf8');
     return c.includes('parsedFiles') && c.includes('export function readAsset') && !m.includes('readFileSync');
+  })()],
+  ['content/ 随产物走（请求时读盘的那条路要有文件可读）：Vercel 靠 next.config 的 tracing include，自托管靠 scripts/pack.mjs 的复制，两条跑法读的是同一组文件', (() => {
+    const cfg = fs.readFileSync(path.join(process.cwd(), 'next.config.mjs'), 'utf8');
+    const pack = fs.readFileSync(path.join(process.cwd(), 'scripts/pack.mjs'), 'utf8');
+    return cfg.includes('outputFileTracingIncludes') && cfg.includes('./content/**/*') && pack.includes("path.join(process.cwd(), 'content')");
+  })()],
+  ['资产清单只有一处算法：/assets/* 的预渲染路径由内容目录算出（params.ts 调 content.ts 的 listAssetPaths），URL 的 assets/ 前缀只数一遍（相对基准是 content/assets，不是内容根）', (() => {
+    const params = fs.readFileSync(path.join(process.cwd(), 'src/lib/params.ts'), 'utf8');
+    const content = fs.readFileSync(path.join(process.cwd(), 'src/lib/content.ts'), 'utf8');
+    return params.includes('listAssetPaths()') && content.includes('path.relative(dir,');
   })()],
   [`缓存头单源：资产响应读的是 src/lib/cache.ts 的 s-maxage=${sMaxage}（nginx 的 proxy_cache_valid 必须与它相等）`,
     assetRes.status === 200 && assetHeader.includes(`s-maxage=${sMaxage}`)],
