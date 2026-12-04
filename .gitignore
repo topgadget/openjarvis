@@ -9,3 +9,5 @@ content/index.json
 .DS_Store
 .vercel
 tsconfig.tsbuildinfo
+# `.env.*` 只覆盖带点的名字（.env.local），裸 .env 不在口径里，所以这条不是重复
+.env*
