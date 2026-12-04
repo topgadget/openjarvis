@@ -1,0 +1,83 @@
+{
+  "lesson": "b5-06-blob-criteria",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why does the centroid criterion ask for a better resolution than the area criterion?",
+      "options": [
+        "Because the centroid is larger than the area, so the criterion is easier (from b2-12)",
+        "Because 100 frames are written on the discrete count row (from b2-16)",
+        "Because the marks of a criterion come from the instrument that measures it, and the resolution of a criterion must be better than the quantity being judged: a spread of 0.04 mm is smaller than the 0.05 mm of the ruler, so this item cannot be judged (from b2-10 and b2-06)",
+        "Because the average 4.50 is written on the average row with no bar length (from b2-12)"
+      ],
+      "answer": 2,
+      "explain": "The resolution of a criterion must be better than the quantity being judged: 0.04 mm is smaller than the 0.05 mm of the ruler, so this item cannot be judged (from b2-10 and b2-06).",
+      "focus": "the marks of a criterion come from the instrument that measures it and the resolution must be better than the quantity being judged"
+    },
+    {
+      "id": "q2",
+      "question": "Why cannot the row of the ruler reading 0.05 mm be judged?",
+      "options": [
+        "Because the ruler giving 0.05 mm is carried from the previous batch (from b2-10)",
+        "Because 0.05 mm is the 1.0 marks of the ruler itself and is equal to 1 mark (from b2-06)",
+        "Because the area is a count with no instrument giving it marks, so those rows have no bar length (from b2-12)",
+        "Because the movement of the centroid goes to the edge and the reflection (from b2-15)"
+      ],
+      "answer": 1,
+      "explain": "0.05 mm is the 1.0 marks of the ruler itself, equal to 1 mark, so it cannot be judged (from b2-06).",
+      "focus": "being equal to 1 mark is not judged"
+    },
+    {
+      "id": "q3",
+      "question": "Why cannot the lower bound 300 pixels of the area be a criterion?",
+      "options": [
+        "Because it is a document convention with no instrument giving it marks, so it can only be written as a lower bound and that row has no bar length (from b2-08 and the convention added in this batch)",
+        "Because it is a number read by the ruler (from b2-10)",
+        "Because 300 pixels are written on the discrete count row with no bar length (from b2-16)",
+        "Because the average 4.50 only changes the spread and not the width of a step (from b2-12)"
+      ],
+      "answer": 0,
+      "explain": "A document lower bound has no instrument giving it marks, so it can only be written as a lower bound and that row has no bar length (from b2-08 and the convention added in this batch).",
+      "focus": "a document lower bound has no instrument giving it marks, so that row has no bar length"
+    },
+    {
+      "id": "q4",
+      "question": "Why cannot the area and its 21.390 mm squared converted from 0.0713 mm squared per pixel be a criterion?",
+      "options": [
+        "Because the centroid reads 0.25 mm on the square grid, which is 5.00 marks (from b2-10)",
+        "Because 100 frames are written on the discrete count row with no bar length (from b2-16)",
+        "Because the movement of the centroid goes to the edge and the reflection (from b2-15)",
+        "Because the area is a count and 21.390 mm squared is computed from the quantities written on this page with no instrument giving it marks, so those rows have no bar length (from b2-12 and b2-18)"
+      ],
+      "answer": 3,
+      "explain": "The computed row has no bar length: the area is a count, and 21.390 mm squared and the side 4.625 mm are computed from the quantities written on this page (from b2-12).",
+      "focus": "the computed row has no bar length"
+    },
+    {
+      "id": "q5",
+      "question": "Where do the movement of the centroid and the small change of the area go?",
+      "options": [
+        "Both on the reading row, where a bar length can be drawn (from b2-10)",
+        "The movement of the centroid to the edge and the reflection and the small change of the area to the occlusion, written on the attribution row and not merged with the measurement row (from b2-15)",
+        "Both on the attribution row, merged with the measurement row (from b2-15)",
+        "The movement of the centroid to the occlusion and the small change of the area to the edge and the reflection (from b2-15)"
+      ],
+      "answer": 1,
+      "explain": "The attribution row cannot be merged with the measurement row: the movement of the centroid goes to the edge and the reflection and the small change of the area goes to the occlusion (from b2-15).",
+      "focus": "the attribution row cannot be merged with the measurement row"
+    },
+    {
+      "id": "q6",
+      "question": "What is the boundary of this page?",
+      "options": [
+        "It must show 2 instruments at the same time (from batch 13)",
+        "It must show 100 frames and 300 pixels at the same time (from batch 13)",
+        "It must show the row that can be judged and the row that cannot be judged at the same time: 1.0 marks and 5.00 marks of the row of the ruler (from batch 13)",
+        "It must show the upper bound and the judgement line at the same time (from batch 13)"
+      ],
+      "answer": 2,
+      "explain": "This page must show 2 rows: 1.0 marks of the row of the ruler cannot be judged and 5.00 marks can be judged (from batch 13).",
+      "focus": "this page must show 2 rows"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+---
+id: b5-07-pixels-to-mm-checkerboard
+title:
+  zh: "把像素折回毫米时判据的格由直尺给、不能由折算率给；直尺给 0.05 mm（承前批口径），直尺行读 0.05 mm（1.0 个格）等于 1 个格不算判得出来，读 0.20 mm（4.00 个格）判得出来、读 0.25 mm（5.00 个格）判得出来、读 0.35 mm（7.00 个格）判得出来，残差上界 5% 写在文档口径行、没有条长，1 张图 12 行"
+  en: "Pixels Converted Back to Millimetres Are Judged by the Marks of the Ruler and Not by the Conversion Rate: the Ruler Gives 0.05 mm (Carried from the Previous Batch), the Row of the Ruler Reads 0.05 mm (1.0 Marks) and Is Equal to 1 Mark So It Is Not Judged, Reads 0.20 mm (4.00 Marks) and Can Be Judged, Reads 0.25 mm (5.00 Marks) and Can Be Judged, Reads 0.35 mm (7.00 Marks) and Can Be Judged, the Upper Bound of the Residual, 5%, Is Written on the Document Convention Row with No Bar Length, and the 1 Figure Draws 12 Lines"
+level: L2
+discipline: programming-control
+build: b5-robot-vision
+stage: s2-image-processing
+prereqs: [b5-01-sensor-size-fov-resolution, b5-06-blob-criteria]
+media:
+  - name: checkerboard-pixel-to-mm
+    type: svg
+    src: assets/svg/programming-control/checkerboard-pixel-to-mm.svg
+    caption: "Item ①: the ruler gives 0.05 mm (carried from the previous batch), the upper bound of the residual, 5%, is a document convention that can only be written as an upper bound so that row has no bar length, and the square grid gives 25 mm (registered in this batch, the marks of a criterion come from the instrument). Item ②: the row of the ruler reads 0.05 mm, which is 1.0 marks, and it is equal to 1 mark, so it cannot be judged. Item ③: the row of the ruler reads 0.20 mm, which is 4.00 marks, so it can be judged. Item ④: the row of the ruler reads 0.25 mm, which is 5.00 marks, so it can be judged. Item ⑤: the row of the ruler reads 0.35 mm, which is 7.00 marks, so it can be judged. Item ⑥: the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page. Item ⑦: the average row has no bar length and cannot be a criterion, because it only changes the spread and not the width of a step. Item ⑧: the attribution row cannot be merged with the measurement row, because the conversion goes to the working distance and the focal length and the residual goes to the edge of the checkerboard squares and the tilt of the viewing angle, so that row has no bar length. Item ⑨: the discrete count and the test condition are written on separate rows, so they have no numbers and no bar length. Item ⑩: this page must show the row that can be judged and the row that cannot be judged at the same time. Item ⑪: the bar length is drawn to scale with the numbers, so marks equal bar length; the row order matches the item order of the caption, and the numbers within an item are written in ascending order. Item ⑫: the figure carries no number that is not in the caption and no chapter number."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/programming-control/b5-07-pixels-to-mm-checkerboard.json
+hands_on:
+  materials:
+    - "The ruler gives 0.05 mm (carried from b4, it governs the row of the residual on the square grid); the square grid gives 25 mm (registered in this batch, the marks of a criterion come from the instrument); the upper bound of the residual, 5%, is a document convention that can only be written as an upper bound and no instrument gives it marks, so that row has no bar length"
+    - "The feature of 1 square on the test card is 1 mark on the square grid and reads 0.05 mm on the ruler, which is 1.0 marks; the judgement line 0.25 mm is 5.00 marks on the ruler and is written on the criterion row"
+    - "A criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row writes 10 runs and a single-direction approach (from b2-16)"
+    - "The record table has 5 fields (marks counted, instrument, the quantity read, the test condition, attribution) and 4 fields for the criterion (instrument, the quantity read, the marks, the number of runs); the discrete count and the test condition are written on separate rows (from b2-16)"
+  steps:
+    - "Write the criterion first: a criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row on this page writes 10 runs and a single-direction approach (from b2-16)."
+    - "Level the square grid and fix the rig, then run 10 times: the row of the ruler reads 0.05 mm, which is 1.0 marks, and it is equal to 1 mark, so it cannot be judged (from b2-06)."
+    - "Read the spread of the residual over 10 runs as 0.20 mm by the ruler: that is 4.00 marks, so it can be judged (from b2-10)."
+    - "Read the offset of the corner of 1 square from its theoretical position as 0.25 mm by the ruler: that is 5.00 marks, so it can be judged, and this item is the acceptance item (from the convention of this batch)."
+    - "Change only the viewing angle and read the far edge of the square grid as 0.35 mm by the ruler: that is 7.00 marks, so it can be judged; the difference of a side goes to the tilt of the viewing angle and the conversion goes to the working distance and the focal length, written on the attribution row and not merged with the measurement row (from b2-15)."
+    - "The average of the marks of the 4 readings, (1.0 + 4.00 + 5.00 + 7.00) / 4 = 17.00 / 4 = 4.25, is written on the average row with no bar length (from b2-12); the acceptance item is 5.00 marks of the row of the ruler and not the average."
+  expected: "The row of the ruler reads 0.05 mm, which is 1.0 marks (equal to 1 mark, so it cannot be judged); 0.20 mm is 4.00 marks (can be judged); 0.25 mm is 5.00 marks (can be judged); 0.35 mm is 7.00 marks (can be judged); 17.00 / 4 = 4.25 is written on the average row with no bar length (from b2-12); 5% and 1.250 mm are written on the document convention row and the computed row with no bar length. This page must show the row that can be judged and the row that cannot be judged at the same time. The 1 figure draws 12 lines, of which 4 rows have a bar length."
+pitfalls:
+  - "Treating the conversion rate as a criterion: no instrument gives it marks and it is computed from the quantities written on this page, so that row has no bar length (from b2-12 and b2-10)."
+  - "Judging a reading of 1.0 marks as a pass: the row of the ruler reads 0.05 mm, which is equal to 1 mark (from b2-06)."
+  - "Treating the upper bound 5% as a reading: it is a document convention and no instrument gives it marks, so it can only be written as an upper bound and that row has no bar length (from b2-08 and the convention added in this batch)."
+  - "Treating the average 4.25 as a criterion: an average only changes the spread and not the width of a step, so the average row has no bar length (from b2-12)."
+  - "Treating the squares counted on the grid as the measurement row: the discrete count and the test condition are written on separate rows, so they have no numbers and no bar length (from b2-16)."
+  - "Attributing the difference of the far side to the conversion rate: the attribution row cannot be merged with the measurement row, because the difference of a side goes to the tilt of the viewing angle and the conversion goes to the working distance and the focal length (from b2-15 and b2-10)."
+citations:
+  - title: "Map projections and distortions（Wikimedia Commons 文件页 · Panzi1337 · 同样大小的方格在斜视角下给出不同的读数，所以残差归视角倾斜、不能归折算率；算出来的行没有条长）"
+    url: https://commons.wikimedia.org/wiki/File:Map_projections_and_distortions.webm
+    license: CC BY-SA 4.0
+status: published
+updated: 2026-12-04
+---
+
+## 1. One-sentence concept
+
+When pixels are converted back to millimetres, the marks of a criterion are given by the ruler and not by the conversion rate: the ruler gives 0.05 mm (carried from b4) and the square grid gives 25 mm (registered in this batch). The row of the ruler reads 0.05 mm (1.0 marks, and it is equal to 1 mark, so it cannot be judged), reads 0.20 mm (4.00 marks, can be judged), reads 0.25 mm (5.00 marks, can be judged) and reads 0.35 mm (7.00 marks, can be judged). The upper bound of the residual, 5%, is written on the document convention row with no bar length. This page must show the row that can be judged and the row that cannot be judged at the same time. The 1 figure draws 12 lines.
+
+## 2. Why learn it
+
+Carried from b2-10 (the marks of a criterion come from the instrument that measures it) is applied to the row of the ruler: the ruler gives 0.05 mm, so 0.20 mm is 4.00 marks, 0.25 mm is 5.00 marks and 0.35 mm is 7.00 marks; the conversion rate has no instrument giving it marks, so it is written on the computed row and cannot be a criterion (from b2-12). Carried from b2-06 is applied to the same row: 0.05 mm is 1.0 marks and is equal to 1 mark, so it cannot be judged. Carried from b2-08 is applied to the upper bound of the residual: 5% is a document convention that can only be written as an upper bound, so that row has no bar length (from the convention added in this batch). The order of rounding stays as it was (multiply first, then round, keep the intermediate value to four decimal places, display three decimal places): the side of 1 square is 25 mm on the square grid and 93.6330 converted at 0.267 mm per pixel, display 93.633 — this line rewrites the 「25 mm square on the order of 267 pixels」 of the stage outline as 93.633, because 267 is a mental estimate in the outline and not the displayed value computed by the order of rounding from 0.267 mm per pixel on this page (from the correction of this batch); 25 × 5% = 1.2500, display 1.250 mm, written on the computed row with no bar length, and it would read 25.00 marks on the ruler, but that is a computed number of marks with no instrument giving it marks, so it cannot be a criterion (from b2-12). The average (1.0 + 4.00 + 5.00 + 7.00) / 4 = 17.00 / 4 = 4.25 is written on the average row with no bar length (from b2-12).
+
+## 3. Core concepts
+
+**3.1 The conversion rate is a computed quantity and cannot be a criterion**
+
+1 pixel equals 0.267 mm, computed in b5-01 and written on the computed row with no bar length (from b2-12); no instrument gives it marks, so it cannot be a criterion (from b2-10). The squares counted on the grid go on the count row and the residual of the ruler goes on the reading row, so these 2 items are written on 2 rows and cannot be merged (from b2-18 and b2-16).
+
+**3.2 The same square hangs on 2 instruments and is written on 2 rows**
+
+1 square is 25 mm on the square grid and is written on the registration row; read by the ruler it is 0.05 mm and is 1.0 marks, written on the reading row, and these 2 rows cannot be merged (from b2-06). To judge a residual as a pass, the resolution of a criterion must be better than the quantity being judged (from b2-10), so the spread of 10 runs is written as 4.00 marks of the row of the ruler and not as 93.633 — 93.633 is the computed row with no bar length (from b2-12).
+
+**3.3 The residual and the conversion are attributed separately**
+
+The difference of a side goes to the tilt of the viewing angle and the conversion goes to the working distance and the focal length, so these 2 items are written on 2 rows and cannot be merged with the measurement row (from b2-15). The upper bound of the residual, 5%, is a document convention with no instrument giving it marks, so that row has no bar length (from b2-08 and the convention added in this batch).
+
+## 4. Figure and interaction
+
+<Figure name="checkerboard-pixel-to-mm" />
+
+The figure draws 12 lines — Item ① is the resolution unit of the instrument and the upper bound of the document convention, 4 items are criteria (Item ② cannot be judged, Items ③④⑤ can be judged), Item ⑥ is the computed row so it has no bar length, Item ⑦ is the average row with no bar length, Item ⑧ is the attribution statement (the conversion goes to the working distance and the focal length and the residual goes to the edge of the checkerboard squares and the tilt of the viewing angle), Item ⑨ is the discrete count and the test condition written on separate rows, Item ⑩ is the statement that this page must show 2 rows, Item ⑪ is the scale written as prose rather than as a number of squares (and it states that the row order matches the item order of the caption and that the numbers within an item are in ascending order), Item ⑫ is that the figure carries no number that is not in the caption. There are 4 bar lengths, Items ②③④⑤, drawn to scale with the numbers, so marks equal bar length: the bar lengths are 12, 48, 60, 84.
+
+## 5. Hands-on experiment
+
+<HandsOn />
+
+Run 10 times according to the record table: the criterion row writes 10 runs and a single-direction approach, and every row writes the instrument, the quantity read, the marks and the number of runs; the test condition writes the rig position and the lighting condition on separate rows (from b2-16). The ruler reads 0.05 mm (1.0 marks), 0.20 mm (4.00 marks), 0.25 mm (5.00 marks) and 0.35 mm (7.00 marks); write 93.633 and 1.250 mm on the computed row and the average 4.25 on the average row, and those rows must not draw a bar length. Level the square grid and read it again while changing only the viewing angle, watch the residual grow while the conversion rate stays still, and write the 2 attributions on the attribution row, not in an adjective. The boundary of this page is the row that can be judged and the row that cannot be judged: the direction of approach and the test condition of a criterion cannot be left out.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common traps and troubleshooting
+
+- **Treating the conversion rate as a criterion**: no instrument gives it marks and it is computed from the quantities written on this page, so that row has no bar length (from b2-12 and b2-10).
+- **Judging a reading of 1.0 marks as a pass**: the row of the ruler reads 0.05 mm, which is equal to 1 mark (from b2-06).
+- **Treating the upper bound 5% as a reading**: it is a document convention and no instrument gives it marks, so it can only be written as an upper bound and that row has no bar length (from b2-08 and the convention added in this batch).
+- **Treating the average 4.25 as a criterion**: an average only changes the spread and not the width of a step, so the average row has no bar length (from b2-12).
+- **Treating the squares counted on the grid as the measurement row**: the discrete count and the test condition are written on separate rows, so they have no numbers and no bar length (from b2-16).
+- **Attributing the difference of the far side to the conversion rate**: the attribution row cannot be merged with the measurement row, because the difference of a side goes to the tilt of the viewing angle and the conversion goes to the working distance and the focal length (from b2-15 and b2-10).
+
+## 8. Sources and licence
+
+See the `citations` in the frontmatter. The figure and the experiment on this page are self-made under CC BY 4.0; external links are only a jump and a summary, and the original text is not reproduced. The content date of that external file is 2016-05-06 and the first upload is 2016-05-06, and the licence according to the file page is CC BY-SA 4.0.

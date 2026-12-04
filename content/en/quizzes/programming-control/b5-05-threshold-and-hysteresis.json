@@ -1,0 +1,83 @@
+{
+  "lesson": "b5-05-threshold-and-hysteresis",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why is a reading of 3 gray levels judged while a reading of 1 gray level is not?",
+      "options": [
+        "Because the marks come from the gray level step and not from the shape of the histogram (from b2-10)",
+        "Because 100 frames are written on the discrete count row (from b2-16)",
+        "Because the average 5.50 is written on the average row (from b2-12)",
+        "Because the upper bound 15 gray levels of the window width is a document convention (from b2-08)"
+      ],
+      "answer": 0,
+      "explain": "The marks of a criterion come from the instrument that measures it: the gray level step gives 1 gray level, so 3 gray levels are 3.00 marks and can be judged; the shape of the histogram is not an instrument and has no marks, so that row has no bar length.",
+      "focus": "the marks of a criterion come from the instrument that measures it"
+    },
+    {
+      "id": "q2",
+      "question": "Why cannot the row of the gray level step reading 1 gray level be judged?",
+      "options": [
+        "Because the gray level step gives 1 gray level, registered in this batch",
+        "Because 100 frames are written on the discrete count row with no bar length (from b2-16)",
+        "Because the average 5.50 is written on the average row with no bar length (from b2-12)",
+        "Because being equal to 1 mark is not judged (from b2-06)"
+      ],
+      "answer": 3,
+      "explain": "1 gray level is 1.0 marks, and it is equal to 1 mark, so it cannot be judged (from b2-06); the marks given by the gray level step registered in this batch are its own 1 gray level.",
+      "focus": "being equal to 1 mark is not judged"
+    },
+    {
+      "id": "q3",
+      "question": "Why cannot the pixels of the area and of the centroid be a criterion?",
+      "options": [
+        "Because the gray level step reads 6 gray levels, which is 6.00 marks (from b2-10)",
+        "Because the pixels are a count and no instrument gives them marks, so those rows have no bar length (from b2-12)",
+        "Because 1 gray level is equal to 1 mark (from b2-06)",
+        "Because the peaks of the histogram go to the lighting condition (from b2-15)"
+      ],
+      "answer": 1,
+      "explain": "The computed row has no bar length: the pixels of the area and of the centroid are computed from the quantities written on this page and no instrument gives them marks (from b2-12).",
+      "focus": "the computed row has no bar length"
+    },
+    {
+      "id": "q4",
+      "question": "Which row writes 100 frames, and why does that row have no bar length?",
+      "options": [
+        "The average row, because an average only changes the spread and not the width of a step (from b2-12)",
+        "The attribution row, because the flips go to the difference between a single threshold and the hysteresis window (from b2-15)",
+        "The discrete count row, because it has no reading and no instrument gives it marks (from b2-16)",
+        "The criterion row, because a criterion is a number plus the method of measuring plus the number of runs plus the direction of approach (from b2-16)"
+      ],
+      "answer": 2,
+      "explain": "The discrete count and the test condition are written on separate rows: 100 frames is written on the discrete count row, which has no reading so it has no bar length (from b2-16).",
+      "focus": "the discrete count and the test condition are written on separate rows"
+    },
+    {
+      "id": "q5",
+      "question": "Where do the peaks of the histogram and the flips go?",
+      "options": [
+        "Both on the reading row, where a bar length can be drawn (from b2-10)",
+        "Both on the attribution row, merged with the measurement row (from b2-15)",
+        "The peaks to the single threshold and the flips to the lighting condition (from b2-15)",
+        "The peaks to the lighting condition and the flips to the difference between a single threshold and the hysteresis window, written on the attribution row and not merged with the measurement row (from b2-15)"
+      ],
+      "answer": 3,
+      "explain": "The attribution row cannot be merged with the measurement row: the peaks go to the lighting condition and the flips to the difference between a single threshold and the hysteresis window (from b2-15).",
+      "focus": "the attribution row cannot be merged with the measurement row"
+    },
+    {
+      "id": "q6",
+      "question": "What is the boundary of this page?",
+      "options": [
+        "It must show the row that can be judged and the row that cannot be judged at the same time: 1.0 marks and 6.00 marks (from batch 13)",
+        "It must show 2 instruments at the same time (from batch 13)",
+        "It must show 100 frames and 15 gray levels at the same time (from batch 13)",
+        "It must show the upper bound and the judgement line at the same time (from batch 13)"
+      ],
+      "answer": 0,
+      "explain": "This page must show 2 rows: 1 gray level is 1.0 marks and cannot be judged, while 6 gray levels are 6.00 marks and can be judged (from batch 13).",
+      "focus": "this page must show 2 rows"
+    }
+  ]
+}

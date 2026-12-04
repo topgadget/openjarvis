@@ -1,0 +1,97 @@
+---
+id: b5-06-blob-criteria
+title:
+  zh: "质心判据的格由直尺读出、不能由面积判据代替；直尺给 0.05 mm（承前批口径），直尺行读 0.05 mm（1.0 个格）等于 1 个格不算判得出来，读 0.15 mm（3.00 个格）判得出来、读 0.25 mm（5.00 个格）判得出来、读 0.45 mm（9.00 个格）判得出来，面积的下界写在文档口径行、没有条长，1 张图 12 行"
+  en: "The Centroid Judgement Is Read by the Ruler and Cannot Be Replaced by the Area Judgement: the Ruler Gives 0.05 mm (Carried from the Previous Batch), the Row of the Ruler Reads 0.05 mm (1.0 Marks) and Is Equal to 1 Mark So It Is Not Judged, Reads 0.15 mm (3.00 Marks) and Can Be Judged, Reads 0.25 mm (5.00 Marks) and Can Be Judged, Reads 0.45 mm (9.00 Marks) and Can Be Judged, the Lower Bound of the Area Is Written on the Document Convention Row with No Bar Length, and the 1 Figure Draws 12 Lines"
+level: L2
+discipline: programming-control
+build: b5-robot-vision
+stage: s2-image-processing
+prereqs: [b5-05-threshold-and-hysteresis]
+media:
+  - name: blob-area-centroid-criteria
+    type: svg
+    src: assets/svg/programming-control/blob-area-centroid-criteria.svg
+    caption: "Item ①: the ruler gives 0.05 mm (carried from the previous batch), the square grid gives 25 mm (registered in this batch, the marks of a criterion come from the instrument); the lower bound of the area is a document convention that can only be written as a lower bound and no instrument gives it marks, so that row has no bar length. Item ②: the row of the ruler reads 0.05 mm, which is 1.0 marks, and it is equal to 1 mark, so it cannot be judged. Item ③: the row of the ruler reads 0.15 mm, which is 3.00 marks, so it can be judged. Item ④: the row of the ruler reads 0.25 mm, which is 5.00 marks, so it can be judged. Item ⑤: the row of the ruler reads 0.45 mm, which is 9.00 marks, so it can be judged. Item ⑥: the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page. Item ⑦: the average row has no bar length and cannot be a criterion, because it only changes the spread and not the width of a step. Item ⑧: the attribution row cannot be merged with the measurement row, because the movement of the centroid goes to the edge and the reflection and the small change of the area goes to the occlusion, so that row has no bar length. Item ⑨: the discrete count and the test condition are written on separate rows, so they have no numbers and no bar length. Item ⑩: this page must show the row that can be judged and the row that cannot be judged at the same time. Item ⑪: the bar length is drawn to scale with the numbers, so marks equal bar length; the row order matches the item order of the caption, and the numbers within an item are written in ascending order. Item ⑫: the figure carries no number that is not in the caption and no chapter number."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/programming-control/b5-06-blob-criteria.json
+hands_on:
+  materials:
+    - "The ruler gives 0.05 mm (carried from b4, it governs the row of the centroid reading); the square grid gives 25 mm (registered in this batch, the marks of a criterion come from the instrument); the lower bound of the area is a document convention that can only be written as a lower bound and no instrument gives it marks, so that row has no bar length"
+    - "The feature of 1 square on the test card is 1 mark on the square grid and reads 0.05 mm on the ruler, which is 1.0 marks; the judgement line 0.25 mm is 5.00 marks on the ruler and is written on the criterion row"
+    - "A criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row writes 100 frames and a single-direction approach (from b2-16)"
+    - "The record table has 5 fields (marks counted, instrument, the quantity read, the test condition, attribution) and 4 fields for the criterion (instrument, the quantity read, the marks, the number of runs); the discrete count and the test condition are written on separate rows (from b2-16)"
+  steps:
+    - "Write the criterion first: a criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row on this page writes 100 frames and a single-direction approach (from b2-16)."
+    - "Run 100 frames under the same lighting condition: the area is written on the count row and the centroid on the reading row; the row of the ruler reads 0.05 mm, which is 1.0 marks, and it is equal to 1 mark, so it cannot be judged (from b2-06)."
+    - "Read the spread of the centroid over 100 frames as 0.15 mm by the ruler: that is 3.00 marks, so it can be judged (from b2-10)."
+    - "Read the offset of the centroid from the centre of a square on the square grid as 0.25 mm by the ruler: that is 5.00 marks, so it can be judged, and this item is the acceptance item (from the convention of this batch)."
+    - "Cover one corner, change only the edge, and run the same test card again: the row of the ruler reads 0.45 mm, which is 9.00 marks, so it can be judged; the area barely moves, so the movement of the centroid goes to the edge and the reflection and the small change of the area goes to the occlusion, written on the attribution row and not merged with the measurement row (from b2-15)."
+    - "The average of the marks of the 4 readings, (1.0 + 3.00 + 5.00 + 9.00) / 4 = 18.00 / 4 = 4.50, is written on the average row with no bar length (from b2-12); the acceptance item is 5.00 marks of the row of the ruler and not the average."
+  expected: "The row of the ruler reads 0.05 mm, which is 1.0 marks (equal to 1 mark, so it cannot be judged); 0.15 mm is 3.00 marks (can be judged); 0.25 mm is 5.00 marks (can be judged); 0.45 mm is 9.00 marks (can be judged); 18.00 / 4 = 4.50 is written on the average row with no bar length (from b2-12). This page must show the row that can be judged and the row that cannot be judged at the same time. The 1 figure draws 12 lines, of which 4 rows have a bar length."
+pitfalls:
+  - "Treating 「recognised」 as a criterion: it has no reading and no instrument gives it marks, so that row has no bar length (from b2-12)."
+  - "Judging a reading of 1.0 marks as a pass: the row of the ruler reads 0.05 mm, which is equal to 1 mark (from b2-06)."
+  - "Treating the area criterion as the centroid criterion: the two criteria are written on 2 rows and cannot be merged, because the area is a count and no instrument gives it marks (from b2-18 and b2-12)."
+  - "Treating the average 4.50 as a criterion: an average only changes the spread and not the width of a step, so the average row has no bar length (from b2-12)."
+  - "Treating the lower bound 300 pixels of the area as a reading: it is a document convention and no instrument gives it marks, so it can only be written as a lower bound and that row has no bar length (from b2-08 and the convention added in this batch)."
+  - "Treating a reflection point as the object: it passes the threshold but has no spread of 100 frames, so it is written on the attribution row and cannot be merged with the measurement row (from b2-15 and b2-16)."
+citations:
+  - title: "Center of gravity with forks（Wikimedia Commons 文件页 · HB · 质心由分布算出、不能由形状代替；同一条材料在不同悬挂位置给出不同读数，所以分不同行写、算出来的行没有条长）"
+    url: https://commons.wikimedia.org/wiki/File:Center_of_gravity_with_forks_(1).ogv
+    license: CC BY-SA 4.0
+status: published
+updated: 2026-12-04
+---
+
+## 1. One-sentence concept
+
+The centroid judgement is read by the ruler and cannot be replaced by the area judgement: the ruler gives 0.05 mm (carried from b4) and the square grid gives 25 mm (registered in this batch). The row of the ruler reads 0.05 mm (1.0 marks, and it is equal to 1 mark, so it cannot be judged), reads 0.15 mm (3.00 marks, can be judged), reads 0.25 mm (5.00 marks, can be judged) and reads 0.45 mm (9.00 marks, can be judged). This page must show the row that can be judged and the row that cannot be judged at the same time. The 1 figure draws 12 lines.
+
+## 2. Why learn it
+
+Carried from b2-10 (the marks of a criterion come from the instrument that measures it) is applied to the row of the centroid: the ruler gives 0.05 mm, so 0.15 mm is 3.00 marks, 0.25 mm is 5.00 marks and 0.45 mm is 9.00 marks. Carried from b2-06 is applied to the same row: 0.05 mm is 1.0 marks, and it is equal to 1 mark, so it cannot be judged. Carried from b2-12 is applied to the area side: the area is a count and no instrument gives it marks, so the area row has no bar length; the lower bound of the area, 300 pixels, is a document convention that can only be written as a lower bound (from the convention added in this batch). The order of rounding stays as it was (multiply first, then round, keep the intermediate value to four decimal places, display three decimal places): the area of 1 pixel is 0.267 × 0.267 = 0.071289, the intermediate value is 0.0713, display 0.0713 mm squared (from b5-01); 300 × 0.0713 = 21.3900, display 21.390 mm squared; the square root is 4.6249, display 4.625 mm — this line rewrites the 「about 4.7 mm across」 of the stage outline as 4.625 mm, because 4.7 is a mental estimate and not the displayed value computed by the order of rounding on this page (from the correction of this batch). The average (1.0 + 3.00 + 5.00 + 9.00) / 4 = 18.00 / 4 = 4.50 is written on the average row with no bar length (from b2-12).
+
+## 3. Core concepts
+
+**3.1 The area and the centroid are 2 different readings**
+
+The area is a count and the centroid is a reading: the area row has no bar length and the centroid row has one, so these 2 items are written on 2 rows and cannot be merged (from b2-18 and b2-12). The same blob is stable in area and unstable in centroid, because the centroid is more affected by the edge — the sawtooth edge and the bright reflection take several pixels each, and those pixels are written on the count row with no bar length (from b2-16).
+
+**3.2 The centroid criterion asks for a better resolution**
+
+Carried from b2-10: the resolution of a criterion must be better than the quantity being judged. A centroid spread of 0.15 mm is 3.00 marks by the ruler, so it can be judged; if the spread were only 0.04 mm it would be smaller than the 0.05 mm of the ruler, and that item could not be judged (from b2-06). So the centroid criterion cannot rely on looking centred, it relies on the number the ruler reads on the square grid.
+
+**3.3 The false positive and the merged blob are attributed separately**
+
+When a reflection point passes the threshold, the area meets the lower bound and the centroid runs onto the reflection point, so these 2 numbers are written on the reading row and the count row, and the attribution is written on the attribution row and cannot be merged with the measurement row (from b2-15). When 2 objects join into 1 blob, the centroid reported is the centre of gravity of 2 objects and not the centroid of 1 object, so this item is written on the attribution row with no bar length (from b2-15).
+
+## 4. Figure and interaction
+
+<Figure name="blob-area-centroid-criteria" />
+
+The figure draws 12 lines — Item ① is the resolution unit of the instrument and the lower bound of the document convention, 4 items are criteria (Item ② cannot be judged, Items ③④⑤ can be judged), Item ⑥ is the computed row so it has no bar length, Item ⑦ is the average row with no bar length, Item ⑧ is the attribution statement (the movement of the centroid goes to the edge and the reflection and the small change of the area goes to the occlusion), Item ⑨ is the discrete count and the test condition written on separate rows, Item ⑩ is the statement that this page must show 2 rows, Item ⑪ is the scale written as prose rather than as a number of pixels (and it states that the row order matches the item order of the caption and that the numbers within an item are in ascending order), Item ⑫ is that the figure carries no number that is not in the caption. There are 4 bar lengths, Items ②③④⑤, drawn to scale with the numbers, so marks equal bar length: the bar lengths are 12, 36, 60, 108.
+
+## 5. Hands-on experiment
+
+<HandsOn />
+
+Run 100 frames according to the record table: the criterion row writes 100 frames and a single-direction approach, and every row writes the instrument, the quantity read, the marks and the number of runs; the lighting condition goes into the four parts of the test condition. The ruler reads 0.05 mm (1.0 marks), 0.15 mm (3.00 marks), 0.25 mm (5.00 marks) and 0.45 mm (9.00 marks); write the area of 300 pixels on the count row, 21.390 mm squared and 4.625 mm on the computed row and the average 4.50 on the average row, and those rows must not draw a bar length. Cover one corner and change only the edge, watch the centroid move while the area barely moves, and write the 2 attributions on the attribution row, not in an adjective. The boundary of this page is the row that can be judged and the row that cannot be judged: the direction of approach and the test condition of a criterion cannot be left out.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common traps and troubleshooting
+
+- **Treating 「recognised」 as a criterion**: it has no reading and no instrument gives it marks, so that row has no bar length (from b2-12).
+- **Judging a reading of 1.0 marks as a pass**: the row of the ruler reads 0.05 mm, which is equal to 1 mark (from b2-06).
+- **Treating the area criterion as the centroid criterion**: the two criteria are written on 2 rows and cannot be merged, because the area is a count and no instrument gives it marks (from b2-18 and b2-12).
+- **Treating the average 4.50 as a criterion**: an average only changes the spread and not the width of a step, so the average row has no bar length (from b2-12).
+- **Treating the lower bound 300 pixels of the area as a reading**: it is a document convention and no instrument gives it marks, so it can only be written as a lower bound and that row has no bar length (from b2-08 and the convention added in this batch).
+- **Treating a reflection point as the object**: it passes the threshold but has no spread of 100 frames, so it is written on the attribution row and cannot be merged with the measurement row (from b2-15 and b2-16).
+
+## 8. Sources and licence
+
+See the `citations` in the frontmatter. The figure and the experiment on this page are self-made under CC BY 4.0; external links are only a jump and a summary, and the original text is not reproduced. The content date of that external file is 2021-04-29 and the first upload is 2021-04-29, and the licence according to the file page is CC BY-SA 4.0.

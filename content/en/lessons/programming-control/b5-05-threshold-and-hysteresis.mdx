@@ -1,0 +1,97 @@
+---
+id: b5-05-threshold-and-hysteresis
+title:
+  zh: "窗口按灰度档位的读数判、不能由直方图的形状代替；灰度档位给 1 灰阶（本批登记），灰度档位行读 1 灰阶（1.0 个格）等于 1 个格不算判得出来，读 3 灰阶（3.00 个格）判得出来、读 6 灰阶（6.00 个格）判得出来、读 12 灰阶（12.00 个格）判得出来，100 帧的翻转次数写在离散计数行、没有条长，1 张图 12 行"
+  en: "The Window Is Judged by the Reading of the Gray Level Step and Cannot Be Replaced by the Shape of the Histogram: the Gray Level Step Gives 1 Gray Level (Registered in This Batch), the Row of the Gray Level Step Reads 1 Gray Level (1.0 Marks) and Is Equal to 1 Mark So It Is Not Judged, Reads 3 Gray Levels (3.00 Marks) and Can Be Judged, Reads 6 Gray Levels (6.00 Marks) and Can Be Judged, Reads 12 Gray Levels (12.00 Marks) and Can Be Judged, the Flips of 100 Frames Are Written on the Discrete Count Row with No Bar Length, and the 1 Figure Draws 12 Lines"
+level: L2
+discipline: programming-control
+build: b5-robot-vision
+stage: s2-image-processing
+prereqs: [b5-03-exposure-and-motion-blur, b5-04-lighting-and-filters]
+media:
+  - name: hysteresis-window-histogram
+    type: svg
+    src: assets/svg/programming-control/hysteresis-window-histogram.svg
+    caption: "Item ①: the gray level step gives 1 mark as 1 gray level (registered in this batch, the marks of a criterion come from the instrument); the upper bound 15 gray levels of the window is a document convention that can only be written as an upper bound, so that row has no bar length; the lux meter gives 1000 lux (registered in the previous batch). Item ②: the row of the gray level step reads 1 gray level, which is 1.0 marks, and it is equal to 1 mark, so it cannot be judged. Item ③: the row of the gray level step reads 3 gray levels, which is 3.00 marks, so it can be judged. Item ④: the row of the gray level step reads 6 gray levels, which is 6.00 marks, so it can be judged. Item ⑤: the row of the gray level step reads 12 gray levels, which is 12.00 marks, so it can be judged. Item ⑥: the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page. Item ⑦: the average row has no bar length and cannot be a criterion, because it only changes the spread and not the width of a step. Item ⑧: the attribution row cannot be merged with the measurement row, because the peaks of the histogram go to the lighting condition and the flips to the difference between a single threshold and the hysteresis window, so that row has no bar length. Item ⑨: the discrete count and the test condition are written on separate rows, so they have no numbers and no bar length. Item ⑩: this page must show the row that can be judged and the row that cannot be judged at the same time. Item ⑪: the bar length is drawn to scale with the numbers, so marks equal bar length; the row order matches the item order of the caption, and the numbers within an item are written in ascending order. Item ⑫: the figure carries no number that is not in the caption and no chapter number."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/programming-control/b5-05-threshold-and-hysteresis.json
+hands_on:
+  materials:
+    - "The gray level step gives 1 gray level (registered in this batch, it governs the row of the gray level reading); the lux meter gives 1000 lux (registered in the previous batch, it governs the lighting condition in the test condition); the shape of the histogram is not an instrument and has no marks, so that row has no bar length"
+    - "The feature of 1 square on the test card reads 1.0 marks by the gray level step and the feature of 3 squares reads 3.00 marks; the upper bound 15 gray levels of the window width is a document convention, it is written on the judgement line row and has no bar length"
+    - "A criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row writes 100 frames and a single-direction approach (from b2-16)"
+    - "The record table has 5 fields (marks counted, instrument, the quantity read, the test condition, attribution) and 4 fields for the criterion (instrument, the quantity read, the marks, the number of runs); the discrete count and the test condition are written on separate rows (from b2-16)"
+  steps:
+    - "Write the criterion first: a criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row on this page writes 100 frames and a single-direction approach (from b2-16)."
+    - "Run 100 frames under the same lighting condition: the row of the gray level step reads 1 gray level, which is 1.0 marks, and it is equal to 1 mark, so it cannot be judged (from b2-06)."
+    - "Set the window width to 3 gray levels by the noise floor and run the same test card: the row of the gray level step is 3.00 marks, so it can be judged (from the convention of this batch)."
+    - "Raise the noise floor and run again: the same row reads 6 gray levels, which is 6.00 marks, so it can be judged, and 12 gray levels, which is 12.00 marks, so it can also be judged (from b2-10)."
+    - "Run 100 frames with a single threshold and with the hysteresis window and count the flips of each: the flips are written on the discrete count row, which has no reading so it has no bar length (from b2-16); the peaks of the histogram go to the lighting condition and the flips to the difference between a single threshold and the hysteresis window, so they are written on the attribution row and cannot be merged with the measurement row (from b2-15)."
+    - "The average of the marks of the 4 readings, (1.0 + 3.00 + 6.00 + 12.00) / 4 = 22.00 / 4 = 5.50, is written on the average row with no bar length (from b2-12); the acceptance item is 6.00 marks of the row of the gray level step and not the average."
+  expected: "The row of the gray level step reads 1 gray level, which is 1.0 marks (equal to 1 mark, so it cannot be judged); 3 gray levels are 3.00 marks (can be judged); 6 gray levels are 6.00 marks (can be judged); 12 gray levels are 12.00 marks (can be judged); 22.00 / 4 = 5.50 is written on the average row with no bar length (from b2-12). This page must show the row that can be judged and the row that cannot be judged at the same time. The 1 figure draws 12 lines, of which 4 rows have a bar length."
+pitfalls:
+  - "Treating an automatic threshold as a criterion: it gives a different number on every image and no instrument gives it marks, so that row has no bar length (from b2-12)."
+  - "Judging a reading of 1.0 marks as a pass: the row of the gray level step reads 1 gray level, which is equal to 1 mark (from b2-06)."
+  - "Treating a single passing frame as stability: without the spread of 100 frames it is not a criterion, and 100 frames is written on the discrete count row, which has no reading so it has no bar length (from b2-16)."
+  - "Treating the average 5.50 as a criterion: an average only changes the spread and not the width of a step, so the average row has no bar length (from b2-12)."
+  - "Treating the upper bound 15 gray levels of the window width as a reading: it is a document convention and no instrument gives it marks, so it can only be written as an upper bound and that row has no bar length (from b2-08)."
+  - "Treating the peaks of the histogram as the object measured: they go to the lighting condition, so they are written on the attribution row and cannot be merged with the measurement row (from b2-15)."
+citations:
+  - title: "Ferromagnet hysteresis（Wikimedia Commons 文件页 · Jacopo Bertolotti · 同一条材料在上升与下降两条路上给出不同的读数，所以迟滞是路径不是数值；格数写在读数行、算出来的行没有条长）"
+    url: https://commons.wikimedia.org/wiki/File:Ferromagnet hysteresis.webm
+    license: CC0
+status: published
+updated: 2026-12-04
+---
+
+## 1. One-sentence concept
+
+The window judgement is read by the gray level step and cannot be replaced by whether the histogram looks well shaped: the gray level step gives 1 gray level (registered in this batch). The row of the gray level step reads 1 gray level (1.0 marks, and it is equal to 1 mark, so it cannot be judged), reads 3 gray levels (3.00 marks, can be judged), reads 6 gray levels (6.00 marks, can be judged) and reads 12 gray levels (12.00 marks, can be judged). This page must show the row that can be judged and the row that cannot be judged at the same time. The 1 figure draws 12 lines.
+
+## 2. Why learn it
+
+Carried from b2-06 (being equal to 1 mark is not judged) is applied to the row of the gray level step: it gives 1 gray level, so 1 gray level is 1.0 marks and that item cannot be judged. Carried from b2-10 (the marks of a criterion come from the instrument that measures it) is applied to the same row: 3 gray levels are 3.00 marks, 6 gray levels are 6.00 marks and 12 gray levels are 12.00 marks, and the marks come from the gray level step and not from the shape of the histogram. Carried from b2-12 is applied to the pixel side: the pixels of the area and of the centroid are a count and no instrument gives them marks, so those rows have no bar length. The average (1.0 + 3.00 + 6.00 + 12.00) / 4 = 22.00 / 4 = 5.50 is written on the average row with no bar length (from b2-12). The order of rounding stays as it was (multiply first, then round, keep the intermediate value to four places, display three).
+
+## 3. Core concepts
+
+**3.1 The hysteresis window is 2 readings, not 1**
+
+A single threshold gives 1 reading and the hysteresis window gives 2 readings: the threshold used for entering and the threshold used for leaving are written separately and cannot be merged (from b2-18). This page reads the entering threshold as 6 gray levels (6.00 marks) and the leaving threshold as 3 gray levels (3.00 marks); these 2 items are on the reading row and can draw a bar length, while the item of 1 gray level is 1.0 marks and cannot be judged (from b2-06). The convention carried from b2-18 applies here: the same object on 2 paths gives 2 numbers, so 2 rows are written.
+
+**3.2 The spread of 100 frames is the criterion**
+
+Run 100 frames and record the area of the same target; the minimum and the maximum are written on the test condition row, and 100 frames is a discrete count with no reading, so it has no bar length (from b2-16). When the area jitter exceeds 5%, the attribution goes to the lighting condition, the depth of field and the noise floor, and it is written on the attribution row and cannot be merged with the measurement row (from b2-15). The resolution of a criterion must be better than the quantity being judged (from b2-06): if a change of 1 pixel in the threshold causes a jump of the area, the step of the window is coarser than the quantity measured, and that item cannot be judged.
+
+**3.3 The peaks of the histogram go to the lighting condition**
+
+The peaks in the histogram are caused by the lighting condition, the direct light and the diffuse light, and the flips are caused by the difference between a single threshold and the hysteresis window, so these 2 attributions are written on the attribution row and cannot be merged with the measurement row (from b2-15). The lighting condition and the exposure condition are written in the four parts of the test condition and have no bar length (from b2-16).
+
+## 4. Figure and interaction
+
+<Figure name="hysteresis-window-histogram" />
+
+The figure draws 12 lines — Item ① is the resolution unit of the instrument and the document convention, 4 items are criteria (Item ② cannot be judged, Items ③④⑤ can be judged), Item ⑥ is the computed row so it has no bar length, Item ⑦ is the average row with no bar length, Item ⑧ is the attribution statement (the peaks of the histogram go to the lighting condition and the flips to the difference between a single threshold and the hysteresis window), Item ⑨ is the discrete count and the test condition written on separate rows, Item ⑩ is the statement that this page must show 2 rows, Item ⑪ is the scale written as prose rather than as a number of pixels (and it states that the row order matches the item order of the caption and that the numbers within an item are in ascending order), Item ⑫ is that the figure carries no number that is not in the caption. There are 4 bar lengths, Items ②③④⑤, drawn to scale with the numbers, so marks equal bar length: the bar lengths are 12, 36, 72, 144.
+
+## 5. Hands-on experiment
+
+<HandsOn />
+
+Run 100 frames according to the record table: the criterion row writes 100 frames and a single-direction approach, and every row writes the instrument, the quantity read, the marks and the number of runs. The gray level step reads 1 gray level (1.0 marks), 3 gray levels (3.00 marks), 6 gray levels (6.00 marks) and 12 gray levels (12.00 marks); 5.50 is written on the average row, the upper bound of 15 gray levels on the document convention row and the peaks on the attribution row, and those rows must not draw a bar length. Introduce 1 spike frame (a flash) and compare the treatment of the mean with the median (from b2-12). If any 1 item does not match, attribute it to 1 chapter of this stage and write it on the attribution row, not in an adjective. The boundary of this page is the row that can be judged and the row that cannot be judged: the direction of approach and the test condition of a criterion cannot be left out.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common traps and troubleshooting
+
+- **Treating an automatic threshold as a criterion**: it gives a different number on every image and no instrument gives it marks, so that row has no bar length (from b2-12).
+- **Judging a reading of 1.0 marks as a pass**: the row of the gray level step reads 1 gray level, which is equal to 1 mark (from b2-06).
+- **Treating a single passing frame as stability**: without the spread of 100 frames it is not a criterion, and 100 frames is written on the discrete count row, which has no reading so it has no bar length (from b2-16).
+- **Treating the average 5.50 as a criterion**: an average only changes the spread and not the width of a step, so the average row has no bar length (from b2-12).
+- **Treating the upper bound 15 gray levels of the window width as a reading**: it is a document convention and no instrument gives it marks, so it can only be written as an upper bound and that row has no bar length (from b2-08).
+- **Treating the peaks of the histogram as the object measured**: they go to the lighting condition, so they are written on the attribution row and cannot be merged with the measurement row (from b2-15).
+
+## 8. Sources and licence
+
+See the `citations` in the frontmatter. The figure and the experiment on this page are self-made under CC BY 4.0; external links are only a jump and a summary, and the original text is not reproduced. The content date of that external file is 2023-06-23 and the first upload is 2023-06-23, and the licence according to the file page is CC0.
