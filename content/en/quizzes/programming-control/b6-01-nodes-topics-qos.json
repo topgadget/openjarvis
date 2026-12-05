@@ -1,0 +1,83 @@
+{
+  "lesson": "b6-01-nodes-topics-qos",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why cannot Item ② be judged while Item ③ can be judged?",
+      "options": [
+        "Because the marks of a criterion come from the instrument that measures it (from b2-10)",
+        "Because the logic analyser gives 100 µs (from batch 16)",
+        "Because the arrival rate is a computed quantity and no instrument gives it marks (from b2-12)",
+        "Because the QoS depth 10 is written on the test condition row (from b2-16)"
+      ],
+      "answer": 0,
+      "explain": "The marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the logic analyser and not from the arrival rate, so Item ② cannot be judged and Item ③ can be judged.",
+      "focus": "the marks of a criterion come from the instrument that measures it"
+    },
+    {
+      "id": "q2",
+      "question": "Why cannot the reading of 100 µs on the logic analyser row be judged?",
+      "options": [
+        "Because the logic analyser gives 100 µs (from batch 16)",
+        "Because the marks come from the logic analyser and not from the arrival rate (from b2-10)",
+        "Because 300 µs is 3.00 marks (from b2-10)",
+        "Because being equal to 1 mark is not judged (from b2-06)"
+      ],
+      "answer": 3,
+      "explain": "100 µs is 1.0 marks, and it is equal to 1 mark, so it cannot be judged (from b2-06); the marks come from the logic analyser (from b2-10).",
+      "focus": "being equal to 1 mark is not judged"
+    },
+    {
+      "id": "q3",
+      "question": "Why cannot the average 4.25 be a criterion?",
+      "options": [
+        "Because the marks come from the logic analyser (from b2-10)",
+        "Because the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page (from b2-12)",
+        "Because the 1000 runs are written on the discrete count row (from b4-14)",
+        "Because the 700 µs of P95 is written on the computed row (from b2-12)"
+      ],
+      "answer": 1,
+      "explain": "The computed row has no bar length: 4.25 is computed from the 17.00 and the 4 written on this page, and no instrument gives it marks (from b2-12).",
+      "focus": "the computed row has no bar length"
+    },
+    {
+      "id": "q4",
+      "question": "On which rows are the 1000 runs and the QoS depth 10 written, and why do those rows have no bar length?",
+      "options": [
+        "On the average row, because an average only changes the spread and not the width of a step (from b2-12)",
+        "On the judgement line row, because the arrival rate can only be written as an upper bound (from b2-08)",
+        "On the discrete count row, because the discrete count and the test condition are written on separate rows and the event counter reads counts and not marks and has no reading (from b4-14, from b2-16)",
+        "On the attribution row, because the dropped frames go to the network jitter and to the logic analyser that read it (from b2-15)"
+      ],
+      "answer": 2,
+      "explain": "The discrete count and the test condition are written on separate rows: the 1000 runs are written on the discrete count row and the QoS depth 10 on the test condition row, and they have no reading so they have no bar length (from b2-16).",
+      "focus": "the discrete count and the test condition are written on separate rows"
+    },
+    {
+      "id": "q5",
+      "question": "Where do the dropped frames and the silent failure go?",
+      "options": [
+        "Both are written on the reading row and can have a bar length (from b2-10)",
+        "The dropped frames go to the object measured and the silent failure goes to the subscriber (from b2-15)",
+        "Both are written on the attribution row and merged with the measurement row (from b2-15)",
+        "The dropped frames go to the network jitter and to the logic analyser that read it, and the silent failure goes to the QoS mismatch and to the subscriber configuration, and this is written on the attribution row, because the attribution row cannot be merged with the measurement row (from b2-15)"
+      ],
+      "answer": 3,
+      "explain": "The attribution row cannot be merged with the measurement row: the dropped frames go to the network jitter and to the logic analyser that read it, and the silent failure goes to the QoS mismatch and to the subscriber configuration (from b2-15).",
+      "focus": "the attribution row cannot be merged with the measurement row"
+    },
+    {
+      "id": "q6",
+      "question": "What is the division on this page?",
+      "options": [
+        "Because the same page must show 2 items, and the item that can be judged and the item that cannot be judged are 1.0 marks and 8.00 marks (from batch 13)",
+        "2 instruments must appear at the same time (from batch 13)",
+        "4.25 and 8.00 must appear at the same time (from batch 13)",
+        "An upper bound and a judgement line must appear at the same time (from batch 13)"
+      ],
+      "answer": 0,
+      "explain": "The same page must show 2 items: 1.0 marks cannot be judged and 8.00 marks can be judged (from batch 13).",
+      "focus": "the same page must show 2 items"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "lesson": "b6-03-ros2-toolchain-and-diagnostics",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why cannot Item ② be judged while Item ③ can be judged?",
+      "options": [
+        "Because the logic analyser gives 100 µs (from batch 16)",
+        "Because the per-topic average rate is a computed quantity and no instrument gives it marks (from b2-12)",
+        "Because the marks of a criterion come from the instrument that measures it: the marks come from the logic analyser and not from the per-topic average rate (from b2-10)",
+        "Because the per-topic count is written on the discrete count row (from b4-14)"
+      ],
+      "answer": 2,
+      "explain": "The marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the logic analyser and not from the per-topic average rate, so Item ② cannot be judged and Item ③ can be judged.",
+      "focus": "the marks of a criterion come from the instrument that measures it"
+    },
+    {
+      "id": "q2",
+      "question": "Why cannot the reading of 100 µs on the row of the logic analyser be judged?",
+      "options": [
+        "Because 200 µs are 2.00 marks (from b2-10)",
+        "Because being equal to 1 mark is not judged: the logic analyser gives 100 µs, so 100 µs is 1.0 marks (from b2-06)",
+        "Because the logic analyser gives 100 µs (from batch 16)",
+        "Because the per-topic average rate can only be written as a judgement line (from b2-08)"
+      ],
+      "answer": 1,
+      "explain": "The logic analyser gives 100 µs, so 100 µs is 1.0 marks, and it is equal to 1 mark, so it cannot be judged (from b2-06); the marks come from the logic analyser (from b2-10).",
+      "focus": "being equal to 1 mark is not judged"
+    },
+    {
+      "id": "q3",
+      "question": "Why cannot the average 4.75 be a criterion?",
+      "options": [
+        "Because it is a document convention that can only be written as an upper bound (from b2-08)",
+        "Because the per-topic count is written on the discrete count row (from b4-14)",
+        "Because the marks come from the logic analyser (from b2-10)",
+        "Because the computed row has no bar length and cannot be a criterion, because it is computed from the 19.00 and the 4 written on this page (from b2-12)"
+      ],
+      "answer": 3,
+      "explain": "The computed row has no bar length: 4.75 is computed from the 19.00 and the 4 written on this page, and no instrument gives it marks (from b2-12).",
+      "focus": "the computed row has no bar length"
+    },
+    {
+      "id": "q4",
+      "question": "On which rows are the per-topic count and the period of the diagnostic tool written?",
+      "options": [
+        "Because the discrete count and the test condition are written on separate rows: the per-topic count is written on the discrete count row and the period of the diagnostic tool on the test condition row, so they have no numbers and no bar length (from b2-16, from b4-14)",
+        "Both are written on the reading row and can have a bar length (from b2-10)",
+        "On the average row, because an average only changes the spread and not the width of a step (from b2-12)",
+        "On the judgement line row, because the upper bound is written by the number of the judgement line and not by the average arrival rate (from b2-08, from b2-12)"
+      ],
+      "answer": 0,
+      "explain": "The discrete count and the test condition are written on separate rows (from b2-16, from b4-14): the per-topic count is written on the discrete count row and the period of the diagnostic tool on the test condition row, so they have no numbers and no bar length.",
+      "focus": "the discrete count and the test condition are written on separate rows"
+    },
+    {
+      "id": "q5",
+      "question": "Where do the jitter and the dropped frames go?",
+      "options": [
+        "Both are written on the attribution row and merged with the measurement row (from b2-15)",
+        "Because the attribution row cannot be merged with the measurement row (from b2-15): the jitter goes to the network jitter and to the instrument that read it, and the dropped frames go to the subscriber configuration and to the instrument that read it, and this is written on the attribution row",
+        "The jitter goes to the object measured and the dropped frames go to the subscriber (from b2-15)",
+        "Both are written on the reading row and can have a bar length (from b2-10)"
+      ],
+      "answer": 1,
+      "explain": "The attribution row cannot be merged with the measurement row (from b2-15): the jitter goes to the network jitter and to the instrument that read it, and the dropped frames go to the subscriber configuration and to the instrument that read it, and this is written on the attribution row.",
+      "focus": "the attribution row cannot be merged with the measurement row"
+    },
+    {
+      "id": "q6",
+      "question": "What is the division on this page?",
+      "options": [
+        "An upper bound and a judgement line must appear at the same time (from batch 13)",
+        "4.75 and 10.00 must appear at the same time (from batch 13)",
+        "Because the same page must show 2 items, and the item that can be judged and the item that cannot be judged are 10.00 marks and 1.0 marks (from batch 13)",
+        "2 instruments must appear at the same time (from batch 13)"
+      ],
+      "answer": 2,
+      "explain": "The same page must show 2 items (from batch 13): 1.0 marks cannot be judged and 10.00 marks can be judged.",
+      "focus": "the same page must show 2 items"
+    }
+  ]
+}

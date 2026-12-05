@@ -1,0 +1,97 @@
+---
+id: b6-03-ros2-toolchain-and-diagnostics
+title:
+  zh: "诊断工具的每话题读数按逻辑分析仪的读数判、不能由每话题的平均速率代替；逻辑分析仪给 100 µs（承批 16 口径），逻辑分析仪行读 100 µs（1.0 个格）等于 1 个格不算判得出来，读 200 µs（2.00 个格）判得出来、读 600 µs（6.00 个格）判得出来、读 10000 µs（10.00 个格）判得出来，每话题的计数写在离散计数行、没有条长，1 张图 12 行"
+  en: "The Per-Topic Reading of the Diagnostic Tool Is Judged by the Reading of the Logic Analyser and Cannot Be Replaced by the Per-Topic Average Rate: the Logic Analyser Gives 100 µs (Carried from Batch 16), the Row of the Logic Analyser Reads 100 µs (1.0 Marks) and Is Equal to 1 Mark So It Is Not Judged, Reads 200 µs (2.00 Marks) and Can Be Judged, Reads 600 µs (6.00 Marks) and Can Be Judged, Reads 10000 µs (10.00 Marks) and Can Be Judged, and the Per-Topic Count Is Written on the Discrete Count Row with No Bar Length, and the 1 Figure Draws 12 Lines"
+level: L3
+discipline: programming-control
+build: b6-navigation
+stage: s1-ros2-communication
+prereqs: [b6-01-nodes-topics-qos]
+media:
+  - name: diagnostics-readout-per-topic
+    type: svg
+    src: assets/svg/programming-control/diagnostics-readout-per-topic.svg
+    caption: "Item ①: the logic analyser gives 100 µs (carried from an earlier batch) and the per-topic average rate can only be written as a judgement line, so that row has no bar length. Item ②: the row of the logic analyser is 1.0 marks, and it is equal to 1 mark, so it cannot be judged, and the quantity read is 100 µs. Item ③: the per-topic jitter row of the logic analyser is 2.00 marks, so it can be judged, and the quantity read is 200 µs. Item ④: the per-topic dropped frame row of the logic analyser is 6.00 marks, so it can be judged, and the quantity read is 600 µs. Item ⑤: the row of the largest point of the logic analyser is 10.00 marks, so it can be judged, and the quantity read is 10000 µs. Item ⑥: the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page. Item ⑦: the average row has no bar length and cannot be a criterion, because it only changes the spread and not the width of a step. Item ⑧: the attribution row cannot be merged with the measurement row, because the jitter goes to the network jitter and to the instrument that read it and the dropped frames go to the subscriber configuration and to the instrument that read it, so that row has no bar length. Item ⑨: the discrete count and the test condition are written on separate rows, so they have no numbers and no bar length. Item ⑩: this page must show the row that can be judged and the row that cannot be judged at the same time. Item ⑪: the bar length is drawn to scale with the numbers, so marks equal bar length; the row order matches the item order of the caption, and the numbers within an item are written in ascending order. Item ⑫: the figure carries no number that is not in the caption and carries no chapter number."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/programming-control/b6-03-ros2-toolchain-and-diagnostics.json
+hands_on:
+  materials:
+    - "The logic analyser gives 100 µs (from batch 16, it governs the row of the jitter); the event counter reads counts and not marks (from b4-14), so the per-topic count and the 1000 runs are written on the discrete count row with no bar length; the per-topic average rate is a computed quantity and no instrument gives it marks, so that row has no bar length"
+    - "The judgement line can only be written as an upper bound and is written on the judgement line row with no bar length (from b2-08); that row is written by the judgement line's own number and not by the average arrival rate (from b2-12)"
+    - "A criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row writes 1000 runs and a single-direction approach (from b2-16)"
+    - "The record table has 5 fields (marks counted, instrument, the quantity read, the test condition, attribution) and 4 fields for the criterion (instrument, the quantity read, the marks, the number of runs); the discrete count and the test condition are written on separate rows (from b2-16)"
+  steps:
+    - "Write the criterion first: a criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row on this page writes 1000 runs and a single-direction approach (from b2-16)."
+    - "The per-topic jitter row is read by the logic analyser at 200 µs, which is 2.00 marks; the per-topic dropped frame row reads 600 µs, which is 6.00 marks, and both can be judged (from b2-10)."
+    - "Write the 4.75 on the average row with no bar length: it is computed from the 19.00 and the 4 written on this page (from b2-12)."
+    - "The row of the largest point reads 10000 µs and is 10.00 marks, so it can be judged, and the acceptance item is written on the row of the largest point and not on the average (from b4-17)."
+    - "Write the per-topic count and the 1000 runs on the discrete count row, the upper bound on the judgement line row and the period of the diagnostic tool on the test condition row: those 3 rows have no bar length; the jitter goes to the network jitter and to the instrument that read it, and the dropped frames go to the subscriber configuration and to the instrument that read it, so they are written on the attribution row and cannot be merged with the measurement row (from b2-15, from b2-16)."
+    - "The average of the marks of the 4 readings, (1.0 + 2.00 + 6.00 + 10.00) / 4 = 19.00 / 4 = 4.75, is written on the average row with no bar length (from b2-12); the acceptance item is 10.00 marks of the row of the largest point of the logic analyser and not the average (from b4-17)."
+  expected: "The row of the logic analyser reads 100 µs, which is 1.0 marks (equal to 1 mark, so it cannot be judged); 200 µs are 2.00 marks (can be judged); 600 µs are 6.00 marks (can be judged); 10000 µs are 10.00 marks (can be judged, and this item is the acceptance item written on the row of the largest point); 19.00 / 4 = 4.75 is written on the average row with no bar length (from b2-12). This page must show the row that can be judged and the row that cannot be judged at the same time. The 1 figure draws 12 lines, of which 4 rows have a bar length."
+pitfalls:
+  - "Treating the per-topic average rate as a criterion: it is a computed quantity and no instrument gives it marks, so that row has no bar length (from b2-12)."
+  - "Judging a reading of 1.0 marks as a pass: the row of the logic analyser reads 100 µs, which is equal to 1 mark (from b2-06)."
+  - "Writing the upper bound as a reading: it is a document convention that can only be written as a judgement line, so that row has no bar length (from b2-08)."
+  - "Treating the average 4.75 as a criterion: an average only changes the spread and not the width of a step, so the average row has no bar length (from b2-12)."
+  - "Writing the per-topic count on the reading row with a bar length: it is a count and no instrument gives it marks (from b4-14, from b2-16)."
+  - "Attributing the jitter to the object measured: it goes to the network jitter and to the instrument that read it, and the dropped frames go to the subscriber configuration and to the instrument that read it, so it is written on the attribution row and cannot be merged with the measurement row (from b2-15)."
+citations:
+  - title: "Ntpq -p query（Wikimedia Commons 文件页 · Avayak / Francis Flinch · 每行只报那台仪器读到的量、所以每话题的读数与每话题的计数分行写、不能与判定线合并）"
+    url: https://commons.wikimedia.org/wiki/File:Ntpq_-_p_query.png
+    license: CC BY-SA 4.0
+status: published
+updated: 2026-12-05
+---
+
+## 1. One-sentence concept
+
+The per-topic reading of the diagnostic tool is judged by the reading of the logic analyser (carried from batch 16) and cannot be replaced by the per-topic average rate: the average rate can only be written as a judgement line. The logic analyser gives 100 µs. That row reads 100 µs (1.0 marks, and it is equal to 1 mark, so it cannot be judged), the per-topic jitter row reads 200 µs (2.00 marks, can be judged), the per-topic dropped frame row reads 600 µs (6.00 marks, can be judged) and the row of the largest point reads 10000 µs (10.00 marks, can be judged). This page must show the row that can be judged and the row that cannot be judged at the same time. The 1 figure draws 12 lines.
+
+## 2. Why learn it
+
+Carried from b2-06 (being equal to 1 mark is not judged) is applied to the row of the logic analyser: it gives 100 µs, so 100 µs is 1.0 marks and that item cannot be judged. Carried from b2-10 (the marks of a criterion come from the instrument that measures it) is applied to the same row: 200 µs are 2.00 marks, 600 µs are 6.00 marks and 10000 µs are 10.00 marks, and the marks come from the logic analyser and not from the per-topic average rate (the average rate is a computed quantity and no instrument gives it marks). The per-topic count is written on the discrete count row with no bar length (from b4-14); the judgement line can only be written as an upper bound and is written on the judgement line row with no bar length (from b2-08). The average (1.0 + 2.00 + 6.00 + 10.00) / 4 = 19.00 / 4 = 4.75 is written on the average row with no bar length (from b2-12); the acceptance item is 10.00 marks of the row of the largest point of the logic analyser and not the average (from b4-17). The order of rounding stays as it was (multiply first, then round, keep the intermediate value to 4 places, display 3): for 19.00 / 4 the intermediate value is 4.7500 and the displayed value is 4.75, so that row is the average row (carried from the convention of this batch). The per-topic reading is judged by the number of the judgement line and cannot be judged by the average arrival rate (carried from the convention of this batch); the period of the diagnostic tool is a test condition, so it is written on the test condition row with no bar length (from b2-16).
+
+## 3. Core concepts
+
+**3.1 The per-topic reading is a reading and cannot be merged with the count**
+
+The per-topic reading and the per-topic count are written on separate rows and cannot be merged (from b2-18): the count is read by the event counter, it reads counts and not marks and has no reading, so that row has no number and no bar length (from b4-14). The 1000 runs are written on the discrete count row and cannot be written on the reading row (from b2-16). The criterion row writes 1000 runs and a single-direction approach and cannot leave them out (from b2-16).
+
+**3.2 The resolution of a criterion must be finer than the quantity being judged**
+
+The logic analyser gives 100 µs and the quantity being judged is 200 µs (2.00 marks), so the resolution of a criterion must be finer than the quantity being judged (from b2-06); if the spread of a single run is coarser than 100 µs, that item cannot be judged (from b2-06). The same verification point hangs on the logic analyser and on the event counter and is written on separate rows (from b2-18). The period of the diagnostic tool and the single-direction approach are test conditions and are written on separate rows (from b2-16); the upper bound is written by the number of the judgement line and cannot be written by the average arrival rate (from b2-08, carried from the convention of this batch).
+
+**3.3 The attribution is written on the attribution row and cannot be merged with the measurement row**
+
+The jitter goes to the network jitter and to the instrument that read it, and the dropped frames go to the subscriber configuration and to the instrument that read it, so they are written on the attribution row and cannot be merged with the measurement row (from b2-15); those 1000 runs cannot both take part in the computation of the per-topic rate and serve as the verification sample (from the leakage convention of b5-09). An average only changes the spread and not the width of a step, so the average row has no bar length (from b2-12).
+
+## 4. Figure and interaction
+
+<Figure name="diagnostics-readout-per-topic" />
+
+The figure draws 12 lines — Item ① is the resolution unit of the instrument and the declaration of a document convention that can only be written as a judgement line, 4 items are criteria (Item ② cannot be judged, Items ③④⑤ can be judged), Item ⑥ is the computed row so it has no bar length, Item ⑦ is the average row with no bar length, Item ⑧ is the attribution declaration (the jitter goes to the network jitter and to the instrument that read it, the dropped frames go to the subscriber configuration and to the instrument that read it), Item ⑨ is the discrete count and the test condition written on separate rows, Item ⑩ is the declaration that this page must show the row that can be judged and the row that cannot be judged at the same time, Item ⑪ is the scale written as prose and not as a number of pixels (and it states that the row order matches the item order of the caption and that the numbers within an item are ascending), Item ⑫ is that the figure carries no number that is not in the caption. The bar lengths are the items ②③④⑤, drawn to scale with the numbers, marks equal bar length, the bar lengths are 12, 24, 72, 120. This chapter writes the marks before the number measured, by the convention of this batch, because the marks of the logic analyser are in the unit of 100 µs and the quantity read is in microseconds.
+
+## 5. Hands-on experiment
+
+<HandsOn />
+
+Run 1000 runs by the record table with a single-direction approach: the criterion row writes 1000 runs and a single-direction approach, and each row writes the instrument, the quantity read, the marks and the number of runs; the test conditions write the period of the diagnostic tool and the single-direction approach on separate rows (from b2-16). The logic analyser reads 100 µs (1.0 marks), 200 µs (2.00 marks), 600 µs (6.00 marks) and 10000 µs (10.00 marks); write the 4.75 on the average row, the upper bound on the judgement line row, the per-topic count and the 1000 runs on the discrete count row, and the period of the diagnostic tool on the test condition row, and those rows must not have a bar length. Deliberately run a subscriber configuration experiment: change the subscriber configuration to discard old messages and look at the change of the spread, and write the attributions on the attribution row and not in an adjective. If any item does not match, attribute it to some chapter of this stage, written on the attribution row and not in an adjective. The division on this page is the row that can be judged and the row that cannot be judged — the direction of approach and the test condition in a criterion cannot be left out.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common pitfalls and troubleshooting
+
+- **Treating the per-topic average rate as a criterion**: it is a computed quantity and no instrument gives it marks, so that row has no bar length (from b2-12).
+- **Judging a reading of 1.0 marks as a pass**: the row of the logic analyser reads 100 µs, which is equal to 1 mark (from b2-06).
+- **Writing the upper bound as a reading**: it is a document convention that can only be written as a judgement line, so that row has no bar length (from b2-08).
+- **Treating the average 4.75 as a criterion**: an average only changes the spread and not the width of a step, so the average row has no bar length (from b2-12).
+- **Writing the per-topic count on the reading row with a bar length**: it is a count and no instrument gives it marks (from b4-14, from b2-16).
+- **Attributing the jitter to the object measured**: it goes to the network jitter and to the instrument that read it, and the dropped frames go to the subscriber configuration and to the instrument that read it, so it is written on the attribution row and cannot be merged with the measurement row (from b2-15).
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figure and the experiment on this page are self-made under CC BY 4.0; an external link is only a jump and a summary, the text is not reproduced. The content date of that external file is 2015-01-22 and its first upload is 2018-02-05T17:18:04Z, and its licence is CC BY-SA 4.0 as the file page states.

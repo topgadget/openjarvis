@@ -1,0 +1,83 @@
+{
+  "lesson": "b6-02-time-and-stamping",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why cannot Item ② be judged while Item ③ can be judged?",
+      "options": [
+        "Because the timestamp log gives 1 ms (from batch 16)",
+        "Because the marks of a criterion come from the instrument that measures it (from b2-10)",
+        "Because the difference of the timestamps is a computed quantity and no instrument gives it marks (from b2-12)",
+        "Because 4 ms are 4.00 marks (from b2-10)"
+      ],
+      "answer": 1,
+      "explain": "The marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the timestamp log and not from the difference of the timestamps, so Item ② cannot be judged and Item ③ can be judged.",
+      "focus": "the marks of a criterion come from the instrument that measures it"
+    },
+    {
+      "id": "q2",
+      "question": "Why cannot the reading of 1 ms on the row of the timestamp log be judged?",
+      "options": [
+        "Because being equal to 1 mark is not judged (from b2-06)",
+        "Because the timestamp log gives 1 ms (from batch 16)",
+        "Because 4 ms are 4.00 marks (from b2-10)",
+        "Because the difference of the timestamps is written on the computed row with no bar length (from b2-12)"
+      ],
+      "answer": 0,
+      "explain": "The timestamp log gives 1 ms, so 1 ms is 1.0 marks, and it is equal to 1 mark, so it cannot be judged (from b2-06); the marks come from the timestamp log (from b2-10).",
+      "focus": "being equal to 1 mark is not judged"
+    },
+    {
+      "id": "q3",
+      "question": "Why has the 8 ms difference no bar length?",
+      "options": [
+        "Because it is a document convention that can only be written as an upper bound (from b2-08)",
+        "Because the 1000 runs are written on the discrete count row (from b4-14)",
+        "Because the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page (from b2-12)",
+        "Because the average 5.00 only changes the spread and not the width of a step (from b2-12)"
+      ],
+      "answer": 2,
+      "explain": "The computed row has no bar length: the 8 ms is computed from the 9 ms and the 1 ms written on this page, and no instrument gives it marks (from b2-12).",
+      "focus": "the computed row has no bar length"
+    },
+    {
+      "id": "q4",
+      "question": "On which rows are the 1000 runs and the monotonic clock condition written?",
+      "options": [
+        "Because the discrete count and the test condition are written on separate rows, so they have no numbers and no bar length (from b2-12)",
+        "Both are written on the reading row and can have a bar length (from b2-10, from b2-12)",
+        "On the average row, because an average only changes the spread and not the width of a step",
+        "the discrete count and the test condition are written on separate rows (from b2-16), because no instrument gives the count row marks: the 1000 runs are a count written on the discrete count row and the monotonic clock condition on the test condition row, so they have no numbers and no bar length, and the 1000 runs are a count (from b2-08)"
+      ],
+      "answer": 3,
+      "explain": "Because the discrete count and the test condition are written on separate rows (from b2-16): the 1000 runs are written on the discrete count row and the monotonic clock condition on the test condition row, so they have no numbers and no bar length.",
+      "focus": "the discrete count and the test condition are written on separate rows"
+    },
+    {
+      "id": "q5",
+      "question": "Where do the latency and the drift go?",
+      "options": [
+        "Because the attribution row cannot be merged with the measurement row (from b2-15): the latency goes to the queueing and to the instrument that read it, and the drift goes to the clock source and to the way of recording",
+        "The latency goes to the object measured and the drift goes to the clock source (from b2-15)",
+        "Both are written on the attribution row and merged with the measurement row (from b2-15)",
+        "Both are written on the reading row and can have a bar length (from b2-10)"
+      ],
+      "answer": 0,
+      "explain": "Because the attribution row cannot be merged with the measurement row (from b2-15): the latency goes to the queueing and to the instrument that read it, and the drift goes to the clock source and to the way of recording.",
+      "focus": "the attribution row cannot be merged with the measurement row"
+    },
+    {
+      "id": "q6",
+      "question": "What is the division on this page?",
+      "options": [
+        "An upper bound and a judgement line must appear at the same time (from batch 13)",
+        "Because the same page must show 2 items, and the item that can be judged and the item that cannot be judged are 9.00 marks and 1.0 marks (from batch 13)",
+        "5.00 and 9.00 must appear at the same time (from batch 13)",
+        "2 instruments must appear at the same time (from batch 13)"
+      ],
+      "answer": 1,
+      "explain": "The same page must show 2 items (from batch 13): 1.0 marks cannot be judged and 9.00 marks can be judged.",
+      "focus": "the same page must show 2 items"
+    }
+  ]
+}

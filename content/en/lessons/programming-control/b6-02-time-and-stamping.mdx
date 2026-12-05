@@ -1,0 +1,97 @@
+---
+id: b6-02-time-and-stamping
+title:
+  zh: "2 个时间戳按时间戳日志的读数分开判、不能由两者之差代替；时间戳日志给 1 ms（承批 16 口径），时间戳日志行读 1 ms（1.0 个格）等于 1 个格不算判得出来，读 4 ms（4.00 个格）判得出来、读 6 ms（6.00 个格）判得出来、读 9 ms（9.00 个格）判得出来，8 ms 的差写在算出来的行、没有条长，1 张图 12 行"
+  en: "The 2 Timestamps Are Judged Separately by the Reading of the Timestamp Log and Cannot Be Replaced by the Difference Between Them: the Timestamp Log Gives 1 ms (Carried from Batch 16), the Row of the Timestamp Log Reads 1 ms (1.0 Marks) and Is Equal to 1 Mark So It Is Not Judged, Reads 4 ms (4.00 Marks) and Can Be Judged, Reads 6 ms (6.00 Marks) and Can Be Judged, Reads 9 ms (9.00 Marks) and Can Be Judged, and the 8 ms Difference Is Written on the Computed Row with No Bar Length, and the 1 Figure Draws 12 Lines"
+level: L3
+discipline: programming-control
+build: b6-navigation
+stage: s1-ros2-communication
+prereqs: [b6-01-nodes-topics-qos]
+media:
+  - name: two-timestamps-latency-distribution
+    type: svg
+    src: assets/svg/programming-control/two-timestamps-latency-distribution.svg
+    caption: "Item ①: the timestamp log gives 1 ms (carried from an earlier batch) and the difference of the timestamps can only be written as a judgement line, so that row has no bar length. Item ②: the row of the timestamp log reads 1 ms, it is 1.0 marks, and it is equal to 1 mark, so it cannot be judged. Item ③: the row of the acquisition time of the timestamp log reads 4 ms, it is 4.00 marks, so it can be judged. Item ④: the row of the processing time of the timestamp log reads 6 ms, it is 6.00 marks, so it can be judged. Item ⑤: the row of the largest point of the timestamp log reads 9 ms, it is 9.00 marks, so it can be judged. Item ⑥: the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page. Item ⑦: the average row has no bar length and cannot be a criterion, because it only changes the spread and not the width of a step. Item ⑧: the attribution row cannot be merged with the measurement row, because the latency goes to the queueing and to the instrument that read it and the drift goes to the clock source and to the way of recording, so that row has no bar length. Item ⑨: the discrete count and the test condition are written on separate rows, so they have no numbers and no bar length. Item ⑩: this page must show the row that can be judged and the row that cannot be judged at the same time. Item ⑪: the bar length is drawn to scale with the numbers, so marks equal bar length; the row order matches the item order of the caption, and the numbers within an item are written in ascending order. Item ⑫: the figure carries no number that is not in the caption and carries no chapter number."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/programming-control/b6-02-time-and-stamping.json
+hands_on:
+  materials:
+    - "The timestamp log gives 1 ms (from batch 16, it governs the row of the difference of the timestamps); the event counter reads counts and not marks (from b4-14), so the 1000 sends are written on the discrete count row with no bar length; the difference of the timestamps is a computed quantity and no instrument gives it marks, so that row has no bar length"
+    - "The judgement line can only be written as an upper bound and is written on the judgement line row with no bar length (from b2-08); the judgement line is written by the upper bound of the percentile and cannot be written by the average (from b2-12)"
+    - "A criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row writes 1000 runs and a single-direction approach (from b2-16)"
+    - "The record table has 5 fields (marks counted, instrument, the quantity read, the test condition, attribution) and 4 fields for the criterion (instrument, the quantity read, the marks, the number of runs); the discrete count and the test condition are written on separate rows (from b2-16)"
+  steps:
+    - "Write the criterion first: a criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row on this page writes 1000 runs and a single-direction approach (from b2-16)."
+    - "The row of the acquisition time is read by the timestamp log at 4 ms, which is 4.00 marks; the row of the processing time reads 6 ms, which is 6.00 marks, and both can be judged (from b2-10)."
+    - "Write the 8 ms difference on the computed row with no bar length: it is computed from the 9 ms and the 1 ms written on this page (from b2-12)."
+    - "The row of the largest point reads 9 ms and is 9.00 marks, so it can be judged, and the acceptance item is written on the row of the largest point and not on the average (from b4-17)."
+    - "Write the 1000 runs on the discrete count row, the upper bound on the judgement line row and the clock source condition on the test condition row: those 3 rows have no bar length; the latency goes to the queueing and to the instrument that read it, and the drift goes to the clock source and to the way of recording, so they are written on the attribution row and cannot be merged with the measurement row (from b2-15, from b2-16)."
+    - "The average of the marks of the 4 readings, (1.0 + 4.00 + 6.00 + 9.00) / 4 = 20.00 / 4 = 5.00, is written on the average row with no bar length (from b2-12); the acceptance item is 9.00 marks of the row of the largest point of the timestamp log and not the average (from b4-17)."
+  expected: "The row of the timestamp log reads 1 ms, which is 1.0 marks (equal to 1 mark, so it cannot be judged); 4 ms are 4.00 marks (can be judged); 6 ms are 6.00 marks (can be judged); 9 ms are 9.00 marks (can be judged, and this item is the acceptance item written on the row of the largest point); 20.00 / 4 = 5.00 is written on the average row with no bar length (from b2-12). This page must show the row that can be judged and the row that cannot be judged at the same time. The 1 figure draws 12 lines, of which 4 rows have a bar length."
+pitfalls:
+  - "Treating the difference of the timestamps as a criterion: it is a computed quantity and no instrument gives it marks, so that row has no bar length (from b2-12)."
+  - "Judging a reading of 1.0 marks as a pass: the row of the timestamp log reads 1 ms, which is equal to 1 mark (from b2-06)."
+  - "Writing the upper bound as a reading: it is a document convention that can only be written as a judgement line, so that row has no bar length (from b2-08)."
+  - "Treating the average 5.00 as a criterion: an average only changes the spread and not the width of a step, so the average row has no bar length (from b2-12)."
+  - "Writing the count of the 1000 runs on the reading row with a bar length: it is a count and no instrument gives it marks (from b4-14, from b2-16)."
+  - "Attributing the latency to the object measured: it goes to the queueing and to the instrument that read it, and the drift goes to the clock source and to the way of recording, so it is written on the attribution row and cannot be merged with the measurement row (from b2-15)."
+citations:
+  - title: "Histogram shape - skewed right（Wikimedia Commons 文件页 · ResearchExplainers / Derek Jansen · 右偏的长尾说明尾延迟不能代表典型值，所以延迟的分布只能写成上界、不能写成单条读数，平均值只改散布不改台阶宽）"
+    url: https://commons.wikimedia.org/wiki/File:Histogram_shape_-_skewed_right.svg
+    license: CC BY 4.0
+status: published
+updated: 2026-12-05
+---
+
+## 1. One-sentence concept
+
+The 2 timestamps are judged separately by the reading of the timestamp log (carried from batch 16) and cannot be replaced by the difference between them: the difference can only be written as a judgement line. The timestamp log gives 1 ms. That row reads 1 ms (1.0 marks, and it is equal to 1 mark, so it cannot be judged), the row of the acquisition time reads 4 ms (4.00 marks, can be judged), the row of the processing time reads 6 ms (6.00 marks, can be judged) and the row of the largest point reads 9 ms (9.00 marks, can be judged). This page must show the row that can be judged and the row that cannot be judged at the same time, 2 items. The 1 figure draws 12 lines.
+
+## 2. Why learn it
+
+Carried from b2-06 (being equal to 1 mark is not judged) is applied to the row of the timestamp log: it gives 1 ms, so 1 ms is 1.0 marks and that item cannot be judged. Carried from b2-10 (the marks of a criterion come from the instrument that measures it) is applied to the same row: 4 ms are 4.00 marks, 6 ms are 6.00 marks and 9 ms are 9.00 marks, and the marks come from the timestamp log and not from the difference of the timestamps (the difference is a computed quantity and no instrument gives it marks). The 8 ms difference is written on the computed row with no bar length, because it is computed from the 9 ms and the 1 ms written on this page (from b2-12); the judgement line can only be written as an upper bound and is written on the judgement line row with no bar length (from b2-08). The 1000 runs are a count and no instrument gives them marks, so they are written on the discrete count row with no bar length (from b2-16). The average (1.0 + 4.00 + 6.00 + 9.00) / 4 = 20.00 / 4 = 5.00 is written on the average row with no bar length (from b2-12); the acceptance item is 9.00 marks of the row of the largest point of the timestamp log and not the average (from b4-17). The order of rounding stays as it was (multiply first, then round, keep the intermediate value to 4 places, display 3): for 20.00 / 4 the intermediate value is 5.0000 and the displayed value is 5.00, so that row is the average row (carried from the convention of this batch). The right-skewed long tail pulls the 5.00 outside the average row, so the distribution can only be written as an upper bound and not as a single reading (carried from the convention of this batch).
+
+## 3. Core concepts
+
+**3.1 The 2 timestamps are 2 readings and cannot be merged into 1**
+
+The acquisition time and the processing time are each a row read by the timestamp log, they are written on 2 rows and cannot be merged into 1 (from b2-18). The 8 ms obtained by subtracting one from the other is a computed quantity, it is computed from the 9 ms and the 1 ms written on this page and no instrument gives it marks, so it is written on the computed row with no bar length and cannot be a criterion (from b2-12). The criterion row writes 1000 runs and a single-direction approach and cannot leave them out (from b2-16).
+
+**3.2 The resolution of a criterion must be finer than the quantity being judged**
+
+The timestamp log gives 1 ms and the quantity being judged is 4 ms (4.00 marks), so the resolution of a criterion must be finer than the quantity being judged (from b2-06); if the spread of 1 run is coarser than 1 ms, that item cannot be judged (from b2-06). The same verification point hangs on the timestamp log and on the event counter and is written on 2 rows (from b2-18): the event counter reads counts and not marks and has no reading, so that row has no number and no bar length (from b4-14). The monotonic clock condition and the bus load condition are 2 test conditions and are written on 2 rows (from b2-16).
+
+**3.3 The long tail is written on the judgement line row and the drift on the attribution row**
+
+A right-skewed distribution can only be written as an upper bound: the upper bound is written by the number of the percentile and cannot be written by the average (from b2-12, from b2-08), so the judgement line row has no bar length. The latency goes to the queueing and to the instrument that read it, and the drift goes to the clock source and to the way of recording, so they are written on the attribution row and cannot be merged with the measurement row (from b2-15); those 1000 runs cannot both take part in the computation of the distribution and serve as the verification sample (from the leakage convention of b5-09).
+
+## 4. Figure and interaction
+
+<Figure name="two-timestamps-latency-distribution" />
+
+The figure draws 12 lines — Item ① is the resolution unit of the instrument and the declaration of a document convention that can only be written as a judgement line, 4 items are criteria (Item ② cannot be judged, Items ③④⑤ can be judged), Item ⑥ is the computed row so it has no bar length, Item ⑦ is the average row with no bar length, Item ⑧ is the attribution declaration (the latency goes to the queueing and to the instrument that read it, the drift goes to the clock source and to the way of recording), Item ⑨ is the discrete count and the test condition written on separate rows, Item ⑩ is the declaration that this page must show 2 items at the same time, Item ⑪ is the scale written as prose and not as a number of pixels (and it states that the row order matches the item order of the caption and that the numbers within an item are ascending), Item ⑫ is that the figure carries no number that is not in the caption. The bar lengths are 4 items: Items ②③④⑤, drawn to scale with the numbers, marks equal bar length, the bar lengths are 12, 48, 72, 108. This chapter writes the quantity read before the marks, by the convention of this batch, because only the timestamp log gives marks and readings in the same unit of milliseconds.
+
+## 5. Hands-on experiment
+
+<HandsOn />
+
+Run 1000 runs by the record table with a single-direction approach: the criterion row writes 1000 runs and a single-direction approach, and each row writes the instrument, the quantity read, the marks and the number of runs; the test conditions write the monotonic clock condition and the bus load condition on separate rows (from b2-16). The timestamp log reads 1 ms (1.0 marks), 4 ms (4.00 marks), 6 ms (6.00 marks) and 9 ms (9.00 marks); write the 5.00 on the average row, the upper bound on the judgement line row, the 1000 runs on the discrete count row, the clock source condition on the test condition row and the 8 ms on the computed row, and those rows must not have a bar length. Deliberately run 1 clock source experiment: change the monotonic clock to the system clock and look at the change of the spread, and write the 2 attributions on the attribution row and not in an adjective. If any 1 item does not match, attribute it to some chapter of this stage, written on the attribution row and not in an adjective. The division on this page is the row that can be judged and the row that cannot be judged — the direction of approach and the test condition in a criterion cannot be left out.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common pitfalls and troubleshooting
+
+- **Treating the difference of the timestamps as a criterion**: it is a computed quantity and no instrument gives it marks, so that row has no bar length (from b2-12).
+- **Judging a reading of 1.0 marks as a pass**: the row of the timestamp log reads 1 ms, which is equal to 1 mark (from b2-06).
+- **Writing the upper bound as a reading**: it is a document convention that can only be written as a judgement line, so that row has no bar length (from b2-08).
+- **Treating the average 5.00 as a criterion**: an average only changes the spread and not the width of a step, so the average row has no bar length (from b2-12).
+- **Writing the count of the 1000 runs on the reading row with a bar length**: it is a count and no instrument gives it marks (from b4-14, from b2-16).
+- **Attributing the latency to the object measured**: it goes to the queueing and to the instrument that read it, and the drift goes to the clock source and to the way of recording, so it is written on the attribution row and cannot be merged with the measurement row (from b2-15).
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figure and the experiment on this page are self-made under CC BY 4.0; an external link is only a jump and a summary, the text is not reproduced. The content date of that external file is 2026-10-18 and its first upload is 2026-10-21T23:52:36Z, and its licence is CC BY 4.0 as the file page states.
