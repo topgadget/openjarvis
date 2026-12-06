@@ -1,0 +1,97 @@
+---
+id: b6-06-frames-conventions
+title:
+  zh: "坐标系约定的读数按时间戳日志的读数判、不能由右手定则或外推代替；时间戳日志给 1 ms（承批 16 口径），时间戳日志行读 1 ms（1.0 个格）等于 1 个格不算判得出来，读 2 ms（2.00 个格）判得出来、读 6 ms（6.00 个格）判得出来、读 12 ms（12.00 个格）判得出来，右手定则与外推只能写成判定线、没有条长，1 张图 12 行"
+  en: "The Readings of the Frame Conventions Are Judged by the Reading of the Timestamp Log and Cannot Be Replaced by the Right-Hand Rule or by Extrapolation: the Timestamp Log Gives 1 ms (Carried from Batch 16), the Row of the Timestamp Log Reads 1 ms (1.0 Marks) and Is Equal to 1 Mark So It Is Not Judged, Reads 2 ms (2.00 Marks) and Can Be Judged, Reads 6 ms (6.00 Marks) and Can Be Judged, Reads 12 ms (12.00 Marks) and Can Be Judged, and the Right-Hand Rule and Extrapolation Can Only Be Written as a Judgement Line with No Bar Length, and the 1 Figure Draws 12 Lines"
+level: L3
+discipline: programming-control
+build: b6-navigation
+stage: s2-frames-and-urdf
+prereqs: [b6-04-tf2-tree]
+media:
+  - name: interpolation-vs-extrapolation-window
+    type: svg
+    src: assets/svg/programming-control/interpolation-vs-extrapolation-window.svg
+    caption: "Item ①: the timestamp log gives 1 ms (carried from an earlier batch) and the right-hand rule and extrapolation can only be written as a judgement line, so that row has no bar length. Item ②: the row of the timestamp log reads 1 ms, it is 1.0 marks, and it is equal to 1 mark, so it cannot be judged. Item ③: the row of the interpolation window of the timestamp log reads 2 ms, it is 2.00 marks, so it can be judged. Item ④: the row of the cross-node window of the timestamp log reads 6 ms, it is 6.00 marks, so it can be judged. Item ⑤: the row of the largest window of the timestamp log reads 12 ms, it is 12.00 marks, so it can be judged. Item ⑥: the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page. Item ⑦: the average row has no bar length and cannot be a criterion, because it only changes the spread and not the width of a step. Item ⑧: the attribution row cannot be merged with the measurement row, because the interpolation goes to the interpolator and to the instrument that read it, the timestamp log, and the extrapolation goes to the extrapolation window and to the way of recording, so that row has no bar length. Item ⑨: the discrete count and the test condition are written on separate rows, so they have no numbers and no bar length. Item ⑩: this page must show the row that can be judged and the row that cannot be judged at the same time. Item ⑪: the bar length is drawn to scale with the numbers, so marks equal bar length; the row order matches the item order of the caption, and the numbers within an item are written in ascending order. Item ⑫: the figure carries no number that is not in the caption and carries no chapter number."
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/programming-control/b6-06-frames-conventions.json
+hands_on:
+  materials:
+    - "The timestamp log gives 1 ms (from batch 16, it governs the row of the query time and the window width); the event counter reads counts and not marks (from b4-14), so the 1000 queries are written on the discrete count row with no bar length; the right-hand rule is a convention and no instrument gives it marks, so that row has no bar length"
+    - "The right-hand rule and extrapolation are a convention and a document convention, they are not instruments and they have no marks, so they can only be written as a judgement line and as a boundary, and they are written on the judgement line row with no bar length (from b2-08, from b2-16)"
+    - "A criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row writes 1000 runs and a single-direction approach (from b2-16)"
+    - "The record table has 5 fields (marks counted, instrument, the quantity read, the test condition, attribution) and 4 fields for the criterion (instrument, the quantity read, the marks, the number of runs); interpolation and extrapolation are written on 2 separate rows (from b2-18, from b2-16)"
+  steps:
+    - "Write the criterion first: a criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row on this page writes 1000 runs and a single-direction approach (from b2-16)."
+    - "The same 1 query time read by the timestamp log for the window width: 1 ms is 1.0 marks, and it is equal to 1 mark, so it cannot be judged (from b2-06)."
+    - "Put the query time inside the interpolation window: the same row reads 2 ms, which is 2.00 marks, so it can be judged (from b2-10)."
+    - "Put the query time inside the cross-node window: the same row is 6.00 marks, and the row of the largest window reads 12 ms, which is 12.00 marks, so both can be judged (from b2-10)."
+    - "Write the 1000 runs on the discrete count row, the single-direction approach on the test condition row and the difference of 11 ms on the computed row: those 3 rows have no bar length; the interpolation goes to the interpolator and to the instrument that read it, the timestamp log, and the extrapolation goes to the extrapolation window and to the way of recording, so they are written on the attribution row and cannot be merged with the measurement row (from b2-15, from b2-16)."
+    - "The average of the marks of the 4 readings, (1.0 + 2.00 + 6.00 + 12.00) / 4 = 21.00 / 4 = 5.25, is written on the average row with no bar length (from b2-12); the acceptance item is 12.00 marks of the row of the largest window of the timestamp log and not the average (from b4-17)."
+  expected: "The row of the timestamp log reads 1 ms, which is 1.0 marks (equal to 1 mark, so it cannot be judged); 2 ms are 2.00 marks (can be judged); 6 ms are 6.00 marks (can be judged); 12 ms are 12.00 marks (can be judged, and this item is the acceptance item written on the row of the largest window); 21.00 / 4 = 5.25 is written on the average row with no bar length (from b2-12). This page must show the row that can be judged and the row that cannot be judged at the same time. The 1 figure draws 12 lines, of which 4 rows have a bar length."
+pitfalls:
+  - "Treating the right-hand rule as a criterion: it is a convention and no instrument gives it marks, so that row has no bar length (from b2-08)."
+  - "Judging a reading of 1.0 marks as a pass: the row of the timestamp log reads 1 ms, which is equal to 1 mark (from b2-06)."
+  - "Writing extrapolation as a reading: it is a document convention and can only be written as a judgement line, so that row has no bar length (from b2-08)."
+  - "Treating the average 5.25 as a criterion: an average only changes the spread and not the width of a step, so the average row has no bar length (from b2-12)."
+  - "Writing the count of the 1000 queries on the reading row with a bar length: it is a count and no instrument gives it marks (from b4-14, from b2-16)."
+  - "Attributing the extrapolation to the interpolator: it goes to the extrapolation window and to the way of recording and the interpolation goes to the interpolator and to the instrument that read it, the timestamp log, so it is written on the attribution row and cannot be merged with the measurement row (from b2-15)."
+citations:
+  - title: "Right-hand rule（Wikimedia Commons 文件页 · Kaboldy · 约定只规定轴的方向、不给出读数，所以约定的那条与仪器读出的那条分行写、不能合并成同一行）"
+    url: https://commons.wikimedia.org/wiki/File:Right-hand_rule.svg
+    license: CC BY-SA 3.0
+status: published
+updated: 2026-12-07
+---
+
+## 1. One-sentence concept
+
+The readings of the frame conventions are judged by the reading of the timestamp log (carried from batch 16) and cannot be replaced by the right-hand rule or by extrapolation: the right-hand rule is a convention and extrapolation is a document convention, and both can only be written as a judgement line. The timestamp log gives 1 ms. That row reads 1 ms (1.0 marks, and it is equal to 1 mark, so it cannot be judged), the row of the interpolation window reads 2 ms (2.00 marks, can be judged), the row of the cross-node window reads 6 ms (6.00 marks, can be judged) and the row of the largest window reads 12 ms (12.00 marks, can be judged). This page must show the row that can be judged and the row that cannot be judged at the same time, 2 items. The 1 figure draws 12 lines.
+
+## 2. Why learn it
+
+Carried from b2-06 (being equal to 1 mark is not judged) is applied to the row of the timestamp log: it gives 1 ms, so 1 ms is 1.0 marks and that item cannot be judged. Carried from b2-10 (the marks of a criterion come from the instrument that measures it) is applied to the same row: 2 ms are 2.00 marks, 6 ms are 6.00 marks and 12 ms are 12.00 marks, and the marks come from the timestamp log and not from the right-hand rule (a convention has no instrument giving it marks). The difference of 11 ms between the 12 ms and the 1 ms is written on the computed row with no bar length, because it is computed from the 12 ms and the 1 ms written on this page (from b2-12); extrapolation can only be written as a judgement line and as a boundary, so it is written on the judgement line row with no bar length (from b2-08). The 1000 runs are a count and no instrument gives them marks, so they are written on the discrete count row with no bar length (from b2-16). The average (1.0 + 2.00 + 6.00 + 12.00) / 4 = 21.00 / 4 = 5.25 is written on the average row with no bar length (from b2-12); the acceptance item is 12.00 marks of the row of the largest window of the timestamp log and not the average (from b4-17). The order of rounding stays as it was (multiply first, then round, keep the intermediate value to 4 places, display 3): for 21.00 / 4 the intermediate value is 5.2500 and the displayed value is 5.25, so that row is the average row (carried from the convention of this batch). Writing the marks before the number measured is the default carried from an earlier batch, and in this batch the mark given by the timestamp log is the same unit as the quantity read and it is smaller than the quantity read, so this chapter writes the quantity read before the marks, otherwise the ascending order of the numbers within an item would be reversed (carried from the convention of this batch).
+
+## 3. Core concepts
+
+**3.1 A convention is 1 judgement line and cannot be merged with a reading into 1 row**
+
+The right-hand rule only states the direction of the axes and does not give a reading, so the convention is written on the judgement line row with no bar length (from b2-08). The same verification point hangs on the timestamp log and on the right-hand rule and is written on 2 separate rows and cannot be merged into 1 row (from b2-18): the row of the instrument has a reading so it has a bar length, the row of the convention has no reading so it has no bar length. Interpolation and extrapolation are 2 different conventions written on 2 separate rows and cannot be merged into "the query result" (from b2-18): interpolation is computed between 2 known points and is written on the computed row with no bar length, extrapolation is outside the known points and can only be written as a judgement line, so that row has no bar length (from b2-12, from b2-08). The criterion row writes 1000 runs and a single-direction approach and cannot leave them out (from b2-16).
+
+**3.2 The resolution of a criterion must be finer than the quantity being judged**
+
+The timestamp log gives 1 ms and the quantity to be judged is 2 ms (2.00 marks), so the resolution of a criterion must be finer than the quantity being judged (from b2-06); if the spread of 1 run is coarser than 1 ms, that item cannot be judged (from b2-06). The choice of the datum frame and the query time are 2 test conditions written on 2 separate rows (from b2-16); the single-direction approach is the direction of approach, it is written on the criterion row and cannot be merged inside the test condition row (from b2-16). The same verification point hangs on the timestamp log and on the event counter and is written on 2 separate rows (from b2-18): the event counter reads counts and not marks and has no reading, so that row has no numbers and no bar length (from b4-14).
+
+**3.3 Interpolation and extrapolation are written as 2 different numbers on the attribution row and cannot be merged**
+
+The interpolation goes to the interpolator and to the instrument that read it, the timestamp log, and the extrapolation goes to the extrapolation window and to the way of recording, so they are written on the attribution row and cannot be merged with the measurement row (from b2-15). The alarm is written as 2 different numbers: the row of the interpolation window is 2.00 marks and the row of the largest window is 12.00 marks, and the two cannot be written as 1 alarm (from b2-18, from b2-12). Those 1000 runs cannot serve as both the runs counted for the window width and the verification samples (from b5-09, the leakage convention).
+
+## 4. Figure and interaction
+
+<Figure name="interpolation-vs-extrapolation-window" />
+
+The 1 figure draws 12 lines: Item ① is the resolution unit of the instrument and the statement that the document convention can only be written as a judgement line, 4 items are criteria (Item ② cannot be judged, Items ③④⑤ can be judged), Item ⑥ is the computed row so it has no bar length, Item ⑦ is the average row with no bar length, Item ⑧ is the attribution statement (the interpolation goes to the interpolator and to the instrument that read it, the extrapolation goes to the extrapolation window and to the way of recording), Item ⑨ is the discrete count and the test condition written on separate rows, Item ⑩ is the statement that this page must show 2 items at the same time, Item ⑪ is the scale written as prose and not as a count of pixels (and it states that the row order matches the item order of the caption and that the numbers within an item ascend), Item ⑫ is that the figure carries no number that is not in the caption. 4 items have a bar length, Items ②③④⑤, drawn to scale with the numbers, so marks equal bar length, and the bar lengths are 12, 24, 72, 144. This chapter writes the quantity read before the marks (carried from the convention of this batch), because the 1 mark given by the timestamp log is smaller than the quantity read, and writing the marks first would reverse the ascending order of the numbers within an item.
+
+## 5. Hands-on experiment
+
+<HandsOn />
+
+Run 1000 runs with a single-direction approach according to the record table: the criterion row writes 1000 runs and a single-direction approach, and every row writes the instrument, the quantity read, the marks and the number of runs; the test condition writes the choice of the datum frame and the query time on separate rows (from b2-16). The timestamp log reads 1 ms (1.0 marks), 2 ms (2.00 marks), 6 ms (6.00 marks) and 12 ms (12.00 marks); write 5.25 on the average row, the extrapolation on the judgement line row, the 1000 runs on the discrete count row, the single-direction approach on the test condition row, and the difference of 11 ms on the computed row, and none of those rows may have a bar length. Run 1 datum frame experiment on purpose: change the datum frame to the other one and watch how the spread changes, and write the 2 attributions on the attribution row, not in an adjective. When any 1 item does not match, attribute it to some 1 chapter of this stage and write it on the attribution row, not in an adjective. The division on this page is the item that can be judged and the item that cannot be judged, and the direction of approach and the test condition of a criterion cannot be left out.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common traps and troubleshooting
+
+- **Treating the right-hand rule as a criterion**: it is a convention and no instrument gives it marks, so that row has no bar length (from b2-08).
+- **Judging a reading of 1.0 marks as a pass**: the row of the timestamp log reads 1 ms, which is equal to 1 mark (from b2-06).
+- **Writing extrapolation as a reading**: it is a document convention and can only be written as a judgement line, so that row has no bar length (from b2-08).
+- **Treating the average 5.25 as a criterion**: an average only changes the spread and not the width of a step, so the average row has no bar length (from b2-12).
+- **Writing the count of the 1000 queries on the reading row with a bar length**: it is a count and no instrument gives it marks (from b4-14, from b2-16).
+- **Attributing the extrapolation to the interpolator**: it goes to the extrapolation window and to the way of recording and the interpolation goes to the interpolator and to the instrument that read it, the timestamp log, so it is written on the attribution row and cannot be merged with the measurement row (from b2-15).
+
+## 8. Sources and licence
+
+See the `citations` in the frontmatter. The figure and the experiment on this page are self-made under CC BY 4.0; external links only jump and summarize, they do not reproduce the source. The content date of that external file is 2011-04-21 and the first upload is 2011-04-21T08:12:47Z, and the licence on the file page is CC BY-SA 3.0.

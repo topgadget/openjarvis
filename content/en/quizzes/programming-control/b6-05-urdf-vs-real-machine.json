@@ -1,0 +1,83 @@
+{
+  "lesson": "b6-05-urdf-vs-real-machine",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "The row of the caliper reads 0.02 mm (1.0 marks) and cannot be judged, while it reads 0.06 mm (3.00 marks) and can be judged — why?",
+      "options": [
+        "Because the caliper gives 0.02 mm (from b2-10)",
+        "Because the 1000 point-by-point reconciliations are written on the discrete count row (from b4-14)",
+        "Because the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the caliper and not from the model value of the URDF",
+        "Because the model value is a number written in a file and no instrument gives it marks (from b2-12)"
+      ],
+      "answer": 2,
+      "explain": "The marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the caliper and not from the model value of the URDF, so Item ② cannot be judged and Item ③ can be judged.",
+      "focus": "the marks of a criterion come from the instrument that measures it"
+    },
+    {
+      "id": "q2",
+      "question": "Why cannot the reading of 0.02 mm on the caliper row be judged?",
+      "options": [
+        "Because the caliper gives 0.02 mm (from b2-10)",
+        "Because the model value can only be written as a reconciliation line (from b2-08)",
+        "Because 0.14 mm is 7.00 marks (from b2-10)",
+        "Because being equal to 1 mark is not judged (from b2-06): 0.02 mm is 1.0 marks"
+      ],
+      "answer": 3,
+      "explain": "0.02 mm is 1.0 marks, and it is equal to 1 mark, so it cannot be judged (from b2-06); the marks come from the caliper (from b2-10).",
+      "focus": "being equal to 1 mark is not judged"
+    },
+    {
+      "id": "q3",
+      "question": "Why cannot the average 4.00 be a criterion?",
+      "options": [
+        "Because the marks come from the caliper (from b2-10)",
+        "Because the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page (from b2-12)",
+        "Because the 1000 runs are written on the discrete count row (from b4-14)",
+        "Because the model value is a number written in a file (from b2-12)"
+      ],
+      "answer": 1,
+      "explain": "The computed row has no bar length: 4.00 is computed from the 16.00 and the 4 written on this page, and no instrument gives it marks (from b2-12).",
+      "focus": "the computed row has no bar length"
+    },
+    {
+      "id": "q4",
+      "question": "On which rows are the 1000 point-by-point reconciliations and the assembly condition written, and why do those rows have no bar length?",
+      "options": [
+        "On the discrete count row, because the discrete count and the test condition are written on separate rows and the event counter reads counts and not marks and has no reading (from b4-14, from b2-16)",
+        "On the average row, because an average only changes the spread and not the width of a step (from b2-12)",
+        "On the judgement line row, because the model value can only be written as a reconciliation line (from b2-08)",
+        "On the attribution row, because the model value difference goes to the URDF file and to the assembly clearance (from b2-15)"
+      ],
+      "answer": 0,
+      "explain": "The discrete count and the test condition are written on separate rows: the 1000 runs are written on the discrete count row and the assembly condition on the test condition row, and they have no reading so they have no bar length (from b2-16).",
+      "focus": "the discrete count and the test condition are written on separate rows"
+    },
+    {
+      "id": "q5",
+      "question": "Where do the model value difference and the reading go?",
+      "options": [
+        "Both are written on the reading row and can have a bar length (from b2-10)",
+        "Both are written on the attribution row and merged with the measurement row (from b2-15)",
+        "The model value difference goes to the object measured and the reading goes to the assembly clearance (from b2-15)",
+        "The model value difference goes to the URDF file and to the assembly clearance and the reading goes to the instrument that read it, the caliper, and this is written on the attribution row, because the attribution row cannot be merged with the measurement row (from b2-15)"
+      ],
+      "answer": 3,
+      "explain": "The attribution row cannot be merged with the measurement row: the model value difference goes to the URDF file and to the assembly clearance and the reading goes to the instrument that read it, the caliper (from b2-15).",
+      "focus": "the attribution row cannot be merged with the measurement row"
+    },
+    {
+      "id": "q6",
+      "question": "What is the division on this page?",
+      "options": [
+        "2 instruments must appear at the same time (from batch 13)",
+        "A reconciliation line and a judgement line must appear at the same time (from batch 13)",
+        "Because the same page must show 2 items, and the item that can be judged and the item that cannot be judged are 1.0 marks and 7.00 marks (from batch 13)",
+        "4.00 and 7.00 must appear at the same time (from batch 13)"
+      ],
+      "answer": 2,
+      "explain": "The same page must show 2 items: 1.0 marks cannot be judged and 7.00 marks can be judged (from batch 13).",
+      "focus": "the same page must show 2 items"
+    }
+  ]
+}
