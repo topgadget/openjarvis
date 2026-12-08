@@ -1,0 +1,83 @@
+{
+  "lesson": "b6-11-lidar-noise",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why cannot Item ② be judged and why can Item ③ be judged?",
+      "options": [
+        "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the tape measure and not from the relative accuracy of the datasheet (from b4-04)",
+        "the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page (from b2-12): the spread is computed from the 1000 points (from b4-14)",
+        "the discrete count and the test condition are written on separate rows (from b2-16): the 10 runs are written on the discrete count row (from b4-14)",
+        "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the tape measure and not from the lidar, because the lidar has no registered marks (from b4-04)"
+      ],
+      "answer": 3,
+      "explain": "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the tape measure and the lidar has no registered marks (from b4-04), so Item ② cannot be judged and Item ③ can be judged.",
+      "focus": "the marks of a criterion come from the instrument that measures it"
+    },
+    {
+      "id": "q2",
+      "question": "Why cannot the row of the tape measure that reads 1 mm be judged?",
+      "options": [
+        "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the tape measure (from b4-04)",
+        "being equal to 1 mark is not judged (from b2-06): 1 mm is 1.0 marks (from b4-04)",
+        "the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page (from b2-12): the number of the datasheet is a number written in the file (from b4-04)",
+        "the discrete count and the test condition are written on separate rows (from b2-16): the 10 runs are written on the discrete count row (from b4-14)"
+      ],
+      "answer": 1,
+      "explain": "1 mm is 1.0 marks, and it is equal to 1 mark, so it cannot be judged (from b2-06); the marks come from the tape measure (from b2-10).",
+      "focus": "being equal to 1 mark is not judged"
+    },
+    {
+      "id": "q3",
+      "question": "Why cannot the average 30.25 be a criterion?",
+      "options": [
+        "the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page (from b2-12): 30.25 is computed from 121.00 and 4 (from b4-14)",
+        "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the tape measure (from b4-04)",
+        "the discrete count and the test condition are written on separate rows (from b2-16): the 1000 points are written on the discrete count row (from b4-14)",
+        "the attribution row cannot be merged with the measurement row (from b2-15): the number of the datasheet goes to the file (from b4-04)"
+      ],
+      "answer": 0,
+      "explain": "the computed row has no bar length: 30.25 is computed from 121.00 and 4 written on this page, and no instrument gives it marks (from b2-12).",
+      "focus": "the computed row has no bar length"
+    },
+    {
+      "id": "q4",
+      "question": "On which row are the 10 runs and the reflectivity written, and why does that row have no bar length?",
+      "options": [
+        "the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page (from b2-12): the average row has no bar length, because an average only changes the spread and not the width of a step (from b4-14)",
+        "the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page (from b2-12): the number of the datasheet can only be written as a reconciliation line, on the judgement line row (from b2-08)",
+        "the discrete count and the test condition are written on separate rows (from b2-16): the 10 runs are written on the discrete count row and the reflectivity and the incidence angle on the test condition row, and they do not read marks so they have no reading (from b4-14)",
+        "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the tape measure (from b4-04)"
+      ],
+      "answer": 2,
+      "explain": "the discrete count and the test condition are written on separate rows: the 10 runs are written on the discrete count row and the reflectivity and the incidence angle on the test condition row, and they have no reading so they have no bar length (from b2-16).",
+      "focus": "the discrete count and the test condition are written on separate rows"
+    },
+    {
+      "id": "q5",
+      "question": "Where do the re-measured residual and the number of the datasheet go?",
+      "options": [
+        "the attribution row cannot be merged with the measurement row (from b2-15): the re-measured residual goes to the instrument that read it, the tape measure, and the number of the datasheet goes to the file and to the assembly, so it is written on the attribution row",
+        "the attribution row cannot be merged with the measurement row (from b2-15): both are written on the reading row and can have a bar length (from b2-10)",
+        "the attribution row cannot be merged with the measurement row (from b2-15): both are written on the attribution row and merged with the measurement row (from b4-14)",
+        "the attribution row cannot be merged with the measurement row (from b2-15): the re-measured residual goes to the instrument that read it, the tape measure, the number of the datasheet goes to the file, and the reflectivity and the incidence angle go to the test condition"
+      ],
+      "answer": 3,
+      "explain": "the attribution row cannot be merged with the measurement row (from b2-15): the re-measured residual goes to the instrument that read it, the tape measure, the number of the datasheet goes to the file, and the reflectivity and the incidence angle go to the test condition.",
+      "focus": "the attribution row cannot be merged with the measurement row"
+    },
+    {
+      "id": "q6",
+      "question": "What is the division on this page?",
+      "options": [
+        "the same page must show 2 items (from batch 13): the computed row has no bar length (from b2-12)",
+        "the same page must show 2 items (from batch 13): the row that can be judged and the row that cannot be judged are 20.00 marks and 1.0 marks (from b2-06)",
+        "the same page must show 2 items (from batch 13): the discrete count and the test condition are written on separate rows (from b4-14)",
+        "the same page must show 2 items (from batch 13): the row that can be judged and the row that cannot be judged must both be there"
+      ],
+      "answer": 1,
+      "explain": "the same page must show 2 items: 1.0 marks cannot be judged and 20.00 marks can be judged (from batch 13).",
+      "focus": "the same page must show 2 items"
+    }
+  ]
+}

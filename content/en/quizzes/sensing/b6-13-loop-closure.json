@@ -1,0 +1,83 @@
+{
+  "lesson": "b6-13-loop-closure",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why cannot Item ② be judged and why can Item ③ be judged?",
+      "options": [
+        "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the event counter (from b4-14)",
+        "the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page (from b2-12): the correction is a quantity computed by the optimiser (from b4-14)",
+        "the discrete count and the test condition are written on separate rows (from b2-16): the 10 loops are written on the discrete count row (from b4-14)",
+        "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the re-measurement of the tape measure and not from the correction given by the optimiser (from b4-04)"
+      ],
+      "answer": 3,
+      "explain": "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the tape measure and the correction given by the optimiser has no marks given by an instrument (from b4-14), so Item ② cannot be judged and Item ③ can be judged.",
+      "focus": "the marks of a criterion come from the instrument that measures it"
+    },
+    {
+      "id": "q2",
+      "question": "Why cannot the row of the tape measure that reads 1 mm be judged?",
+      "options": [
+        "being equal to 1 mark is not judged (from b2-06): the constants of the loop detection are written on the judgement line row (from b2-08)",
+        "being equal to 1 mark is not judged (from b2-06): the 10 loops are a count, written on the discrete count row (from b4-14)",
+        "being equal to 1 mark is not judged (from b2-06): 1 mm is 1.0 marks (from b4-04)",
+        "being equal to 1 mark is not judged (from b2-06): 15.00 marks can be judged (from b2-10)"
+      ],
+      "answer": 2,
+      "explain": "1 mm is 1.0 marks, and it is equal to 1 mark, so it cannot be judged (from b2-06); the marks come from the tape measure (from b2-10).",
+      "focus": "being equal to 1 mark is not judged"
+    },
+    {
+      "id": "q3",
+      "question": "Why cannot the average 19.00 be a criterion?",
+      "options": [
+        "the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page (from b2-12): the threshold of the loop detection is a constant written in the file (from b4-14)",
+        "the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page (from b2-12): 19.00 is computed from 76.00 and 4 (from b4-14)",
+        "the discrete count and the test condition are written on separate rows (from b2-16): the 10 loops are written on the discrete count row (from b4-14)",
+        "the attribution row cannot be merged with the measurement row (from b2-15): the correction goes to the optimiser and the constants go to the file (from b4-14)"
+      ],
+      "answer": 1,
+      "explain": "the computed row has no bar length: 19.00 is computed from 76.00 and 4 written on this page, and no instrument gives it marks (from b2-12).",
+      "focus": "the computed row has no bar length"
+    },
+    {
+      "id": "q4",
+      "question": "On which row are the 10 loops and the loop direction written, and why does that row have no bar length?",
+      "options": [
+        "the discrete count and the test condition are written on separate rows (from b2-16): the 10 loops are written on the discrete count row and the loop direction on the test condition row, and they do not read marks so they have no reading (from b4-14)",
+        "the discrete count and the test condition are written on separate rows (from b2-16): the average row has no bar length, because an average only changes the spread and not the width of a step (from b2-12)",
+        "the discrete count and the test condition are written on separate rows (from b2-16): the 10 runs are written on the discrete count row (from b4-14)",
+        "the discrete count and the test condition are written on separate rows (from b2-16): the attribution row cannot be merged with the measurement row (from b2-15)"
+      ],
+      "answer": 0,
+      "explain": "the discrete count and the test condition are written on separate rows: the 10 loops are written on the discrete count row and the loop direction on the test condition row, and they have no reading so they have no bar length (from b2-16).",
+      "focus": "the discrete count and the test condition are written on separate rows"
+    },
+    {
+      "id": "q5",
+      "question": "Where do the re-measured residual, the correction and the constants go?",
+      "options": [
+        "the attribution row cannot be merged with the measurement row (from b2-15): both are written on the reading row and can have a bar length (from b2-10)",
+        "the attribution row cannot be merged with the measurement row (from b2-15): the re-measured residual and the correction are written on the same row and judged by the same criterion (from b2-18)",
+        "the attribution row cannot be merged with the measurement row (from b2-15): the re-measured residual goes to the instrument that read it, the tape measure, the constants of the loop detection go to the file, the correction goes to the optimiser, and the unattributed remainder goes to the count",
+        "the attribution row cannot be merged with the measurement row (from b2-15): the re-measured residual goes to the object measured and the correction goes to the assembly clearance (from b2-10)"
+      ],
+      "answer": 2,
+      "explain": "the attribution row cannot be merged with the measurement row (from b2-15): the re-measured residual goes to the instrument that read it, the tape measure, the constants of the loop detection go to the file, the correction goes to the optimiser, and the unattributed remainder goes to the count.",
+      "focus": "the attribution row cannot be merged with the measurement row"
+    },
+    {
+      "id": "q6",
+      "question": "What is the division on this page?",
+      "options": [
+        "the same page must show 2 items (from batch 13): the row that can be judged and the row that cannot be judged are 15.00 marks and 1.0 marks (from b2-06)",
+        "the same page must show 2 items (from batch 13): the computed row has no bar length (from b2-12)",
+        "the same page must show 2 items (from batch 13): the discrete count and the test condition are written on separate rows (from b4-14)",
+        "the same page must show 2 items (from batch 13): the attribution row cannot be merged with the measurement row (from b2-15)"
+      ],
+      "answer": 0,
+      "explain": "the same page must show 2 items: 1.0 marks cannot be judged and 15.00 marks can be judged (from batch 13).",
+      "focus": "the same page must show 2 items"
+    }
+  ]
+}
