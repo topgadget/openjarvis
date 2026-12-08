@@ -1,0 +1,102 @@
+---
+id: b6-08-imu-and-drift
+title:
+  zh: "陀螺的航向读数按量角器的读数判、不能由数据表的精度代替；量角器给 0.5°（承 b2-05 口径），量角器行读 0.5°（1.0 个格）等于 1 个格不算判得出来，读 1.0°（2.00 个格）判得出来、读 1.5°（3.00 个格）判得出来、读 2.5°（5.00 个格）判得出来，数据表数字只能写成对账线、没有条长，1 张图 12 行"
+  en: "The Heading Readings of the Gyro Are Judged by the Reading of the Protractor and Cannot Be Replaced by the Precision of the Data Sheet: the Protractor Gives 0.5° (Carried from b2-05), the Row of the Protractor Reads 0.5° (1.0 Marks) and Is Equal to 1 Mark So It Is Not Judged, Reads 1.0° (2.00 Marks) and Can Be Judged, Reads 1.5° (3.00 Marks) and Can Be Judged, Reads 2.5° (5.00 Marks) and Can Be Judged, and the Number of the Data Sheet Can Only Be Written as a Reconciliation Line with No Bar Length, and the 1 Figure Draws 12 Lines"
+level: L3
+discipline: sensing
+build: b6-navigation
+stage: s3-odometry-and-filtering
+prereqs: [b6-07-wheel-odometry-b3]
+media:
+  - name: imu-drift-over-window
+    type: svg
+    src: assets/svg/sensing/imu-drift-over-window.svg
+    caption: "Item ①: the protractor gives 0.5° (carried from an earlier batch) and the number of the data sheet can only be written as a reconciliation line, so that row has no bar length。Item ②: the row of the protractor reads 0.5°, it is 1.0 marks, and it is equal to 1 mark, so it cannot be judged。Item ③: the row of idle window A reads 1.0°, it is 2.00 marks, so it can be judged。Item ④: the row of idle window B reads 1.5°, it is 3.00 marks, so it can be judged。Item ⑤: the row of the longest window reads 2.5°, it is 5.00 marks, so it can be judged。Item ⑥: the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page。Item ⑦: the average row has no bar length and cannot be a criterion, because it only changes the spread and not the width of a step。Item ⑧: the attribution row cannot be merged with the measurement row, because the bias goes to the idle window and to the temperature condition, the random walk goes to the instrument that read it, the gyro, and the number of the data sheet goes to the file, so that row has no bar length。Item ⑨: the discrete count and the test condition are written on separate rows, so they have no numbers and no bar length。Item ⑩: this page must show the row that can be judged and the row that cannot be judged at the same time。Item ⑪: the bar length is drawn to scale with the numbers, so marks equal bar length; the row order matches the item order of the caption, and the numbers within an item are written in ascending order。Item ⑫: the figure carries no number that is not in the caption and carries no chapter number。"
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/sensing/b6-08-imu-and-drift.json
+hands_on:
+  materials:
+    - "the protractor gives 0.5° (from b2-05, it governs the row of the heading angle); the event counter reads counts and not marks (from b4-14), so the 10 idle records are written on the discrete count row with no bar length; the number of the data sheet is a number written in a file and no instrument gives it marks, so that row has no bar length; the same verification point hangs on the protractor and on the data sheet and is written on 2 separate rows (from b2-18), and only the instrument that gives the bar length appears in the caption"
+    - "the 0.5° per minute of the data sheet is a rate computed over the window, not a quantity read by an instrument and no instrument gives it marks, so it can only be written as a reconciliation line and as a boundary, on the judgement line row with no bar length (from b2-08, from b2-12)"
+    - "a criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row on this page writes 10 runs and a single-direction approach (from b2-16)"
+    - "the record table has 5 fields (marks counted, instrument, the quantity read, the test condition, attribution) and 4 fields for the criterion (instrument, the quantity read, the marks, the number of runs); the discrete count and the test condition are written on separate rows, and the temperature condition is written on the test condition row and not on the reading row (from b2-16)"
+  steps:
+    - "Write the criterion first: a criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row on this page writes 10 runs and a single-direction approach (from b2-16)."
+    - "the same 1 window read by the protractor for the heading angle: 0.5° is 1.0 marks, and it is equal to 1 mark, so it cannot be judged (from b2-06)."
+    - "put idle window A at the position that reads 1.0°: the same row reads 1.0°, which is 2.00 marks, so it can be judged (from b2-10)."
+    - "put idle window B at the position that reads 1.5°: the same row is 3.00 marks, and the row of the longest window reads 2.5°, which is 5.00 marks, so both can be judged (from b2-10)."
+    - "write the 10 runs on the discrete count row, the temperature condition on the test condition row and the drift of 5.0° on the computed row: those 3 rows have no bar length; the bias goes to the idle window and to the temperature condition and the random walk goes to the instrument that read it, the gyro, so they are written on the attribution row and cannot be merged with the measurement row (from b2-15, from b2-16)."
+    - "the average of the marks of the 4 readings, (1.0 + 2.00 + 3.00 + 5.00) / 4 = 11.00 / 4 = 2.75, is written on the average row with no bar length (from b2-12); the acceptance item is 5.00 marks of the row of the longest window of the protractor and not the average (from b4-17)."
+  expected: "the row of the protractor reads 0.5°, which is 1.0 marks (equal to 1 mark, so it cannot be judged); 1.0° are 2.00 marks (can be judged); 1.5° are 3.00 marks (can be judged); 2.5° are 5.00 marks (can be judged, and this item is the acceptance item written on the row of the longest window); 11.00 / 4 = 2.75 is written on the average row with no bar length (from b2-12). This page must show the row that can be judged and the row that cannot be judged at the same time. The 1 figure draws 12 lines, of which 4 rows have a bar length."
+pitfalls:
+  - "treating the number of the data sheet as a criterion: it is a number written in a file and no instrument gives it marks, so that row has no bar length (from b2-12)."
+  - "judging a reading of 1.0 marks as a pass: the row of the protractor reads 0.5°, which is equal to 1 mark (from b2-06)."
+  - "writing the reconciliation line as a reading: it is a document convention and can only be written as a reconciliation line, so that row has no bar length (from b2-08)."
+  - "treating the average 2.75 as a criterion: an average only changes the spread and not the width of a step, so the average row has no bar length (from b2-12)."
+  - "writing the count of the 10 idle records on the reading row with a bar length: it is a count and no instrument gives it marks (from b4-14, from b2-16)."
+  - "attributing the bias to the random walk: it goes to the idle window and to the temperature condition and the reading goes to the instrument that read it, the protractor, so it is written on the attribution row and cannot be merged with the measurement row (from b2-15)."
+citations:
+  - title: "Schematic drawing of tuning fork gyroscope（Wikimedia Commons 文件页 · Minh Ngoc Nguyen et al. · 音叉陀螺的每行只报它读到的量，偏置与随机游走分行写、不能合并成同一条精度，所以读得的量与数据表的数字分类写、不能合并成同一条判据）"
+    url: https://commons.wikimedia.org/wiki/File:Schematic_drawing_of_tuning_fork_gyroscope.png
+    license: CC BY 4.0
+status: published
+updated: 2026-12-08
+---
+
+## 1. One-sentence concept
+
+This chapter writes the heading readings of the gyro judged by the reading of the protractor and not replaced by the precision of the data sheet: the number of the data sheet can only be written as a reconciliation line with no bar length. The protractor gives 0.5°. That row reads 0.5° (1.0 marks, and it is equal to 1 mark, so it cannot be judged), the row of idle window A reads 1.0° (2.00 marks) and can be judged, the row of idle window B reads 1.5° (3.00 marks) and can be judged, and the row of the longest window reads 2.5° (5.00 marks) and can be judged. This page must show the row that can be judged and the row that cannot be judged at the same time, 2 items. The 1 figure draws 12 lines.
+
+## 2. Why learn it
+
+Carried from b2-06 (being equal to 1 mark is not judged) is applied to the row of the protractor: it gives 0.5°, so 0.5° is 1.0 marks and that item cannot be judged. Carried from b2-10 (the marks of a criterion come from the instrument that measures it) is applied to the same row: 1.0° are 2.00 marks, 1.5° are 3.00 marks and 2.5° are 5.00 marks, and the marks come from the protractor and not from the precision of the data sheet (the 0.5° per minute of the data sheet is a number written in the file and no instrument gives it marks). The 10 runs are written on the discrete count row, the temperature condition on the test condition row, and those 3 rows have no bar length (from b2-16, from b4-14). The average (1.0 + 2.00 + 3.00 + 5.00) / 4 = 11.00 / 4 = 2.75 is written on the average row with no bar length (from b2-12); the acceptance item is 5.00 marks of the row of the longest window of the protractor and not the average (from b4-17). The order of rounding stays as it was (multiply first, then round, keep the intermediate value to 4 places, display 3): for 11.00 / 4 the intermediate value is 2.7500 and the displayed value is 2.75, so that row is the average row (carried from the convention of this batch). Writing the marks before the number measured is the default carried from batch 18, and in this batch the mark given by the protractor is bigger than the quantity read, so this chapter writes the quantity read before the marks, otherwise the ascending order of the numbers within an item would be reversed (carried from the convention of this batch).
+
+## 3. Core concepts
+
+**3.1 The same 1 window gives 1 reading and the number of the data sheet cannot be a criterion and cannot be merged into 1 row**
+
+Each row of the gyro reports only the quantity it reads, and the precision of the data sheet is written on the judgement line row and cannot be merged with the reading into 1 row (from b2-18, from b2-12). The criterion row writes 10 runs and a single-direction approach and cannot be left out (from b2-16).
+
+**3.2 The resolution of a criterion must be finer than the quantity being judged**
+
+The protractor gives 0.5° and the quantity to be judged is 1.0° (2.00 marks), so the resolution of a criterion must be finer than the quantity being judged (from b2-06); if the spread of 1 run is coarser than 0.5°, that item cannot be judged (from b2-06). The same verification point hangs on the protractor and on the data sheet and is written on 2 separate rows (from b2-18): the data sheet gives a precision written in the file and not a quantity read by an instrument, so the row of the data sheet has no bar length and only the row of the protractor has a bar length; those 2 rows cannot be merged into 1 criterion (from b2-18).
+
+**3.3 The reconciliation is written on the judgement line row and the attribution on the attribution row**
+
+The number of the data sheet can only be written as a reconciliation line: the reconciliation line is judged by the precision written in the file and not by the average difference (from b2-08, from b2-12), so the judgement line row has no bar length. The bias goes to the idle window and to the temperature condition, the random walk goes to the instrument that read it, the gyro, and the number of the data sheet goes to the file, so they are written on the attribution row and cannot be merged with the measurement row (from b2-15); those 10 runs cannot serve as both the samples used for the drift calculation and the verification samples (from b5-09, the leakage convention).
+
+## 4. Figure and interaction
+
+<Figure name="imu-drift-over-window" />
+
+The figure draws 12 lines: Item ① is the resolution unit of the protractor and the statement that the number of the data sheet can only be written as a reconciliation line, 4 items are criteria (Item ② cannot be judged, Items ③④⑤ can be judged), Item ⑥ is the computed row so it has no bar length, Item ⑦ is the average row with no bar length, Item ⑧ is the attribution statement (the bias goes to the idle window and to the temperature condition, the random walk goes to the instrument that read it, the gyro, the number of the data sheet goes to the file), Item ⑨ is the discrete count and the test condition written on separate rows, Item ⑩ is the statement that this page must show 2 items at the same time, Item ⑪ is the scale written as prose and not as a count of pixels (and it states that the row order matches the item order of the caption and that the numbers within an item ascend), Item ⑫ is that the figure carries no number that is not in the caption. 4 items have a bar length, Items ②③④⑤, drawn to scale with the numbers, so marks equal bar length, and the bar lengths are 12, 24, 36, 60. This chapter writes the quantity read before the marks (carried from the convention of this batch), because the 1 mark given by the protractor is bigger than the quantity read, so writing the marks before it would reverse the ascending order of the numbers within an item.
+
+## 5. Hands-on experiment
+
+<HandsOn />
+
+Run 10 runs with a single-direction approach according to the record table: the criterion row writes 10 runs and a single-direction approach, and every row writes the instrument, the quantity read, the marks and the number of runs; the single-direction approach and the temperature condition are written on separate rows (from b2-16). The protractor reads 0.5° (1.0 marks), 1.0° (2.00 marks), 1.5° (3.00 marks) and 2.5° (5.00 marks); write 2.75 on the average row, the number of the data sheet on the judgement line row, the 10 runs on the discrete count row, the single-direction approach on the test condition row, and the drift of 5.0° on the computed row, and none of those rows may have a bar length. Run 1 temperature experiment on purpose: change the temperature condition from ambient to cold and watch how the spread changes, and write the 2 attributions on the attribution row, not in an adjective. When any 1 item does not match, attribute it to some 1 chapter of this stage and write it on the attribution row, not in an adjective. The division on this page is the item that can be judged and the item that cannot be judged, and the direction of approach and the test condition of a criterion cannot be left out.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common traps and troubleshooting
+
+- **treating the number of the data sheet as a criterion**:  it is a number written in a file and no instrument gives it marks, so that row has no bar length (from b2-12).
+
+- **judging a reading of 1.0 marks as a pass**:  the row of the protractor reads 0.5°, which is equal to 1 mark (from b2-06).
+
+- **writing the reconciliation line as a reading**:  it is a document convention and can only be written as a reconciliation line, so that row has no bar length (from b2-08).
+
+- **treating the average 2.75 as a criterion**:  an average only changes the spread and not the width of a step, so the average row has no bar length (from b2-12).
+
+- **writing the count of the 10 idle records on the reading row with a bar length**:  it is a count and no instrument gives it marks (from b4-14, from b2-16).
+
+- **attributing the bias to the random walk**:  it goes to the idle window and to the temperature condition and the reading goes to the instrument that read it, the protractor, so it is written on the attribution row and cannot be merged with the measurement row (from b2-15).
+
+## 8. Sources and licence
+
+See the `citations` in the frontmatter. The figure and the experiment on this page are self-made under CC BY 4.0; external links only jump and summarize, they do not reproduce the source. The content date of that external file is 2017-02-01 and the first upload is 2017-11-19T13:09:28Z, and the licence on the file page is CC BY 4.0.
