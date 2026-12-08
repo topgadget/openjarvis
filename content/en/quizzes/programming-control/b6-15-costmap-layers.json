@@ -1,0 +1,83 @@
+{
+  "lesson": "b6-15-costmap-layers",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why cannot item ② be judged, and why can item ③ be judged?",
+      "options": [
+        "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the tape measure, not from the detection floor (from b4-04)",
+        "the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page (from b2-12): the 100 mm detection floor is computed from the grid (from b4-14)",
+        "the discrete count and the test condition are written on separate rows (from b2-16): the 10 runs are written on the discrete count row (from b4-14)",
+        "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the tape measure, not from the costmap, and the costmap has no registered marks (from b4-04)"
+      ],
+      "answer": 3,
+      "explain": "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the tape measure and the costmap has no registered marks (from b4-04), so item ② cannot be judged and item ③ can be judged.",
+      "focus": "the marks of a criterion come from the instrument that measures it"
+    },
+    {
+      "id": "q2",
+      "question": "Why cannot the row of the tape measure reading 1 mm be judged?",
+      "options": [
+        "being equal to 1 mark is not judged (from b2-06): 1 mm is 1.0 marks (from b4-04)",
+        "the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page (from b2-12): the 100 mm is a number in the file (from b4-04)",
+        "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the tape measure (from b4-04)",
+        "the attribution row cannot be merged with the measurement row (from b2-15): the coverage gap goes to the coverage rule (from b4-04)"
+      ],
+      "answer": 0,
+      "explain": "being equal to 1 mark is not judged (from b2-06): 1 mm is 1.0 marks, so it cannot be judged; the marks come from the tape measure (from b2-10).",
+      "focus": "being equal to 1 mark is not judged"
+    },
+    {
+      "id": "q3",
+      "question": "Why cannot the averages 30.25 and 28.25 be a criterion?",
+      "options": [
+        "the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page (from b2-12): the average row has no bar length, because an average only changes the spread and not the width of a step (from b4-14)",
+        "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the tape measure (from b4-04)",
+        "the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page (from b2-12): 30.25 is computed from 121.00 and 4, and 28.25 from 113.00 and 4 (from b4-14)",
+        "the attribution row cannot be merged with the measurement row (from b2-15): the coverage gap goes to the coverage rule (from b4-04)"
+      ],
+      "answer": 2,
+      "explain": "the computed row has no bar length: 30.25 and 28.25 are computed from the quantities written on this page, and no instrument gives them marks (from b2-12).",
+      "focus": "the computed row has no bar length"
+    },
+    {
+      "id": "q4",
+      "question": "On which row are the 10 runs and the obstacle size written, and why does that row have no bar length?",
+      "options": [
+        "the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page (from b2-12): the average row has no bar length (from b4-14)",
+        "the discrete count and the test condition are written on separate rows (from b2-16): the 10 runs are written on the discrete count row and the obstacle size and the direction of approach on the test condition row, and they do not read marks so they have no reading (from b4-14)",
+        "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the tape measure (from b4-04)",
+        "the attribution row cannot be merged with the measurement row (from b2-15): the coverage gap goes to the coverage rule (from b4-04)"
+      ],
+      "answer": 1,
+      "explain": "the discrete count and the test condition are written on separate rows: the 10 runs are written on the discrete count row and the obstacle size and the direction of approach on the test condition row, and they have no reading so they have no bar length (from b2-16).",
+      "focus": "the discrete count and the test condition are written on separate rows"
+    },
+    {
+      "id": "q5",
+      "question": "Where do the residual between layers and the convention in the file go?",
+      "options": [
+        "the attribution row cannot be merged with the measurement row (from b2-15): the residual between layers goes to the instrument that read it, the tape measure, and the convention goes to the file, so it is written on the attribution row",
+        "the attribution row cannot be merged with the measurement row (from b2-15): both are written on the reading row and can have a bar length (from b2-10)",
+        "the attribution row cannot be merged with the measurement row (from b2-15): both are written on the attribution row and merged with the measurement row (from b4-14)",
+        "the attribution row cannot be merged with the measurement row (from b2-15): the residual between layers goes to the instrument that read it, the tape measure, the convention goes to the file, and the coverage gap goes to the coverage rule"
+      ],
+      "answer": 3,
+      "explain": "the attribution row cannot be merged with the measurement row (from b2-15): the residual between layers goes to the instrument that read it, the tape measure, the convention goes to the file, and the coverage gap goes to the coverage rule.",
+      "focus": "the attribution row cannot be merged with the measurement row"
+    },
+    {
+      "id": "q6",
+      "question": "What is the division on this page?",
+      "options": [
+        "the same page must show 2 items (from batch 13): the computed row has no bar length (from b2-12)",
+        "the same page must show 2 items (from batch 13): the row that can be judged and the row that cannot are 60.00 marks and 1.0 marks (from b2-06)",
+        "the same page must show 2 items (from batch 13): both the row that can be judged and the row that cannot must be there, and the 2 figures each show them (from b2-06)",
+        "the same page must show 2 items (from batch 13): the discrete count and the test condition are written on separate rows (from b4-14)"
+      ],
+      "answer": 2,
+      "explain": "the same page must show 2 items: 1.0 marks cannot be judged and 60.00 marks and 64.00 marks can (from batch 13), and the 2 figures each show them once.",
+      "focus": "the same page must show 2 items"
+    }
+  ]
+}

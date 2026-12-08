@@ -1,0 +1,102 @@
+---
+id: b6-17-recovery-and-failure-classification
+title:
+  zh: "失败分类的 3 条线按卷尺的读数判、不能由时间预算代替；卷尺给 1 mm（承 b4-04 口径），卷尺行读 1 mm（1.0 个格）等于 1 个格不算判得出来，足迹差那行读 14.00 mm（14.00 个格）判得出来、接触边距那行读 26.00 mm（26.00 个格）判得出来、已走段那行读 70.00 mm（70.00 个格）判得出来，时间预算只能写成对账线、没有条长，1 张图 12 行"
+  en: "The 3 Lines of the Failure Classification Are Judged by the Reading of the Tape Measure and Cannot Be Replaced by the Time Budget: the Tape Measure Gives 1 mm (Carried from b4-04), the Row of the Tape Measure Reads 1 mm (1.0 Marks) and Is Equal to 1 Mark So It Is Not Judged, the Row of the Footprint Difference Reads 14.00 mm (14.00 Marks) and Can Be Judged, the Row of the Contact Clearance Reads 26.00 mm (26.00 Marks) and Can Be Judged, the Row of the Segment Walked Reads 70.00 mm (70.00 Marks) and Can Be Judged, and the Time Budget Can Only Be Written as a Reconciliation Line with No Bar Length, and the 1 Figure Draws 12 Lines"
+level: L3
+discipline: integration
+build: b6-navigation
+stage: s5-planning-and-nav2
+prereqs: [b6-16-planner-vs-controller, b6-13-loop-closure]
+media:
+  - name: failure-class-vs-tape-block
+    type: svg
+    src: assets/svg/integration/failure-class-vs-tape-block.svg
+    caption: "Item ①: the tape measure gives 1 mm (carried from the previous batch), the 50 ms control loop budget and the 1000 ms planner budget are the convention in the file and can only be written as a reconciliation line, so that row has no bar length。Item ②: the row of the tape measure reads 1 mm, it is 1.0 marks, and it is equal to 1 mark, so it cannot be judged。Item ③: the row of the footprint difference reads 14.00 mm, it is 14.00 marks, so it can be judged。Item ④: the row of the contact clearance reads 26.00 mm, it is 26.00 marks, so it can be judged。Item ⑤: the row of the segment walked reads 70.00 mm, it is 70.00 marks, so it can be judged。Item ⑥: the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page。Item ⑦: the average row has no bar length and cannot be a criterion, because it only changes the spread and not the width of a step。Item ⑧: the attribution row cannot be merged with the measurement row, the classification residual goes to the instrument that read it, the tape measure, the time budget goes to the file, and the number of retries goes to the instrument that read it, the event counter, so that row has no bar length。Item ⑨: the discrete count and the test condition are written on separate rows, so they have no numbers and no bar length。Item ⑩: this page must show the row that can be judged and the row that cannot be judged at the same time。Item ⑪: the bar length is drawn to scale with the numbers, so marks equal bar length; the row order matches the item order of the caption, and the numbers within an item are written in ascending order。Item ⑫: the figure carries no number that is not in the caption and carries no chapter number。"
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/integration/b6-17-recovery-and-failure-classification.json
+hands_on:
+  materials:
+    - "the tape measure gives 1 mm (from b4-04, from b4-05, it governs the row of the re-measured classification reading); the state machine and the recovery behaviour read the classification they compute themselves and have no registered marks, so that row has no bar length; the same verification point hangs on the tape measure and on the state machine and is written on 2 separate rows (from b2-18), and only the instrument that gives the bar length appears in the caption, so the figure has the row of the tape measure and not the row of the state machine"
+    - "the 50 ms control loop budget, the 1000 ms planner budget and the 500 ms timeout line are numbers in the file and no instrument gives them marks, so they can only be written as a reconciliation line and as a boundary, on the judgement line row with no bar length (from b2-08, from b2-12)"
+    - "a criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row on this page writes 20 runs and a single-direction approach (from b2-16)"
+    - "the record table has 5 fields (marks counted, instrument, the quantity read, the test condition, attribution) and 4 fields for the criterion (instrument, the quantity read, the marks, the number of runs); the discrete count and the test condition are written on separate rows (from b2-16); the 20 runs are a count, so they are written on the discrete count row with no bar length (from b4-14)"
+  steps:
+    - "Write the criterion first: a criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row on this page writes 20 runs and a single-direction approach (from b2-16)."
+    - "The tape measure reads 1 mm, which is 1.0 marks, and it is equal to 1 mark, so it cannot be judged (from b2-06); the 50 ms control loop budget and the 1000 ms planner budget are written on the judgement line row with no bar length (from b2-08)."
+    - "Re-measure the near segment of the same wall for 1 run: the row of the footprint difference reads 14.00 mm, which is 14.00 marks, so it can be judged, and this item belongs to the line of no path can be generated (from b2-10)."
+    - "The row of the contact clearance reads 26.00 mm, which is 26.00 marks, and the row of the segment walked reads 70.00 mm, which is 70.00 marks, so both can be judged (from b2-10); these 3 lines are written on 3 separate rows and cannot be merged into 1 failure rate (from b2-18)."
+    - "Write the 20 runs on the discrete count row, the contact clearance and the direction of approach on the test condition row and the 500 ms timeout line on the judgement line row: those 3 rows have no bar length; the classification residual goes to the instrument that read it, the tape measure, the time budget goes to the file, and the number of retries goes to the instrument that read it, the event counter, so they are written on the attribution row and cannot be merged with the measurement row (from b2-15, from b2-16)."
+    - "The average of the marks of the 4 readings is (1.0 + 14.00 + 26.00 + 70.00) / 4 = 111.00 / 4 = 27.75, written on the average row with no bar length (from b2-12); the acceptance item is 70.00 marks of the row of the segment walked, not the average (from b4-17)."
+  expected: "The row of the tape measure reads 1 mm, which is 1.0 marks (equal to 1 mark, so it cannot be judged); the row of the footprint difference reads 14.00 mm, which is 14.00 marks (can be judged); the row of the contact clearance reads 26.00 mm, which is 26.00 marks (can be judged); the row of the segment walked reads 70.00 mm, which is 70.00 marks (can be judged, and this item is the acceptance item written on the row of the largest point); the average 111.00 / 4 = 27.75 is written on the average row with no bar length (from b2-12). This page must show the row that can be judged and the row that cannot be judged at the same time. The 1 figure draws 12 lines, of which 4 rows have a bar length."
+pitfalls:
+  - "Treating the 500 ms timeout line as a criterion: it is a number in the file and no instrument gives it marks, so that row has no bar length (from b2-12)."
+  - "Treating the failure rate as a criterion: without the denominator and the classification it is not a criterion, so the denominator is written on the discrete count row and the classification on the attribution row (from b4-14, from b2-15)."
+  - "Treating the average 27.75 as a criterion: an average only changes the spread and not the width of a step, so the average row has no bar length (from b2-12)."
+  - "Judging a reading of 1.0 marks as a pass: the row of the tape measure reads 1 mm, which is equal to 1 mark (from b2-06)."
+  - "Writing unlimited retries until success as a pass: the number of retries goes to the instrument that read it, the event counter, so it is written on the attribution row and cannot be merged with the measurement row, and the successful path is not reproducible (from b2-15, from b4-14)."
+  - "Judging 1 bad contact as systematic: in 20 runs, 1 is the spread, written on the discrete count row and the test condition row, and it cannot be merged with the measurement row (from b2-15, from b2-16)."
+citations:
+  - title: "状态机的状态图（Wikimedia Commons 文件页 · Maggyero · 状态与转移各画一条线；状态图本身是文件口径、没有仪器给它格，分类线写在只能写成对账线的那一行，读得的量来自仪器、写在判据行、不能与文件口径合并）"
+    url: https://commons.wikimedia.org/wiki/File:Finite-state_machine_state-diagram.png
+    license: CC BY-SA 4.0
+status: published
+updated: 2026-12-08
+---
+
+## 1. One-sentence concept
+
+Failures must be classified and counted: the row of no path, the row of a path that cannot be walked and the row of a timeout each have its own reading, but the marks of a criterion come only from the instrument that measures it, the tape measure (from b2-10): the row of the footprint difference reads 14.00 mm (14.00 marks) and can be judged, the row of the contact clearance reads 26.00 mm (26.00 marks) and can be judged, the row of the segment walked reads 70.00 mm (70.00 marks) and can be judged, and the row of the tape measure reads 1 mm (1.0 marks, equal to 1 mark, so it cannot be judged). The time budget and the timeout line are the convention in the file, so they can only be written as a reconciliation line, on a row with no bar length. This page must show 2 items at the same time: the row that can be judged and the row that cannot be judged. The 1 figure draws 12 lines.
+
+## 2. Why learn it
+
+Item b2-10 (the marks of a criterion come from the instrument that measures it) is used on the rows of the classification readings: the tape measure gives 1 mm, so 14.00 mm is 14.00 marks, 26.00 mm is 26.00 marks and 70.00 mm is 70.00 marks. Item b2-06 (being equal to 1 mark is not judged) is used on the row of the tape measure: it gives 1 mm, so 1 mm is 1.0 marks, so this item cannot be judged; this also shows that the 500 ms timeout line is 10.00 marks per the convention in the file and has no marks on the tape measure, so it can only be written as a reconciliation line, not as a criterion (from b2-08). Item b2-12 is used on the average 27.75 and the failure rate: both are computed from the quantities written on this page, so those rows have no bar length. Item b2-15 (attribution written on 2 separate rows) is used on "the classification residual goes to the instrument that read it, the tape measure, the time budget goes to the file, and the number of retries goes to the instrument that read it, the event counter". Item b2-16 (the criterion row must state the number of runs) is used on the 20 runs and the single-direction approach (from b4-14). The time accounts of b6-16 are only an attribution here: they give a budget and not marks, so that row has no bar length, and the same verification point hangs on the tape measure and on the state machine and is written on 2 separate rows (from b2-18). The loop correction of b6-13 is only an input here: no instrument gives it marks, so that row has no bar length. The order of rounding is unchanged (multiply first, then round, keep 4 decimal places for the intermediate quantity and show 3): 14.00 / 1 = 14.0000, shown as 14.00; 111.00 / 4 = 27.7500, the intermediate is 27.7500 and the shown value is 27.75; the 20 runs are a count, so they are written on the discrete count row with no bar length. On the tape measure the marks and the quantity read are the same number, and these 2 orders do not break the ascending order of the numbers within an item, so this chapter writes the quantity read before the marks in the house way of this batch (carried from the conventions of this batch).
+
+## 3. Core concepts
+
+**3.1 Failures Must Be Classified and Counted: the 3 Lines Each Have One Reading and Cannot Be Merged Into 1 Failure Rate**
+
+The 3 lines are written on 3 rows and cannot be merged (from b2-18). The marks of a criterion come from the tape measure, so 14.00 mm is 14.00 marks, 26.00 mm is 26.00 marks and 70.00 mm is 70.00 marks, all of which can be judged (from b2-10). Item b2-06 is used on the row of the tape measure: 1 mm is 1.0 marks, equal to 1 mark, so it cannot be judged. The resolution of a criterion must be finer than the quantity being judged (from b2-06): the tape measure gives 1 mm and the quantity being judged is the 70.00 mm of the segment walked, so if the spread of 1 run is coarser than 1 mm this item cannot be judged. The denominator and the classification are each written on 1 row, and those 2 rows have no numbers so they have no bar length (from b4-14).
+
+**3.2 the Time Budget Is a Convention in the File and Not a Criterion: the Criterion Writes the Quantity Read, Not the Budget**
+
+the 50 ms control loop budget, the 1000 ms planner budget and the 500 ms timeout line are conventions in the file and no instrument gives them marks, so that row has no bar length (from b2-08). The criterion is written as the quantity read: the row of the segment walked is 70.00 mm, which is 70.00 marks, written on the row of the largest point as the acceptance item (from b4-17); treating the timeout line as a criterion is treating a convention in the file as a criterion. The average 111.00 / 4 = 27.75 is written on the average row with no bar length (from b2-12), because an average only changes the spread and not the width of a step, and an average does not remove a systematic offset (from the convention of batch 13).
+
+**3.3 the Division Between the Recovery Behaviour and a Failure: 1 Bad Contact Out of 20 Is the Spread, Not a Systematic Fault**
+
+the classification residual goes to the instrument that read it, the tape measure, the time budget goes to the file, and the number of retries goes to the instrument that read it, the event counter (from the classification convention of b4-14), so they are written on the attribution row and cannot be merged with the measurement row (from b2-15). Each recovery behaviour has its own 1 reading, and running a recovery is not the same as it being effective (from b2-16). The 20 runs are written on the discrete count row, the contact clearance and the direction of approach on the test condition row and the 500 ms timeout line on the judgement line row, and those 3 rows have no bar length (from b2-16, from b4-14); the record of the failed path must be kept and not only the 1 successful path (from the failure record convention of b6-03). Unlimited retries until success is erasing the classification, and the successful path is not reproducible (from the retry storm protection of b4-14).
+
+## 4. Figure and interaction
+
+<Figure name="failure-class-vs-tape-block" />
+
+The figure draws 12 lines: Item ① is the resolution unit of tape measure and the statement that the number in the file can only be written as a reconciliation line, 4 items are criteria (Item ② cannot be judged, Items ③④⑤ can be judged), Item ⑥ is the computed row so it has no bar length, Item ⑦ is the average row with no bar length, Item ⑧ is the attribution statement (the classification residual goes to the instrument that read it, the tape measure, the time budget goes to the file, and the number of retries goes to the instrument that read it, the event counter), Item ⑨ is the discrete count and the test condition written on separate rows, Item ⑩ is the statement that this page must show 2 items at the same time, Item ⑪ is the scale written as prose and not as a count of pixels (and it states that the row order matches the item order of the caption and that the numbers within an item ascend in the order they appear in the text), Item ⑫ is that the figure carries no number that is not in the caption. 4 items have a bar length, Items ②③④⑤, drawn to scale with the numbers, so marks equal bar length, and the bar lengths are 12, 168, 312, 840. This chapter follows the unified order of this batch and writes the quantity read before the marks (carried from the convention of this batch), so the parentheses of Items ②③④⑤ contain the quantity read and the marks come after, because the marks of tape measure are the same number as the quantity read.
+
+## 5. The hands-on test
+
+<HandsOn />
+
+Run 20 runs with a single-direction approach according to the record table: the criterion row writes 20 runs and the single-direction approach. Create the 3 classes of failure with 1 failure each in the same test field, re-measure the footprint difference, the contact clearance and the segment walked with the tape measure run by run, and write on each row the instrument, the quantity read, the marks and the number of runs. Write the 20 runs on the discrete count row, the contact clearance and the direction of approach on the test condition row and the timeout line on the judgement line row: those 3 rows have no bar length. If any 1 item does not match, attribute it to 1 chapter of this stage, written on the attribution row, not in an adjective. This page must show "the row that can be judged" and "the row that cannot be judged" at the same time - this contrast is the criterion of this chapter, and the direction of approach in the criterion cannot be omitted.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common pitfalls and troubleshooting
+
+- **Treating the 500 ms timeout line as a criterion**:  it is a number in the file and no instrument gives it marks, so that row has no bar length (from b2-12).
+
+- **Treating the failure rate as a criterion**:  without the denominator and the classification it is not a criterion, so the denominator is written on the discrete count row and the classification on the attribution row (from b4-14, from b2-15).
+
+- **Treating the average 27.75 as a criterion**:  an average only changes the spread and not the width of a step, so the average row has no bar length (from b2-12).
+
+- **Judging a reading of 1.0 marks as a pass**:  the row of the tape measure reads 1 mm, which is equal to 1 mark (from b2-06).
+
+- **Writing unlimited retries until success as a pass**:  the number of retries goes to the instrument that read it, the event counter, so it is written on the attribution row and cannot be merged with the measurement row, and the successful path is not reproducible (from b2-15, from b4-14).
+
+- **Judging 1 bad contact as systematic**:  in 20 runs, 1 is the spread, written on the discrete count row and the test condition row, and it cannot be merged with the measurement row (from b2-15, from b2-16).
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figures and the test on this page are self-made under CC BY 4.0; an external link is only a jump and a summary, and the original text is not reproduced. The content date of that external file is 2020-02-03 and the first upload is 2020-02-04T08:32:09Z, and the licence per the file page is CC BY-SA 4.0.

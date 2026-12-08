@@ -1,0 +1,83 @@
+{
+  "lesson": "b6-17-recovery-and-failure-classification",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why cannot item ② be judged, and why can item ③ be judged?",
+      "options": [
+        "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the tape measure, not from the timeout line (from b4-04)",
+        "the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page (from b2-12): the 500 ms timeout line is computed from the time budget (from b4-14)",
+        "the discrete count and the test condition are written on separate rows (from b2-16): the 20 runs are written on the discrete count row (from b4-14)",
+        "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the tape measure, not from the state machine, and the state machine has no registered marks (from b4-04)"
+      ],
+      "answer": 3,
+      "explain": "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the tape measure and the state machine has no registered marks (from b4-04), so item ② cannot be judged and item ③ can be judged.",
+      "focus": "the marks of a criterion come from the instrument that measures it"
+    },
+    {
+      "id": "q2",
+      "question": "Why cannot the row of the tape measure reading 1 mm be judged?",
+      "options": [
+        "the attribution row cannot be merged with the measurement row (from b2-15): the classification residual goes to the instrument that read it, the tape measure (from b4-04)",
+        "the discrete count and the test condition are written on separate rows (from b2-16): the 20 runs are written on the discrete count row (from b4-14)",
+        "being equal to 1 mark is not judged (from b2-06): 1 mm is 1.0 marks (from b4-04)",
+        "the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page (from b2-12): the 500 ms is a number in the file (from b4-04)"
+      ],
+      "answer": 2,
+      "explain": "being equal to 1 mark is not judged (from b2-06): 1 mm is 1.0 marks, so it cannot be judged; the marks come from the tape measure (from b2-10).",
+      "focus": "being equal to 1 mark is not judged"
+    },
+    {
+      "id": "q3",
+      "question": "Why cannot the average 27.75 and the failure rate be a criterion?",
+      "options": [
+        "the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page (from b2-12): 27.75 is computed from 111.00 and 4, and the failure rate from the denominator (from b4-14)",
+        "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the tape measure (from b4-04)",
+        "the discrete count and the test condition are written on separate rows (from b2-16): the 20 runs are written on the discrete count row (from b4-14)",
+        "the attribution row cannot be merged with the measurement row (from b2-15): the time budget goes to the file and the number of retries goes to the instrument that read it, the event counter (from b4-14)"
+      ],
+      "answer": 0,
+      "explain": "the computed row has no bar length: 27.75 and the failure rate are computed from the quantities written on this page, and no instrument gives them marks (from b2-12).",
+      "focus": "the computed row has no bar length"
+    },
+    {
+      "id": "q4",
+      "question": "On which row are the 20 runs and the contact clearance written, and why does that row have no bar length?",
+      "options": [
+        "the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page (from b2-12): the average row has no bar length (from b4-14)",
+        "the discrete count and the test condition are written on separate rows (from b2-16): the 20 runs are written on the discrete count row and the contact clearance and the direction of approach on the test condition row, and they do not read marks so they have no reading (from b4-14)",
+        "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the tape measure (from b4-04)",
+        "the attribution row cannot be merged with the measurement row (from b2-15): the classification residual goes to the instrument that read it, the tape measure (from b4-04)"
+      ],
+      "answer": 1,
+      "explain": "the discrete count and the test condition are written on separate rows: the 20 runs are written on the discrete count row and the contact clearance and the direction of approach on the test condition row, and they have no reading so they have no bar length (from b2-16).",
+      "focus": "the discrete count and the test condition are written on separate rows"
+    },
+    {
+      "id": "q5",
+      "question": "Where do the classification residual, the time budget and the number of retries go?",
+      "options": [
+        "the attribution row cannot be merged with the measurement row (from b2-15): the classification residual goes to the instrument that read it, the tape measure, and the time budget goes to the file, so it is written on the attribution row",
+        "the attribution row cannot be merged with the measurement row (from b2-15): both are written on the reading row and can have a bar length (from b2-10)",
+        "the attribution row cannot be merged with the measurement row (from b2-15): both are written on the attribution row and merged with the measurement row (from b4-14)",
+        "the attribution row cannot be merged with the measurement row (from b2-15): the classification residual goes to the instrument that read it, the tape measure, the time budget goes to the file, and the number of retries goes to the instrument that read it, the event counter"
+      ],
+      "answer": 3,
+      "explain": "the attribution row cannot be merged with the measurement row (from b2-15): the classification residual goes to the instrument that read it, the tape measure, the time budget goes to the file, and the number of retries goes to the instrument that read it, the event counter.",
+      "focus": "the attribution row cannot be merged with the measurement row"
+    },
+    {
+      "id": "q6",
+      "question": "What is the division on this page?",
+      "options": [
+        "the same page must show 2 items (from batch 13): the computed row has no bar length (from b2-12)",
+        "the same page must show 2 items (from batch 13): the discrete count and the test condition are written on separate rows (from b4-14)",
+        "the same page must show 2 items (from batch 13): the row that can be judged and the row that cannot are 70.00 marks and 1.0 marks (from b2-06)",
+        "the same page must show 2 items (from batch 13): the attribution row cannot be merged with the measurement row (from b2-15)"
+      ],
+      "answer": 2,
+      "explain": "the same page must show 2 items: 1.0 marks cannot be judged and 70.00 marks can (from batch 13), and the 2 items appear on the 1 figure at the same time.",
+      "focus": "the same page must show 2 items"
+    }
+  ]
+}

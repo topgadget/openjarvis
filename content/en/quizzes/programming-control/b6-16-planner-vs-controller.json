@@ -1,0 +1,83 @@
+{
+  "lesson": "b6-16-planner-vs-controller",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why cannot item ② be judged, and why can item ③ be judged?",
+      "options": [
+        "the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page (from b2-12): the 1000 cycles are computed from 1 Hz (from b4-14)",
+        "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the timestamp log, not from the target frame rate (from b5-11)",
+        "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the timestamp log, not from the period computed by the planner, and the planner has no registered marks (from b5-11)",
+        "the discrete count and the test condition are written on separate rows (from b2-16): the 10 runs are written on the discrete count row (from b4-14)"
+      ],
+      "answer": 2,
+      "explain": "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the timestamp log and the planner has no registered marks (from b5-11), so item ② cannot be judged and item ③ can be judged.",
+      "focus": "the marks of a criterion come from the instrument that measures it"
+    },
+    {
+      "id": "q2",
+      "question": "Why cannot the row of the timestamp log reading 1 ms be judged?",
+      "options": [
+        "the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page (from b2-12): the 20 Hz is a number in the file (from b5-11)",
+        "being equal to 1 mark is not judged (from b2-06): 1 ms is 1.0 marks (from b5-11)",
+        "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the timestamp log (from b5-11)",
+        "the attribution row cannot be merged with the measurement row (from b2-15): the jitter goes to the event counter (from b4-14)"
+      ],
+      "answer": 1,
+      "explain": "being equal to 1 mark is not judged (from b2-06): 1 ms is 1.0 marks, so it cannot be judged; the marks come from the timestamp log (from b2-10).",
+      "focus": "being equal to 1 mark is not judged"
+    },
+    {
+      "id": "q3",
+      "question": "Why cannot the average 29.75 be a criterion?",
+      "options": [
+        "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the timestamp log (from b5-11)",
+        "the discrete count and the test condition are written on separate rows (from b2-16): the 10 runs are written on the discrete count row (from b4-14)",
+        "the attribution row cannot be merged with the measurement row (from b2-15): the execution residual goes to the instrument that read it, the timestamp log (from b5-11)",
+        "the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page (from b2-12): 29.75 is computed from 119.00 and 4, and an average only changes the spread and not the width of a step (from b4-14)"
+      ],
+      "answer": 3,
+      "explain": "the computed row has no bar length: 29.75 is computed from the quantities written on this page, and no instrument gives them marks (from b2-12).",
+      "focus": "the computed row has no bar length"
+    },
+    {
+      "id": "q4",
+      "question": "On which row are the 1000 cycles and the jitter written, and why does that row have no bar length?",
+      "options": [
+        "the discrete count and the test condition are written on separate rows (from b2-16): the 1000 cycles are written on the discrete count row and the jitter and the thread priority on the test condition row, and they do not read marks so they have no reading (from b4-14)",
+        "the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page (from b2-12): the average row has no bar length (from b4-14)",
+        "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the timestamp log (from b5-11)",
+        "the attribution row cannot be merged with the measurement row (from b2-15): the execution residual goes to the instrument that read it, the timestamp log (from b5-11)"
+      ],
+      "answer": 0,
+      "explain": "the discrete count and the test condition are written on separate rows: the 1000 cycles are written on the discrete count row and the jitter and the thread priority on the test condition row, and they have no reading so they have no bar length (from b2-16).",
+      "focus": "the discrete count and the test condition are written on separate rows"
+    },
+    {
+      "id": "q5",
+      "question": "Where do the execution residual, the period budget and the jitter go?",
+      "options": [
+        "the attribution row cannot be merged with the measurement row (from b2-15): both are written on the reading row and can have a bar length (from b2-10)",
+        "the attribution row cannot be merged with the measurement row (from b2-15): the execution residual goes to the instrument that read it, the timestamp log, and the period budget goes to the file, so it is written on the attribution row",
+        "the attribution row cannot be merged with the measurement row (from b2-15): the execution residual goes to the instrument that read it, the timestamp log, the period budget goes to the file, and the jitter goes to the instrument that read it, the event counter",
+        "the attribution row cannot be merged with the measurement row (from b2-15): both are written on the attribution row and merged with the measurement row (from b4-14)"
+      ],
+      "answer": 2,
+      "explain": "the attribution row cannot be merged with the measurement row (from b2-15): the execution residual goes to the instrument that read it, the timestamp log, the period budget goes to the file, and the jitter goes to the instrument that read it, the event counter.",
+      "focus": "the attribution row cannot be merged with the measurement row"
+    },
+    {
+      "id": "q6",
+      "question": "What is the division on this page?",
+      "options": [
+        "the same page must show 2 items (from batch 13): the computed row has no bar length (from b2-12)",
+        "the same page must show 2 items (from batch 13): the row that can be judged and the row that cannot are 70.00 marks and 1.0 marks (from b2-06)",
+        "the same page must show 2 items (from batch 13): the discrete count and the test condition are written on separate rows (from b4-14)",
+        "the same page must show 2 items (from batch 13): the attribution row cannot be merged with the measurement row (from b2-15)"
+      ],
+      "answer": 1,
+      "explain": "the same page must show 2 items: 1.0 marks on the row of the timestamp log cannot be judged and 70.00 marks of the row of the slowest bucket can (from batch 13), and the 2 items appear on the 1 figure at the same time.",
+      "focus": "the same page must show 2 items"
+    }
+  ]
+}

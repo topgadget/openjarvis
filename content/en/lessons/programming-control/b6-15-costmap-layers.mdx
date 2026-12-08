@@ -1,0 +1,112 @@
+---
+id: b6-15-costmap-layers
+title:
+  zh: "代价地图的 3 层按卷尺的读数判、不能由文件口径代替；卷尺给 1 mm（承 b4-04 口径），卷尺行读 1 mm（1.0 个格）等于 1 个格不算判得出来，静态层那行读 20.00 mm（20.00 个格）判得出来、障碍层那行读 40.00 mm（40.00 个格）判得出来、膨胀层那行读 60.00 mm（60.00 个格）判得出来，网格与膨胀半径只能写成对账线、没有条长，2 张图各 12 行"
+  en: "The 3 Layers of the Costmap Are Judged by the Reading of the Tape Measure and Cannot Be Replaced by the Convention in the File: the Tape Measure Gives 1 mm (Carried from b4-04), the Row of the Tape Measure Reads 1 mm (1.0 Marks) and Is Equal to 1 Mark So It Is Not Judged, the Row of the Static Layer Reads 20.00 mm (20.00 Marks) and Can Be Judged, the Row of the Obstacle Layer Reads 40.00 mm (40.00 Marks) and Can Be Judged, the Row of the Inflation Layer Reads 60.00 mm (60.00 Marks) and Can Be Judged, and the Grid and the Inflation Radius Can Only Be Written as a Reconciliation Line with No Bar Length, and the 2 Figures Draw 12 Lines Each"
+level: L3
+discipline: programming-control
+build: b6-navigation
+stage: s5-planning-and-nav2
+prereqs: [b6-12-scan-matching, b6-14-map-accuracy-check]
+media:
+  - name: costmap-layers-vs-tape-block
+    type: svg
+    src: assets/svg/programming-control/costmap-layers-vs-tape-block.svg
+    caption: "Item ①: the tape measure gives 1 mm (carried from the previous batch), the 50 mm grid and the 200 mm inflation radius are the convention in the file and can only be written as a reconciliation line, so that row has no bar length。Item ②: the row of the tape measure reads 1 mm, it is 1.0 marks, and it is equal to 1 mark, so it cannot be judged。Item ③: the row of the static layer reads 20.00 mm, it is 20.00 marks, so it can be judged。Item ④: the row of the obstacle layer reads 40.00 mm, it is 40.00 marks, so it can be judged。Item ⑤: the row of the inflation layer reads 60.00 mm, it is 60.00 marks, so it can be judged。Item ⑥: the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page。Item ⑦: the average row has no bar length and cannot be a criterion, because it only changes the spread and not the width of a step。Item ⑧: the attribution row cannot be merged with the measurement row, the residual between layers goes to the instrument that read it, the tape measure, the convention goes to the file, and the coverage gap goes to the coverage rule, so that row has no bar length。Item ⑨: the discrete count and the test condition are written on separate rows, so they have no numbers and no bar length。Item ⑩: this page must show the row that can be judged and the row that cannot be judged at the same time。Item ⑪: the bar length is drawn to scale with the numbers, so marks equal bar length; the row order matches the item order of the caption, and the numbers within an item are written in ascending order。Item ⑫: the figure carries no number that is not in the caption and carries no chapter number。"
+    source: self-made
+    license: CC BY 4.0
+  - name: min-obstacle-size-vs-tape-cell
+    type: svg
+    src: assets/svg/programming-control/min-obstacle-size-vs-tape-cell.svg
+    caption: "Item ①: the tape measure gives 1 mm (carried from the previous batch), the 50 mm grid and the 100 mm detection floor are the convention in the file and can only be written as a reconciliation line, so that row has no bar length。Item ②: the row of the tape measure reads 1 mm, it is 1.0 marks, and it is equal to 1 mark, so it cannot be judged。Item ③: the row of the small obstacle reads 16.00 mm, it is 16.00 marks, so it can be judged。Item ④: the row of the middle obstacle reads 32.00 mm, it is 32.00 marks, so it can be judged。Item ⑤: the row of the large obstacle reads 64.00 mm, it is 64.00 marks, so it can be judged。Item ⑥: the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page。Item ⑦: the average row has no bar length and cannot be a criterion, because it only changes the spread and not the width of a step。Item ⑧: the attribution row cannot be merged with the measurement row, the missed detection goes to the coverage rule, the false positive goes to the inflation convention in the file, and the re-measured residual goes to the instrument that read it, the tape measure, so that row has no bar length。Item ⑨: the discrete count and the test condition are written on separate rows, so they have no numbers and no bar length。Item ⑩: this page must show the row that can be judged and the row that cannot be judged at the same time。Item ⑪: the bar length is drawn to scale with the numbers, so marks equal bar length; the row order matches the item order of the caption, and the numbers within an item are written in ascending order。Item ⑫: the figure carries no number that is not in the caption and carries no chapter number。"
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/programming-control/b6-15-costmap-layers.json
+hands_on:
+  materials:
+    - "the tape measure gives 1 mm (from b4-04, from b4-05, it governs the row of the re-measured layer boundary); the costmap reads the cells it computes itself and has no registered marks, so the row of the costmap has no bar length; the same verification point hangs on the tape measure and on the costmap and is written on 2 separate rows (from b2-18), and only the instrument that gives the bar length appears in the caption, so the figure has the row of the tape measure and not the row of the costmap"
+    - "the 50 mm grid, the 200 mm inflation radius and the 100 mm detection floor are numbers in the file and no instrument gives them marks, so they can only be written as a reconciliation line and as a boundary, on the judgement line row with no bar length (from b2-08, from b2-12)"
+    - "a criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row on this page writes 10 runs and a single-direction approach (from b2-16)"
+    - "the record table has 5 fields (marks counted, instrument, the quantity read, the test condition, attribution) and 4 fields for the criterion (instrument, the quantity read, the marks, the number of runs); the discrete count and the test condition are written on separate rows (from b2-16); the 25 points are a count, so they are written on the discrete count row with no bar length (from b4-14)"
+  steps:
+    - "Write the criterion first: a criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row on this page writes 10 runs and a single-direction approach (from b2-16)."
+    - "The tape measure reads 1 mm, which is 1.0 marks, and it is equal to 1 mark, so it cannot be judged (from b2-06); the 50 mm grid and the 200 mm inflation radius are written on the judgement line row with no bar length (from b2-08)."
+    - "Re-measure the near segment of the same wall for 1 run: the row of the static layer reads 20.00 mm, which is 20.00 marks, so it can be judged (from b2-10)."
+    - "The row of the obstacle layer reads 40.00 mm, which is 40.00 marks, and the row of the inflation layer reads 60.00 mm, which is 60.00 marks, so both can be judged (from b2-10); the 4 rows of the other figure are read by the same instrument: 16.00, 32.00 and 64.00 marks can be judged and 1.0 mark cannot (from b2-10)."
+    - "Write the 10 runs on the discrete count row, the obstacle size and the direction of approach on the test condition row and the 100 mm detection floor on the judgement line row: those 3 rows have no bar length; the residual between layers goes to the instrument that read it, the tape measure, the convention goes to the file and the coverage gap goes to the coverage rule, so they are written on the attribution row and cannot be merged with the measurement row (from b2-15, from b2-16)."
+    - "Take the 2 figures and the 4 readings of each and average their marks on 2 rows: (1.0 + 20.00 + 40.00 + 60.00) / 4 = 121.00 / 4 = 30.25 and (1.0 + 16.00 + 32.00 + 64.00) / 4 = 113.00 / 4 = 28.25, on the average row with no bar length (from b2-12); the acceptance items are 60.00 marks of the row of the inflation layer and 64.00 marks of the row of the large obstacle, not the averages (from b4-17)."
+  expected: "The row of the tape measure reads 1 mm, which is 1.0 marks (equal to 1 mark, so it cannot be judged); the row of the static layer reads 20.00 mm, which is 20.00 marks (can be judged); the row of the obstacle layer reads 40.00 mm, which is 40.00 marks (can be judged); the row of the inflation layer reads 60.00 mm, which is 60.00 marks (can be judged, and this item is the acceptance item written on the row of the largest point); the row of the small obstacle reads 16.00 mm, which is 16.00 marks (can be judged); the averages 121.00 / 4 = 30.25 and 113.00 / 4 = 28.25 are written on the average row with no bar length (from b2-12). This page must show the row that can be judged and the row that cannot be judged at the same time. The 2 figures draw 12 lines each, of which 4 rows have a bar length."
+pitfalls:
+  - "Treating the 100 mm detection floor as a criterion: it is a number in the file and no instrument gives it marks, so that row has no bar length (from b2-12)."
+  - "Treating the inflation radius as a safety distance: inflation is a cost and not a collision, and the criterion writes the cost that can be walked, not how far the obstacle is (from b2-08)."
+  - "Treating the averages 30.25 and 28.25 as a criterion: an average only changes the spread and not the width of a step, so the average row has no bar length (from b2-12)."
+  - "Judging a reading of 1.0 marks as a pass: the row of the tape measure reads 1 mm, which is equal to 1 mark (from b2-06)."
+  - "Treating the nominal body size as the footprint: the harness and the brackets change the outer radius on the real machine, so it is written on the attribution row and cannot be merged with the statement in the file (from b2-15, from b6-05)."
+  - "Judging 1 missed detection as a fault: in 10 runs, 1 is the spread, written on the discrete count row and the test condition row, and it cannot be merged with the measurement row (from b2-15, from b2-16)."
+citations:
+  - title: "代价地图的分层（Wikimedia Commons 文件页 · Taiki Shuttle · 分层代价地图的静态层、障碍层与膨胀层——层边界写在仪器行、网格与膨胀半径是文件口径、写在只能写成对账线的那一行）"
+    url: https://commons.wikimedia.org/wiki/File:Layered_Costmap.png
+    license: CC BY 4.0
+status: published
+updated: 2026-12-08
+---
+
+## 1. One-sentence concept
+
+The costmap computes 3 layers separately: the grid, the inflation and the footprint. Each of the 3 layers has its own number, but the marks of a criterion come only from the instrument that measures it, the tape measure (from b2-10): the row of the static layer reads 20.00 mm (20.00 marks) and can be judged, the row of the obstacle layer reads 40.00 mm (40.00 marks) and can be judged, the row of the inflation layer reads 60.00 mm (60.00 marks) and can be judged, and the row of the tape measure reads 1 mm (1.0 marks, equal to 1 mark, so it cannot be judged). The detection floor and the grid are the convention in the file, so they can only be written as a reconciliation line, on a row with no bar length. This page must show 2 items at the same time: the row that can be judged and the row that cannot. The 2 figures draw 12 lines each.
+
+## 2. Why learn it
+
+Item b2-10 (the marks of a criterion come from the instrument that measures it) is used on the row of the layer boundary: the tape measure gives 1 mm, so 20.00 mm is 20.00 marks, 40.00 mm is 40.00 marks and 60.00 mm is 60.00 marks; on the other figure the same instrument reads 3 blocks of obstacle, 16.00 mm is 16.00 marks, 32.00 mm is 32.00 marks and 64.00 mm is 64.00 marks. Item b2-06 (being equal to 1 mark is not judged) is used on the row of the tape measure: it gives 1 mm, so 1 mm is 1.0 marks, so this item cannot be judged; this also shows that the detection floor is exactly 100.00 marks on the tape measure, and it can only be written as a reconciliation line, not as a criterion (from b2-08). Item b2-12 is used on the averages 30.25 and 28.25: both are computed from the quantities written on this page, so those rows have no bar length. Item b2-15 (attribution written on 2 separate rows) is used on "the residual between layers goes to the instrument that read it, the tape measure, the convention goes to the file, and the coverage gap goes to the coverage rule". Item b2-16 (the criterion row must state the number of runs) is used on the 10 runs and the single-direction approach (from b4-14). The scan matching of b6-12 is only an input here: it gives a fitted quantity with no registered marks, so that row has no bar length, and the same verification point hangs on the tape measure and on the costmap and is written on 2 separate rows (from b2-18). In b6-14 the judgement line is 50 mm and it is the boundary of a whole known room, and no instrument gives it marks, so it is written on the judgement line row with no bar length. The order of rounding is unchanged (multiply first, then round, keep 4 decimal places for the intermediate quantity and show 3): 20.00 / 1 = 20.0000, shown as 20.00; 121.00 / 4 = 30.2500, the intermediate is 30.2500 and the shown value is 30.25; 113.00 / 4 = 28.2500, the intermediate is 28.2500 and the shown value is 28.25. On the tape measure the marks and the quantity read are the same number, and these 2 orders do not break the ascending order of the numbers within an item, so this chapter writes the quantity read before the marks in the house way of this batch (carried from the conventions of this batch).
+
+## 3. Core concepts
+
+**3.1 The Grid Decides the Smallest Detectable Obstacle: a Feature Smaller Than 1 Mark Is Not "Judged Poorly" but "Cannot Be Judged"**
+
+The grid is 50 mm and the detection floor is 2 marks, computed from the quantities written on this page (from b2-12), so that row has no bar length; the marks of a criterion come from the tape measure, so 16.00 mm is 16.00 marks, 32.00 mm is 32.00 marks and 64.00 mm is 64.00 marks, all of which can be judged (from b2-10). Item b2-06 is used on the row of the tape measure: 1 mm is 1.0 marks, equal to 1 mark, so it cannot be judged. The resolution of a criterion must be finer than the quantity being judged (from b2-06): the 20 mm of the lidar is finer than the 50 mm of the grid, so the bottleneck is on the map side and not on the lidar side, and the bottleneck is a convention in the file with no instrument giving it marks.
+
+**3.2 Inflation Is a Cost and Not a Collision: the Criterion Writes the Cost That Can Be Walked, Not the Distance to an Obstacle**
+
+The inflation radius of 200 mm is a convention in the file and no instrument gives it marks, so that row has no bar length (from b2-08). The criterion is written as the cost that can be walked: inside the inflated area the robot can still pass, but the cost rises; treating the inflation radius as a safety distance is treating a convention in the file as a criterion. Item ③ and item ④ write 2 readings of the same instrument on the same wall, not the formula of 2 layers (from b2-10). The average 121.00 / 4 = 30.25 is written on the average row with no bar length (from b2-12), and the acceptance item is 60.00 marks of the row of the inflation layer, not the average (from b4-17).
+
+**3.3 The Footprint Reconciled With the Real Machine: the Statement in the File Cannot Be Merged With the Quantity Read**
+
+The footprint in the file is a statement, written on the attribution row, and it cannot be merged with the measurement row (from b2-15). The same verification point hangs on the tape measure and on the costmap and is written on 2 separate rows (from b2-18), and only the instrument that gives the bar length appears in the caption, so the figure has the row of the tape measure and not the row of the costmap. The 10 runs are written on the discrete count row, the obstacle size and the direction of approach on the test condition row, and those 2 rows have no bar length (from b2-16, from b4-14); the 25 points are a count, so they are written on the discrete count row with no bar length (from b4-14). Those 25 points cannot both take part in the computation of the layer boundary and serve as the validation sample (from the leakage rule of b5-09).
+
+## 4. Figure and interaction
+
+<Figure name="costmap-layers-vs-tape-block" />
+
+The first figure draws 12 lines: Item ① is the resolution unit of tape measure and the statement that the number in the file can only be written as a reconciliation line, 4 items are criteria (Item ② cannot be judged, Items ③④⑤ can be judged), Item ⑥ is the computed row so it has no bar length, Item ⑦ is the average row with no bar length, Item ⑧ is the attribution statement (the residual between layers goes to the instrument that read it, the tape measure, the convention goes to the file, and the coverage gap goes to the coverage rule), Item ⑨ is the discrete count and the test condition written on separate rows, Item ⑩ is the statement that this page must show 2 items at the same time, Item ⑪ is the scale written as prose and not as a count of pixels (and it states that the row order matches the item order of the caption and that the numbers within an item ascend in the order they appear in the text), Item ⑫ is that the figure carries no number that is not in the caption. 4 items have a bar length, Items ②③④⑤, drawn to scale with the numbers, so marks equal bar length, and the bar lengths are 12, 240, 480, 720. This chapter follows the unified order of this batch and writes the quantity read before the marks (carried from the convention of this batch), so the parentheses of Items ②③④⑤ contain the quantity read and the marks come after, because the marks of tape measure are the same number as the quantity read.
+
+<Figure name="min-obstacle-size-vs-tape-cell" />
+
+The second figure draws 12 lines: Item ① is the resolution unit of tape measure and the statement that the number in the file can only be written as a reconciliation line, 4 items are criteria (Item ② cannot be judged, Items ③④⑤ can be judged), Item ⑥ is the computed row so it has no bar length, Item ⑦ is the average row with no bar length, Item ⑧ is the attribution statement (the missed detection goes to the coverage rule, the false positive goes to the inflation convention in the file, and the re-measured residual goes to the instrument that read it, the tape measure), Item ⑨ is the discrete count and the test condition written on separate rows, Item ⑩ is the statement that this page must show 2 items at the same time, Item ⑪ is the scale written as prose and not as a count of pixels (and it states that the row order matches the item order of the caption and that the numbers within an item ascend in the order they appear in the text), Item ⑫ is that the figure carries no number that is not in the caption. 4 items have a bar length, Items ②③④⑤, drawn to scale with the numbers, so marks equal bar length, and the bar lengths are 12, 192, 384, 768. This chapter follows the unified order of this batch and writes the quantity read before the marks (carried from the convention of this batch), so the parentheses of Items ②③④⑤ contain the quantity read and the marks come after, because the marks of tape measure are the same number as the quantity read.
+
+## 5. The hands-on test
+
+<HandsOn />
+
+Run 10 runs with a single-direction approach according to the record table: the criterion row writes 10 runs and the single-direction approach. Place 3 blocks of obstacle at 16.00 mm, 32.00 mm and 64.00 mm in the same field, re-measure the layer boundary with the tape measure run by run, and write on each row the instrument, the quantity read, the marks and the number of runs. Write the 10 runs on the discrete count row, the obstacle size and the direction of approach on the test condition row and the detection floor on the judgement line row: those 3 rows have no bar length. If any 1 item does not match, attribute it to 1 chapter of this stage, written on the attribution row, not in an adjective. This page must show "the row that can be judged" and "the row that cannot be judged" at the same time - this contrast is the criterion of this chapter, and the direction of approach in the criterion cannot be omitted.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common pitfalls and troubleshooting
+
+- **Treating the 100 mm detection floor as a criterion**:  it is a number in the file and no instrument gives it marks, so that row has no bar length (from b2-12).
+
+- **Treating the inflation radius as a safety distance**:  inflation is a cost and not a collision, and the criterion writes the cost that can be walked, not how far the obstacle is (from b2-08).
+
+- **Treating the averages 30.25 and 28.25 as a criterion**:  an average only changes the spread and not the width of a step, so the average row has no bar length (from b2-12).
+
+- **Judging a reading of 1.0 marks as a pass**:  the row of the tape measure reads 1 mm, which is equal to 1 mark (from b2-06).
+
+- **Treating the nominal body size as the footprint**:  the harness and the brackets change the outer radius on the real machine, so it is written on the attribution row and cannot be merged with the statement in the file (from b2-15, from b6-05).
+
+- **Judging 1 missed detection as a fault**:  in 10 runs, 1 is the spread, written on the discrete count row and the test condition row, and it cannot be merged with the measurement row (from b2-15, from b2-16).
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figures and the test on this page are self-made under CC BY 4.0; an external link is only a jump and a summary, and the original text is not reproduced. The content date of that external file is 2024-07-11 and the first upload is 2024-07-11T09:03:36Z, and the licence per the file page is CC BY 4.0.
