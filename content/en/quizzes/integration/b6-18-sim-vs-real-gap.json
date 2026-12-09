@@ -1,0 +1,83 @@
+{
+  "lesson": "b6-18-sim-vs-real-gap",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why cannot item ② be judged, and why can item ③ be judged?",
+      "options": [
+        "the computed row has no bar length (from b2-12): the average row has no bar length (from b4-14)",
+        "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the tape measure, not from the ideal contact of the simulator (from b4-04)",
+        "the discrete count and the test condition are written on separate rows (from b2-16): the 10 runs are written on the discrete count row (from b4-14)",
+        "the attribution row cannot be merged with the measurement row (from b2-15): the unattributed part is written on the attribution row (from b4-14)"
+      ],
+      "answer": 1,
+      "explain": "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the tape measure and the simulator has no registered marks (from b4-04), so item ② cannot be judged and item ③ can be judged.",
+      "focus": "the marks of a criterion come from the instrument that measures it"
+    },
+    {
+      "id": "q2",
+      "question": "Why cannot the row of the tape measure reading 1 mm be judged?",
+      "options": [
+        "the attribution row cannot be merged with the measurement row (from b2-15): the friction gap goes to the instrument that read it, the tape measure (from b4-04)",
+        "the computed row has no bar length (from b2-12): the simulator parameters are computed in the file (from b4-14)",
+        "the discrete count and the test condition are written on separate rows (from b2-16): the 10 runs are written on the discrete count row (from b4-14)",
+        "being equal to 1 mark is not judged (from b2-06): 1 mm is 1.0 marks (from b4-04)"
+      ],
+      "answer": 3,
+      "explain": "being equal to 1 mark is not judged (from b2-06): 1 mm is 1.0 marks, so it cannot be judged; the marks come from the tape measure (from b2-10).",
+      "focus": "being equal to 1 mark is not judged"
+    },
+    {
+      "id": "q3",
+      "question": "Why cannot the average 26.25 and 12.75 be a criterion?",
+      "options": [
+        "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the tape measure (from b4-04)",
+        "the same page must show 2 items (from batch 13): item ② cannot be judged (from b4-14)",
+        "the computed row has no bar length (from b2-12): 26.25 is computed from 105.00 and 4, and 12.75 from 51.00 and 4 (from b4-14)",
+        "the discrete count and the test condition are written on separate rows (from b2-16): the 3 re-measurements are written on the discrete count row (from b4-14)"
+      ],
+      "answer": 2,
+      "explain": "the computed row has no bar length: 26.25 and 12.75 are computed from the quantities written on this page, and no instrument gives them marks (from b2-12).",
+      "focus": "the computed row has no bar length"
+    },
+    {
+      "id": "q4",
+      "question": "On which row are the 10 runs and the 3 re-measurements written, and why does that row have no bar length?",
+      "options": [
+        "the discrete count and the test condition are written on separate rows (from b2-16): the 10 runs are written on the discrete count row and the ground material and the time step on the test condition row, and they do not read marks so they have no reading (from b4-14)",
+        "the computed row has no bar length (from b2-12): the average row has no bar length (from b4-14)",
+        "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the tape measure (from b4-04)",
+        "the attribution row cannot be merged with the measurement row (from b2-15): the unattributed part goes to the count row (from b4-14)"
+      ],
+      "answer": 0,
+      "explain": "the discrete count and the test condition are written on separate rows: the 10 runs are written on the discrete count row and the ground material and the time step on the test condition row, and they have no reading so they have no bar length (from b2-16).",
+      "focus": "the discrete count and the test condition are written on separate rows"
+    },
+    {
+      "id": "q5",
+      "question": "Where do friction, contact and sensor noise each go?",
+      "options": [
+        "the attribution row cannot be merged with the measurement row (from b2-15): both are written on the reading row and can have a bar length (from b2-10)",
+        "the attribution row cannot be merged with the measurement row (from b2-15): both are written on the attribution row and merged with the measurement row (from b4-14)",
+        "the attribution row cannot be merged with the measurement row (from b2-15): the gaps go to the instrument that read it, the tape measure, the simulator parameters go to the file, and the time step goes to the test condition",
+        "the attribution row cannot be merged with the measurement row (from b2-15): the unattributed part goes to the file and the attributed part goes to the count row (from b4-14)"
+      ],
+      "answer": 2,
+      "explain": "the attribution row cannot be merged with the measurement row (from b2-15): the gaps go to the instrument that read it, the tape measure, the simulator parameters go to the file, the time step goes to the test condition, and the unattributed part goes to the count row.",
+      "focus": "the attribution row cannot be merged with the measurement row"
+    },
+    {
+      "id": "q6",
+      "question": "What is the division on this page?",
+      "options": [
+        "the same page must show 2 items (from batch 13): the computed row has no bar length (from b4-14)",
+        "the same page must show 2 items (from batch 13): the discrete count and the test condition are written on separate rows (from b4-14)",
+        "the same page must show 2 items (from batch 13): the attribution row cannot be merged with the measurement row (from b4-14)",
+        "the same page must show 2 items (from batch 13): the rows are the row of the sensor noise that can be judged and the row of the tape measure that cannot be judged (from b2-06)"
+      ],
+      "answer": 3,
+      "explain": "the same page must show 2 items: the row of the tape measure cannot be judged and the row of the sensor noise with 64.00 marks can (from batch 13), and the 2 items appear on Item ② and Item ⑤ of the 1st figure at the same time.",
+      "focus": "the same page must show 2 items"
+    }
+  ]
+}
