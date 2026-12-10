@@ -1,0 +1,83 @@
+{
+  "lesson": "b7-04-demonstration-dataset",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Where do the marks of the row of the smallest cell reading 20 runs come from?",
+      "options": [
+        "the discrete count and the test condition are written on separate rows (from b2-16): the 200 runs are written on the test condition row (from b4-14)",
+        "the computed row has no bar length (from b2-12): the number of demonstrations 200 is written on the computed row (from b2-08)",
+        "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the event counter and not from the lower bound per cell (from b4-14)",
+        "the attribution row cannot be merged with the measurement row (from b2-15): the condition list goes to the test condition row (from b4-14)"
+      ],
+      "answer": 2,
+      "explain": "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the event counter and the lower bound per cell is a convention in the file with no instrument giving it marks (from b2-08), so the row of the smallest cell reading 20 runs is 20.00 marks and can be judged.",
+      "focus": "the marks of a criterion come from the instrument that measures it"
+    },
+    {
+      "id": "q2",
+      "question": "Why cannot the row of the event counter reading 1 run be judged?",
+      "options": [
+        "being equal to 1 mark is not judged (from b2-06): 1 run is 1.00 marks (from b4-14)",
+        "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the event counter (from b4-14)",
+        "the computed row has no bar length (from b2-12): the number of demonstrations 200 is written on the computed row (from b4-14)",
+        "the attribution row cannot be merged with the measurement row (from b2-15): the definition of success goes to the convention in the document row (from b4-14)"
+      ],
+      "answer": 0,
+      "explain": "being equal to 1 mark is not judged (from b2-06): 1 run is 1.00 marks, so it cannot be judged; the marks come from the event counter (from b2-10).",
+      "focus": "being equal to 1 mark is not judged"
+    },
+    {
+      "id": "q3",
+      "question": "Why cannot the number of demonstrations 200 be a criterion?",
+      "options": [
+        "the discrete count and the test condition are written on separate rows (from b2-16): the 200 runs are written on the test condition row (from b4-14)",
+        "the attribution row cannot be merged with the measurement row (from b2-15): the number of demonstrations goes to the convention in the file row (from b4-14)",
+        "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the event counter (from b4-14)",
+        "the computed row has no bar length (from b2-12): the number of demonstrations 200 is given by the convention in the file and no instrument gives it marks (from b4-14)"
+      ],
+      "answer": 3,
+      "explain": "the computed row has no bar length (from b2-12): the number of demonstrations 200 is given by the convention in the file and no instrument gives it marks, so that row has no bar length; the marks of a criterion come from the event counter (from b2-10).",
+      "focus": "the computed row has no bar length"
+    },
+    {
+      "id": "q4",
+      "question": "On which rows are the 200 runs and the condition list written?",
+      "options": [
+        "the marks of a criterion come from the instrument that measures it (from b2-10): the 200 runs are written on the reading row (from b4-14)",
+        "the discrete count and the test condition are written on separate rows (from b2-16): the 200 runs are written on the test condition row, the 3 items of the condition list are written on the test condition row and the criterion is written on the criterion row (from b4-14)",
+        "the attribution row cannot be merged with the measurement row (from b2-15): the condition list is written on the attribution row (from b4-14)",
+        "the computed row has no bar length (from b2-12): the 200 runs are written on the computed row (from b4-14)"
+      ],
+      "answer": 1,
+      "explain": "the discrete count and the test condition are written on separate rows (from b2-16): the 200 runs and the 3 items of the condition list are written on the test condition row and the criterion is written on the criterion row, and those 2 rows have no numbers so they have no bar length (from b4-14).",
+      "focus": "the discrete count and the test condition are written on separate rows"
+    },
+    {
+      "id": "q5",
+      "question": "Who does the condition list go to and who does the definition of success go to?",
+      "options": [
+        "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the event counter (from b4-14)",
+        "being equal to 1 mark is not judged (from b2-06): 1 run is 1.00 marks (from b4-14)",
+        "the attribution row cannot be merged with the measurement row (from b2-15): the condition list goes to the test condition row, the definition of success goes to the convention in the document row, the number of demonstrations goes to the convention in the file row, and the criterion goes to the instrument that reads it, the event counter",
+        "the discrete count and the test condition are written on separate rows (from b2-16): the 200 runs are written on the test condition row (from b4-14)"
+      ],
+      "answer": 2,
+      "explain": "the attribution row cannot be merged with the measurement row (from b2-15): the condition list goes to the test condition row, the definition of success goes to the convention in the document row, the number of demonstrations goes to the convention in the file row, the criterion goes to the instrument that reads it, the event counter, and the average goes to the average row.",
+      "focus": "the attribution row cannot be merged with the measurement row"
+    },
+    {
+      "id": "q6",
+      "question": "What is the division on this page?",
+      "options": [
+        "the same page must show 2 items (from batch 13): the computed row has no bar length (from b4-14)",
+        "the same page must show 2 items (from batch 13): the row of the event counter reading 1 run cannot be judged and the row of the failed demonstrations reading 64 runs is 64.00 marks and can be judged (from b2-06)",
+        "the same page must show 2 items (from batch 13): the discrete count and the test condition are written on separate rows (from b4-14)",
+        "the same page must show 2 items (from batch 13): the attribution row cannot be merged with the measurement row (from b4-14)"
+      ],
+      "answer": 1,
+      "explain": "the same page must show 2 items: the row of the event counter cannot be judged and the row of the failed demonstrations with 64.00 marks can (from batch 13), and the 2 items appear on Item ② and Item ⑤ of the 1 figure at the same time.",
+      "focus": "the same page must show 2 items"
+    }
+  ]
+}
