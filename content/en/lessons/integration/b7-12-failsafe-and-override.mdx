@@ -1,0 +1,102 @@
+---
+id: b7-12-failsafe-and-override
+title:
+  zh: "急停与人工超驰是 2 条独立判据；时间戳日志给 1 ms（承 b4-13 口径），时间戳日志那行读 1 ms（1.00 个格）等于 1 个格不算判得出来，检测那行读 38 ms（38.00 个格）判得出来、超驰那行读 44 ms（44.00 个格）判得出来、静止那行读 62 ms（62.00 个格）判得出来，300 ms 的上限只能写成对账线、没有条长，1 张图 12 行"
+  en: "The Emergency Stop and the Manual Override Are 2 Independent Criteria: the Timestamp Log Gives 1 ms (Carried from b4-13), the Row of the Timestamp Log Reads 1 ms (1.00 Marks) and Is Equal to 1 Mark So It Is Not Judged, the Row of the Detection Reads 38 ms (38.00 Marks) and Can Be Judged, the Row of the Override Reads 44 ms (44.00 Marks) and Can Be Judged, the Row of the Standstill Reads 62 ms (62.00 Marks) and Can Be Judged, and the limit of 300 ms can only be written as a reconciliation line with no bar length, and the 1 Figure Draws 12 Lines"
+level: L4
+discipline: integration
+build: b7-learning-robot
+stage: s4-sim2real-and-safety
+prereqs: [b7-11-safety-envelope]
+media:
+  - name: failsafe-override-counts
+    type: svg
+    src: assets/svg/integration/failsafe-override-counts.svg
+    caption: "Item ①: the timestamp log gives 1 ms (carried from the previous batch), the limit of 300 ms and the number of the discarded instructions are the convention in the file and can only be written as a reconciliation line, so those rows have no bar length。Item ②: the row of the timestamp log reads 1 ms, it is 1.00 marks, and it is equal to 1 mark, so it cannot be judged。Item ③: the row of the detection reads 38 ms, it is 38.00 marks, so it can be judged。Item ④: the row of the override reads 44 ms, it is 44.00 marks, so it can be judged。Item ⑤: the row of the standstill reads 62 ms, it is 62.00 marks, so it can be judged。Item ⑥: the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page。Item ⑦: the average row has no bar length and cannot be a criterion, because it only changes the spread and not the width of a step。Item ⑧: the attribution row cannot be merged with the measurement row, the limit of the emergency stop goes to the convention in the file row, the deceleration goes to the computed row, and the criterion goes to the instrument that reads it, the timestamp log, so that row has no bar length。Item ⑨: the discrete count and the test condition are written on separate rows, so they have no numbers and no bar length。Item ⑩: this page must show the row that can be judged and the row that cannot be judged at the same time。Item ⑪: the bar length is drawn to scale with the numbers, so marks equal bar length; the row order matches the item order of the caption, and the numbers within an item are written in ascending order。Item ⑫: the figure carries no number that is not in the caption and carries no chapter number。"
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/integration/b7-12-failsafe-and-override.json
+hands_on:
+  materials:
+    - "the timestamp log gives 1 ms (from b4-13, it governs the time rows), so 1 ms is 1.00 marks and is written on the instrument row; the 3 moments of the detection, the override and the standstill are recorded item by item by it, so those 3 rows have a bar length"
+    - "the limit of 300 ms is the convention in the file and the number of the discarded instructions of 12 is a recorded count, the 2 of them have no instrument giving it marks, so they are written on the convention in the file row with no bar length (from b2-08, from b2-12)"
+    - "a criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row on this page writes 20 runs and a single-direction approach (from b2-16)"
+    - "the record table has 5 fields (marks counted, instrument, the quantity read, the test condition, attribution) and 4 fields for the criterion (instrument, the quantity read, the marks, the number of runs); the discrete count and the test condition are written on separate rows (from b2-16); the 20 runs are the sample size, so they are written on the test condition row with no bar length (from b4-14)"
+  steps:
+    - "Write the criterion first: a criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row on this page writes 20 runs and a single-direction approach (from b2-16)."
+    - "The row of the timestamp log reads 1 ms, which is 1.00 marks, and it is equal to 1 mark, so it cannot be judged (from b2-06); the limit of 300 ms is written on the convention in the file row with no bar length (from b2-08)."
+    - "Write the row of the detection as 38 ms, which is 38.00 marks, the row of the override as 44 ms, which is 44.00 marks, and the row of the standstill as 62 ms, which is 62.00 marks, so they can be judged (from b2-10); the 24 ms of the deceleration is computed from 62 − 38 and has no bar length (from b2-12)."
+    - "Write the 20 runs on the test condition row and the priority table and the control source on the test condition row: those rows have no bar length; the limit of the emergency stop goes to the convention in the file row, the deceleration goes to the computed row and the criterion goes to the instrument that reads it, the timestamp log, so they are written on the attribution row and cannot be merged with the measurement row (from b2-15, from b2-16)."
+    - "Keep the 2 lines apart: the emergency stop is a safe disposal and the override is a switch of the control source, the disposals differ and they cannot be merged (from b2-18); the number of the discarded instructions after the override, 12, has to be recorded (from the convention of b4-04 that the agreement is written in the document and not in the code)."
+    - "Run 20 emergency stops and 20 overrides and report the time and the distribution of each: the average, the P95 and the maximum are reported separately (from b4-16); the behaviour while the strategy keeps sending commands after the emergency stop is attributed to the control source and not to the network (from b6-03); the average (1.00 + 38.00 + 44.00 + 62.00) / 4 = 145.00 / 4 = 36.25 is written on the average row with no bar length (from b2-12); the largest point is the 62.00 marks of the row of the standstill (from b4-17)."
+  expected: "The row of the timestamp log reads 1 ms, which is 1.00 marks (equal to 1 mark, so it cannot be judged); the row of the detection reads 38 ms, which is 38.00 marks (can be judged); the row of the override reads 44 ms, which is 44.00 marks (can be judged); the row of the standstill reads 62 ms, which is 62.00 marks (can be judged, and this item is the largest point, written on Item ⑤); the average 145.00 / 4 = 36.25 is written on the average row with no bar length (from b2-12). This page must show the row that can be judged and the row that cannot be judged at the same time. The 1 figure draws 12 lines, of which 4 rows have a bar length."
+pitfalls:
+  - "Taking a software emergency stop as a safe disposal: a software stop is not a hardware stop, and B8 will formalise this (from b6-03)."
+  - "Taking 「it stops very fast」 as a criterion: the criterion is a number plus the method of measuring plus the number of runs, the 300 ms is the limit and the 62 ms is the reading (from b4-16)."
+  - "The state is not synchronised after the override: after the recovery the strategy continues from the old state and the action jumps, and that has to be attributed to the control source (from b4-04)."
+  - "Treating the average 36.25 as a criterion: an average only changes the spread and not the width of a step, so the average row has no bar length (from b2-12)."
+  - "Judging a reading of 1.00 marks as a pass: the row of the timestamp log reads 1 ms, which is equal to 1 mark (from b2-06)."
+  - "Merging the emergency stop and the override into 1 「stopping time」: the disposals differ and the readings differ, so they are written on 2 rows (from b2-18)."
+citations:
+  - title: "站台上的急停按钮（Wikimedia Commons 文件页 · Adsa562 · 文件页画出的是站台平台上安装的急停按钮，判据的格由时间戳日志给、没有仪器给上限格，所以那一行没有条长，读得的量写在判据行）"
+    url: https://commons.wikimedia.org/wiki/File:Emergency Stop Button on the platform of Taichung Metro station.jpg
+    license: CC BY-SA 4.0
+status: published
+updated: 2026-12-10
+---
+
+## 1. One-sentence concept
+
+The emergency stop and the manual override are 2 independent criteria: the emergency stop is a safe disposal and the override is a switch of the control source, the disposals differ and they cannot be merged; from the trigger to the standstill is ≤ 300 ms (the detection is ≤ 100 ms, from the safety relay convention of B8; the deceleration is 200 ms), and the criterion of the override is that the commands of the strategy are discarded and counted, not that the operator can feel it stop. The marks of a criterion come only from the instrument that measures it, the timestamp log (from b2-10): the row of the detection reads 38 ms (38.00 marks) and can be judged, the row of the override reads 44 ms (44.00 marks) and can be judged, the row of the standstill reads 62 ms (62.00 marks) and can be judged, and the row of the timestamp log reads 1 ms (1.00 marks, equal to 1 mark, so it cannot be judged). The limit of 300 ms and the number of the discarded instructions are the convention in the file or a recorded count, so they can only be written as a reconciliation line, on rows with no bar length; an average does not remove a systematic offset (from the convention of batch 13). This page must show 2 items at the same time: the row that can be judged and the row that cannot be judged. The 1 figure draws 12 lines.
+
+## 2. Why learn it
+
+Item b2-10 (the marks of a criterion come from the instrument that measures it) is used on the time rows: the timestamp log gives 1 ms, so 38 ms is 38.00 marks, 44 ms is 44.00 marks and 62 ms is 62.00 marks. Item b2-06 (being equal to 1 mark is not judged) is used on the row of the timestamp log: it gives 1 ms, so 1 ms is 1.00 marks, so this item cannot be judged; this also shows that the limit of 300 ms has no marks per the convention in the file and no marks on the timestamp log, so it can only be written as a reconciliation line, not as a criterion (from b2-08). Item b2-12 is used on the average 36.25 and the 24 ms of the deceleration: both of them are computed from the quantities written on this page, so those rows have no bar length. Item b2-15 is used on 「the limit of the emergency stop goes to the convention in the file row, the deceleration goes to the computed row, and the criterion goes to the instrument that reads it, the timestamp log」. Item b2-16 is used on the 20 runs and the single-direction approach (from b4-14). The convention of b4-13 about the timestamp log is used here: it gives 1 ms and it governs the time rows. The convention of b4-16 about the distribution is used here: the average, the P95 and the maximum are reported separately and the average only changes the spread. The convention of b4-04 that the agreement is written in the document and not in the code is used here: the priority table is written in the document and which of the 2 commands wins when both exist is a checkable quantity. The convention of b6-03 about the control source is used here: the behaviour while the strategy keeps sending commands after the emergency stop is attributed to the control source and not to the network. The order of rounding is unchanged (multiply first, then round, keep 4 decimal places for the intermediate quantity and show 3 places): 145.00 / 4 = 36.2500, the intermediate is 36.2500 and the shown value is 36.25. On the timestamp log the marks and the quantity read are the same number, and these 2 orders do not break the ascending order of the numbers within an item, so this chapter writes the quantity read before the marks in the house way of this batch (carried from the conventions of this batch).
+
+## 3. Core concepts
+
+**3.1 The Difference Between the 2 Lines: The Disposals Differ and Cannot Be Merged**
+
+The row of the detection reads 38 ms, which is 38.00 marks, the row of the override reads 44 ms, which is 44.00 marks, and the row of the standstill reads 62 ms, which is 62.00 marks (from b2-10); the emergency stop is a safe disposal and the override is a switch of the control source, and the 2 groups of readings cannot be merged into 1 「stopping time」 (from b2-18). The behaviour while the strategy keeps sending commands after the emergency stop is attributed to the control source and not to the network (from b6-03); the state is not synchronised after the override and the action jumps after the recovery (from b4-04). This page must show 2 items at the same time: the row that can be judged and the row that cannot be judged (from batch 13).
+
+**3.2 The 300 ms Is a Criterion and 「It Stops Very Fast」 Is Not**
+
+A criterion is a number plus the method of measuring plus the number of runs plus the direction of approach (from b2-16), so the criterion of the emergency stop is a number plus the method of measuring plus the number of runs and not 「it stops very fast」. The limit of 300 ms is the convention in the file, written on the convention in the file row with no bar length (from b2-08); the 24 ms of the deceleration is computed from 62 − 38 and has no bar length (from b2-12); the number of the discarded instructions of 12 is a recorded count and no instrument gives it marks (from b2-08). The average (1.00 + 38.00 + 44.00 + 62.00) / 4 = 145.00 / 4 = 36.25 is written on the average row with no bar length (from b2-12); the acceptance item is the 62.00 marks of the row of the standstill (from b4-17).
+
+**3.3 The Priority Has to Be Written in the Document: It Is a Checkable Quantity**
+
+Which of the 2 commands wins when both exist is a checkable quantity, and the priority table is written in the document and not in the code (from b4-04); whether another 1 person gets the same priority depends on that table and not on an understanding (from the version registration of b5-09). A software stop is not a hardware stop (from b6-03); B8 will formalise the detection of 100 ms here into a certification criterion. The resolution of a criterion must be finer than the quantity being judged (from b2-06): the timestamp log gives 1 ms and the quantity being judged is the 62 ms (62.00 marks), so if the spread of a 1 ms record is coarser than 1 ms this item cannot be judged.
+
+## 4. Figure and interaction
+
+<Figure name="failsafe-override-counts" />
+
+The figure draws 12 lines: Item ① is the resolution unit of timestamp log and the statement that the number in the file can only be written as a reconciliation line, 4 items are criteria (Item ② cannot be judged, Items ③④⑤ can be judged), Item ⑥ is the computed row so it has no bar length, Item ⑦ is the average row with no bar length, Item ⑧ is the attribution statement (the limit of the emergency stop goes to the convention in the file row, the deceleration goes to the computed row, and the criterion goes to the instrument that reads it, the timestamp log), Item ⑨ is the discrete count and the test condition written on separate rows, Item ⑩ is the statement that this page must show 2 items at the same time, Item ⑪ is the scale written as prose and not as a count of pixels (and it states that the row order matches the item order of the caption and that the numbers within an item ascend in the order they appear in the text), Item ⑫ is that the figure carries no number that is not in the caption. 4 items have a bar length, Items ②③④⑤, drawn to scale with the numbers, so marks equal bar length, and the bar lengths are 12, 456, 528, 744. This chapter follows the unified order of this batch and writes the quantity read before the marks (carried from the convention of this batch), so the parentheses of Items ②③④⑤ contain the quantity read and the marks come after, because the marks of timestamp log are the same number as the quantity read.
+
+## 5. The hands-on test
+
+<HandsOn />
+
+Run 20 runs with a single-direction approach according to the record table: the criterion row writes 20 runs and the single-direction approach. Run 20 emergency stops and 20 overrides, and write the row of the detection reading 38 ms, the row of the override reading 44 ms and the row of the standstill reading 62 ms on the criterion row; write the 20 runs on the test condition row, the priority table and the control source on the test condition row and the limit of 300 ms and the number of the discarded instructions of 12 on the convention in the file row: those rows have no bar length. Keep sending the commands of the strategy after the emergency stop on purpose and record the count of the discarded instructions. Compare the behaviour before and after the priority table is written in the document and see whether another 1 person gets the same priority. If any 1 item does not match, attribute it to 1 chapter of this stage, written on the attribution row, not in an adjective. This page must show 「the row that can be judged」 and 「the row that cannot be judged」 at the same time - this contrast is the judgement of this chapter, and the direction of approach in the criterion cannot be omitted.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common pitfalls and troubleshooting
+
+- **Taking a software emergency stop as a safe disposal**:  a software stop is not a hardware stop, and B8 will formalise this (from b6-03).
+
+- **Taking 「it stops very fast」 as a criterion**:  the criterion is a number plus the method of measuring plus the number of runs, the 300 ms is the limit and the 62 ms is the reading (from b4-16).
+
+- **The state is not synchronised after the override**:  after the recovery the strategy continues from the old state and the action jumps, and that has to be attributed to the control source (from b4-04).
+
+- **Treating the average 36.25 as a criterion**:  an average only changes the spread and not the width of a step, so the average row has no bar length (from b2-12).
+
+- **Judging a reading of 1.00 marks as a pass**:  the row of the timestamp log reads 1 ms, which is equal to 1 mark (from b2-06).
+
+- **Merging the emergency stop and the override into 1 「stopping time」**:  the disposals differ and the readings differ, so they are written on 2 rows (from b2-18).
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figures and the test on this page are self-made under CC BY 4.0; an external link is only a jump and a summary, and the original text is not reproduced. The content date of that external file is 2023-12-16 and the first upload is 2023-12-16T06:38:05Z, and the licence per the file page is CC BY-SA 4.0; the file page shows an emergency stop button installed on the platform of a metro station.

@@ -1,0 +1,83 @@
+{
+  "lesson": "b7-11-safety-envelope",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Where do the marks of the row of the heaviest load reading 5 N come from?",
+      "options": [
+        "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the spring scale and not from the threshold (from b4-18)",
+        "the discrete count and the test condition are written on separate rows (from b2-16): the 100 runs are written on the test condition row (from b4-14)",
+        "the computed row has no bar length (from b2-12): the kinetic energy of 0.025 J is written on the computed row (from b4-14)",
+        "the attribution row cannot be merged with the measurement row (from b2-15): the threshold goes to the convention in the file row (from b4-14)"
+      ],
+      "answer": 0,
+      "explain": "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the spring scale and the threshold is a convention in the file with no instrument giving it marks (from b2-08), so the row of the heaviest load reading 5 N is 5.00 marks and can be judged.",
+      "focus": "the marks of a criterion come from the instrument that measures it"
+    },
+    {
+      "id": "q2",
+      "question": "Why cannot the row of the spring scale reading 1 N be judged?",
+      "options": [
+        "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the spring scale (from b4-18)",
+        "the computed row has no bar length (from b2-12): the deceleration of 2.47 m/s² is written on the computed row (from b4-14)",
+        "the attribution row cannot be merged with the measurement row (from b2-15): the kinetic energy goes to the computed row (from b4-14)",
+        "being equal to 1 mark is not judged (from b2-06): 1 N is 1.00 marks (from b4-18)"
+      ],
+      "answer": 3,
+      "explain": "being equal to 1 mark is not judged (from b2-06): 1 N is 1.00 marks, so it cannot be judged; the marks come from the spring scale (from b2-10).",
+      "focus": "being equal to 1 mark is not judged"
+    },
+    {
+      "id": "q3",
+      "question": "Why cannot the kinetic energy of 0.025 J be a criterion?",
+      "options": [
+        "the discrete count and the test condition are written on separate rows (from b2-16): the 100 runs are written on the test condition row (from b4-14)",
+        "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the spring scale (from b4-18)",
+        "the computed row has no bar length (from b2-12): the kinetic energy is computed from the quantities written on this page and no instrument gives it marks (from b2-08)",
+        "the attribution row cannot be merged with the measurement row (from b2-15): the threshold goes to the convention in the file row (from b4-14)"
+      ],
+      "answer": 2,
+      "explain": "the computed row has no bar length (from b2-12): the kinetic energy is computed from the quantities written on this page and no instrument gives it marks, so that row has no bar length (from b2-08); the marks of a criterion come from the spring scale (from b2-10).",
+      "focus": "the computed row has no bar length"
+    },
+    {
+      "id": "q4",
+      "question": "On which rows are the 100 runs and the load written?",
+      "options": [
+        "the marks of a criterion come from the instrument that measures it (from b2-10): the 100 runs are written on the reading row (from b4-18)",
+        "the discrete count and the test condition are written on separate rows (from b2-16): the 100 runs are written on the test condition row, the load and the pose are written on the test condition row and the criterion is written on the criterion row (from b4-14)",
+        "the attribution row cannot be merged with the measurement row (from b2-15): the load is written on the attribution row (from b4-14)",
+        "the computed row has no bar length (from b2-12): the 100 runs are written on the computed row (from b4-14)"
+      ],
+      "answer": 1,
+      "explain": "the discrete count and the test condition are written on separate rows (from b2-16): the 100 runs and the load and the pose are written on the test condition row and the criterion is written on the criterion row, and those 2 rows have no numbers so they have no bar length (from b4-14).",
+      "focus": "the discrete count and the test condition are written on separate rows"
+    },
+    {
+      "id": "q5",
+      "question": "Who does the threshold go to and who does the kinetic energy go to?",
+      "options": [
+        "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the spring scale (from b4-18)",
+        "the discrete count and the test condition are written on separate rows (from b2-16): the 100 runs are written on the test condition row (from b4-14)",
+        "the computed row has no bar length (from b2-12): the stopping distance of 20 mm is written on the computed row (from b4-14)",
+        "the attribution row cannot be merged with the measurement row (from b2-15): the threshold goes to the convention in the file row, the kinetic energy goes to the computed row and the criterion goes to the instrument that reads it, the spring scale"
+      ],
+      "answer": 3,
+      "explain": "the attribution row cannot be merged with the measurement row (from b2-15): the threshold goes to the convention in the file row, the kinetic energy goes to the computed row, the criterion goes to the instrument that reads it, the spring scale, and the average goes to the average row.",
+      "focus": "the attribution row cannot be merged with the measurement row"
+    },
+    {
+      "id": "q6",
+      "question": "What is the division on this page?",
+      "options": [
+        "the same page must show 2 items (from batch 13): the row of the spring scale reading 1 N cannot be judged and the row of the heaviest load reading 5 N is 5.00 marks and can be judged (from b2-06)",
+        "the same page must show 2 items (from batch 13): the computed row has no bar length (from b4-14)",
+        "the same page must show 2 items (from batch 13): the discrete count and the test condition are written on separate rows (from b4-14)",
+        "the same page must show 2 items (from batch 13): the attribution row cannot be merged with the measurement row (from b4-14)"
+      ],
+      "answer": 0,
+      "explain": "the same page must show 2 items: the row of the spring scale cannot be judged and the row of the heaviest load with 5.00 marks can (from batch 13), and the 2 items appear on Item ② and Item ⑤ of the 1 figure at the same time.",
+      "focus": "the same page must show 2 items"
+    }
+  ]
+}

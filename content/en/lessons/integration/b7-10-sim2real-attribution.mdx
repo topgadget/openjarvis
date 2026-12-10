@@ -1,0 +1,102 @@
+---
+id: b7-10-sim2real-attribution
+title:
+  zh: "Sim2Real 的差距逐条挂到原因线上、不是形容词；事件计数器给 1 次（承 b4-14 口径），事件计数器行读 1 次（1.00 个格）等于 1 个格不算判得出来，摩擦那行读 12 次（12.00 个格）判得出来、传感噪声那行读 21 次（21.00 个格）判得出来、执行器延迟那行读 33 次（33.00 个格）判得出来，总差距与未归因只能写成对账线、没有条长，1 张图 12 行"
+  en: "The Sim2Real Gap Is Hung Line by Line on the Causes and Is Not an Adjective: the Event Counter Gives 1 Run (Carried from b4-14), the Row of the Event Counter Reads 1 Run (1.00 Marks) and Is Equal to 1 Mark So It Is Not Judged, the Row of the Friction Reads 12 Runs (12.00 Marks) and Can Be Judged, the Row of the Sensor Noise Reads 21 Runs (21.00 Marks) and Can Be Judged, the Row of the Actuator Delay Reads 33 Runs (33.00 Marks) and Can Be Judged, and the total gap and the unattributed part can only be written as a reconciliation line with no bar length, and the 1 Figure Draws 12 Lines"
+level: L4
+discipline: integration
+build: b7-learning-robot
+stage: s4-sim2real-and-safety
+prereqs: [b7-09-seen-and-unseen-sets, b7-08-inference-latency]
+media:
+  - name: sim2real-four-cause-lines
+    type: svg
+    src: assets/svg/integration/sim2real-four-cause-lines.svg
+    caption: "Item ①: the event counter gives 1 run (carried from the previous batch), the total gap and the unattributed part are computed quantities and can only be written as a reconciliation line, so those rows have no bar length。Item ②: the row of the event counter reads 1 run, it is 1.00 marks, and it is equal to 1 mark, so it cannot be judged。Item ③: the row of the friction reads 12 runs, it is 12.00 marks, so it can be judged。Item ④: the row of the sensor noise reads 21 runs, it is 21.00 marks, so it can be judged。Item ⑤: the row of the actuator delay reads 33 runs, it is 33.00 marks, so it can be judged。Item ⑥: the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page。Item ⑦: the average row has no bar length and cannot be a criterion, because it only changes the spread and not the width of a step。Item ⑧: the attribution row cannot be merged with the measurement row, the contact line goes to the convention in the file row, the unattributed part goes to the computed row, and the criterion goes to the instrument that reads it, the event counter, so that row has no bar length。Item ⑨: the discrete count and the test condition are written on separate rows, so they have no numbers and no bar length。Item ⑩: this page must show the row that can be judged and the row that cannot be judged at the same time。Item ⑪: the bar length is drawn to scale with the numbers, so marks equal bar length; the row order matches the item order of the caption, and the numbers within an item are written in ascending order。Item ⑫: the figure carries no number that is not in the caption and carries no chapter number。"
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/integration/b7-10-sim2real-attribution.json
+hands_on:
+  materials:
+    - "the event counter gives 1 run (from b4-14, it governs the reading rows), so 1 run is 1.00 marks and is written on the instrument row; the attribution experiment of every cause line runs 100 times and is counted run by run by it, so those 3 rows have a bar length"
+    - "the total gap of 80 runs and the unattributed part of 14 runs are computed quantities, written on the computed row with no bar length (from b2-12); the contact line is the ideal contact of the simulation, it is the baseline and has no reading on the real machine, so it is written on the convention in the file row with no bar length (from b2-08)"
+    - "a criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row on this page writes 100 runs and a single-direction approach (from b2-16)"
+    - "the record table has 5 fields (marks counted, instrument, the quantity read, the test condition, attribution) and 4 fields for the criterion (instrument, the quantity read, the marks, the number of runs); the discrete count and the test condition are written on separate rows (from b2-16); the 100 runs are the sample size, so they are written on the test condition row with no bar length (from b4-14)"
+  steps:
+    - "Write the criterion first: a criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row on this page writes 100 runs and a single-direction approach (from b2-16)."
+    - "The row of the event counter reads 1 run, which is 1.00 marks, and it is equal to 1 mark, so it cannot be judged (from b2-06); the total gap of 80 runs is written on the computed row with no bar length (from b2-12)."
+    - "Write the row of the friction as 12 runs, which is 12.00 marks, the row of the sensor noise as 21 runs, which is 21.00 marks, and the row of the actuator delay as 33 runs, which is 33.00 marks, so they can be judged (from b2-10); the unattributed part of 14 runs is computed from 80 − 12 − 21 − 33 and has no bar length (from b2-12)."
+    - "Write the 100 runs on the test condition row and the comparison of the geometry and the inertia and the time step of the simulation on the test condition row: those rows have no bar length; the contact line goes to the convention in the file row, the unattributed part goes to the computed row and the criterion goes to the instrument that reads it, the event counter, so they are written on the attribution row and cannot be merged with the measurement row (from b2-15, from b2-16)."
+    - "Do the attribution experiment of the 4 cause lines separately: change the friction coefficient, add the sensor noise and add the actuator delay, run 100 times for each, and reconcile the change with the initial gap (from b2-18); the contact line is the baseline of the simulation and has no reading on the real machine, so no reading can be hung on it (from b6-17)."
+    - "Retest the largest gap 3 times on its own to confirm that it is not the method of the measurement (from the retest convention of B4): when the geometry and the inertia do not match, the comparison has no meaning (from b6-05); the definition of success must be the same on both sides of the simulation and the real machine (from b7-03); the average (1.00 + 12.00 + 21.00 + 33.00) / 4 = 67.00 / 4 = 16.75 is written on the average row with no bar length (from b2-12); the largest point is the 33.00 marks of the row of the actuator delay (from b4-17)."
+  expected: "The row of the event counter reads 1 run, which is 1.00 marks (equal to 1 mark, so it cannot be judged); the row of the friction reads 12 runs, which is 12.00 marks (can be judged); the row of the sensor noise reads 21 runs, which is 21.00 marks (can be judged); the row of the actuator delay reads 33 runs, which is 33.00 marks (can be judged, and this item is the largest point, written on Item ⑤); the average 67.00 / 4 = 16.75 is written on the average row with no bar length (from b2-12). This page must show the row that can be judged and the row that cannot be judged at the same time. The 1 figure draws 12 lines, of which 4 rows have a bar length."
+pitfalls:
+  - "Comparing 1 simulation demo with 1 run on the real machine: the criterion is the readings and the attribution experiment of every cause line over 100 runs (from b2-16)."
+  - "Taking the ideal contact of the simulation as the baseline and hanging a reading on it: the contact line has no reading on the real machine in the first place, so there is nothing to hang (from b6-17)."
+  - "Writing the unattributed part as 「other causes」: the unattributed part has to be written as a number, it is computed from 80 − 12 − 21 − 33 (from b2-12)."
+  - "Treating the average 16.75 as a criterion: an average only changes the spread and not the width of a step, so the average row has no bar length (from b2-12)."
+  - "Judging a reading of 1.00 marks as a pass: the row of the event counter reads 1 run, which is equal to 1 mark (from b2-06)."
+  - "Comparing the numbers directly when the definition of success differs on the simulation side and on the real machine side: the gap may only be a different criterion, and the definition of success has to be the same (from b7-03)."
+citations:
+  - title: "仿真里的机械臂与真实物理参数（Wikimedia Commons 文件页 · Fabien Rohrer · 文件页画出的是带真实物理参数的机械臂虚拟模型，判据的格由事件计数器给、没有仪器给总差距格，所以那一行没有条长，读得的量写在判据行）"
+    url: https://commons.wikimedia.org/wiki/File:Simulation of a KUKA youBot mounted with a Microsoft Kinect device in Webots.png
+    license: CC BY-SA 3.0
+status: published
+updated: 2026-12-10
+---
+
+## 1. One-sentence concept
+
+The same 1 task is run 100 times in the simulation and on the real machine, and the gap is hung line by line on the causes: the friction (the friction coefficient of the simulation is a parameter, the slip on the real machine is a reading), the sensor noise (the simulation gives ideal observations, the real machine has a spread of the order of 20 mm) and the actuator delay (the execution of the simulation is instantaneous, the real machine is of the order of 50 ms); the contact line is the ideal contact of the simulation, it is the baseline and has no reading on the real machine, so it is written on the convention in the file row. The marks of a criterion come only from the instrument that measures it, the event counter (from b2-10): the row of the friction reads 12 runs (12.00 marks) and can be judged, the row of the sensor noise reads 21 runs (21.00 marks) and can be judged, the row of the actuator delay reads 33 runs (33.00 marks) and can be judged, and the row of the event counter reads 1 run (1.00 marks, equal to 1 mark, so it cannot be judged). The total gap of 80 runs and the unattributed part of 14 runs are computed quantities, so they can only be written as a reconciliation line, on rows with no bar length; an average does not remove a systematic offset (from the convention of batch 13). This page must show 2 items at the same time: the row that can be judged and the row that cannot be judged. The 1 figure draws 12 lines.
+
+## 2. Why learn it
+
+Item b2-10 (the marks of a criterion come from the instrument that measures it) is used on the rows of the counts: the event counter gives 1 run, so 12 runs is 12.00 marks, 21 runs is 21.00 marks and 33 runs is 33.00 marks. Item b2-06 (being equal to 1 mark is not judged) is used on the row of the event counter: it gives 1 run, so 1 run is 1.00 marks, so this item cannot be judged; this also shows that the total gap of 80 runs and the unattributed part of 14 runs have no marks per the convention in the file and no marks on the event counter, so they can only be written as a reconciliation line, not as a criterion (from b2-08). Item b2-12 is used on the average 16.75 and the unattributed part of 14 runs: both of them are computed from the quantities written on this page, so those rows have no bar length. Item b2-15 is used on 「the contact line goes to the convention in the file row, the unattributed part goes to the computed row, and the criterion goes to the instrument that reads it, the event counter」. Item b2-16 is used on the 100 runs and the single-direction approach (from b4-14). The convention of b6-18 about the 4 cause lines is used here: the friction, the contact, the sensor noise and the actuator delay are 4 lines and each of them has its own reproduction experiment; the contact line is the ideal contact of the simulation, it has no reading on the real machine, so it can only be hung on the convention in the file row (from b6-17). The convention of b6-05 about the reconciliation segment by segment is used here: when the geometry and the inertia do not match, the comparison has no meaning, so those 2 items are written on the test condition row. The convention of b7-03 about the definition of success is used here: the definition of success must be the same on both sides, otherwise the gap may only be a different criterion. The order of rounding is unchanged (multiply first, then round, keep 4 decimal places for the intermediate quantity and show 3 places): 67.00 / 4 = 16.7500, the intermediate is 16.7500 and the shown value is 16.75. On the event counter the marks and the quantity read are the same number, and these 2 orders do not break the ascending order of the numbers within an item, so this chapter writes the quantity read before the marks in the house way of this batch (carried from the conventions of this batch).
+
+## 3. Core concepts
+
+**3.1 The Gap Is 4 Lines: Every Line Has Its Own Reproduction Experiment**
+
+The row of the friction reads 12 runs, which is 12.00 marks, the row of the sensor noise reads 21 runs, which is 21.00 marks, and the row of the actuator delay reads 33 runs, which is 33.00 marks (from b2-10); every line corresponds to 1 reproduction experiment of the form 「change 1 parameter and run 100 times」, and the change is reconciled with the initial gap (from b2-18). The contact line is the ideal contact of the simulation, it is the baseline and there is nothing to hang on it during the attribution, so it goes to the convention in the file row with no bar length (from b6-17). This page must show 2 items at the same time: the row that can be judged and the row that cannot be judged (from batch 13).
+
+**3.2 The Unattributed Part Is Written as a Number: It Is a Difference and Not an Adjective**
+
+The total gap of 80 runs is a computed quantity with no bar length (from b2-12); the unattributed part of 14 runs is computed from 80 − 12 − 21 − 33, written on the computed row with no bar length (from b2-12). The average (1.00 + 12.00 + 21.00 + 33.00) / 4 = 67.00 / 4 = 16.75 is written on the average row with no bar length (from b2-12), and an average only changes the spread and not the width of a step. The acceptance item is the 33.00 marks of the row of the actuator delay and not the average (from b4-17). When the geometry and the inertia do not match, the comparison has no meaning (from b6-05); the definition of success must be the same on both sides (from b7-03).
+
+**3.3 On a Long Task the Largest Lines Are the Delay and the Noise**
+
+The actuator delay and the sensor noise accumulate with the number of steps and are the largest on a long task (from b6-18); the friction is the largest on a task with many contacts, so which line is the largest has to be written per task and cannot be a general conclusion. When a delay happens inside a chunk the action is postponed and the age of the chunk goes into the criterion (from b7-06, from b6-16). The execution of the simulation is instantaneous, so the line of the actuator delay does not exist in the simulation in the first place and it has to be added explicitly before the comparison (from b7-13). The resolution of a criterion must be finer than the quantity being judged (from b2-06): the event counter gives 1 run and the quantity being judged is the 33 runs (33.00 marks), so if the spread of 1 run is coarser than 1 run this item cannot be judged.
+
+## 4. Figure and interaction
+
+<Figure name="sim2real-four-cause-lines" />
+
+The figure draws 12 lines: Item ① is the resolution unit of event counter and the statement that the number in the file can only be written as a reconciliation line, 4 items are criteria (Item ② cannot be judged, Items ③④⑤ can be judged), Item ⑥ is the computed row so it has no bar length, Item ⑦ is the average row with no bar length, Item ⑧ is the attribution statement (the contact line goes to the convention in the file row, the unattributed part goes to the computed row, and the criterion goes to the instrument that reads it, the event counter), Item ⑨ is the discrete count and the test condition written on separate rows, Item ⑩ is the statement that this page must show 2 items at the same time, Item ⑪ is the scale written as prose and not as a count of pixels (and it states that the row order matches the item order of the caption and that the numbers within an item ascend in the order they appear in the text), Item ⑫ is that the figure carries no number that is not in the caption. 4 items have a bar length, Items ②③④⑤, drawn to scale with the numbers, so marks equal bar length, and the bar lengths are 12, 144, 252, 396. This chapter follows the unified order of this batch and writes the quantity read before the marks (carried from the convention of this batch), so the parentheses of Items ②③④⑤ contain the quantity read and the marks come after, because the marks of event counter are the same number as the quantity read.
+
+## 5. The hands-on test
+
+<HandsOn />
+
+Run 100 runs with a single-direction approach according to the record table: the criterion row writes 100 runs and the single-direction approach. Run the same 1 task 100 times in the simulation and on the real machine, reconcile the number of successes on the simulation side and on the real machine side, and write the total gap of 80 runs. Rerun with the parameters changed item by item: change the friction coefficient, add the sensor noise and add the actuator delay, run 100 times for each, and reconcile the change with the initial gap; retest the largest gap 3 times on its own to confirm that it is not the method of the measurement. Write the 100 runs on the test condition row, the comparison of the geometry and the inertia and the time step of the simulation on the test condition row and the unattributed part of 14 runs on the computed row: those rows have no bar length. Write the contact line on the convention in the file row. If any 1 item does not match, attribute it to 1 chapter of this stage, written on the attribution row, not in an adjective. This page must show 「the row that can be judged」 and 「the row that cannot be judged」 at the same time - this contrast is the judgement of this chapter, and the direction of approach in the criterion cannot be omitted.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common pitfalls and troubleshooting
+
+- **Comparing 1 simulation demo with 1 run on the real machine**:  the criterion is the readings and the attribution experiment of every cause line over 100 runs (from b2-16).
+
+- **Taking the ideal contact of the simulation as the baseline and hanging a reading on it**:  the contact line has no reading on the real machine in the first place, so there is nothing to hang (from b6-17).
+
+- **Writing the unattributed part as 「other causes」**:  the unattributed part has to be written as a number, it is computed from 80 − 12 − 21 − 33 (from b2-12).
+
+- **Treating the average 16.75 as a criterion**:  an average only changes the spread and not the width of a step, so the average row has no bar length (from b2-12).
+
+- **Judging a reading of 1.00 marks as a pass**:  the row of the event counter reads 1 run, which is equal to 1 mark (from b2-06).
+
+- **Comparing the numbers directly when the definition of success differs on the simulation side and on the real machine side**:  the gap may only be a different criterion, and the definition of success has to be the same (from b7-03).
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figures and the test on this page are self-made under CC BY 4.0; an external link is only a jump and a summary, and the original text is not reproduced. The content date of that external file is 2011-08-09 and the first upload is 2011-08-09T08:54:19Z, and the licence per the file page is CC BY-SA 3.0; the file page shows a virtual model of a robot arm with realistic physics parameters.

@@ -398,6 +398,21 @@ const PAGES = [
   ['/assets/svg/ai/instruction-matrix-10x10.svg', [200]],
   ['/assets/svg/ai/inference-latency-vs-chunk.svg', [200]],
   ['/assets/svg/ai/seen-unseen-sets-and-intervals.svg', [200]],
+  // 批 32（B7 的 s4-sim2real-and-safety）：14 条新路由 = 阶段 2 条 + 章 8 条 + 图 4 条，400 → 414。
+  ['/zh/builds/b7-learning-robot/s4-sim2real-and-safety', [200]],
+  ['/en/builds/b7-learning-robot/s4-sim2real-and-safety', [200]],
+  ['/zh/lesson/b7-10-sim2real-attribution', [200]],
+  ['/en/lesson/b7-10-sim2real-attribution', [200]],
+  ['/zh/lesson/b7-11-safety-envelope', [200]],
+  ['/en/lesson/b7-11-safety-envelope', [200]],
+  ['/zh/lesson/b7-12-failsafe-and-override', [200]],
+  ['/en/lesson/b7-12-failsafe-and-override', [200]],
+  ['/zh/lesson/b7-13-actuator-delay', [200]],
+  ['/en/lesson/b7-13-actuator-delay', [200]],
+  ['/assets/svg/integration/sim2real-four-cause-lines.svg', [200]],
+  ['/assets/svg/integration/safety-envelope-numbers.svg', [200]],
+  ['/assets/svg/integration/failsafe-override-counts.svg', [200]],
+  ['/assets/svg/integration/actuator-delay-and-step-size.svg', [200]],
   ['/zh/glossary', [200]],
   ['/zh/labs', [200]],
   ['/zh/labs/pid-sandbox', [200]],
@@ -4875,7 +4890,7 @@ const b7s1Checks = [
   ["3 张图的文本行数与正文第 4 段写明的计数一致（12 / 12 / 12 行，中英都用数字计数），行序与图注条序一致、每条内数字按文本出现顺序升序（non-decreasing）——「12 行」的计数写在正文与阶段页、不写在图注里；3 章都是单图章，所以第 4 段各写 1 段、EN 写 The figure draws 12 lines；expected 的收尾句按单图章写成「1 张图 12 行，其中 4 行有条长。」", b7s1Files.every((f) => b7s1Lines[f].length === 12) && b7s1Ids.every((id) => b7s1Pages[id].includes('图上 12 行') && b7s1EnPages[id].includes('draws 12 lines')) && b7s1Stage.includes("按计数比对一致（图上 12、12、12 行）") && b7s1OrderOk && b7s1Ids.every((id) => b7s1ZhProse[id].length === 1 && b7s1EnProse[id].length === 1 && b7s1ZhProse[id][0].startsWith('图上 12 行——') && b7s1EnProse[id][0].startsWith('The figure draws 12 lines: ')) && b7s1Ids.every((id, i) => b7s1Expected[i].endsWith('1 张图 12 行，其中 4 行有条长。') && b7s1EnExpected[i].endsWith('The 1 figure draws 12 lines, of which 4 rows have a bar length.') && JSON.stringify(numSet(b7s1Expected[i]).sort()) === JSON.stringify(numSet(b7s1EnExpected[i]).sort()))],
   ["3 张图的条长按数字按比例画（12 px/格），没有条长的行不含数字也不含「个格」字样（第①条仪器行除外）；条数各 4 与正文的行分类相加对得上（1+4+1+1+1+1+1+1+1+1+1+1，无条长的行是仪器行、算出来的行、平均行、归因行、离散计数与测试条件行、申明行、比例尺与行序与数字申明行），条长 12、312、528、840 / 12、108、288、528 / 12、240、420、504 与阶段页写出的那组一致，且第⑤条的条长不超出 viewBox 900 的宽（格数最大 70.00、条长 840、40 + 840 = 880 ≤ 900；条长不要求逐条上升：3 组都按格数画出来，最大条长是第⑤条的 840、528、504）；4 行读数互不相同、只有第②条等于仪器给的 1 格、平均 35.25、19.5、24.5 都不等于任何一条读数行且都 ≤ 70.00；第 4 段散文与阶段页的插图行都写出这一组图", b7s1BarsOk && JSON.stringify(b7s1BarCounts) === JSON.stringify([4, 4, 4]) && b7s1Files.every((f) => b7s1BarRows[f].join('') === '②③④⑤') && b7s1Files.every((f, i) => b7s1BarWidths[f].join(',') === b7s1Bars[i].join(',')) && b7s1Files.every((f) => b7s1Svg[f].includes('viewBox="0 0 900 330"')) && b7s1Files.every((f, i) => 40 + Math.max(...b7s1Bars[i]) <= 900 && Math.max(...b7s1Marks[i]) <= 70) && b7s1Files.every((f) => { const r = b7s1Svg[f].replace(/<style>[\s\S]*?<\/style>/, '').match(/<rect[^>]*\/>/g) || []; return r.length === 4 && r[0].includes('class="bar4"') && r.slice(1).every((x) => x.includes('class="bar"')) && r.every((x) => x.includes('x="40"') && x.includes('height="16"')) && r.map((x) => Number((x.match(/y="(\d+)"/) || [0, 0])[1])).join(',') === '40,88,136,184'; }) && b7s1Ids.every((id, i) => { const m = b7s1Marks[i]; return new Set(m).size === 4 && m.filter((x) => x === 1).length === 1 && Number(b7s1Avg[i]) <= 70 && Number(b7s1Avg[i]) === Number((m.reduce((s, x) => s + x, 0) / 4).toFixed(2)) && !m.map(Number).includes(Number(b7s1Avg[i])); }) && b7s1Ids.every((id, i) => b7s1ZhProse[id][0].includes('。条长 4 条：第②③④⑤条，按数字按比例画，格数即条长，条长 ' + b7s1Bars[i].join('、')) && b7s1EnProse[id][0].includes('4 items have a bar length, Items ②③④⑤, drawn to scale with the numbers, so marks equal bar length, and the bar lengths are ' + b7s1Bars[i].join(', ')) && b7s1Ins[i].includes('条长 ' + b7s1Bars[i].join('、')) && b7s1Stage.includes('条长 ' + b7s1Bars[i].join('、')))],
   ["3 张图的文本行的类与 y 坐标按 house 口径逐行一致（第②条是 danger、第③④⑤条是 accent、其余是 muted；y 是 26、74、122、170、218、232、246、260、274、288、302、316）", b7s1Files.every((f) => { const t = [...b7s1Svg[f].replace(/<style>[\s\S]*?<\/style>/, '').matchAll(/<text class="lbl (\w+)" x="40" y="(\d+)">/g)].map((m) => [m[1], Number(m[2])]); return t.length === 12 && t.every(([c, y], k) => c === b7s1HouseClass[k] && y === b7s1TextY[k]); })],
-  ["3 章的自测题库都渲染（题面出现在页面上）且答案下标与批次 29 锁定的那组一致（3,1,2,0,3,2 / 2,3,0,1,2,0 / 0,2,3,1,0,2），每题的解析都在；每章 6 题的 focus 按题序逐字节出现在阶段文件那一章的「自测焦点」行里（按文件串读、不是按渲染后的串，阶段文件是中文单源，所以这一条只读中文侧）；这一条同时判答案与解析不矛盾：每题的 answer 指向的那个选项就是该题解析写的那条口径，且正确选项逐字节含该题的 focus（承批 20 补条）；focus 逐题等于 house 的 6 条口径（zh 与 en 按索引各读一遍）；3 组答案与另外 114 份题库逐份比对都不重复（114 份读成 88 组、本批 3 组是新的、合并读 91 组）——比对必须跨全部学科目录读，不能只按 ai 目录读（ai 目录里除本批只有 4 份）；每题的数字多重集 zh 与 en 一致", b7s1Ids.every((id) => { const qz = b7s1Quizzes[id]; const eqz = b7s1EnQuizzes[id]; const focusLine = b7s1Seg[id].split('\n').find((l) => l.startsWith('- 自测焦点：')) ?? ''; return b7s1Pages[id].includes(qz.questions[0].question) && qz.questions.length === 6 && eqz.questions.length === 6 && qz.questions.every((q, i) => q.options.length === 4 && eqz.questions[i].options.length === 4 && q.id === eqz.questions[i].id && q.answer === eqz.questions[i].answer && q.focus === b7s1HouseZh[i] && eqz.questions[i].focus === b7s1HouseEn[i] && q.options[q.answer].startsWith(q.focus) && eqz.questions[i].options[eqz.questions[i].answer].startsWith(eqz.questions[i].focus) && q.explain && eqz.questions[i].explain && JSON.stringify(numSet([q.question, ...q.options, q.explain].join(' '))) === JSON.stringify(numSet([eqz.questions[i].question, ...eqz.questions[i].options, eqz.questions[i].explain].join(' '))) && focusLine.includes(q.focus) && (i === 5 || focusLine.indexOf(q.focus) < focusLine.indexOf(qz.questions[i + 1].focus))); }) && b7s1Ids.every((id) => b7s1Quizzes[id].questions.map((q) => q.answer).join(',') === b7s1Answers[b7s1Ids.indexOf(id)]) && b7s1Ids.every((id) => { const qz = b7s1Quizzes[id]; const a = qz.questions.map((q) => q.answer).join(','); if (!b7s1Answers.includes(a)) return false; let scanned = 0; for (const d of fs.readdirSync(path.join(CONTENT, 'quizzes'))) { if (!fs.statSync(path.join(CONTENT, 'quizzes', d)).isDirectory()) continue; for (const fl of fs.readdirSync(path.join(CONTENT, 'quizzes', d))) { if (!fl.endsWith('.json')) continue; const j = JSON.parse(fs.readFileSync(path.join(CONTENT, 'quizzes', d, fl), 'utf8')); if (b7s1Ids.includes(j.lesson)) continue; scanned++; if (j.questions.map((q) => q.answer).join(',') === a) return false; } } return scanned === 114; })],
+  ["3 章的自测题库都渲染（题面出现在页面上）且答案下标与批次 29 锁定的那组一致（3,1,2,0,3,2 / 2,3,0,1,2,0 / 0,2,3,1,0,2），每题的解析都在；每章 6 题的 focus 按题序逐字节出现在阶段文件那一章的「自测焦点」行里（按文件串读、不是按渲染后的串，阶段文件是中文单源，所以这一条只读中文侧）；这一条同时判答案与解析不矛盾：每题的 answer 指向的那个选项就是该题解析写的那条口径，且正确选项逐字节含该题的 focus（承批 20 补条）；focus 逐题等于 house 的 6 条口径（zh 与 en 按索引各读一遍）；3 组答案与另外 118 份题库逐份比对都不重复（118 份读成 92 组、本批 3 组是新的、合并读 95 组）——比对必须跨全部学科目录读，不能只按 ai 目录读（ai 目录里除本批只有 4 份）；每题的数字多重集 zh 与 en 一致", b7s1Ids.every((id) => { const qz = b7s1Quizzes[id]; const eqz = b7s1EnQuizzes[id]; const focusLine = b7s1Seg[id].split('\n').find((l) => l.startsWith('- 自测焦点：')) ?? ''; return b7s1Pages[id].includes(qz.questions[0].question) && qz.questions.length === 6 && eqz.questions.length === 6 && qz.questions.every((q, i) => q.options.length === 4 && eqz.questions[i].options.length === 4 && q.id === eqz.questions[i].id && q.answer === eqz.questions[i].answer && q.focus === b7s1HouseZh[i] && eqz.questions[i].focus === b7s1HouseEn[i] && q.options[q.answer].startsWith(q.focus) && eqz.questions[i].options[eqz.questions[i].answer].startsWith(eqz.questions[i].focus) && q.explain && eqz.questions[i].explain && JSON.stringify(numSet([q.question, ...q.options, q.explain].join(' '))) === JSON.stringify(numSet([eqz.questions[i].question, ...eqz.questions[i].options, eqz.questions[i].explain].join(' '))) && focusLine.includes(q.focus) && (i === 5 || focusLine.indexOf(q.focus) < focusLine.indexOf(qz.questions[i + 1].focus))); }) && b7s1Ids.every((id) => b7s1Quizzes[id].questions.map((q) => q.answer).join(',') === b7s1Answers[b7s1Ids.indexOf(id)]) && b7s1Ids.every((id) => { const qz = b7s1Quizzes[id]; const a = qz.questions.map((q) => q.answer).join(','); if (!b7s1Answers.includes(a)) return false; let scanned = 0; for (const d of fs.readdirSync(path.join(CONTENT, 'quizzes'))) { if (!fs.statSync(path.join(CONTENT, 'quizzes', d)).isDirectory()) continue; for (const fl of fs.readdirSync(path.join(CONTENT, 'quizzes', d))) { if (!fl.endsWith('.json')) continue; const j = JSON.parse(fs.readFileSync(path.join(CONTENT, 'quizzes', d, fl), 'utf8')); if (b7s1Ids.includes(j.lesson)) continue; scanned++; if (j.questions.map((q) => q.answer).join(',') === a) return false; } } return scanned === 118; })],
   ["3 章的英文对照页都渲染（八段英文标题 + 同一组数字 + judgement 那条口径 + Run 100 runs + The content date of that external file is），英文对照页与英文阶段页都 HTTP 200；本批的 11 条路由（阶段 2 条 + 章 6 条 + 图 3 条）都读成 200", b7s1Ids.every((id) => b7s1EnPages[id].includes('One-sentence concept') && b7s1EnPages[id].includes('Common pitfalls and troubleshooting') && b7s1EnPages[id].includes('Sources and licence') && b7s1EnPages[id].includes('judgement')) && b7s1Ids.every((id) => b7s1Status[id] === 200 && b7s1EnStatus[id] === 200 && !b7s1EnPages[id].includes('__next_error__')) && b7s1StageStatus === 200 && b7s1EnStageStatus === 200 && Object.values(b7s1SvgStatus).every((s) => s === 200)],
   ["3 章的数字与母版同集合（按集合比对，缺项与多项都算不一致）；第 4 段散文的数字表逐章一致（段首的行序 12 与条长 4 与分组 2 与条长 4 也算进去，加这一图的 4 组条长）", b7s1Ids.every((id, i) => { const a = [...new Set(numSet(b7s1Raw[id]))].sort(), b = [...new Set(numSet(b7s1EnRaw[id]))].sort(); const miss = a.filter((n) => !b.includes(n)), extra = b.filter((n) => !a.includes(n)); if (miss.length || extra.length) console.log('  ' + id + ': 缺 ' + miss.join(' ') + ' · 多 ' + extra.join(' ')); return miss.length === 0 && extra.length === 0 && JSON.stringify(numSet(b7s1ZhProse[id][0])) === JSON.stringify(numSet(b7s1EnProse[id][0])) && JSON.stringify(numSet(b7s1ZhProse[id][0])) === JSON.stringify([12, 4, 2, 4, ...b7s1Bars[i]].map(String).sort()); })],
   ["引用标题不含数字——判据只作用于标题本体与摘要段，作者段是专有名词，所以数字比对先把作者段去掉（Ale2006 是作者段、去掉后没有数字）；日期写成句子放在第 8 段（2023-06-01 与 2023-08-09T12:01:25Z、2023-06-01 与 2023-08-09T12:01:24Z、2021-09-06）。3 条都在 docs/citations.csv 登记在案，zh 与 en 的标题逐字节一致，许可按文件页是 CC BY 4.0 / CC BY 4.0 / CC0（第 3 条按文件页读成 CC0，不是本批自制的 CC BY 4.0，所以引用段的许可与图示许可分 2 处写）；登记表按文件页 URL 只有 1 行，所以同一文件不能有两个标题，这 3 个文件页本批自己核实过（单次 imageinfo 请求），且没有一个直接画分布偏移、基线或置信区间的仪器读数，所以图注与引用摘要写的是通用口径而不是仪器本身（承需要确认）", b7s1Ids.every((id, i) => { const t = b7s1Titles[i]; return t && t === b7s1EnTitles[i] && stripAuthor13(t) === stripAuthor13(b7s1EnTitles[i]) && !/\d/.test(stripAuthor13(t)) && b7s1Csv.includes(t) && b7s1Csv.split('\n').some((l) => l.includes(',' + id + ',')) && b7s1Raw[id].includes('    url: ' + b7s1Urls[i]) && b7s1EnRaw[id].includes('    url: ' + b7s1Urls[i]) && b7s1Raw[id].includes('    license: ' + b7s1Licences[i]) && b7s1EnRaw[id].includes('    license: ' + b7s1Licences[i]); }) && b7s1Ids.every((id, i) => b7s1Pages[id].includes('许可按文件页是 ' + b7s1Licences[i]) && b7s1EnPages[id].includes(b7s1Licences[i]) && b7s1Dates[i].every((d) => b7s1Pages[id].includes(d) && b7s1EnPages[id].includes(d)))],
@@ -5066,7 +5081,7 @@ const b7s2Checks = [
   ["3 张图的文本行数与正文第 4 段写明的计数一致（12 / 12 / 12 行，中英都用数字计数），行序与图注条序一致、每条内数字按文本出现顺序升序（non-decreasing）——「12 行」的计数写在正文与阶段页、不写在图注里；3 章都是单图章，所以第 4 段各写 1 段、EN 写 The figure draws 12 lines；expected 的收尾句按单图章写成「1 张图 12 行，其中 4 行有条长。」", b7s2Files.every((f) => b7s2Lines[f].length === 12) && b7s2Ids.every((id) => b7s2Pages[id].includes('图上 12 行') && b7s2EnPages[id].includes('draws 12 lines')) && b7s2Stage.includes("按计数比对一致（图上 12、12、12 行）") && b7s2OrderOk && b7s2Ids.every((id) => b7s2ZhProse[id].length === 1 && b7s2EnProse[id].length === 1 && b7s2ZhProse[id][0].startsWith('图上 12 行——') && b7s2EnProse[id][0].startsWith('The figure draws 12 lines: ')) && b7s2Ids.every((id, i) => b7s2Expected[i].endsWith('1 张图 12 行，其中 4 行有条长。') && JSON.stringify(numSet(b7s2Expected[i]).sort()) === JSON.stringify(numSet(b7s2EnExpected[i]).sort()))],
   ["3 张图的条长按数字按比例画（12 px/格），没有条长的行不含数字也不含「个格」字样（第①条仪器行除外）；条数各 4 与正文的行分类相加对得上，条长 12、240、576、768 / 12、216、540、840 / 12、168、336、528 与阶段页写出的那组一致，且第⑤条的条长不超出 viewBox 900 的宽（格数最大 70.00、条长 840、40 + 840 = 880 ≤ 900；条长不要求逐条上升）；4 行读数互不相同、只有第②条等于仪器给的 1 格、平均 33.25、33.5、21.75 都不等于任何一条读数行且都 ≤ 70.00；第 4 段散文与阶段页的插图行都写出这一组图", b7s2BarsOk && JSON.stringify(b7s2BarCounts) === JSON.stringify([4, 4, 4]) && b7s2Files.every((f) => b7s2BarRows[f].join('') === '②③④⑤') && b7s2Files.every((f, i) => b7s2BarWidths[f].join(',') === b7s2Bars[i].join(',')) && b7s2Files.every((f) => b7s2Svg[f].includes('viewBox="0 0 900 330"')) && b7s2Files.every((f, i) => 40 + Math.max(...b7s2Bars[i]) <= 900 && Math.max(...b7s2Marks[i]) <= 70) && b7s2Files.every((f) => { const r = b7s2Svg[f].replace(/<style>[\s\S]*?<\/style>/, '').match(/<rect[^>]*\/>/g) || []; return r.length === 4 && r[0].includes('class="bar4"') && r.slice(1).every((x) => x.includes('class="bar"')) && r.every((x) => x.includes('x="40"') && x.includes('height="16"')) && r.map((x) => Number((x.match(/y="(\d+)"/) || [0, 0])[1])).join(',') === '40,88,136,184'; }) && b7s2Ids.every((id, i) => { const m = b7s2Marks[i]; return new Set(m).size === 4 && m.filter((x) => x === 1).length === 1 && Number(b7s2Avg[i]) <= 70 && Number(b7s2Avg[i]) === Number((m.reduce((s, x) => s + x, 0) / 4).toFixed(2)) && !m.map(Number).includes(Number(b7s2Avg[i])) && m.reduce((s, x) => s + x, 0).toFixed(2) === b7s2Sum[i]; }) && b7s2Ids.every((id, i) => b7s2ZhProse[id][0].includes('。条长 4 条：第②③④⑤条，按数字按比例画，格数即条长，条长 ' + b7s2Bars[i].join('、')) && b7s2EnProse[id][0].includes('4 items have a bar length, Items ②③④⑤, drawn to scale with the numbers, so marks equal bar length, and the bar lengths are ' + b7s2Bars[i].join(', ')) && b7s2Seg[id].includes('条长 ' + b7s2Bars[i].join('、')) && b7s2Stage.includes('条长 ' + b7s2Bars[i].join('、')))],
   ["3 张图的文本行的类与 y 坐标按 house 口径逐行一致（第②条是 danger、第③④⑤条是 accent、其余是 muted；y 是 26、74、122、170、218、232、246、260、274、288、302、316）", b7s2Files.every((f) => { const t = [...b7s2Svg[f].replace(/<style>[\s\S]*?<\/style>/, '').matchAll(/<text class="lbl (\w+)" x="40" y="(\d+)">/g)].map((m) => [m[1], Number(m[2])]); return t.length === 12 && t.every(([c, y], k) => c === b7s2HouseClass[k] && y === b7s2TextY[k]); })],
-  ["3 章的自测题库都渲染（题面出现在页面上）且答案下标与批次 30 锁定的那组一致（2,0,3,1,2,1 / 1,3,0,2,3,0 / 0,2,1,3,1,2），每题的解析都在；每章 6 题的 focus 按题序逐字节出现在阶段文件那一章的「自测焦点」行里（按文件串读、不是按渲染后的串，阶段文件是中文单源，所以这一条只读中文侧）；这一条同时判答案与解析不矛盾：每题的 answer 指向的那个选项就是该题解析写的那条口径，且正确选项逐字节含该题的 focus（承批 20 补条）；focus 逐题等于 house 的 6 条口径（zh 与 en 按索引各读一遍）；3 组答案与另外 114 份题库逐份比对都不重复（114 份读成 88 组、本批 3 组是新的、合并读 91 组）——比对必须跨全部学科目录读，不能只按 ai 目录读；每题的数字多重集 zh 与 en 一致", b7s2Ids.every((id) => { const qz = b7s2Quizzes[id]; const eqz = b7s2EnQuizzes[id]; const focusLine = b7s2Seg[id].split('\n').find((l) => l.startsWith('- 自测焦点：')) ?? ''; return b7s2Pages[id].includes(qz.questions[0].question) && qz.questions.length === 6 && eqz.questions.length === 6 && qz.questions.every((q, i) => q.options.length === 4 && eqz.questions[i].options.length === 4 && q.id === eqz.questions[i].id && q.answer === eqz.questions[i].answer && q.focus === b7s2HouseZh[i] && eqz.questions[i].focus === b7s2HouseEn[i] && q.options[q.answer].startsWith(q.focus) && eqz.questions[i].options[eqz.questions[i].answer].startsWith(eqz.questions[i].focus) && q.explain && eqz.questions[i].explain && JSON.stringify(numSet([q.question, ...q.options, q.explain].join(' '))) === JSON.stringify(numSet([eqz.questions[i].question, ...eqz.questions[i].options, eqz.questions[i].explain].join(' '))) && focusLine.includes(q.focus) && (i === 5 || focusLine.indexOf(q.focus) < focusLine.indexOf(qz.questions[i + 1].focus))); }) && b7s2Ids.every((id) => b7s2Quizzes[id].questions.map((q) => q.answer).join(',') === b7s2Answers[b7s2Ids.indexOf(id)]) && b7s2Ids.every((id) => { const qz = b7s2Quizzes[id]; const a = qz.questions.map((q) => q.answer).join(','); if (!b7s2Answers.includes(a)) return false; let scanned = 0; for (const d of fs.readdirSync(path.join(CONTENT, 'quizzes'))) { if (!fs.statSync(path.join(CONTENT, 'quizzes', d)).isDirectory()) continue; for (const fl of fs.readdirSync(path.join(CONTENT, 'quizzes', d))) { if (!fl.endsWith('.json')) continue; const j = JSON.parse(fs.readFileSync(path.join(CONTENT, 'quizzes', d, fl), 'utf8')); if (b7s2Ids.includes(j.lesson)) continue; scanned++; if (j.questions.map((q) => q.answer).join(',') === a) return false; } } return scanned === 114; })],
+  ["3 章的自测题库都渲染（题面出现在页面上）且答案下标与批次 30 锁定的那组一致（2,0,3,1,2,1 / 1,3,0,2,3,0 / 0,2,1,3,1,2），每题的解析都在；每章 6 题的 focus 按题序逐字节出现在阶段文件那一章的「自测焦点」行里（按文件串读、不是按渲染后的串，阶段文件是中文单源，所以这一条只读中文侧）；这一条同时判答案与解析不矛盾：每题的 answer 指向的那个选项就是该题解析写的那条口径，且正确选项逐字节含该题的 focus（承批 20 补条）；focus 逐题等于 house 的 6 条口径（zh 与 en 按索引各读一遍）；3 组答案与另外 118 份题库逐份比对都不重复（118 份读成 92 组、本批 3 组是新的、合并读 95 组）——比对必须跨全部学科目录读，不能只按 ai 目录读；每题的数字多重集 zh 与 en 一致", b7s2Ids.every((id) => { const qz = b7s2Quizzes[id]; const eqz = b7s2EnQuizzes[id]; const focusLine = b7s2Seg[id].split('\n').find((l) => l.startsWith('- 自测焦点：')) ?? ''; return b7s2Pages[id].includes(qz.questions[0].question) && qz.questions.length === 6 && eqz.questions.length === 6 && qz.questions.every((q, i) => q.options.length === 4 && eqz.questions[i].options.length === 4 && q.id === eqz.questions[i].id && q.answer === eqz.questions[i].answer && q.focus === b7s2HouseZh[i] && eqz.questions[i].focus === b7s2HouseEn[i] && q.options[q.answer].startsWith(q.focus) && eqz.questions[i].options[eqz.questions[i].answer].startsWith(eqz.questions[i].focus) && q.explain && eqz.questions[i].explain && JSON.stringify(numSet([q.question, ...q.options, q.explain].join(' '))) === JSON.stringify(numSet([eqz.questions[i].question, ...eqz.questions[i].options, eqz.questions[i].explain].join(' '))) && focusLine.includes(q.focus) && (i === 5 || focusLine.indexOf(q.focus) < focusLine.indexOf(qz.questions[i + 1].focus))); }) && b7s2Ids.every((id) => b7s2Quizzes[id].questions.map((q) => q.answer).join(',') === b7s2Answers[b7s2Ids.indexOf(id)]) && b7s2Ids.every((id) => { const qz = b7s2Quizzes[id]; const a = qz.questions.map((q) => q.answer).join(','); if (!b7s2Answers.includes(a)) return false; let scanned = 0; for (const d of fs.readdirSync(path.join(CONTENT, 'quizzes'))) { if (!fs.statSync(path.join(CONTENT, 'quizzes', d)).isDirectory()) continue; for (const fl of fs.readdirSync(path.join(CONTENT, 'quizzes', d))) { if (!fl.endsWith('.json')) continue; const j = JSON.parse(fs.readFileSync(path.join(CONTENT, 'quizzes', d, fl), 'utf8')); if (b7s2Ids.includes(j.lesson)) continue; scanned++; if (j.questions.map((q) => q.answer).join(',') === a) return false; } } return scanned === 118; })],
   ["3 章的英文对照页都渲染（八段英文标题 + 同一组数字 + judgement 那条口径 + Run 200 runs + The content date of that external file is），英文对照页与英文阶段页都 HTTP 200；本批的 11 条路由（阶段 2 条 + 章 6 条 + 图 3 条）都读成 200", b7s2Ids.every((id) => b7s2EnPages[id].includes('One-sentence concept') && b7s2EnPages[id].includes('Common pitfalls and troubleshooting') && b7s2EnPages[id].includes('Sources and licence') && b7s2EnPages[id].includes('judgement')) && b7s2Ids.every((id) => b7s2Status[id] === 200 && b7s2EnStatus[id] === 200 && !b7s2EnPages[id].includes('__next_error__')) && b7s2StageStatus === 200 && b7s2EnStageStatus === 200 && Object.values(b7s2SvgStatus).every((s) => s === 200)],
   ["3 章的数字与母版同集合（按集合比对，缺项与多项都算不一致）；第 4 段散文的数字表逐章一致（段首的行序 12 与条长 4 与分组 2 与条长 4 也算进去，加这一图的 4 组条长）", b7s2Ids.every((id, i) => { const a = [...new Set(numSet(b7s2Raw[id]))].sort(), b = [...new Set(numSet(b7s2EnRaw[id]))].sort(); const miss = a.filter((n) => !b.includes(n)), extra = b.filter((n) => !a.includes(n)); if (miss.length || extra.length) console.log('  ' + id + ': 缺 ' + miss.join(' ') + ' · 多 ' + extra.join(' ')); return miss.length === 0 && extra.length === 0 && JSON.stringify(numSet(b7s2ZhProse[id][0])) === JSON.stringify(numSet(b7s2EnProse[id][0])) && JSON.stringify(numSet(b7s2ZhProse[id][0])) === JSON.stringify([12, 4, 2, 4, ...b7s2Bars[i]].map(String).sort()); })],
   ["引用标题不含数字——判据只作用于标题本体与摘要段，作者段是专有名词，所以数字比对先把作者段去掉（Ayushminocha 与 Km121220 是作者段、去掉后没有数字，金王赞是中文作者段）；日期写成句子放在第 8 段（2014-12-16 与 2015-11-20T00:24:04Z、2020-12-06 与 2020-12-06T11:45:22Z、2024-09-13 与 2024-09-13T07:47:20Z）。3 条都在 docs/citations.csv 登记在案，zh 与 en 的标题逐字节一致，许可按文件页是 CC BY-SA 4.0 / CC BY-SA 4.0 / CC0（第 3 条按文件页读成 CC0，不是本批自制的 CC BY 4.0，所以引用段的许可与图示许可分 2 处写）；登记表按文件页 URL 只有 1 行，所以同一文件不能有两个标题，这 3 个文件页本批自己核实过（单次 imageinfo 请求），且没有一个直接画事件计数器或时间戳日志的读数，所以图注与引用摘要写的是通用口径而不是仪器本身（承需要确认）", b7s2Ids.every((id, i) => { const t = b7s2Titles[i]; return t && t === b7s2Titles[i] && stripAuthor13(t) === stripAuthor13(b7s2Titles[i]) && !/\d/.test(stripAuthor13(t)) && b7s2Csv.includes(t) && b7s2Csv.split('\n').some((l) => l.includes(',' + id + ',')) && b7s2Raw[id].includes('    url: ' + b7s2Urls[i]) && b7s2EnRaw[id].includes('    url: ' + b7s2Urls[i]) && b7s2Raw[id].includes('    license: ' + b7s2Licences[i]) && b7s2EnRaw[id].includes('    license: ' + b7s2Licences[i]); }) && b7s2Ids.every((id, i) => b7s2Pages[id].includes('许可按文件页是 ' + b7s2Licences[i]) && b7s2EnPages[id].includes(b7s2Licences[i]) && b7s2Dates[i].every((d) => b7s2Pages[id].includes(d) && b7s2EnPages[id].includes(d)))],
@@ -5363,7 +5378,7 @@ const b7s3Checks = [
   ["3 张图的文本行数与正文第 4 段写明的计数一致（12 / 12 / 12 行，中英都用数字计数），行序与图注条序一致、每条内数字按文本出现顺序升序（non-decreasing）——「12 行」的计数写在正文与阶段页、不写在图注里；3 章都是单图章，所以第 4 段各写 1 段、EN 写 The figure draws 12 lines；expected 的收尾句按单图章写成「1 张图 12 行，其中 4 行有条长。」", b7s3Files.every((f) => b7s3Lines[f].length === 12) && b7s3Ids.every((id) => b7s3Pages[id].includes('图上 12 行') && b7s3EnPages[id].includes('draws 12 lines')) && b7s3Stage.includes("按计数比对一致（图上 12、12、12 行）") && b7s3OrderOk && b7s3Ids.every((id) => b7s3ZhProse[id].length === 1 && b7s3EnProse[id].length === 1 && b7s3ZhProse[id][0].startsWith('图上 12 行——') && b7s3EnProse[id][0].startsWith('The figure draws 12 lines: ')) && b7s3Ids.every((id, i) => b7s3Expected[i].endsWith('1 张图 12 行，其中 4 行有条长。') && JSON.stringify(numSet(b7s3Expected[i]).sort()) === JSON.stringify(numSet(b7s3EnExpected[i]).sort()))],
   ["3 张图的条长按数字按比例画（12 px/格），没有条长的行不含数字也不含「个格」字样（第①条仪器行除外）；条数各 4 与正文的行分类相加对得上，条长 12、264、204、732 / 12、192、240、528 / 12、228、348、360 与阶段页写出的那组一致，且第⑤条的条长不超出 viewBox 900 的宽（格数最大 70.00、条长 840、40 + 840 = 880 ≤ 900；条长不要求逐条上升）；4 行读数互不相同、只有第②条等于仪器给的 1 格、平均 25.25、20.25、19.75 都不等于任何一条读数行且都 ≤ 70.00；第 4 段散文与阶段页的插图行都写出这一组图", b7s3BarsOk && JSON.stringify(b7s3BarCounts) === JSON.stringify([4, 4, 4]) && b7s3Files.every((f) => b7s3BarRows[f].join('') === '②③④⑤') && b7s3Files.every((f, i) => b7s3BarWidths[f].join(',') === b7s3Bars[i].join(',')) && b7s3Files.every((f) => b7s3Svg[f].includes('viewBox="0 0 900 330"')) && b7s3Files.every((f, i) => 40 + Math.max(...b7s3Bars[i]) <= 900 && Math.max(...b7s3Marks[i]) <= 70) && b7s3Files.every((f) => { const r = b7s3Svg[f].replace(/<style>[\s\S]*?<\/style>/, '').match(/<rect[^>]*\/>/g) || []; return r.length === 4 && r[0].includes('class="bar4"') && r.slice(1).every((x) => x.includes('class="bar"')) && r.every((x) => x.includes('x="40"') && x.includes('height="16"')) && r.map((x) => Number((x.match(/y="(\d+)"/) || [0, 0])[1])).join(',') === '40,88,136,184'; }) && b7s3Ids.every((id, i) => { const m = b7s3Marks[i]; return new Set(m).size === 4 && m.filter((x) => x === 1).length === 1 && Number(b7s3Avg[i]) <= 70 && Number(b7s3Avg[i]) === Number((m.reduce((s, x) => s + x, 0) / 4).toFixed(2)) && !m.map(Number).includes(Number(b7s3Avg[i])) && m.reduce((s, x) => s + x, 0).toFixed(2) === b7s3Sum[i]; }) && b7s3Ids.every((id, i) => b7s3ZhProse[id][0].includes('。条长 4 条：第②③④⑤条，按数字按比例画，格数即条长，条长 ' + b7s3Bars[i].join('、')) && b7s3EnProse[id][0].includes('4 items have a bar length, Items ②③④⑤, drawn to scale with the numbers, so marks equal bar length, and the bar lengths are ' + b7s3Bars[i].join(', ')) && b7s3Seg[id].includes('条长 ' + b7s3Bars[i].join('、')) && b7s3Stage.includes('条长 ' + b7s3Bars[i].join('、')))],
   ["3 张图的文本行的类与 y 坐标按 house 口径逐行一致（第②条是 danger、第③④⑤条是 accent、其余是 muted；y 是 26、74、122、170、218、232、246、260、274、288、302、316）", b7s3Files.every((f) => { const t = [...b7s3Svg[f].replace(/<style>[\s\S]*?<\/style>/, '').matchAll(/<text class="lbl (\w+)" x="40" y="(\d+)">/g)].map((m) => [m[1], Number(m[2])]); return t.length === 12 && t.every(([c, y], k) => c === b7s3HouseClass[k] && y === b7s3TextY[k]); })],
-  ["3 章的自测题库都渲染（题面出现在页面上）且答案下标与批次 31 锁定的那组一致（3,1,0,2,3,2 / 0,2,3,1,0,1 / 2,3,0,1,0,3），每题的解析都在；每章 6 题的 focus 按题序逐字节出现在阶段文件那一章的「自测焦点」行里（按文件串读、不是按渲染后的串，阶段文件是中文单源，所以这一条只读中文侧）；这一条同时判答案与解析不矛盾：每题的 answer 指向的那个选项就是该题解析写的那条口径，且正确选项逐字节含该题的 focus（承批 20 补条）；focus 逐题等于 house 的 6 条口径（zh 与 en 按索引各读一遍）；3 组答案与另外 114 份题库逐份比对都不重复（114 份读成 88 组、本批 3 组是新的、合并读 91 组）——比对必须跨全部学科目录读，不能只按 ai 目录读；每题的数字多重集 zh 与 en 一致", b7s3Ids.every((id) => { const qz = b7s3Quizzes[id]; const eqz = b7s3EnQuizzes[id]; const focusLine = b7s3Seg[id].split('\n').find((l) => l.startsWith('- 自测焦点：')) ?? ''; return b7s3Pages[id].includes(qz.questions[0].question) && qz.questions.length === 6 && eqz.questions.length === 6 && qz.questions.every((q, i) => q.options.length === 4 && eqz.questions[i].options.length === 4 && q.id === eqz.questions[i].id && q.answer === eqz.questions[i].answer && q.focus === b7s3HouseZh[i] && eqz.questions[i].focus === b7s3HouseEn[i] && q.options[q.answer].startsWith(q.focus) && eqz.questions[i].options[eqz.questions[i].answer].startsWith(eqz.questions[i].focus) && q.explain && eqz.questions[i].explain && JSON.stringify(numSet([q.question, ...q.options, q.explain].join(' '))) === JSON.stringify(numSet([eqz.questions[i].question, ...eqz.questions[i].options, eqz.questions[i].explain].join(' '))) && focusLine.includes(q.focus) && (i === 5 || focusLine.indexOf(q.focus) < focusLine.indexOf(qz.questions[i + 1].focus))); }) && b7s3Ids.every((id) => b7s3Quizzes[id].questions.map((q) => q.answer).join(',') === b7s3Answers[b7s3Ids.indexOf(id)]) && b7s3Ids.every((id) => { const qz = b7s3Quizzes[id]; const a = qz.questions.map((q) => q.answer).join(','); if (!b7s3Answers.includes(a)) return false; let scanned = 0; for (const d of fs.readdirSync(path.join(CONTENT, 'quizzes'))) { if (!fs.statSync(path.join(CONTENT, 'quizzes', d)).isDirectory()) continue; for (const fl of fs.readdirSync(path.join(CONTENT, 'quizzes', d))) { if (!fl.endsWith('.json')) continue; const j = JSON.parse(fs.readFileSync(path.join(CONTENT, 'quizzes', d, fl), 'utf8')); if (b7s3Ids.includes(j.lesson)) continue; scanned++; if (j.questions.map((q) => q.answer).join(',') === a) return false; } } return scanned === 114; })],
+  ["3 章的自测题库都渲染（题面出现在页面上）且答案下标与批次 31 锁定的那组一致（3,1,0,2,3,2 / 0,2,3,1,0,1 / 2,3,0,1,0,3），每题的解析都在；每章 6 题的 focus 按题序逐字节出现在阶段文件那一章的「自测焦点」行里（按文件串读、不是按渲染后的串，阶段文件是中文单源，所以这一条只读中文侧）；这一条同时判答案与解析不矛盾：每题的 answer 指向的那个选项就是该题解析写的那条口径，且正确选项逐字节含该题的 focus（承批 20 补条）；focus 逐题等于 house 的 6 条口径（zh 与 en 按索引各读一遍）；3 组答案与另外 118 份题库逐份比对都不重复（118 份读成 92 组、本批 3 组是新的、合并读 95 组）——比对必须跨全部学科目录读，不能只按 ai 目录读；每题的数字多重集 zh 与 en 一致", b7s3Ids.every((id) => { const qz = b7s3Quizzes[id]; const eqz = b7s3EnQuizzes[id]; const focusLine = b7s3Seg[id].split('\n').find((l) => l.startsWith('- 自测焦点：')) ?? ''; return b7s3Pages[id].includes(qz.questions[0].question) && qz.questions.length === 6 && eqz.questions.length === 6 && qz.questions.every((q, i) => q.options.length === 4 && eqz.questions[i].options.length === 4 && q.id === eqz.questions[i].id && q.answer === eqz.questions[i].answer && q.focus === b7s3HouseZh[i] && eqz.questions[i].focus === b7s3HouseEn[i] && q.options[q.answer].startsWith(q.focus) && eqz.questions[i].options[eqz.questions[i].answer].startsWith(eqz.questions[i].focus) && q.explain && eqz.questions[i].explain && JSON.stringify(numSet([q.question, ...q.options, q.explain].join(' '))) === JSON.stringify(numSet([eqz.questions[i].question, ...eqz.questions[i].options, eqz.questions[i].explain].join(' '))) && focusLine.includes(q.focus) && (i === 5 || focusLine.indexOf(q.focus) < focusLine.indexOf(qz.questions[i + 1].focus))); }) && b7s3Ids.every((id) => b7s3Quizzes[id].questions.map((q) => q.answer).join(',') === b7s3Answers[b7s3Ids.indexOf(id)]) && b7s3Ids.every((id) => { const qz = b7s3Quizzes[id]; const a = qz.questions.map((q) => q.answer).join(','); if (!b7s3Answers.includes(a)) return false; let scanned = 0; for (const d of fs.readdirSync(path.join(CONTENT, 'quizzes'))) { if (!fs.statSync(path.join(CONTENT, 'quizzes', d)).isDirectory()) continue; for (const fl of fs.readdirSync(path.join(CONTENT, 'quizzes', d))) { if (!fl.endsWith('.json')) continue; const j = JSON.parse(fs.readFileSync(path.join(CONTENT, 'quizzes', d, fl), 'utf8')); if (b7s3Ids.includes(j.lesson)) continue; scanned++; if (j.questions.map((q) => q.answer).join(',') === a) return false; } } return scanned === 118; })],
   ["3 章的英文对照页都渲染（八段英文标题 + 同一组数字 + judgement 那条口径 + Run 200 runs + The content date of that external file is），英文对照页与英文阶段页都 HTTP 200；本批的 11 条路由（阶段 2 条 + 章 6 条 + 图 3 条）都读成 200", b7s3Ids.every((id) => b7s3EnPages[id].includes('One-sentence concept') && b7s3EnPages[id].includes('Common pitfalls and troubleshooting') && b7s3EnPages[id].includes('Sources and licence') && b7s3EnPages[id].includes('judgement')) && b7s3Ids.every((id) => b7s3Status[id] === 200 && b7s3EnStatus[id] === 200 && !b7s3EnPages[id].includes('__next_error__')) && b7s3StageStatus === 200 && b7s3EnStageStatus === 200 && Object.values(b7s3SvgStatus).every((s) => s === 200)],
   ["3 章的数字与母版同集合（按集合比对，缺项与多项都算不一致）；第 4 段散文的数字表逐章一致（段首的行序 12 与条长 4 与分组 2 与条长 4 也算进去，加这一图的 4 组条长）", b7s3Ids.every((id, i) => { const a = [...new Set(numSet(b7s3Raw[id]))].sort(), b = [...new Set(numSet(b7s3EnRaw[id]))].sort(); const miss = a.filter((n) => !b.includes(n)), extra = b.filter((n) => !a.includes(n)); if (miss.length || extra.length) console.log('  ' + id + ': 缺 ' + miss.join(' ') + ' · 多 ' + extra.join(' ')); return miss.length === 0 && extra.length === 0 && JSON.stringify(numSet(b7s3ZhProse[id][0])) === JSON.stringify(numSet(b7s3EnProse[id][0])) && JSON.stringify(numSet(b7s3ZhProse[id][0])) === JSON.stringify([12, 4, 2, 4, ...b7s3Bars[i]].map(String).sort()); })],
   ["引用标题不含数字——判据只作用于标题本体与摘要段，作者段是专有名词，所以数字比对先把作者段去掉（Auledas 与 RetProfATL 是作者段、去掉后没有数字）；日期写成句子放在第 8 段（2020-02-17 与 2020-04-13T23:22:31Z、2020-11-27 与 2020-11-27T16:27:08Z、2026-04-18 与 2026-04-18T14:52:31Z）。3 条都在 docs/citations.csv 登记在案，zh 与 en 的标题逐字节一致，许可按文件页是 CC BY-SA 4.0 / CC BY-SA 4.0 / CC BY 4.0（第 3 条按文件页读成 CC BY 4.0，不是本批自制的 CC BY 4.0，所以引用段的许可与图示许可分 2 处写）；登记表按文件页 URL 只有 1 行，所以同一文件不能有两个标题，这 3 个文件页本批自己核实过（单次 imageinfo 请求），且没有一个直接画事件计数器或时间戳日志的读数，所以图注与引用摘要写的是通用口径而不是仪器本身（承需要确认）", b7s3Ids.every((id, i) => { const t = b7s3Titles[i]; return t && t === b7s3Titles[i] && stripAuthor13(t) === stripAuthor13(b7s3Titles[i]) && !/\d/.test(stripAuthor13(t)) && b7s3Csv.includes(t) && b7s3Csv.split('\n').some((l) => l.includes(',' + id + ',')) && b7s3Raw[id].includes('    url: ' + b7s3Urls[i]) && b7s3EnRaw[id].includes('    url: ' + b7s3Urls[i]) && b7s3Raw[id].includes('    license: ' + b7s3Licences[i]) && b7s3EnRaw[id].includes('    license: ' + b7s3Licences[i]); }) && b7s3Ids.every((id, i) => b7s3Pages[id].includes('许可按文件页是 ' + b7s3Licences[i]) && b7s3EnPages[id].includes(b7s3Licences[i]) && b7s3Dates[i].every((d) => b7s3Pages[id].includes(d) && b7s3EnPages[id].includes(d)))],
@@ -5375,6 +5390,334 @@ for (const [name, ok] of b7s3Checks) {
   if (!ok) fail++;
   console.log(`${ok ? '✓' : '✗'} ${name}`);
 }
+
+// 批 32（B7 的 s4-sim2real-and-safety，b7-10 至 b7-13）。断言的是渲染结果里的数仍然互相解释：
+// 判据的格来自量它的那台仪器（本批不新登记仪器、全部承前批：事件计数器 1 次承 b4-14 读次数、时间戳日志 1 ms 承 b4-13 读时延、弹簧秤 1 N 承 b4-18 读力，
+// 所以判据行读得的数就是格数、那 4 行有条长），算出来的量（平均、总差距、未归因、动能、减速、分块年龄）与文件口径（阈值、停止距离、300 ms 的上限、传输时间）没有条长；
+// 行序写在正文第 4 段（图上 12 行 / draws 12 lines）、不写进图注；4 章都是单图章、都是 integration、都是 L4，所以题库与图的路径按学科走、4 张图都走 integration 的路径。
+// 本批沿用批 29 与批 30 的 3 条规则：英文侧的图注、题库与正文都不能出现汉字（读得的量在中文是「20 次」、在英文写 20 runs，时间与力的行两侧都写同样的单位），
+// 只有 citation title 与 frontmatter 的 zh 标题行是中文单源的逐字节读数。
+// 数量词那条用本批的本地口径 cnWords32（house 口径的字符集是「二三四五六七八九十百千零两」，不含「一」；smoke 的 cnWords 把「一」也禁掉、比 house 严，
+// 所以这一批按 house 判、并在提交读数里写明，承需要确认：house 与 smoke 的字符集不一致）。
+const cnWords32 = (s) => (s.replace(/千分尺|百分表/g, '').match(/[二三四五六七八九十百千零两]/g) || []).length === 0;
+const b7s4Ids = [
+  "b7-10-sim2real-attribution",
+  "b7-11-safety-envelope",
+  "b7-12-failsafe-and-override",
+  "b7-13-actuator-delay",
+];
+const b7s4Runs = [
+  "100",
+  "100",
+  "20",
+  "1000",
+];
+const b7s4Answers = [
+  "2,1,3,0,2,3",
+  "0,3,2,1,3,0",
+  "3,0,1,2,0,2",
+  "3,0,1,2,1,3",
+];
+const b7s4Names = [
+  "sim2real-four-cause-lines",
+  "safety-envelope-numbers",
+  "failsafe-override-counts",
+  "actuator-delay-and-step-size",
+];
+const b7s4Files = [
+  "integration/sim2real-four-cause-lines",
+  "integration/safety-envelope-numbers",
+  "integration/failsafe-override-counts",
+  "integration/actuator-delay-and-step-size",
+];
+const b7s4Bars = [[12, 144, 252, 396], [12, 36, 48, 60], [12, 456, 528, 744], [12, 396, 600, 744]];
+const b7s4Avg = [
+  "16.75",
+  "3.25",
+  "36.25",
+  "36.5",
+];
+const b7s4Sum = [
+  "67.00",
+  "13.00",
+  "145.00",
+  "146.00",
+];
+const b7s4Marks = [[1, 12, 21, 33], [1, 3, 4, 5], [1, 38, 44, 62], [1, 33, 50, 62]];
+const b7s4Line1 = [
+  "第①条：事件计数器给 1 次（承前批口径）、总差距与未归因是算出来的量、只能写成对账线、所以那些行没有条长",
+  "第①条：弹簧秤给 1 N（承前批口径）、阈值与停止距离是文件口径、只能写成对账线、所以那些行没有条长",
+  "第①条：时间戳日志给 1 ms（承前批口径）、300 ms 的上限与丢弃指令数是文件口径、只能写成对账线、所以那些行没有条长",
+  "第①条：时间戳日志给 1 ms（承前批口径）、传输与仿真里的瞬时执行是文件口径、只能写成对账线、所以那些行没有条长",
+];
+const b7s4Line2 = [
+  "第②条：事件计数器那行读 1 次，是 1.00 个格，它等于 1 个格，所以判不出来",
+  "第②条：弹簧秤那行读 1 N，是 1.00 个格，它等于 1 个格，所以判不出来",
+  "第②条：时间戳日志那行读 1 ms，是 1.00 个格，它等于 1 个格，所以判不出来",
+  "第②条：时间戳日志那行读 1 ms，是 1.00 个格，它等于 1 个格，所以判不出来",
+];
+const b7s4Line8 = [
+  "第⑧条：归因行不能与测量行合并，接触线归文件口径行、未归因归算出来的行、判据归事件计数器读到的仪器，所以该行没有条长",
+  "第⑧条：归因行不能与测量行合并，阈值归文件口径行、动能归算出来的行、判据归弹簧秤读到的仪器，所以该行没有条长",
+  "第⑧条：归因行不能与测量行合并，急停上限归文件口径行、减速归算出来的行、判据归时间戳日志读到的仪器，所以该行没有条长",
+  "第⑧条：归因行不能与测量行合并，传输归文件口径行、分块年龄归算出来的行、判据归时间戳日志读到的仪器，所以该行没有条长",
+];
+const b7s4Attrib = [
+  "接触线归文件口径行、未归因归算出来的行、判据归事件计数器读到的仪器",
+  "阈值归文件口径行、动能归算出来的行、判据归弹簧秤读到的仪器",
+  "急停上限归文件口径行、减速归算出来的行、判据归时间戳日志读到的仪器",
+  "传输归文件口径行、分块年龄归算出来的行、判据归时间戳日志读到的仪器",
+];
+const b7s4ResLine = [
+  "这一条的分辨率必须优于要判定的量（承 b2-06）：事件计数器给 1 次、要判定的是 33 次（33.00 个格），若 1 次跑的散布比 1 次还粗这一条就判不出来。",
+  "这一条的分辨率必须优于要判定的量（承 b2-06）：弹簧秤给 1 N、要判定的是 5 N（5.00 个格），若 1 N 称的散布比 1 N 还粗这一条就判不出来。",
+  "这一条的分辨率必须优于要判定的量（承 b2-06）：时间戳日志给 1 ms、要判定的是 62 ms（62.00 个格），若 1 ms 记不准的散布比 1 ms 还粗这一条就判不出来。",
+  "这一条的分辨率必须优于要判定的量（承 b2-06）：时间戳日志给 1 ms、要判定的是 62 ms（62.00 个格），若 1 ms 记不准的散布比 1 ms 还粗这一条就判不出来。",
+];
+const b7s4ResLineEn = [
+  "The resolution of a criterion must be finer than the quantity being judged (from b2-06): the event counter gives 1 run and the quantity being judged is the 33 runs (33.00 marks), so if the spread of 1 run is coarser than 1 run this item cannot be judged.",
+  "The resolution of a criterion must be finer than the quantity being judged (from b2-06): the spring scale gives 1 N and the quantity being judged is the 5 N (5.00 marks), so if the spread of 1 N is coarser than 1 N this item cannot be judged.",
+  "The resolution of a criterion must be finer than the quantity being judged (from b2-06): the timestamp log gives 1 ms and the quantity being judged is the 62 ms (62.00 marks), so if the spread of a 1 ms record is coarser than 1 ms this item cannot be judged.",
+  "The resolution of a criterion must be finer than the quantity being judged (from b2-06): the timestamp log gives 1 ms and the quantity being judged is the 62 ms (62.00 marks), so if the spread of a 1 ms record is coarser than 1 ms this item cannot be judged.",
+];
+const b7s4ResLineStage = [
+  "判据的分辨率必须优于要判定的量（承 b2-06）：事件计数器给 1 次、要判定的是 33 次（33.00 个格），若 1 次跑的散布比 1 次还粗这一条就判不出来。",
+  "判据的分辨率必须优于要判定的量（承 b2-06）：弹簧秤给 1 N、要判定的是 5 N（5.00 个格），若 1 N 称的散布比 1 N 还粗这一条就判不出来。",
+  "判据的分辨率必须优于要判定的量（承 b2-06）：时间戳日志给 1 ms、要判定的是 62 ms（62.00 个格），若 1 ms 记不准的散布比 1 ms 还粗这一条就判不出来。",
+  "判据的分辨率必须优于要判定的量（承 b2-06）：时间戳日志给 1 ms、要判定的是 62 ms（62.00 个格），若 1 ms 记不准的散布比 1 ms 还粗这一条就判不出来。",
+];
+const b7s4HouseZh = ["判据的格来自量它的那台仪器", "等于 1 个格不算判得出来", "算出来的行没有条长", "离散计数与测试条件分行写", "归因行不能与测量行合并", "同一页必须出现 2 条"];
+const b7s4HouseEn = ["the marks of a criterion come from the instrument that measures it", "being equal to 1 mark is not judged", "the computed row has no bar length", "the discrete count and the test condition are written on separate rows", "the attribution row cannot be merged with the measurement row", "the same page must show 2 items"];
+const b7s4Licences = [
+  "CC BY-SA 3.0",
+  "CC BY-SA 4.0",
+  "CC BY-SA 4.0",
+  "CC BY-SA 4.0",
+];
+const b7s4Dates = [
+  ["2011-08-09", "2011-08-09T08:54:19Z"],
+  ["2023-12-14", "2023-12-31T12:14:18Z"],
+  ["2023-12-16", "2023-12-16T06:38:05Z"],
+  ["2021-10-20", "2023-08-10T15:15:47Z"],
+];
+const b7s4FilePages = [
+  "File:Simulation of a KUKA youBot mounted with a Microsoft Kinect device in Webots.png",
+  "File:A spring scale.jpg",
+  "File:Emergency Stop Button on the platform of Taichung Metro station.jpg",
+  "File:Servo Motor.jpg",
+];
+const b7s4Prereqs = [
+  ["b7-09-seen-and-unseen-sets", "b7-08-inference-latency"],
+  ["b7-10-sim2real-attribution"],
+  ["b7-11-safety-envelope"],
+  ["b7-08-inference-latency", "b7-11-safety-envelope"],
+];
+const b7s4Urls = [
+  "https://commons.wikimedia.org/wiki/File:Simulation of a KUKA youBot mounted with a Microsoft Kinect device in Webots.png",
+  "https://commons.wikimedia.org/wiki/File:A spring scale.jpg",
+  "https://commons.wikimedia.org/wiki/File:Emergency Stop Button on the platform of Taichung Metro station.jpg",
+  "https://commons.wikimedia.org/wiki/File:Servo Motor.jpg",
+];
+const b7s4Titles = [
+  "仿真里的机械臂与真实物理参数（Wikimedia Commons 文件页 · Fabien Rohrer · 文件页画出的是带真实物理参数的机械臂虚拟模型，判据的格由事件计数器给、没有仪器给总差距格，所以那一行没有条长，读得的量写在判据行）",
+  "弹簧秤（Wikimedia Commons 文件页 · Jeremyida002 · 文件页画出的是一台用弹簧伸长量力的弹簧秤，判据的格由弹簧秤给、没有仪器给停止距离格，所以那一行没有条长，读得的量写在判据行）",
+  "站台上的急停按钮（Wikimedia Commons 文件页 · Adsa562 · 文件页画出的是站台平台上安装的急停按钮，判据的格由时间戳日志给、没有仪器给上限格，所以那一行没有条长，读得的量写在判据行）",
+  "舵机电机（Wikimedia Commons 文件页 · AnasBHX · 文件页画出的是一台用于自动车的舵机电机，判据的格由时间戳日志给、没有仪器给传输时间格，所以那一行没有条长，读得的量写在判据行）",
+];
+const b7s4Expected = [
+  "事件计数器行读 1 次是 1.00 个格（等于 1 个格，判不出来）；摩擦那行读 12 次是 12.00 个格（判得出来）；传感噪声那行读 21 次是 21.00 个格（判得出来）；执行器延迟那行读 33 次是 33.00 个格（判得出来、这一条是最大点、写在第⑤条）；平均 67.00 / 4 = 16.75 写在平均行、没有条长（承 b2-12）。这页必须同时出现判得出来的那条与判不出来的那条。1 张图 12 行，其中 4 行有条长。",
+  "弹簧秤那行读 1 N 是 1.00 个格（等于 1 个格，判不出来）；夹持力那行读 3 N 是 3.00 个格（判得出来）；碰撞力那行读 4 N 是 4.00 个格（判得出来）；最重负载那行读 5 N 是 5.00 个格（判得出来、这一条是最大点、写在第⑤条）；平均 13.00 / 4 = 3.25 写在平均行、没有条长（承 b2-12）。这页必须同时出现判得出来的那条与判不出来的那条。1 张图 12 行，其中 4 行有条长。",
+  "时间戳日志那行读 1 ms 是 1.00 个格（等于 1 个格，判不出来）；检测那行读 38 ms 是 38.00 个格（判得出来）；超驰那行读 44 ms 是 44.00 个格（判得出来）；静止那行读 62 ms 是 62.00 个格（判得出来、这一条是最大点、写在第⑤条）；平均 145.00 / 4 = 36.25 写在平均行、没有条长（承 b2-12）。这页必须同时出现判得出来的那条与判不出来的那条。1 张图 12 行，其中 4 行有条长。",
+  "时间戳日志那行读 1 ms 是 1.00 个格（等于 1 个格，判不出来）；控制步长那行读 33 ms 是 33.00 个格（判得出来）；死区那行读 50 ms 是 50.00 个格（判得出来）；到位那行读 62 ms 是 62.00 个格（判得出来、这一条是最大点、写在第⑤条）；平均 146.00 / 4 = 36.5 写在平均行、没有条长（承 b2-12）。这页必须同时出现判得出来的那条与判不出来的那条。1 张图 12 行，其中 4 行有条长。",
+];
+const b7s4Needles = [
+  [
+    "承 b2-10（判据的格来自量它的那台仪器）用在次数行上：事件计数器给 1 次，所以 12 次是 12.00 个格、21 次是 21.00 个格、33 次是 33.00 个格",
+    "它给 1 次，所以 1 次就是 1.00 个格，这一条判不出来",
+    "67.00 / 4 = 16.7500，中间量 16.7500、展示 16.75",
+    "承 b2-12 用在平均 16.75 与未归因 14 次上",
+    "承 b2-15 用在「接触线归文件口径行、未归因归算出来的行、判据归事件计数器读到的仪器」",
+    "承 b6-18 的 4 条原因线口径用在这里",
+    "未归因 14 次是 80 − 12 − 21 − 33 算出来的",
+    "接触线是仿真的基线、没有真机读数、不能给它挂一个读数",
+  ],
+  [
+    "承 b2-10（判据的格来自量它的那台仪器）用在力行上：弹簧秤给 1 N，所以 3 N 是 3.00 个格、4 N 是 4.00 个格、5 N 是 5.00 个格",
+    "它给 1 N，所以 1 N 就是 1.00 个格，这一条判不出来",
+    "13.00 / 4 = 3.2500，中间量 3.2500、展示 3.25",
+    "承 b2-12 用在平均 3.25、动能 0.025 J、减速度 2.47 m/s² 与力约 1.2 N 上",
+    "承 b2-15 用在「阈值归文件口径行、动能归算出来的行、判据归弹簧秤读到的仪器」",
+    "承 b4-18 的弹簧秤口径用在这里",
+    "被限幅的次数与位置是一条可记录的线",
+    "换负载后动能随质量线性变化",
+  ],
+  [
+    "承 b2-10（判据的格来自量它的那台仪器）用在时间行上：时间戳日志给 1 ms，所以 38 ms 是 38.00 个格、44 ms 是 44.00 个格、62 ms 是 62.00 个格",
+    "它给 1 ms，所以 1 ms 就是 1.00 个格，这一条判不出来",
+    "145.00 / 4 = 36.2500，中间量 36.2500、展示 36.25",
+    "承 b2-12 用在平均 36.25 与减速 24 ms 上",
+    "承 b2-15 用在「急停上限归文件口径行、减速归算出来的行、判据归时间戳日志读到的仪器」",
+    "承 b4-04 的「约定写进文档而不是代码里」用在这里",
+    "急停是安全处置、超驰是控制源切换",
+    "优先级表写进文档、2 条指令并存时谁生效是可检查的量",
+  ],
+  [
+    "承 b2-10（判据的格来自量它的那台仪器）用在时间行上：时间戳日志给 1 ms，所以 33 ms 是 33.00 个格、50 ms 是 50.00 个格、62 ms 是 62.00 个格",
+    "它给 1 ms，所以 1 ms 就是 1.00 个格，这一条判不出来",
+    "146.00 / 4 = 36.5000，中间量 36.5000、展示 36.5",
+    "承 b2-12 用在平均 36.5 与分块年龄上",
+    "承 b2-15 用在「传输归文件口径行、分块年龄归算出来的行、判据归时间戳日志读到的仪器」",
+    "承 b4-11 的预压与死区口径用在这里",
+    "30 Hz 的控制步长是 33 ms，而执行器死区是 50 ms",
+    "仿真里执行是瞬时，所以这一条线在仿真中本来不存在",
+  ],
+];
+const b7s4EnNeedles = [
+  [
+    "Run the same 1 task 100 times in the simulation and on the real machine",
+    "the row of the actuator delay reading 33 runs, which is 33.00 marks",
+  ],
+  [
+    "Record the output of the policy and the output after the limiting at the same time",
+    "the row of the heaviest load reading 5 N, which is 5.00 marks",
+  ],
+  [
+    "Run 20 emergency stops and 20 overrides",
+    "the row of the standstill reading 62 ms, which is 62.00 marks",
+  ],
+  [
+    "Run 1000 commands and record the histograms of the 3 components",
+    "the row of the arrival reading 62 ms, which is 62.00 marks",
+  ],
+];
+const b7s4Groups = [
+  "1.00、12.00、21.00、33.00 个格（b7-10）",
+  "1.00、3.00、4.00、5.00 个格（b7-11）",
+  "1.00、38.00、44.00、62.00 个格（b7-12）",
+  "1.00、33.00、50.00、62.00 个格（b7-13）",
+];
+const b7s4StageNeedles = [
+  "**判据的格来自量它的那台仪器、算出来的量与平均都不能当判据**",
+  "4 张图各 12 行、各 4 条判据（第②③④⑤条），12 px/格",
+  "等于 1 个格的那条不算判得出来",
+  "取整顺序照旧（先乘后取整、中间量保留 4 位小数、展示取 3 位小数）",
+  "行序写在正文第 4 段、不能写进图注，行序与图注条序相同、每条内数字按文本出现顺序升序",
+  "验收读数写在最大点那一条（承 b4-17，本批按第⑤条写），条长不要求逐条上升",
+  "按计数比对一致（图上 12、12、12、12 行）",
+  "仪器本批不新登记、全部承前批——事件计数器 1 次（承 b4-14，它读的是次数不是格、所以判据行读得的次数就是格数、那 4 行有条长）、时间戳日志 1 ms（承 b4-13、承 b5-11、承 b6-16，它读的是时延、所以时间行的读数就是格数、那 4 行有条长）、弹簧秤 1 N（承 b4-18，它读的是力、所以力行的读数就是格数、那 4 行有条长）",
+  "只有仪器给格才画条（承批 24 的口径）",
+  "平均不消除系统性偏移（承批 13 的口径）",
+  "所以本批 4 章都按「读得的量在前、格数在后」写（承本批口径）",
+  "同一个验证点挂在仪器与文档口径上分 2 行写、不能合并（承 b2-18）",
+  "测试条件含样本量与测试集定义、成功定义与判定人写在文档口径行、随机种子写在测试条件行、与次数分行写（承 b2-16）",
+  "安全包络继承 B4、不新立判据：力阈值 5 N、关节速度限 60°/s、停止距离 20 mm 都是文件口径（承 b4-18）",
+  "急停与人工超驰是 2 条独立判据、处置不同不能合并（承 b2-18），优先级表写进文档而不是代码里（承 b4-04）",
+  "b7-10 是执行器延迟那一条的 33.00 个格、b7-11 是最重负载那一条的 5.00 个格、b7-12 是静止那一条的 62.00 个格、b7-13 是到位那一条的 62.00 个格",
+  "平均 16.75、3.25、36.25、36.5 写在平均行、没有条长、不能当判据（承 b2-12）",
+  "条长 12、144、252、396 / 12、36、48、60 / 12、456、528、744 / 12、396、600、744（12 px/格、12 × 该行的格数）",
+  "承 b4-17 的承前口径写在第 8 段",
+  "本阶段完成标准",
+];
+const b7s4HouseClass = ['muted', 'danger', 'accent', 'accent', 'accent', 'muted', 'muted', 'muted', 'muted', 'muted', 'muted', 'muted'];
+const b7s4TextY = [26, 74, 122, 170, 218, 232, 246, 260, 274, 288, 302, 316];
+const b7s4Quizzes = {}; const b7s4EnQuizzes = {}; const b7s4Status = {}; const b7s4EnStatus = {}; const b7s4Pages = {}; const b7s4EnPages = {};
+for (const id of b7s4Ids) {
+  const r = await fetch(BASE + '/zh/lesson/' + id); b7s4Status[id] = r.status; b7s4Pages[id] = await r.text();
+  const e = await fetch(BASE + '/en/lesson/' + id); b7s4EnStatus[id] = e.status; b7s4EnPages[id] = await e.text();
+  b7s4Quizzes[id] = JSON.parse(fs.readFileSync(path.join(CONTENT, 'quizzes', 'integration', id + '.json'), 'utf8'));
+  b7s4EnQuizzes[id] = JSON.parse(fs.readFileSync(path.join(CONTENT, 'en', 'quizzes', 'integration', id + '.json'), 'utf8'));
+}
+const b7s4StageRaw = fs.readFileSync(path.join(CONTENT, 'stages', 'b7-learning-robot', 's4-sim2real-and-safety.md'), 'utf8').replace(/\r/g, '');
+const b7s4Csv = fs.readFileSync(path.join(process.cwd(), 'docs', 'citations.csv'), 'utf8').replace(/\r/g, '');
+const b7s4StageStatus = (await fetch(BASE + '/zh/builds/b7-learning-robot/s4-sim2real-and-safety')).status;
+const b7s4Stage = await (await fetch(BASE + '/zh/builds/b7-learning-robot/s4-sim2real-and-safety')).text();
+const b7s4EnStageStatus = (await fetch(BASE + '/en/builds/b7-learning-robot/s4-sim2real-and-safety')).status;
+const b7s4Svg = {}; const b7s4SvgStatus = {};
+for (const f of b7s4Files) { const r = await fetch(BASE + '/assets/svg/' + f + '.svg'); b7s4SvgStatus[f] = r.status; b7s4Svg[f] = await r.text(); }
+const b7s4Raw = {}; const b7s4EnRaw = {}; const b7s4Seg = {}; const b7s4ZhProse = {}; const b7s4EnProse = {};
+for (const id of b7s4Ids) {
+  b7s4Raw[id] = fs.readFileSync(path.join(CONTENT, 'lessons', 'integration', id + '.mdx'), 'utf8').replace(/\r/g, '');
+  b7s4EnRaw[id] = fs.readFileSync(path.join(CONTENT, 'en', 'lessons', 'integration', id + '.mdx'), 'utf8').replace(/\r/g, '');
+  b7s4Seg[id] = (b7s4StageRaw.split('### ' + id + '\n')[1] ?? '').trim();
+  b7s4ZhProse[id] = b7s4Raw[id].slice(b7s4Raw[id].indexOf('---', 3) + 3).split('\n\n').filter((p) => /^图上 12 行——/.test(p));
+  b7s4EnProse[id] = b7s4EnRaw[id].slice(b7s4EnRaw[id].indexOf('---', 3) + 3).split('\n\n').filter((p) => /^The figure draws 12 lines: /.test(p));
+}
+const b7s4Refs = b7s4Ids.map((id) => [...new Set((b7s4Raw[id].match(/承 b\d-\d\d/g) || []).map((s) => s.replace('承 ', '')))].sort());
+const b7s4RefOccur = b7s4Ids.map((id) => (b7s4Raw[id].match(/承 b\d-\d\d/g) || []).length);
+const b7s4RefUnion = [...new Set(b7s4Refs.flat())];
+const b7s4RefDir = {};
+for (const r of b7s4RefUnion) {
+  b7s4RefDir[r] = fs.readdirSync(path.join(CONTENT, 'lessons')).filter((d) => fs.statSync(path.join(CONTENT, 'lessons', d)).isDirectory()).find((d) => fs.readdirSync(path.join(CONTENT, 'lessons', d)).some((fl) => fl.startsWith(r + '-'))) ?? 'unknown';
+}
+const b7s4RefByDisc = Object.entries(b7s4RefDir).reduce((m, [r, d]) => { m[d] = (m[d] || 0) + 1; return m; }, {});
+const b7s4Captions = {}; const b7s4EnCaptions = {};
+for (const id of b7s4Ids) {
+  for (const side of [b7s4Raw[id], b7s4EnRaw[id]]) {
+    const fm = side.slice(0, side.indexOf('---', 3));
+    for (const m of fm.matchAll(/name: (\S+)\n[\s\S]*?src: (assets\/svg\/\S+\.svg)\n[\s\S]*?caption: "([^"]*)"/g)) {
+      const key = m[2].replace('assets/svg/', '').replace(/\.svg$/, '');
+      (side === b7s4Raw[id] ? b7s4Captions : b7s4EnCaptions)[key] = m[3];
+    }
+  }
+}
+const b7s4Lines = {};
+for (const f of b7s4Files) {
+  const body = b7s4Svg[f].replace(/<style>[\s\S]*?<\/style>/, '');
+  b7s4Lines[f] = [...body.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map((m) => m[1]);
+}
+const b7s4OrderOk = b7s4Files.every((f) => {
+  const parts = b7s4Captions[f].split('。').filter((p) => p !== '');
+  const lines = b7s4Lines[f];
+  return parts.length === 12 && lines.length === 12 && parts.every((p, k) => p === lines[k] && nums6(p).every((n, k) => k === 0 || Number(nums6(p)[k - 1]) <= Number(n)));
+});
+const b7s4BarRows = {}; const b7s4BarWidths = {};
+const b7s4BarsOk = b7s4Files.every((f) => {
+  const body = b7s4Svg[f].replace(/<style>[\s\S]*?<\/style>/, '');
+  let bar = null; const rows = []; const widths = [];
+  for (const n of body.matchAll(/<rect[^>]*\/>|<text[^>]*>([^<]*)<\/text>/g)) {
+    if (n[1] === undefined) { bar = Number((n[0].match(/width="([\d.]+)"/) || [0, null])[1]); widths.push(bar); continue; }
+    if (bar === null) {
+      if (/^第[⑥⑦⑧⑨⑩⑪⑫]/.test(n[1]) && (/[0-9]/.test(n[1]) || /个格|marks/.test(n[1]))) return false;
+      continue;
+    }
+    const marks2 = (n[1].match(/(\d+(?:\.\d+)?)\s*(?:个格|marks)/g) || []).map((s) => Number(s.match(/\d+(?:\.\d+)?/)[0]));
+    if (!marks2.some((m) => Math.abs(bar - 12 * m) < 0.6)) return false;
+    rows.push(n[1].slice(1, 2)); bar = null;
+  }
+  b7s4BarRows[f] = rows; b7s4BarWidths[f] = widths;
+  return true;
+});
+const b7s4BarCounts = b7s4Files.map((f) => (b7s4Svg[f].match(/<rect/g) || []).length);
+const b7s4Checks = [
+  ["阶段页渲染四章的 h3（大纲层与正文层同口径）且状态写成已产出（批 32）——渲染器把「状态」那行剥掉换成徽章与产出计数，所以这一条判 3 件事：文件里每章的状态行写「已产出（批 32）· L4」（4 章都是 L4，按 graph 登记）、页面上有 4 个 h3 锚点、页面上的产出计数读成 4/4 已产出", b7s4Ids.every((id) => b7s4Stage.includes('id="' + id + '"')) && b7s4Ids.every((id) => b7s4Seg[id].startsWith('- 状态：已产出（批 32）· L4')) && /4<!-- -->\/<!-- -->4<!-- --> <!-- -->已产出/.test(b7s4Stage)],
+  ["阶段页的 lessons 行与 deliverable 行与 build 页的对应阶段逐字节一致（build 文件第 1 个 learn: 是 s1 的，所以断言必须从 - slug: s4-sim2real-and-safety 起再匹配 ^    learn:，不能拿文件第 1 个 learn: 比；deliverable 也逐字节比，改口径时两处一起改）", (() => { const build = fs.readFileSync(path.join(CONTENT, 'builds', 'b7-learning-robot.md'), 'utf8').replace(/\r/g, ''); const block = build.split('  - slug: s4-sim2real-and-safety')[1] ?? ''; const learn = (block.match(/^    learn: \[([^\]]*)\]$/m) || [])[1] ?? ''; const del = (block.match(/^    deliverable: (.+)$/m) || [])[1] ?? ''; const fm = b7s4StageRaw.slice(0, b7s4StageRaw.indexOf('---', 3)); return learn === (fm.match(/^lessons: \[([^\]]*)\]$/m) || [])[1] && del === (fm.match(/^deliverable: (.+)$/m) || [])[1] && del.includes('急停与人工超驰各有一条读数') && (b7s4StageRaw.match(/^figures: (\d+)$/m) || [])[1] === '4' && (b7s4StageRaw.match(/^slug: (.*)$/m) || [])[1] === 's4-sim2real-and-safety' && (b7s4StageRaw.match(/^hours: (\d+)$/m) || [])[1] === '7'; })()],
+  ["阶段页的第一条口径写「判据的格来自量它的那台仪器、算出来的量与平均都不能当判据」（页面上渲染成 strong）＋验收读数写在最大点那一条（承 b4-17、本批按第⑤条写）且条长不要求逐条上升＋同一个验证点挂在仪器与文档口径上分 2 行写＋行序写在正文第 4 段、不能写进图注＋每页必须同时出现判得出来与判不出来的两条、等于 1 个格的那条不算判得出来＋只有仪器给格才画条（承批 24 的口径）＋平均不消除系统性偏移（承批 13 的口径）", b7s4StageRaw.includes("**判据的格来自量它的那台仪器、算出来的量与平均都不能当判据**") && b7s4Stage.includes('<strong>' + "判据的格来自量它的那台仪器、算出来的量与平均都不能当判据" + '</strong>') && b7s4StageRaw.includes("4 张图各 12 行、各 4 条判据（第②③④⑤条），12 px/格") && b7s4StageRaw.includes("取整顺序照旧（先乘后取整、中间量保留 4 位小数、展示取 3 位小数）") && b7s4StageRaw.includes("行序写在正文第 4 段、不能写进图注，行序与图注条序相同、每条内数字按文本出现顺序升序") && b7s4StageRaw.includes("验收读数写在最大点那一条（承 b4-17，本批按第⑤条写），条长不要求逐条上升") && b7s4StageRaw.includes("只有仪器给格才画条（承批 24 的口径）") && b7s4StageRaw.includes("平均不消除系统性偏移（承批 13 的口径）") && b7s4Stage.includes("按计数比对一致（图上 12、12、12、12 行）")],
+  ["阶段页按仪器登记写明本批不新登记仪器、全部承前批（事件计数器 1 次承 b4-14 读次数、时间戳日志 1 ms 承 b4-13 读时延、弹簧秤 1 N 承 b4-18 读力——本批的读数与格同数、条长就是读得的数乘 12），且写明算出来的量与文件口径没有登记格、它们给的是文件里的数字或算出来的数所以那几行没有条长、只能写在判定线行或算出来的行，并写明测试条件含样本量与测试集定义、成功定义与判定人写在文档口径行、随机种子写在测试条件行、与次数分行写（承 b2-16）、取整顺序照旧；这一条判据的分辨率必须优于要判定的量：4 章的判据仪器是事件计数器 1 次（2 章）、时间戳日志 1 ms（1 章）与弹簧秤 1 N（1 章）、都优于各自要判定的量（33.00、5.00、62.00、62.00 个格），且同一句逐字节写在 3 处——正文、英文对照、阶段页的要点行", b7s4StageRaw.includes("仪器本批不新登记、全部承前批——事件计数器 1 次（承 b4-14，它读的是次数不是格、所以判据行读得的次数就是格数、那 4 行有条长）、时间戳日志 1 ms（承 b4-13、承 b5-11、承 b6-16，它读的是时延、所以时间行的读数就是格数、那 4 行有条长）、弹簧秤 1 N（承 b4-18，它读的是力、所以力行的读数就是格数、那 4 行有条长）") && !/本批新登记/.test(b7s4StageRaw) && b7s4StageRaw.includes("测试条件含样本量与测试集定义、成功定义与判定人写在文档口径行、随机种子写在测试条件行、与次数分行写（承 b2-16）") && b7s4StageRaw.includes("取整顺序照旧（先乘后取整、中间量保留 4 位小数、展示取 3 位小数）") && b7s4Ids.every((id, i) => b7s4Raw[id].includes(b7s4ResLine[i]) && b7s4Pages[id].includes(b7s4ResLine[i]) && b7s4EnRaw[id].includes(b7s4ResLineEn[i]) && b7s4EnPages[id].includes(b7s4ResLineEn[i]) && b7s4Seg[id].includes(b7s4ResLineStage[i]) && b7s4Stage.includes(b7s4ResLineStage[i]))],
+  ["本批口径「读得的量在前、格数在后」写在阶段页并逐章写在正文第 4 段（承本批口径），所以第②③④⑤条的括号里是读得的量、后面才是格数；这一条同时判它不会把每条内数字的升序倒过来：4 章的仪器格与读得的量同数（事件计数器 1 次给格、读得的就是次数；时间戳日志 1 ms 给格、读得的就是毫秒；弹簧秤 1 N 给格、读得的就是牛顿），这 3 种写法都不违反升序，所以本批统一按读得的量在前写；4 张图的第②条都写成「读 1 次 / 1 ms / 1 N，是 1.00 个格」", b7s4StageRaw.includes("所以本批 4 章都按「读得的量在前、格数在后」写（承本批口径）") && b7s4Ids.every((id) => b7s4ZhProse[id][0].includes('这一章按「读得的量在前、格数在后」写（承本批口径）') && b7s4EnProse[id][0].includes('This chapter follows the unified order of this batch')) && b7s4Ids.every((id, i) => b7s4Lines[b7s4Files[i]][1] === b7s4Line2[i])],
+  ["b7-10 承 b2-10 用在 4 行的读数上：事件计数器给 1 次、1 次就是 1.00 个格、判不出来；12 次、21 次、33 次是 12.00、21.00、33.00 个格、由事件计数器给、不由总差距给（总差距按文件口径没有格、只能写成对账线、不能当判据（承 b2-08））；100 次是样本量、写在测试条件行、几何与惯量对照与仿真时间步长写在测试条件行、这 2 行没有条长（承 b2-16、承 b4-14）；平均 67.00 / 4 = 16.7500 写在平均行、验收项是执行器延迟那一条的 33.00 个格（承 b4-17）；未归因 14 次是 80 − 12 − 21 − 33 算出来的、没有条长（承 b2-12）；接触线是仿真的基线、没有真机读数、归文件口径行（承 b6-17）", b7s4Needles[0].every((n) => b7s4Raw[b7s4Ids[0]].includes(n)) && b7s4Pages[b7s4Ids[0]].includes('未归因 14 次是 80 − 12 − 21 − 33 算出来的、写在算出来的行、没有条长（承 b2-12）') && b7s4EnPages[b7s4Ids[0]].includes(b7s4EnNeedles[0][0])],
+  ["b7-11 承 b2-10 用在力行上：弹簧秤给 1 N、1 N 就是 1.00 个格、判不出来；3 N、4 N、5 N 是 3.00、4.00、5.00 个格、由弹簧秤给、不由阈值给（阈值按文件口径没有格、只能写成对账线、不能当判据（承 b2-08））；100 次是样本量、写在测试条件行、负载与位姿写在测试条件行、这 2 行没有条长（承 b2-16、承 b4-14）；平均 13.00 / 4 = 3.2500 写在平均行、验收项是最重负载那一条的 5.00 个格（承 b4-17）；动能 0.025 J、减速度 2.47 m/s² 与力约 1.2 N 是算出来的、没有条长（承 b2-12）；被限幅的次数与位置是一条可记录的线（承 b4-08）", b7s4Needles[1].every((n) => b7s4Raw[b7s4Ids[1]].includes(n)) && b7s4Pages[b7s4Ids[1]].includes('被限幅的次数与位置是一条可记录的线') && b7s4EnPages[b7s4Ids[1]].includes(b7s4EnNeedles[1][0])],
+  ["b7-12 承 b2-10 用在时间行上：时间戳日志给 1 ms、1 ms 就是 1.00 个格、判不出来；38 ms、44 ms、62 ms 是 38.00、44.00、62.00 个格、由时间戳日志给、不由 300 ms 的上限给（上限按文件口径没有格、只能写成对账线、不能当判据（承 b2-08））；20 次是样本量、写在测试条件行、优先级表与控制源写在测试条件行、这 2 行没有条长（承 b2-16、承 b4-14）；平均 145.00 / 4 = 36.2500 写在平均行、验收项是静止那一条的 62.00 个格（承 b4-17）；减速 24 ms 是 62 − 38 算出来的、没有条长（承 b2-12）；急停是安全处置、超驰是控制源切换、2 条独立判据不能合并（承 b2-18）", b7s4Needles[2].every((n) => b7s4Raw[b7s4Ids[2]].includes(n)) && b7s4Pages[b7s4Ids[2]].includes('急停是安全处置、超驰是控制源切换') && b7s4EnPages[b7s4Ids[2]].includes(b7s4EnNeedles[2][0])],
+  ["b7-13 承 b2-10 用在时间行上：时间戳日志给 1 ms、1 ms 就是 1.00 个格、判不出来；33 ms、50 ms、62 ms 是 33.00、50.00、62.00 个格、由时间戳日志给、不由传输时间给（传输按文件口径没有格、只能写成对账线、不能当判据（承 b2-08））；1000 次是样本量、写在测试条件行、控制频率与负载写在测试条件行、这 2 行没有条长（承 b2-16、承 b4-14）；平均 146.00 / 4 = 36.5000 写在平均行、验收项是到位那一条的 62.00 个格（承 b4-17）；30 Hz 的控制步长是 33 ms 而执行器死区是 50 ms（承 b4-11）；仿真里执行是瞬时、这一条线在仿真中本来不存在（承 b7-10）", b7s4Needles[3].every((n) => b7s4Raw[b7s4Ids[3]].includes(n)) && b7s4Pages[b7s4Ids[3]].includes('仿真里执行是瞬时，所以这一条线在仿真中本来不存在') && b7s4EnPages[b7s4Ids[3]].includes(b7s4EnNeedles[3][0])],
+  ["四章的判据行次数与动手实验次数逐章一致（100 / 100 / 20 / 1000 次，按文件串与渲染后的串都读一遍）；那些次数是样本量、写在测试条件行、没有条长（承 b4-14、承 b2-16），而判据行读得的数由仪器给格、所以那 4 行有条长（承 b2-10）", b7s4Ids.every((id, i) => { const n = b7s4Runs[i]; return b7s4Raw[id].includes('判据行写 ' + n + ' 次与单向接近') && b7s4Raw[id].includes('按记录表跑 ' + n + ' 次、单向接近') && b7s4Pages[id].includes('按记录表跑 ' + n + ' 次、单向接近') && b7s4Seg[id].includes('- 动手实验：按记录表跑 ' + n + ' 次、单向接近') && b7s4EnRaw[id].includes('Run ' + n + ' runs') && b7s4EnPages[id].includes('Run ' + n + ' runs'); })],
+  ["4 张图示的图注、aria-label、图上文本三处数字按计数比对一致", b7s4Files.every((f) => { const cap = numSet(b7s4Captions[f]); const aria = numSet(ariaOf(b7s4Svg[f])); const drawn = numSet([...b7s4Svg[f].replace(/<style>[\s\S]*?<\/style>/, '').matchAll(/>([^<]*)</g)].map((x) => x[1]).join(' ')); return JSON.stringify(cap) === JSON.stringify(aria) && extraNums(drawn, cap).length === 0 && extraNums(cap, drawn).length === 0; })],
+  ["英文对照的数字多重集与母版一致（按计数比对）；中文图注与图上文本不出现中文数量词、英文图注不出现 numeral words；本批沿用批 29 与批 30 的 3 条规则——英文侧的图注、题库与正文都不能出现汉字（读得的量在中文是「20 次」、在英文写成 20 runs，时间行两侧都写 ms、力行两侧都写 N），除 citation title 与 frontmatter 的 zh 标题行外英文文件里没有汉字；中文第⑧条写「读到的仪器」而不写「那 1 台仪器」，所以归因行不带数字（承 b2-15）；归因写的几条逐章不同：b7-10 接触线归文件口径行、未归因归算出来的行，b7-11 阈值归文件口径行、动能归算出来的行，b7-12 急停上限归文件口径行、减速归算出来的行，b7-13 传输归文件口径行、分块年龄归算出来的行；第⑩条是 house 原句、本身不含数字（「同一页必须出现 2 条」只写在自测焦点与第 4 段散文里、不写进图注）", b7s4Files.every((f) => JSON.stringify([...numSet(b7s4Captions[f])].sort()) === JSON.stringify([...numSet(b7s4EnCaptions[f])].sort()) && cnWords32(b7s4Captions[f]) && cnWords32(b7s4EnCaptions[f]) && cnWords32(b7s4Svg[f].replace(/<style>[\s\S]*?<\/style>/, '')) && enWords(b7s4EnCaptions[f])) && b7s4Files.every((f, i) => b7s4Lines[f][7] === b7s4Line8[i] && b7s4Lines[f][7].includes(b7s4Attrib[i]) && !/\d/.test(b7s4Lines[f][7])) && b7s4Files.every((f) => !/[一-鿿]/.test(b7s4EnCaptions[f])) && b7s4Ids.every((id) => cnWords32(b7s4ZhProse[id][0]) && cnWords32(b7s4EnProse[id][0])) && b7s4Ids.every((id) => !/[一-鿿]/.test(b7s4EnRaw[id].slice(b7s4EnRaw[id].indexOf('---', 3) + 3))) && b7s4Ids.every((id) => { const qz = b7s4Quizzes[id]; const eqz = b7s4EnQuizzes[id]; return qz.questions.every((q) => cnWords32(q.explain) && enWords(eqz.questions[qz.questions.indexOf(q)].explain) && !/[一-鿿]/.test([eqz.questions[qz.questions.indexOf(q)].question, eqz.questions[qz.questions.indexOf(q)].explain, ...eqz.questions[qz.questions.indexOf(q)].options].join(' '))); }) && b7s4Files.every((f) => /^第⑩条：这页必须同时出现判得出来的那条与判不出来的那条$/.test(b7s4Lines[f][9]) && !/\d/.test(b7s4Lines[f][9]))],
+  ["4 张图示的比例尺写成散文而不是像素数（图上不出现 px 数）与章节编号；图上的第①行写仪器分辨单位与只能写成对账线的文档口径申明，所以图注第①条只写承前批口径、不写章节编号（具体的承引用写在正文第 2 段）；这一条同时判第①条的仪器：2 张图是事件计数器、都承 b4-14、1 张图是时间戳日志（承 b4-13）、1 张图是弹簧秤（承 b4-18），本批不新登记，总差距、阈值、300 ms 的上限与传输时间都是文件口径或算出来的量、只能写成对账线所以那些行没有条长", b7s4Files.every((f) => { const body = b7s4Svg[f].replace(/<style>[\s\S]*?<\/style>/, ''); return b7s4Captions[f].includes('按比例画') && b7s4Captions[f].includes('只能写成') && !/(px|像素)/.test(body) && !/pixel/i.test(body) && !/b\d-\d\d/.test(body) && b7s4EnCaptions[f].includes('drawn to scale') && enWords(b7s4EnCaptions[f]); }) && b7s4Files.every((f) => /^第①条：.*（承前批口径）/.test(b7s4Lines[f][0])) && b7s4Files.every((f, i) => b7s4Lines[f][0] === b7s4Line1[i]) && b7s4StageRaw.includes("仪器本批不新登记、全部承前批——事件计数器 1 次（承 b4-14，它读的是次数不是格、所以判据行读得的次数就是格数、那 4 行有条长）、时间戳日志 1 ms（承 b4-13、承 b5-11、承 b6-16，它读的是时延、所以时间行的读数就是格数、那 4 行有条长）、弹簧秤 1 N（承 b4-18，它读的是力、所以力行的读数就是格数、那 4 行有条长）") && b7s4Files.every((f, i) => b7s4Lines[f][0].includes(i === 1 ? '弹簧秤给 1 N' : i === 0 ? '事件计数器给 1 次' : '时间戳日志给 1 ms'))],
+  ["4 张图的文本行数与正文第 4 段写明的计数一致（12 / 12 / 12 / 12 行，中英都用数字计数），行序与图注条序一致、每条内数字按文本出现顺序升序（non-decreasing）——「12 行」的计数写在正文与阶段页、不写在图注里；4 章都是单图章，所以第 4 段各写 1 段、EN 写 The figure draws 12 lines；expected 的收尾句按单图章写成「1 张图 12 行，其中 4 行有条长。」", b7s4Files.every((f) => b7s4Lines[f].length === 12) && b7s4Ids.every((id) => b7s4Pages[id].includes('图上 12 行') && b7s4EnPages[id].includes('draws 12 lines')) && b7s4Stage.includes("按计数比对一致（图上 12、12、12、12 行）") && b7s4OrderOk && b7s4Ids.every((id) => b7s4ZhProse[id].length === 1 && b7s4EnProse[id].length === 1 && b7s4ZhProse[id][0].startsWith('图上 12 行——') && b7s4EnProse[id][0].startsWith('The figure draws 12 lines: ')) && b7s4Ids.every((id, i) => b7s4Expected[i].endsWith('1 张图 12 行，其中 4 行有条长。'))],
+  ["4 张图的条长按数字按比例画（12 px/格），没有条长的行不含数字也不含「个格」字样（第①条仪器行除外）；条数各 4 与正文的行分类相加对得上，条长 12、144、252、396 / 12、36、48、60 / 12、456、528、744 / 12、396、600、744 与阶段页写出的那组一致，且第⑤条的条长不超出 viewBox 900 的宽（格数最大 62.00、条长 744、40 + 744 = 784 ≤ 900；条长不要求逐条上升）；4 行读数互不相同、只有第②条等于仪器给的 1 格、平均 16.75、3.25、36.25、36.5 都不等于任何一条读数行且都 ≤ 70.00；第 4 段散文与阶段页的插图行都写出这一组图", b7s4BarsOk && JSON.stringify(b7s4BarCounts) === JSON.stringify([4, 4, 4, 4]) && b7s4Files.every((f) => b7s4BarRows[f].join('') === '②③④⑤') && b7s4Files.every((f, i) => b7s4BarWidths[f].join(',') === b7s4Bars[i].join(',')) && b7s4Files.every((f) => b7s4Svg[f].includes('viewBox="0 0 900 330"')) && b7s4Files.every((f, i) => 40 + Math.max(...b7s4Bars[i]) <= 900 && Math.max(...b7s4Marks[i]) <= 70) && b7s4Files.every((f) => { const r = b7s4Svg[f].replace(/<style>[\s\S]*?<\/style>/, '').match(/<rect[^>]*\/>/g) || []; return r.length === 4 && r[0].includes('class="bar4"') && r.slice(1).every((x) => x.includes('class="bar"')) && r.every((x) => x.includes('x="40"') && x.includes('height="16"')) && r.map((x) => Number((x.match(/y="(\d+)"/) || [0, 0])[1])).join(',') === '40,88,136,184'; }) && b7s4Ids.every((id, i) => { const m = b7s4Marks[i]; return new Set(m).size === 4 && m.filter((x) => x === 1).length === 1 && Number(b7s4Avg[i]) <= 70 && Number(b7s4Avg[i]) === Number((m.reduce((s, x) => s + x, 0) / 4).toFixed(2)) && !m.map(Number).includes(Number(b7s4Avg[i])) && m.reduce((s, x) => s + x, 0).toFixed(2) === b7s4Sum[i]; }) && b7s4Ids.every((id, i) => b7s4ZhProse[id][0].includes('。条长 4 条：第②③④⑤条，按数字按比例画，格数即条长，条长 ' + b7s4Bars[i].join('、')) && b7s4EnProse[id][0].includes('4 items have a bar length, Items ②③④⑤, drawn to scale with the numbers, so marks equal bar length, and the bar lengths are ' + b7s4Bars[i].join(', ')) && b7s4Seg[id].includes('条长 ' + b7s4Bars[i].join('、')) && b7s4Stage.includes('条长 ' + b7s4Bars[i].join('、')))],
+  ["4 张图的文本行的类与 y 坐标按 house 口径逐行一致（第②条是 danger、第③④⑤条是 accent、其余是 muted；y 是 26、74、122、170、218、232、246、260、274、288、302、316）", b7s4Files.every((f) => { const t = [...b7s4Svg[f].replace(/<style>[\s\S]*?<\/style>/, '').matchAll(/<text class="lbl (\w+)" x="40" y="(\d+)">/g)].map((m) => [m[1], Number(m[2])]); return t.length === 12 && t.every(([c, y], k) => c === b7s4HouseClass[k] && y === b7s4TextY[k]); })],
+  ["四章的自测题库都渲染（题面出现在页面上）且答案下标与批次 32 锁定的那组一致（2,1,3,0,2,3 / 0,3,2,1,3,0 / 3,0,1,2,0,2 / 3,0,1,2,1,3），每题的解析都在；每章 6 题的 focus 按题序逐字节出现在阶段文件那一章的「自测焦点」行里（按文件串读、不是按渲染后的串，阶段文件是中文单源，所以这一条只读中文侧）；这一条同时判答案与解析不矛盾：每题的 answer 指向的那个选项就是该题解析写的那条口径，且正确选项逐字节含该题的 focus（承批 20 补条）；focus 逐题等于 house 的 6 条口径（zh 与 en 按索引各读一遍）；4 组答案与另外 117 份题库逐份比对都不重复（117 份读成 91 组、本批 4 组是新的、合并读 95 组）——比对必须跨全部学科目录读，不能只按 integration 目录读；每题的数字多重集 zh 与 en 一致", b7s4Ids.every((id) => { const qz = b7s4Quizzes[id]; const eqz = b7s4EnQuizzes[id]; const focusLine = b7s4Seg[id].split('\n').find((l) => l.startsWith('- 自测焦点：')) ?? ''; return b7s4Pages[id].includes(qz.questions[0].question) && qz.questions.length === 6 && eqz.questions.length === 6 && qz.questions.every((q, i) => q.options.length === 4 && eqz.questions[i].options.length === 4 && q.id === eqz.questions[i].id && q.answer === eqz.questions[i].answer && q.focus === b7s4HouseZh[i] && eqz.questions[i].focus === b7s4HouseEn[i] && q.options[q.answer].startsWith(q.focus) && eqz.questions[i].options[eqz.questions[i].answer].startsWith(eqz.questions[i].focus) && q.explain && eqz.questions[i].explain && JSON.stringify(numSet([q.question, ...q.options, q.explain].join(' '))) === JSON.stringify(numSet([eqz.questions[i].question, ...eqz.questions[i].options, eqz.questions[i].explain].join(' '))) && focusLine.includes(q.focus) && (i === 5 || focusLine.indexOf(q.focus) < focusLine.indexOf(qz.questions[i + 1].focus))); }) && b7s4Ids.every((id) => b7s4Quizzes[id].questions.map((q) => q.answer).join(',') === b7s4Answers[b7s4Ids.indexOf(id)]) && b7s4Ids.every((id) => { const qz = b7s4Quizzes[id]; const a = qz.questions.map((q) => q.answer).join(','); if (!b7s4Answers.includes(a)) return false; let scanned = 0; for (const d of fs.readdirSync(path.join(CONTENT, 'quizzes'))) { if (!fs.statSync(path.join(CONTENT, 'quizzes', d)).isDirectory()) continue; for (const fl of fs.readdirSync(path.join(CONTENT, 'quizzes', d))) { if (!fl.endsWith('.json')) continue; const j = JSON.parse(fs.readFileSync(path.join(CONTENT, 'quizzes', d, fl), 'utf8')); if (b7s4Ids.includes(j.lesson)) continue; scanned++; if (j.questions.map((q) => q.answer).join(',') === a) return false; } } return scanned === 117; })],
+  ["4 章的英文对照页都渲染（八段英文标题 + 同一组数字 + judgement 那条口径 + Run 100 runs + The content date of that external file is），英文对照页与英文阶段页都 HTTP 200；本批的 14 条路由（阶段 2 条 + 章 8 条 + 图 4 条）都读成 200", b7s4Ids.every((id) => b7s4EnPages[id].includes('One-sentence concept') && b7s4EnPages[id].includes('Common pitfalls and troubleshooting') && b7s4EnPages[id].includes('Sources and licence') && b7s4EnPages[id].includes('judgement')) && b7s4Ids.every((id) => b7s4Status[id] === 200 && b7s4EnStatus[id] === 200 && !b7s4EnPages[id].includes('__next_error__')) && b7s4StageStatus === 200 && b7s4EnStageStatus === 200 && Object.values(b7s4SvgStatus).every((s) => s === 200)],
+  ["4 章的数字与母版同集合（按集合比对，缺项与多项都算不一致）；第 4 段散文的数字表逐章一致（段首的行序 12 与条长 4 与分组 2 与条长 4 也算进去，加这一图的 4 组条长）", b7s4Ids.every((id, i) => { const a = [...new Set(numSet(b7s4Raw[id]))].sort(), b = [...new Set(numSet(b7s4EnRaw[id]))].sort(); const miss = a.filter((n) => !b.includes(n)), extra = b.filter((n) => !a.includes(n)); if (miss.length || extra.length) console.log('  ' + id + ': 缺 ' + miss.join(' ') + ' · 多 ' + extra.join(' ')); return miss.length === 0 && extra.length === 0 && JSON.stringify(numSet(b7s4ZhProse[id][0])) === JSON.stringify(numSet(b7s4EnProse[id][0])) && JSON.stringify(numSet(b7s4ZhProse[id][0])) === JSON.stringify([12, 4, 2, 4, ...b7s4Bars[i]].map(String).sort()); })],
+  ["引用标题不含数字——判据只作用于标题本体与摘要段，作者段是专有名词，所以数字比对先把作者段去掉（Fabien Rohrer 与 Jeremyida002 是作者段、去掉后没有数字）；日期写成句子放在第 8 段（2011-08-09 与 2011-08-09T08:54:19Z、2023-12-14 与 2023-12-31T12:14:18Z、2023-12-16 与 2023-12-16T06:38:05Z、2021-10-20 与 2023-08-10T15:15:47Z）。4 条都在 docs/citations.csv 登记在案，zh 与 en 的标题逐字节一致，许可按文件页是 CC BY-SA 3.0 / CC BY-SA 4.0 / CC BY-SA 4.0 / CC BY-SA 4.0（第 1 条按文件页读成 CC BY-SA 3.0、其余 3 条是 CC BY-SA 4.0，都不是本批自制的 CC BY 4.0，所以引用段的许可与图示许可分 2 处写）；登记表按文件页 URL 只有 1 行，所以同一文件不能有两个标题，这 4 个文件页本批自己核实过（单次 imageinfo 请求），且没有一个直接画事件计数器、时间戳日志或弹簧秤的读数，所以图注与引用摘要写的是通用口径而不是仪器本身（承需要确认）", b7s4Ids.every((id, i) => { const t = b7s4Titles[i]; return t && t === b7s4Titles[i] && stripAuthor13(t) === stripAuthor13(b7s4Titles[i]) && !/\d/.test(stripAuthor13(t)) && b7s4Csv.includes(t) && b7s4Csv.split('\n').some((l) => l.includes(',' + id + ',')) && b7s4Raw[id].includes('    url: ' + b7s4Urls[i]) && b7s4EnRaw[id].includes('    url: ' + b7s4Urls[i]) && b7s4Raw[id].includes('    license: ' + b7s4Licences[i]) && b7s4EnRaw[id].includes('    license: ' + b7s4Licences[i]); }) && b7s4Ids.every((id, i) => b7s4Pages[id].includes('许可按文件页是 ' + b7s4Licences[i]) && b7s4EnPages[id].includes(b7s4Licences[i]) && b7s4Dates[i].every((d) => b7s4Pages[id].includes(d) && b7s4EnPages[id].includes(d)))],
+  ["4 章的外链只做跳转与摘要（4 个文件页出现在页面上，本批自己核实；链接是跳转不是转载，所以摘要写在引用段而不是抄原文）；图示是单一来源：英文对照页的 media.src 指向同一份 svg（content/en/assets 不存在），所以 4 张图只有 4 个文件、1 组数", b7s4Ids.every((id, i) => b7s4Pages[id].includes('commons.wikimedia.org/wiki/File:') && b7s4EnRaw[id].includes((b7s4Raw[id].match(/src: (assets\/svg\/\S+\.svg)/) || [])[1] ?? '') && !fs.existsSync(path.join(CONTENT, 'en', 'assets')) && b7s4Pages[id].includes(b7s4FilePages[i]) && b7s4EnPages[id].includes(b7s4FilePages[i]))],
+  ["4 章的 discipline 按 graph 登记（graph 是计划与依赖的唯一来源，正文不能改计划）：4 章都是 integration、都是 L4，所以题库与图的路径按学科走、4 张图都走 integration 的路径；b7-10 的先修是 b7-09 与 b7-08、b7-11 的先修是 b7-10、b7-12 的先修是 b7-11、b7-13 的先修是 b7-08 与 b7-11；4 章的 stage 都是 s4-sim2real-and-safety；承前引用指向真实存在的章（承引用按中文母版的字节读、按章各读一遍：distinct 与出现次数都读文件字节、不写死生成时的清单）", (() => { const graph = JSON.parse(fs.readFileSync(path.join(CONTENT, 'graph', 'b7-learning-robot.json'), 'utf8')); return b7s4Ids.every((id, i) => { const node = graph.nodes.find((n) => n.id === id); const data = matter(b7s4Raw[id]).data; return node && node.discipline === 'integration' && node.discipline === data.discipline && node.level === 'L4' && node.level === data.level && node.stage === 's4-sim2real-and-safety' && data.quiz === 'quizzes/integration/' + id + '.json' && data.media.length === 1 && data.media[0].name === b7s4Names[i] && data.media[0].src === 'assets/svg/integration/' + b7s4Names[i] + '.svg' && JSON.stringify(node.prereqs) === JSON.stringify(b7s4Prereqs[i]) && b7s4EnRaw[id].includes('quiz: en/quizzes/integration/' + id + '.json'); }); })() && b7s4Ids.every((id, i) => b7s4Refs[i].every((r) => fs.readdirSync(path.join(CONTENT, 'lessons')).filter((d) => fs.statSync(path.join(CONTENT, 'lessons', d)).isDirectory()).some((d) => fs.readdirSync(path.join(CONTENT, 'lessons', d)).some((fl) => fl.startsWith(r + '-'))))) && b7s4RefUnion.length > 0 && Object.values(b7s4RefByDisc).reduce((a, b) => a + b, 0) === b7s4RefUnion.length],
+  ["阶段页每章的插图行按图数写（1 / 1 / 1 / 1 张）且写出图名与这一图的条长组、写出「图上 12 行」与本批口径的那一句；自测焦点的 6 条按题序逐字节出现、顺序与题库一致（承批 20 补条：焦点行是题库 focus 的单源读数）；四章的动手实验行次数与题库一致（100 / 100 / 20 / 1000）；一句话概念行与母版标题逐字节一致、要点行是承引用的整句（不以分辨率那条开头），所以这一条读它含有分辨率那句与这一章的读数、常见坑行与接口行都在；阶段页的完成标准把本批锁定的数字写全（4 组验收读数、4 个平均、4 组条长、图上 12、12、12、12 行）", b7s4Ids.every((id, i) => { const seg = b7s4Seg[id]; const fl = seg.split('\n').find((l) => l.startsWith('- 自测焦点：')) ?? ''; const ins = seg.split('\n').find((l) => l.startsWith('- 插图（')) ?? ''; if (!ins.startsWith('- 插图（1 张）：') || !ins.includes('图上 12 行')) return false; if (!ins.includes('`' + b7s4Names[i] + '.svg`')) return false; const qz = b7s4Quizzes[id]; return fl.includes('判据的格来自量它的那台仪器') && qz.questions.every((q, k) => fl.includes(q.focus) && (k === 5 || fl.indexOf(q.focus) < fl.indexOf(qz.questions[k + 1].focus))) && seg.includes('- 动手实验：按记录表跑 ' + b7s4Runs[i] + ' 次、单向接近') && seg.includes('- 常见坑：') && seg.includes('- 与后章的接口：') && seg.split('\n').some((l) => l.startsWith('- 要点：') && l.includes('判据的分辨率必须优于要判定的量（承 b2-06）') && l.includes('个格')) && seg.includes('- 一句话概念：') && b7s4StageRaw.includes(ins); }) && b7s4StageNeedles.every((n) => b7s4StageRaw.includes(n)) && b7s4Stage.includes(b7s4Groups[0]) && b7s4Stage.includes(b7s4Groups[1]) && b7s4Stage.includes(b7s4Groups[2]) && b7s4Stage.includes(b7s4Groups[3]) && b7s4StageRaw.includes('本阶段完成标准')],
+];
+for (const [name, ok] of b7s4Checks) {
+  if (!ok) fail++;
+  console.log(`${ok ? '✓' : '✗'} ${name}`);
+}
+
 
 
 
@@ -5439,7 +5782,7 @@ for (const [name, ok] of b7s3Checks) {
 // and（5 个）、vs（17 个），都不构成同名；shift、amplification、baselines、reward、terms、confidence、interval、n
 // 八个词此前没有同名（n 是单字母词、此前没有任何名字含它）。这 3 个名字先与已有的 98 个图名逐词比对过，无冲突，
 // 全部全新画（3 章都在 ai，所以 3 张图都走 ai 的路径，单源：英文对照页的 media.src 指向同一份 svg）。
-const figureNames = ['tolerance-chain', 'fit-types-clearance-press', 'print-orientation-strength', 'print-shrinkage-first-layer', 'press-fit-fastener-retention', 'bearing-preload-and-misalignment', 'gpio-source-sink', 'first-loop', 'duty-cycle-50-percent', 'rc-filter-1k-100uf', 'adc-steps', 'adc-reference-mismatch', 'power-budget-board', 'usb-current-limit', 'voltage-divider-meter-loading', 'potentiometer-wiper', 'averaging-histogram', 'first-signal-chain', 'breadboard-reference', 'b1-bom-template', 'acceptance-rerun', 'lever-moment', 'torque-speed-tradeoff', 'work-conservation', 'gear-train-three-stage', 'ratio-vs-teeth', 'backlash-deadband', 'efficiency-per-mesh', 'actuator-classes', 'servo-torque-curve', 'brownout-wiring-drop', 'torque-budget-acceptance', 'repeatability-measurement', 'b2-document-structure', 'joint-duty-cycle', 'encoder-arc-resolution', 'error-budget-bar', 'approach-direction', 'frame-transform-hinge', 'dh-links-150-120', 'dh-zero-reference', 'fk-residual-table', 'two-link-ik-two-branches', 'branch-switch-flip', 'workspace-annulus', 'deflection-formula-numbers', 'section-and-stiffness', 'bearing-preload-arm', 'backlash-verify-3deg', 'frame-14-bytes', 'checksum-vs-actuation', 'power-budget-6-servos', 'loop-timing-jitter', 'grid-25-points', 'residual-before-after', 'grasp-force-budget', 'teleop-mapping-loop', 'b4-document-structure', 'fov-and-pixel-resolution', 'depth-of-field-window', 'exposure-blur-budget', 'lighting-and-filter-pair', 'hysteresis-window-histogram', 'blob-area-centroid-criteria', 'checkerboard-pixel-to-mm', 'detection-stress-tests', 'dataset-splits-leakage', 'precision-recall-workpoint', 'inference-latency-budget', 'eye-to-hand-vs-hand-eye', 'ax-xb-pipeline', 'hand-eye-residual-spectrum', 'grasp-error-budget-chain', 'depth-resolution-square-law', 'point-cloud-noise-and-offset', 'b5-document-structure', 'qos-two-policies', 'two-timestamps-latency-distribution', 'diagnostics-readout-per-topic', 'tf2-tree-joint-angle-marks', 'urdf-vs-real-joint-by-joint', 'interpolation-vs-extrapolation-window', 'encoder-count-vs-tape-baseline', 'imu-drift-over-window', 'fusion-row-vs-instrument-row', 'closed-loop-return-residual', 'lidar-single-point-vs-tape-wall', 'scan-residual-vs-tape-segment', 'loop-closure-correction-vs-tape', 'known-room-map-vs-tape', 'costmap-layers-vs-tape-block', 'min-obstacle-size-vs-tape-cell', 'planner-period-vs-log-bucket', 'failure-class-vs-tape-block', 'sim2real-three-cause-attribution', 'unattributed-gap-line', 'navigation-acceptance-row-vs-tape-block', 'document-field-vs-tape-block', 'distribution-shift-amplification', 'baselines-and-reward-terms', 'confidence-interval-vs-n', 'dataset-conditions-and-counts', 'splits-by-object-not-frame', 'chunk-333ms-and-latency', 'instruction-matrix-10x10', 'inference-latency-vs-chunk', 'seen-unseen-sets-and-intervals'];
+const figureNames = ['tolerance-chain', 'fit-types-clearance-press', 'print-orientation-strength', 'print-shrinkage-first-layer', 'press-fit-fastener-retention', 'bearing-preload-and-misalignment', 'gpio-source-sink', 'first-loop', 'duty-cycle-50-percent', 'rc-filter-1k-100uf', 'adc-steps', 'adc-reference-mismatch', 'power-budget-board', 'usb-current-limit', 'voltage-divider-meter-loading', 'potentiometer-wiper', 'averaging-histogram', 'first-signal-chain', 'breadboard-reference', 'b1-bom-template', 'acceptance-rerun', 'lever-moment', 'torque-speed-tradeoff', 'work-conservation', 'gear-train-three-stage', 'ratio-vs-teeth', 'backlash-deadband', 'efficiency-per-mesh', 'actuator-classes', 'servo-torque-curve', 'brownout-wiring-drop', 'torque-budget-acceptance', 'repeatability-measurement', 'b2-document-structure', 'joint-duty-cycle', 'encoder-arc-resolution', 'error-budget-bar', 'approach-direction', 'frame-transform-hinge', 'dh-links-150-120', 'dh-zero-reference', 'fk-residual-table', 'two-link-ik-two-branches', 'branch-switch-flip', 'workspace-annulus', 'deflection-formula-numbers', 'section-and-stiffness', 'bearing-preload-arm', 'backlash-verify-3deg', 'frame-14-bytes', 'checksum-vs-actuation', 'power-budget-6-servos', 'loop-timing-jitter', 'grid-25-points', 'residual-before-after', 'grasp-force-budget', 'teleop-mapping-loop', 'b4-document-structure', 'fov-and-pixel-resolution', 'depth-of-field-window', 'exposure-blur-budget', 'lighting-and-filter-pair', 'hysteresis-window-histogram', 'blob-area-centroid-criteria', 'checkerboard-pixel-to-mm', 'detection-stress-tests', 'dataset-splits-leakage', 'precision-recall-workpoint', 'inference-latency-budget', 'eye-to-hand-vs-hand-eye', 'ax-xb-pipeline', 'hand-eye-residual-spectrum', 'grasp-error-budget-chain', 'depth-resolution-square-law', 'point-cloud-noise-and-offset', 'b5-document-structure', 'qos-two-policies', 'two-timestamps-latency-distribution', 'diagnostics-readout-per-topic', 'tf2-tree-joint-angle-marks', 'urdf-vs-real-joint-by-joint', 'interpolation-vs-extrapolation-window', 'encoder-count-vs-tape-baseline', 'imu-drift-over-window', 'fusion-row-vs-instrument-row', 'closed-loop-return-residual', 'lidar-single-point-vs-tape-wall', 'scan-residual-vs-tape-segment', 'loop-closure-correction-vs-tape', 'known-room-map-vs-tape', 'costmap-layers-vs-tape-block', 'min-obstacle-size-vs-tape-cell', 'planner-period-vs-log-bucket', 'failure-class-vs-tape-block', 'sim2real-three-cause-attribution', 'unattributed-gap-line', 'navigation-acceptance-row-vs-tape-block', 'document-field-vs-tape-block', 'distribution-shift-amplification', 'baselines-and-reward-terms', 'confidence-interval-vs-n', 'dataset-conditions-and-counts', 'splits-by-object-not-frame', 'chunk-333ms-and-latency', 'instruction-matrix-10x10', 'inference-latency-vs-chunk', 'seen-unseen-sets-and-intervals', 'sim2real-four-cause-lines', 'safety-envelope-numbers', 'failsafe-override-counts', 'actuator-delay-and-step-size'];
 // 批次 24 的 3 张新图（79 + 3 = 82），其中 tf2、tree、marks、urdf、real、by、joint-by-joint、interpolation、extrapolation 九个词此前没有同名；
 // window 此前只出现在 depth-of-field-window 与 hysteresis-window-histogram、joint 此前只出现在 joint-duty-cycle，都不构成同名；
 // 这 3 个名字先与已有的 79 个图名逐条比对过，无冲突。
