@@ -1,0 +1,102 @@
+---
+id: b7-07-vla-and-language-grounding
+title:
+  zh: "语言驱动是「指令 → 动作」的对应矩阵、不是单条演示；事件计数器给 1 次（承 b4-14 口径），事件计数器行读 1 次（1.00 个格）等于 1 个格不算判得出来，语言错那行读 22 次（22.00 个格）判得出来、动作错那行读 17 次（17.00 个格）判得出来、成功那行读 61 次（61.00 个格）判得出来，指令条数与矩阵格数只能写成对账线、没有条长，1 张图 12 行"
+  en: "Language Driving Is the Matrix of Instruction to Action and Not a Single Demonstration: the Event Counter Gives 1 Run (Carried from b4-14), the Row of the Event Counter Reads 1 Run (1.00 Marks) and Is Equal to 1 Mark So It Is Not Judged, the Row of the Language Error Reads 22 Runs (22.00 Marks) and Can Be Judged, the Row of the Action Error Reads 17 Runs (17.00 Marks) and Can Be Judged, the Row of the Success Reads 61 Runs (61.00 Marks) and Can Be Judged, and the number of instructions and the number of cells can only be written as a reconciliation line with no bar length, and the 1 Figure Draws 12 Lines"
+level: L4
+discipline: ai
+build: b7-learning-robot
+stage: s3-generalisation-and-inference
+prereqs: [b7-04-demonstration-dataset]
+media:
+  - name: instruction-matrix-10x10
+    type: svg
+    src: assets/svg/ai/instruction-matrix-10x10.svg
+    caption: "Item ①: the event counter gives 1 run (carried from the previous batch), the number of instructions and the number of cells are the convention in the file and can only be written as a reconciliation line, so those rows have no bar length。Item ②: the row of the event counter reads 1 run, it is 1.00 marks, and it is equal to 1 mark, so it cannot be judged。Item ③: the row of the language error reads 22 runs, it is 22.00 marks, so it can be judged。Item ④: the row of the action error reads 17 runs, it is 17.00 marks, so it can be judged。Item ⑤: the row of the success reads 61 runs, it is 61.00 marks, so it can be judged。Item ⑥: the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page。Item ⑦: the average row has no bar length and cannot be a criterion, because it only changes the spread and not the width of a step。Item ⑧: the attribution row cannot be merged with the measurement row, the version of the instruction set goes to the convention in the document row, the definition of success goes to the convention in the document row, the number of cells goes to the convention in the file row, and the criterion goes to the instrument that reads it, the event counter, so that row has no bar length。Item ⑨: the discrete count and the test condition are written on separate rows, so they have no numbers and no bar length。Item ⑩: this page must show the row that can be judged and the row that cannot be judged at the same time。Item ⑪: the bar length is drawn to scale with the numbers, so marks equal bar length; the row order matches the item order of the caption, and the numbers within an item are written in ascending order。Item ⑫: the figure carries no number that is not in the caption and carries no chapter number。"
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/ai/b7-07-vla-and-language-grounding.json
+hands_on:
+  materials:
+    - "the event counter gives 1 run (from b4-14, it governs the reading rows), so 1 run is 1.00 marks and is written on the instrument row; the outcome of every cell is counted cell by cell by it, so those 3 rows have a bar length"
+    - "the instruction set is written as 4 classes (a synonym rewording, a condition, a negation and an ambiguity), with 10 instructions in total and 10 runs of each, so the matrix has 100 cells; the number of cells is a convention in the file and no instrument gives it marks, so it is written on the computed row with no bar length (from b2-12, from b2-08)"
+    - "a criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row on this page writes 100 runs and a single-direction approach (from b2-16)"
+    - "the record table has 5 fields (marks counted, instrument, the quantity read, the test condition, attribution) and 4 fields for the criterion (instrument, the quantity read, the marks, the number of runs); the discrete count and the test condition are written on separate rows (from b2-16); the 100 runs are the cells of the matrix, so they are written on the test condition row with no bar length (from b4-14)"
+  steps:
+    - "Write the criterion first: a criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row on this page writes 100 runs and a single-direction approach (from b2-16)."
+    - "The row of the event counter reads 1 run, which is 1.00 marks, and it is equal to 1 mark, so it cannot be judged (from b2-06); the number of instructions and the number of cells are written on the convention in the file row with no bar length (from b2-08)."
+    - "Write the row of the language error as 22 runs, which is 22.00 marks, the row of the action error as 17 runs, which is 17.00 marks, and the row of the success as 61 runs, which is 61.00 marks, so they can be judged (from b2-10); the overall success rate of 61.00% is a computed quantity, written on the computed row with no bar length (from b2-12)."
+    - "Write the 100 runs on the test condition row and the version of the instruction set and the version of the model on the test condition row: those 2 rows have no bar length; the version of the instruction set goes to the convention in the document row, the definition of success goes to the convention in the document row, the number of cells goes to the convention in the file row and the criterion goes to the instrument that reads it, the event counter, so they are written on the attribution row and cannot be merged with the measurement row (from b2-15, from b2-16)."
+    - "Count the 2 classes of failure separately: the 22 runs of the language understanding error and the 17 runs of the action execution error are 2 groups, written on 2 rows, and they cannot be merged into 1 failure rate (from b5-10, from b2-18); the handling of the 1 ambiguous instruction is reproducible over its 10 runs (it always asks), so it is not counted as a failure and the expected behaviour is written on the convention in the document row (from b5-04)."
+    - "Write the average (1.00 + 22.00 + 17.00 + 61.00) / 4 = 101.00 / 4 = 25.25 on the average row with no bar length (from b2-12); the largest point is the 61.00 marks of the row of the success (from b4-17); after the model is changed the old matrix is void and the version of the instruction set and the version of the model are registered again (from b5-09)."
+  expected: "The row of the event counter reads 1 run, which is 1.00 marks (equal to 1 mark, so it cannot be judged); the row of the language error reads 22 runs, which is 22.00 marks (can be judged); the row of the action error reads 17 runs, which is 17.00 marks (can be judged); the row of the success reads 61 runs, which is 61.00 marks (can be judged, and this item is the largest point, written on Item ⑤); the average 101.00 / 4 = 25.25 is written on the average row with no bar length (from b2-12). This page must show the row that can be judged and the row that cannot be judged at the same time. The 1 figure draws 12 lines, of which 4 rows have a bar length."
+pitfalls:
+  - "Taking the best looking demonstration of a video as the evidence of a capability: a single demonstration only shows that it got it right once, and the criterion is the matrix of 10 instructions and 10 runs with 1 reading per cell (from b2-16)."
+  - "Not registering the version of the instruction set, so that another 1 person runs another number with a different wording: the version of the model and the version of the instruction set have to be registered together, and after the model is changed the old matrix is void (from b5-09)."
+  - "Merging the 2 classes of failure into 1 failure rate: the language understanding error and the action execution error are 2 groups, written on 2 rows, and they cannot be merged (from b5-10, from b2-18)."
+  - "Treating the average 25.25 as a criterion: an average only changes the spread and not the width of a step, so the average row has no bar length (from b2-12)."
+  - "Judging a reading of 1.00 marks as a pass: the row of the event counter reads 1 run, which is equal to 1 mark (from b2-06)."
+  - "Treating the handling of an ambiguous instruction as a capability: that cell states whether the expected behaviour is asking or choosing, and a handling that is not reproducible does not count as a pass (from b5-04)."
+citations:
+  - title: "协作机械臂与示教器（Wikimedia Commons 文件页 · Auledas · 文件页画出的是一台协作机械臂连着控制器与示教器，判据的格由事件计数器给、没有仪器给指令条数格，所以那一行没有条长，读得的量写在判据行）"
+    url: https://commons.wikimedia.org/wiki/File:UR16e robot arm.png
+    license: CC BY-SA 4.0
+status: published
+updated: 2026-12-10
+---
+
+## 1. One-sentence concept
+
+The criterion of language driving is the matrix of instruction to action: 10 instructions and 10 runs, with 1 reading per cell; a single demonstration cannot prove that the system understands the instruction, it only proves that it got it right once. The marks of a criterion come only from the instrument that measures it, the event counter (from b2-10): the row of the language error reads 22 runs (22.00 marks) and can be judged, the row of the action error reads 17 runs (17.00 marks) and can be judged, the row of the success reads 61 runs (61.00 marks) and can be judged, and the row of the event counter reads 1 run (1.00 marks, equal to 1 mark, so it cannot be judged). The number of instructions and the number of cells are a convention in the file or a computed quantity, so they can only be written as a reconciliation line, on rows with no bar length; an average does not remove a systematic offset (from the convention of batch 13). This page must show 2 items at the same time: the row that can be judged and the row that cannot be judged. The 1 figure draws 12 lines.
+
+## 2. Why learn it
+
+Item b2-10 (the marks of a criterion come from the instrument that measures it) is used on the rows of the counts: the event counter gives 1 run, so 22 runs is 22.00 marks, 17 runs is 17.00 marks and 61 runs is 61.00 marks. Item b2-06 (being equal to 1 mark is not judged) is used on the row of the event counter: it gives 1 run, so 1 run is 1.00 marks, so this item cannot be judged; this also shows that the number of instructions 10 and the number of cells 100 have no marks per the convention in the file and no marks on the event counter, so they can only be written as a reconciliation line, not as a criterion (from b2-08). Item b2-12 is used on the average 25.25 and the overall success rate of 61.00%: both of them are computed from the quantities written on this page, so those rows have no bar length. Item b2-15 is used on 「the version of the instruction set goes to the convention in the document row, the definition of success goes to the convention in the document row, the number of cells goes to the convention in the file row, and the criterion goes to the instrument that reads it, the event counter」. Item b2-16 is used on the 100 runs and the single-direction approach (from b4-14). The convention of b4-14 is used here: every cell is counted as 1 run, so the number of cells and the number of runs are the same number. The convention of b5-04 about the colour and the position is used here: 「red」 is a colour criterion and 「on the left」 is a position criterion, and the 2 criteria can each be checked on its own; the colour criterion is not stable and the area criterion is stable, so those 2 lines state which instrument reads them. The convention of b5-10 about the classification counts is used here: the language understanding error and the action execution error are 2 groups, written on 2 rows, and they cannot be merged into 1 failure rate. The convention of b5-09 about the version registration is used here: after the model is changed the old matrix is void and the version of the instruction set and the version of the model are registered again. The order of rounding is unchanged (multiply first, then round, keep 4 decimal places for the intermediate quantity and show 3 places): 101.00 / 4 = 25.2500, the intermediate is 25.2500 and the shown value is 25.25. On the event counter the marks and the quantity read are the same number, and these 2 orders do not break the ascending order of the numbers within an item, so this chapter writes the quantity read before the marks in the house way of this batch (carried from the conventions of this batch).
+
+## 3. Core concepts
+
+**3.1 The Matrix Is the Criterion: a Single Demonstration Is Only One Cell**
+
+10 instructions and 10 runs give 100 cells, with 1 reading per cell (from b2-16); the row of the success reads 61 runs, which is 61.00 marks, the row of the language error reads 22 runs, which is 22.00 marks, and the row of the action error reads 17 runs, which is 17.00 marks (from b2-10). The overall success rate of 61.00% is a computed quantity, written on the computed row with no bar length (from b2-12). This page must show 2 items at the same time: the row that can be judged and the row that cannot be judged (from batch 13).
+
+**3.2 The Instruction Set Is Written in Columns: the Column With an Ambiguity States the Expected Behaviour**
+
+The instruction set is written as 4 classes (a synonym rewording, a condition, a negation and an ambiguity), with 10 instructions in total; it is a convention in the file, written on the test condition row with no bar length (from b2-16). Whether the expected behaviour of the 1 ambiguous instruction is asking or choosing must be stated (from b5-04): this batch writes asking, the handling is reproducible over the 10 runs, so it is not counted as a failure. 「Red」 is a colour criterion and 「on the left」 is a position criterion, and the 2 criteria can each be checked on its own; the colour criterion is not stable and the area criterion is stable, so which instrument reads them has to be stated (from b5-04).
+
+**3.3 The Failures Are Counted in 2 Classes and the Model Is Bound to the Version of the Instruction Set**
+
+The 22 runs of the language understanding error and the 17 runs of the action execution error are 2 groups, written on 2 rows, and they cannot be merged into 1 failure rate (from b5-10, from b2-18); after the model is changed the old matrix is void and the version of the instruction set and the version of the model are registered again (from b5-09). The resolution of a criterion must be finer than the quantity being judged (from b2-06): the event counter gives 1 run and the quantity being judged is the 61 runs of the row of the success (61.00 marks), so if the spread of 1 run is coarser than 1 run this item cannot be judged.
+
+## 4. Figure and interaction
+
+<Figure name="instruction-matrix-10x10" />
+
+The figure draws 12 lines: Item ① is the resolution unit of event counter and the statement that the number in the file can only be written as a reconciliation line, 4 items are criteria (Item ② cannot be judged, Items ③④⑤ can be judged), Item ⑥ is the computed row so it has no bar length, Item ⑦ is the average row with no bar length, Item ⑧ is the attribution statement (the version of the instruction set goes to the convention in the document row, the definition of success goes to the convention in the document row, the number of cells goes to the convention in the file row, and the criterion goes to the instrument that reads it, the event counter), Item ⑨ is the discrete count and the test condition written on separate rows, Item ⑩ is the statement that this page must show 2 items at the same time, Item ⑪ is the scale written as prose and not as a count of pixels (and it states that the row order matches the item order of the caption and that the numbers within an item ascend in the order they appear in the text), Item ⑫ is that the figure carries no number that is not in the caption. 4 items have a bar length, Items ②③④⑤, drawn to scale with the numbers, so marks equal bar length, and the bar lengths are 12, 264, 204, 732. This chapter follows the unified order of this batch and writes the quantity read before the marks (carried from the convention of this batch), so the parentheses of Items ②③④⑤ contain the quantity read and the marks come after, because the marks of event counter are the same number as the quantity read.
+
+## 5. The hands-on test
+
+<HandsOn />
+
+Run 100 runs with a single-direction approach according to the record table: the criterion row writes 100 runs and the single-direction approach. Run the instruction set with 10 instructions and 10 runs, count 1 run for every cell, and write the success or the failure and the attribution of the failure for each of them; write the 100 runs on the test condition row, the version of the instruction set and the version of the model on the test condition row and the overall success rate of 61.00% on the computed row: those rows have no bar length. Write the row of the language error reading 22 runs, the row of the action error reading 17 runs and the row of the success reading 61 runs on the criterion row. Add 1 ambiguous instruction on purpose and record how the system handles it: asking, choosing at random or refusing; whether the handling is reproducible is the criterion of that cell. Count the language errors and the action errors separately. If any 1 item does not match, attribute it to 1 chapter of this stage, written on the attribution row, not in an adjective. This page must show 「the row that can be judged」 and 「the row that cannot be judged」 at the same time - this contrast is the judgement of this chapter, and the direction of approach in the criterion cannot be omitted.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common pitfalls and troubleshooting
+
+- **Taking the best looking demonstration of a video as the evidence of a capability**:  a single demonstration only shows that it got it right once, and the criterion is the matrix of 10 instructions and 10 runs with 1 reading per cell (from b2-16).
+
+- **Not registering the version of the instruction set, so that another 1 person runs another number with a different wording**:  the version of the model and the version of the instruction set have to be registered together, and after the model is changed the old matrix is void (from b5-09).
+
+- **Merging the 2 classes of failure into 1 failure rate**:  the language understanding error and the action execution error are 2 groups, written on 2 rows, and they cannot be merged (from b5-10, from b2-18).
+
+- **Treating the average 25.25 as a criterion**:  an average only changes the spread and not the width of a step, so the average row has no bar length (from b2-12).
+
+- **Judging a reading of 1.00 marks as a pass**:  the row of the event counter reads 1 run, which is equal to 1 mark (from b2-06).
+
+- **Treating the handling of an ambiguous instruction as a capability**:  that cell states whether the expected behaviour is asking or choosing, and a handling that is not reproducible does not count as a pass (from b5-04).
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figures and the test on this page are self-made under CC BY 4.0; an external link is only a jump and a summary, and the original text is not reproduced. The content date of that external file is 2020-02-17 and the first upload is 2020-04-13T23:22:31Z, and the licence per the file page is CC BY-SA 4.0; the file page shows a collaborative robot arm together with its controller and its teach pendant.

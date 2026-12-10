@@ -1,0 +1,102 @@
+---
+id: b7-09-seen-and-unseen-sets
+title:
+  zh: "见过与没见过是 2 个测试集、2 条判据；事件计数器给 1 次（承 b4-14 口径），事件计数器行读 1 次（1.00 个格）等于 1 个格不算判得出来，见过集失败那行读 19 次（19.00 个格）判得出来、没见过集失败那行读 29 次（29.00 个格）判得出来、补采那行读 30 次（30.00 个格）判得出来，样本量与半宽只能写成对账线、没有条长，1 张图 12 行"
+  en: "The Seen Set and the Unseen Set Are 2 Test Sets and 2 Criteria: the Event Counter Gives 1 Run (Carried from b4-14), the Row of the Event Counter Reads 1 Run (1.00 Marks) and Is Equal to 1 Mark So It Is Not Judged, the Row of the Failures of the Seen Set Reads 19 Runs (19.00 Marks) and Can Be Judged, the Row of the Failures of the Unseen Set Reads 29 Runs (29.00 Marks) and Can Be Judged, the Row of the Extra Collection Reads 30 Runs (30.00 Marks) and Can Be Judged, and the sample size and the half width can only be written as a reconciliation line with no bar length, and the 1 Figure Draws 12 Lines"
+level: L4
+discipline: ai
+build: b7-learning-robot
+stage: s3-generalisation-and-inference
+prereqs: [b7-05-collection-splits, b7-03-success-rate-with-interval]
+media:
+  - name: seen-unseen-sets-and-intervals
+    type: svg
+    src: assets/svg/ai/seen-unseen-sets-and-intervals.svg
+    caption: "Item ①: the event counter gives 1 run (carried from the previous batch), the sample size and the half width are the convention in the file or computed quantities and can only be written as a reconciliation line, so those rows have no bar length。Item ②: the row of the event counter reads 1 run, it is 1.00 marks, and it is equal to 1 mark, so it cannot be judged。Item ③: the row of the failures of the seen set reads 19 runs, it is 19.00 marks, so it can be judged。Item ④: the row of the failures of the unseen set reads 29 runs, it is 29.00 marks, so it can be judged。Item ⑤: the row of the extra collection reads 30 runs, it is 30.00 marks, so it can be judged。Item ⑥: the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page。Item ⑦: the average row has no bar length and cannot be a criterion, because it only changes the spread and not the width of a step。Item ⑧: the attribution row cannot be merged with the measurement row, the composition of the seen set and the unseen set goes to the convention in the document row, the half width goes to the computed row, and the criterion goes to the instrument that reads it, the event counter, so that row has no bar length。Item ⑨: the discrete count and the test condition are written on separate rows, so they have no numbers and no bar length。Item ⑩: this page must show the row that can be judged and the row that cannot be judged at the same time。Item ⑪: the bar length is drawn to scale with the numbers, so marks equal bar length; the row order matches the item order of the caption, and the numbers within an item are written in ascending order。Item ⑫: the figure carries no number that is not in the caption and carries no chapter number。"
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/ai/b7-09-seen-and-unseen-sets.json
+hands_on:
+  materials:
+    - "the event counter gives 1 run (from b4-14, it governs the reading rows), so 1 run is 1.00 marks and is written on the instrument row; the number of failures of the 2 sets and the number of extra collected demonstrations are counted item by item by it, so those 3 rows have a bar length"
+    - "each of the 2 sets has n = 100 as the sample size, written on the test condition row with no bar length (from b4-14, from b2-16); the half widths of 7.7% and 8.9% are computed quantities, written on the computed row with no bar length (from b2-12)"
+    - "a criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row on this page writes 100 runs and a single-direction approach (from b2-16)"
+    - "the record table has 5 fields (marks counted, instrument, the quantity read, the test condition, attribution) and 4 fields for the criterion (instrument, the quantity read, the marks, the number of runs); the discrete count and the test condition are written on separate rows (from b2-16); neither of the 2 sets may take part in the tuning and the test set is read only 1 time (from b5-09)"
+  steps:
+    - "Write the criterion first: a criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row on this page writes 100 runs and a single-direction approach (from b2-16)."
+    - "The row of the event counter reads 1 run, which is 1.00 marks, and it is equal to 1 mark, so it cannot be judged (from b2-06); the sample size 100 is written on the test condition row with no bar length (from b4-14)."
+    - "Write the row of the failures of the seen set as 19 runs, which is 19.00 marks, the row of the failures of the unseen set as 29 runs, which is 29.00 marks, and the row of the extra collection as 30 runs, which is 30.00 marks, so they can be judged (from b2-10); the generalisation gap of 10 runs is the quantity computed from 29 − 19, written on the computed row with no bar length (from b2-12)."
+    - "Write the 100 runs on the test condition row and the composition of the 2 sets and the version of the dataset on the test condition row: those rows have no bar length; the composition of the seen set and the unseen set goes to the convention in the document row, the half width goes to the computed row and the criterion goes to the instrument that reads it, the event counter, so they are written on the attribution row and cannot be merged with the measurement row (from b2-15, from b2-16)."
+    - "The definition of unseen is the condition outside the coverage (a new instance of an object, a new combination of conditions, following the condition list of b7-04): the 19 runs of failures of the seen set and the 29 runs of failures of the unseen set are 2 groups, written on 2 rows, and they cannot be merged into 1 success rate (from b2-18); the half width of each of the 2 sets is computed with the same n (from b7-03)."
+    - "Retest the largest failure cell 3 times on its own to confirm that it is not the method of the measurement (from the retest convention of B4): after collecting 30 more demonstrations of the conditions outside the coverage and rerunning, the failures of the unseen set drop from 29 runs to 20 runs, which is the direct evidence that the coverage was insufficient (from b7-04); if a bigger model does not improve on the same test set, then the capacity is insufficient (from b2-18)."
+  expected: "The row of the event counter reads 1 run, which is 1.00 marks (equal to 1 mark, so it cannot be judged); the row of the failures of the seen set reads 19 runs, which is 19.00 marks (can be judged); the row of the failures of the unseen set reads 29 runs, which is 29.00 marks (can be judged); the row of the extra collection reads 30 runs, which is 30.00 marks (can be judged, and this item is the largest point, written on Item ⑤); the average 79.00 / 4 = 19.75 is written on the average row with no bar length (from b2-12). This page must show the row that can be judged and the row that cannot be judged at the same time. The 1 figure draws 12 lines, of which 4 rows have a bar length."
+pitfalls:
+  - "Using the 「unseen」 set to select the model: it then becomes a validation set, and neither of the 2 sets may take part in the tuning (from b5-09)."
+  - "Reporting only the readings of the seen set and claiming that the generalisation is good: the generalisation must be supported by the readings of another 1 set and cannot be inferred from the readings of another 1 set (from b2-18)."
+  - "Reporting the intervals of the 2 sets with different n: the same n has to be used when comparing, otherwise the half widths cannot be compared (from b7-03)."
+  - "Treating the average 19.75 as a criterion: an average only changes the spread and not the width of a step, so the average row has no bar length (from b2-12)."
+  - "Judging a reading of 1.00 marks as a pass: the row of the event counter reads 1 run, which is equal to 1 mark (from b2-06)."
+  - "The sample size of the test set is smaller than the resolution of the criterion: at n = 30 the half width is about 14% and no conclusion holds (from b2-12)."
+citations:
+  - title: "训练与测试与验证的数据划分（Wikimedia Commons 文件页 · Purufromlexai · 文件页把一份数据分成训练集与测试集、也分成训练集与验证集与测试集并标出各自的用途，判据的格由事件计数器给、没有仪器给样本量格，所以那一行没有条长，读得的量写在判据行）"
+    url: https://commons.wikimedia.org/wiki/File:DataSplit-Training,Testing & Validation Split.png
+    license: CC BY 4.0
+status: published
+updated: 2026-12-10
+---
+
+## 1. One-sentence concept
+
+Seen (the same object under the same condition) and unseen (a new object, a new condition) are 2 test sets and 2 criteria, each with n ≥ 100 and each with an interval; 「good generalisation」 must be supported by the readings of the set 2 and cannot be inferred from the readings of the set 1. The marks of a criterion come only from the instrument that measures it, the event counter (from b2-10): the row of the failures of the seen set reads 19 runs (19.00 marks) and can be judged, the row of the failures of the unseen set reads 29 runs (29.00 marks) and can be judged, the row of the extra collection reads 30 runs (30.00 marks) and can be judged, and the row of the event counter reads 1 run (1.00 marks, equal to 1 mark, so it cannot be judged). The sample size and the half width are a convention in the file or a computed quantity, so they can only be written as a reconciliation line, on rows with no bar length; an average does not remove a systematic offset (from the convention of batch 13). This page must show 2 items at the same time: the row that can be judged and the row that cannot be judged. The 1 figure draws 12 lines.
+
+## 2. Why learn it
+
+Item b2-10 (the marks of a criterion come from the instrument that measures it) is used on the rows of the counts: the event counter gives 1 run, so 19 runs is 19.00 marks, 29 runs is 29.00 marks and 30 runs is 30.00 marks. Item b2-06 (being equal to 1 mark is not judged) is used on the row of the event counter: it gives 1 run, so 1 run is 1.00 marks, so this item cannot be judged; this also shows that the sample size 100 has no marks per the convention in the file and no marks on the event counter, so it can only be written as a reconciliation line, not as a criterion (from b2-08). Item b2-12 is used on the average 19.75, the generalisation gap of 10 runs and the half widths: all of them are computed from the quantities written on this page, so those rows have no bar length. Item b2-15 is used on 「the composition of the seen set and the unseen set goes to the convention in the document row, the half width goes to the computed row, and the criterion goes to the instrument that reads it, the event counter」. Item b2-16 is used on the 100 runs and the single-direction approach (from b4-14). The convention of b5-09 is used here: neither of the 2 sets may take part in the tuning and the test set is read only 1 time; the definition of unseen is the condition outside the coverage and it matches the condition list of b7-04 item by item (from the coverage convention of b7-01). The convention of b7-03 about the half width is used here: at p = 0.8 the half width is 7.8%, and the 2 sets are compared with the same n. The convention of b2-18 about the classification counts is used here: the generalisation gap is attributed to an insufficient coverage or to an insufficient capacity of the model, and only the former can be improved by data. The order of rounding is unchanged (multiply first, then round, keep 4 decimal places for the intermediate quantity and show 3 places): 79.00 / 4 = 19.7500, the intermediate is 19.7500 and the shown value is 19.75. On the event counter the marks and the quantity read are the same number, and these 2 orders do not break the ascending order of the numbers within an item, so this chapter writes the quantity read before the marks in the house way of this batch (carried from the conventions of this batch).
+
+## 3. Core concepts
+
+**3.1 The 2 Sets Are 2 Criteria: the Unseen Set Has to State Its Composition**
+
+The row of the failures of the seen set reads 19 runs, which is 19.00 marks, and the row of the failures of the unseen set reads 29 runs, which is 29.00 marks (from b2-10); these 2 groups are 2 criteria, written on 2 rows, and they cannot be merged into 1 success rate (from b2-18). The composition of the 2 sets (a new instance of an object, a new combination of conditions, the conditions outside the coverage) is written on the convention in the document row with no bar length (from b2-15, from b2-16). The generalisation gap of 10 runs is a computed quantity with no bar length (from b2-12). This page must show 2 items at the same time: the row that can be judged and the row that cannot be judged (from batch 13).
+
+**3.2 The Interval and the Conditions: Use the Same n When Comparing**
+
+The seen set has n = 100, 19 runs of failures, a success rate of 81% and a half width of 7.7%; the unseen set has n = 100, 29 runs of failures, a success rate of 71% and a half width of 8.9% (from the half width convention of b7-03: 1.96 × the square root of p(1−p)/n). The success rates and the half widths are computed quantities, written on the computed row with no bar length (from b2-12); the sample size 100 is a convention in the file, written on the test condition row with no bar length (from b4-14). The generalisation group usually has a lower p and a different half width, so the same n has to be used when comparing (from b7-03). At n = 30 the half width is about 14% and no conclusion holds (from b2-12).
+
+**3.3 The Attribution of the Generalisation Gap: Insufficient Coverage or Insufficient Capacity**
+
+The row of the extra collection reads 30 runs, which is 30.00 marks (from b2-10): after collecting 30 more demonstrations of the conditions outside the coverage and rerunning, the failures of the unseen set drop from 29 runs to 20 runs, which is the direct evidence that the coverage was insufficient (from b7-04); if a bigger model does not improve on the same test set, then the capacity is insufficient (from b2-18). Neither of the 2 sets may take part in the tuning and the test set is read only 1 time (from b5-09). The resolution of a criterion must be finer than the quantity being judged (from b2-06): the event counter gives 1 run and the quantity being judged is the 29 runs of the row of the failures of the unseen set (29.00 marks), so if the spread of 1 run is coarser than 1 run this item cannot be judged.
+
+## 4. Figure and interaction
+
+<Figure name="seen-unseen-sets-and-intervals" />
+
+The figure draws 12 lines: Item ① is the resolution unit of event counter and the statement that the number in the file can only be written as a reconciliation line, 4 items are criteria (Item ② cannot be judged, Items ③④⑤ can be judged), Item ⑥ is the computed row so it has no bar length, Item ⑦ is the average row with no bar length, Item ⑧ is the attribution statement (the composition of the seen set and the unseen set goes to the convention in the document row, the half width goes to the computed row, and the criterion goes to the instrument that reads it, the event counter), Item ⑨ is the discrete count and the test condition written on separate rows, Item ⑩ is the statement that this page must show 2 items at the same time, Item ⑪ is the scale written as prose and not as a count of pixels (and it states that the row order matches the item order of the caption and that the numbers within an item ascend in the order they appear in the text), Item ⑫ is that the figure carries no number that is not in the caption. 4 items have a bar length, Items ②③④⑤, drawn to scale with the numbers, so marks equal bar length, and the bar lengths are 12, 228, 348, 360. This chapter follows the unified order of this batch and writes the quantity read before the marks (carried from the convention of this batch), so the parentheses of Items ②③④⑤ contain the quantity read and the marks come after, because the marks of event counter are the same number as the quantity read.
+
+## 5. The hands-on test
+
+<HandsOn />
+
+Run 100 runs with a single-direction approach according to the record table: the criterion row writes 100 runs and the single-direction approach. Run the 2 sets 100 runs each and write the row of the failures of the seen set reading 19 runs and the row of the failures of the unseen set reading 29 runs on the criterion row; write the 100 runs on the test condition row, the composition of the 2 sets and the version of the dataset on the test condition row and the success rates and the half widths on the computed row: those rows have no bar length. Retest the largest failure cell 3 times on its own to confirm that it is not the method of the measurement. Collect 30 more demonstrations of the conditions outside the coverage on purpose, rerun and compare the change. If any 1 item does not match, attribute it to 1 chapter of this stage, written on the attribution row, not in an adjective. This page must show 「the row that can be judged」 and 「the row that cannot be judged」 at the same time - this contrast is the judgement of this chapter, and the direction of approach in the criterion cannot be omitted.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common pitfalls and troubleshooting
+
+- **Using the 「unseen」 set to select the model**:  it then becomes a validation set, and neither of the 2 sets may take part in the tuning (from b5-09).
+
+- **Reporting only the readings of the seen set and claiming that the generalisation is good**:  the generalisation must be supported by the readings of another 1 set and cannot be inferred from the readings of another 1 set (from b2-18).
+
+- **Reporting the intervals of the 2 sets with different n**:  the same n has to be used when comparing, otherwise the half widths cannot be compared (from b7-03).
+
+- **Treating the average 19.75 as a criterion**:  an average only changes the spread and not the width of a step, so the average row has no bar length (from b2-12).
+
+- **Judging a reading of 1.00 marks as a pass**:  the row of the event counter reads 1 run, which is equal to 1 mark (from b2-06).
+
+- **The sample size of the test set is smaller than the resolution of the criterion**:  at n = 30 the half width is about 14% and no conclusion holds (from b2-12).
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figures and the test on this page are self-made under CC BY 4.0; an external link is only a jump and a summary, and the original text is not reproduced. The content date of that external file is 2026-04-18 and the first upload is 2026-04-18T14:52:31Z, and the licence per the file page is CC BY 4.0; the file page splits a dataset into a training set and a test set, and also into a training set, a validation set and a test set with the use of each set marked.
