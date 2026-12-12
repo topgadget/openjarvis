@@ -1,0 +1,102 @@
+---
+id: b7-14-evaluation-report
+title:
+  zh: "评估报告把成功率写在计数上；事件计数器给 1 次（承 b4-14 口径），事件计数器那行读 1 次（1.00 个格）等于 1 个格不算判得出来，失败那行读 12 次（12.00 个格）判得出来、重试那行读 47 次（47.00 个格）判得出来、判定那行读 62 次（62.00 个格）判得出来，半宽与成功率只能写成对账线、没有条长，1 张图 12 行"
+  en: "The Evaluation Report Writes the Success Rate on the Count: the Event Counter Gives 1 Run (Carried from b4-14), the Row of the Event Counter Reads 1 Run (1.00 Marks) and Is Equal to 1 Mark So It Is Not Judged, the Row of the Failures Reads 12 Runs (12.00 Marks) and Can Be Judged, the Row of the Retries Reads 47 Runs (47.00 Marks) and Can Be Judged, the Row of the Judgements Reads 62 Runs (62.00 Marks) and Can Be Judged, and the Half Width and the Success Rate Can Only Be Written as a Reconciliation Line with No Bar Length, and the 1 Figure Draws 12 Lines"
+level: L4
+discipline: integration
+build: b7-learning-robot
+stage: s5-evaluation-and-acceptance
+prereqs: [b7-03-success-rate-with-interval, b7-09-seen-and-unseen-sets, b7-10-sim2real-attribution]
+media:
+  - name: evaluation-report-columns
+    type: svg
+    src: assets/svg/integration/evaluation-report-columns.svg
+    caption: "Item ①: the event counter gives 1 run (carried from the previous batch), the half width and the success rate are computed quantities and can only be written as a reconciliation line, so those rows have no bar length。Item ②: the row of the event counter reads 1 run, it is 1.00 marks, and it is equal to 1 mark, so it cannot be judged。Item ③: the row of the failures reads 12 runs, it is 12.00 marks, so it can be judged。Item ④: the row of the retries reads 47 runs, it is 47.00 marks, so it can be judged。Item ⑤: the row of the judgements reads 62 runs, it is 62.00 marks, so it can be judged。Item ⑥: the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page。Item ⑦: the average row has no bar length and cannot be a criterion, because it only changes the spread and not the width of a step。Item ⑧: the attribution row cannot be merged with the measurement row, the half width goes to the computed row, the definition of the test set goes to the convention in the file row, and the criterion goes to the instrument that reads it, the event counter, so that row has no bar length。Item ⑨: the discrete count and the test condition are written on separate rows, so they have no numbers and no bar length。Item ⑩: this page must show the row that can be judged and the row that cannot be judged at the same time。Item ⑪: the bar length is drawn to scale with the numbers, so marks equal bar length; the row order matches the item order of the caption, and the numbers within an item are written in ascending order。Item ⑫: the figure carries no number that is not in the caption and carries no chapter number。"
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/integration/b7-14-evaluation-report.json
+hands_on:
+  materials:
+    - "the event counter gives 1 run (from b4-14, it governs the count rows), so 1 run is 1.00 marks and is written on the instrument row; the 3 counts of the failures, the retries and the judgements are read from it item by item, so those 3 rows have a bar length"
+    - "the half width of 6.37% and the success rate of 88.00% are computed and no instrument gives them marks, so they are written on the computed row with no bar length (from b2-08, from b2-12)"
+    - "a criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row on this page writes 100 runs and a single-direction approach (from b2-16)"
+    - "the record table has 5 fields (marks counted, instrument, the quantity read, the test condition, attribution) and 4 fields for the criterion (instrument, the quantity read, the marks, the number of runs); the discrete count and the test condition are written on separate rows (from b2-16); the 100 runs are the sample size, so they are written on the test condition row with no bar length (from b4-14); 1 run can hold several events, so 12 + 47 + 62 = 121 does not contradict the sample size of 100 runs (from b4-14)"
+  steps:
+    - "Write the criterion first: a criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row on this page writes 100 runs and a single-direction approach (from b2-16)."
+    - "The row of the event counter reads 1 run, which is 1.00 marks, and it is equal to 1 mark, so it cannot be judged (from b2-06); the half width of 6.37% is written on the computed row with no bar length (from b2-08, from b2-12)."
+    - "Write the row of the failures reading 12 runs as 12.00 marks, the row of the retries reading 47 runs as 47.00 marks, and the row of the judgements reading 62 runs as 62.00 marks, so they can be judged (from b2-10); these 3 counts belong to 3 components and are written on 3 rows (from b2-18)."
+    - "Write the 100 runs on the test condition row and the definition of the test set on the convention in the file row: those 2 rows have no bar length; the half width goes to the computed row, the definition of the test set goes to the convention in the file row and the criterion goes to the instrument that reads it, the event counter, so they are written on the attribution row and cannot be merged with the measurement row (from b2-15, from b2-16)."
+    - "Write out the computed item: the 100 runs with 12 failures give a success rate of 88.00% (100 − 12 computed) and a half width of 1.96 × √(0.88 × 0.12 / 100) = 6.37% (from b2-12, from b7-03); the data used for tuning cannot be the acceptance data, and the generalization test set never takes part in choosing a threshold (from b5-09, from b7-09)."
+    - "Run the 2 strategies on the same test set with the same 100 runs before comparing them: different sample sizes cannot be compared (from b7-03); the average (1.00 + 12.00 + 47.00 + 62.00) / 4 = 122.00 / 4 = 30.5000, the intermediate is 30.5000 and the shown value is 30.5, is written on the average row with no bar length (from b2-12); the largest point is the 62.00 marks of the row of the judgements (from b4-17)."
+  expected: "The row of the event counter reads 1 run, which is 1.00 marks (equal to 1 mark, so it cannot be judged); the row of the failures reads 12 runs, which is 12.00 marks (can be judged); the row of the retries reads 47 runs, which is 47.00 marks (can be judged); the row of the judgements reads 62 runs, which is 62.00 marks (can be judged, and this item is the largest point, written on Item ⑤); the average 122.00 / 4 = 30.5 is written on the average row with no bar length (from b2-12). This page must show the row that can be judged and the row that cannot be judged at the same time. The 1 figure draws 12 lines, of which 4 rows have a bar length."
+pitfalls:
+  - "Treating the success rate as a criterion: the success rate is a computed quantity and no instrument gives it marks, so the average row and the half width row have no bar length (from b2-12)."
+  - "Judging a reading of 1.00 marks as a pass: the row of the event counter reads 1 run, which is equal to 1 mark (from b2-06)."
+  - "Using the tuning data for acceptance: the seen and the unseen are kept apart, and the generalization test set never takes part in choosing a threshold (from b5-09, from b7-09)."
+  - "Comparing 2 strategies directly: different sample sizes make the comparison meaningless, only the same 1 test set and the same 100 runs can be compared (from b7-03)."
+  - "Counting the retries inside the failures: these 2 categories are 2 components, are written on 2 rows and cannot be merged into 1 「failure rate」 (from b2-18)."
+  - "Writing the judge and the definition of success on the reading row: they are written on the convention in the file row, so they have no numbers and no bar length (from b2-16)."
+citations:
+  - title: "标准正态曲线上的双侧与单侧区间（Wikimedia Commons 文件页 · Grw66 · 文件页画出的是同一条标准正态曲线上的双侧区间与单侧区间，判据的格由事件计数器给、没有仪器给半宽格，所以那一行没有条长，读得的量写在判据行）"
+    url: https://commons.wikimedia.org/wiki/File:Confidence_Interval_Differentiation.png
+    license: CC0
+status: published
+updated: 2026-12-11
+---
+
+## 1. One-sentence concept
+
+The evaluation report writes the success rate on the count: the 100 runs hold 12 failures, 47 retries and 62 judgements, and the 3 counts are read item by item by the event counter (from b4-14). The marks of a criterion come only from the instrument that measures it, the event counter (from b2-10): the row of the failures reads 12 runs (12.00 marks) and can be judged, the row of the retries reads 47 runs (47.00 marks) and can be judged, the row of the judgements reads 62 runs (62.00 marks) and can be judged, and the row of the event counter reads 1 run (1.00 marks, equal to 1 mark, so it cannot be judged). The half width of 6.37% and the success rate of 88.00% are computed, so they can only be written as a reconciliation line, on rows with no bar length; the definition of the test set is written on the convention in the file row with no bar length (from b2-08). This page must show 2 items at the same time: the row that can be judged and the row that cannot be judged. The 1 figure draws 12 lines.
+
+## 2. Why learn it
+
+Item b2-10 (the marks of a criterion come from the instrument that measures it) is used on the count rows: the event counter gives 1 run, so 12 runs is 12.00 marks, 47 runs is 47.00 marks and 62 runs is 62.00 marks. Item b2-06 (being equal to 1 mark is not judged) is used on the row of the event counter: it gives 1 run, so 1 run is 1.00 marks, so this item cannot be judged; this also shows that the half width of 6.37% has no marks per the convention in the file and no marks on the event counter, so it can only be written as a reconciliation line, not as a criterion (from b2-08). Item b2-12 is used on the average 30.5 and the half width: both of them are computed from the quantities written on this page, so those rows have no bar length. Item b2-15 is used on 「the half width goes to the computed row, the definition of the test set goes to the convention in the file row, and the criterion goes to the instrument that reads it, the event counter」. Item b2-16 is used on the 100 runs and the single-direction approach (from b4-14). The convention of b4-14 about the event counter is used here: it gives 1 run and it governs the count rows, and 1 run can hold several events, so the sum of the 3 counts, 121, does not contradict the sample size of 100 runs. The convention of b7-03 about the interval is used here: only the same sample size lets 2 strategies be compared, and the half width is written as a sentence in Item 8 and in Section 2. The conventions of b5-09 and b7-09 about the seen and the unseen are used here: the generalization test set never takes part in choosing a threshold. The order of rounding is unchanged (multiply first, then round, keep 4 decimal places for the intermediate quantity and show 3 places): 122.00 / 4 = 30.5000, the intermediate is 30.5000 and the shown value is 30.5. On the event counter the marks and the quantity read are the same number, and these 2 orders do not break the ascending order of the numbers within an item, so this chapter writes the quantity read before the marks in the house way of this batch (carried from the conventions of this batch).
+
+## 3. Core concepts
+
+**3.1 The Success Rate Is Computed and the Count Is the Criterion**
+
+The row of the failures reads 12 runs, which is 12.00 marks, the row of the retries reads 47 runs, which is 47.00 marks, and the row of the judgements reads 62 runs, which is 62.00 marks (from b2-10); the success rate of 88.00% and the half width of 6.37% are both computed from the 100 runs and these counts written on this page, so those rows have no bar length (from b2-12). These 3 counts belong to 3 components and are written on 3 rows, and they cannot be merged into 1 「failure rate」 (from b2-18). This page must show 2 items at the same time: the row that can be judged and the row that cannot be judged (from batch 13).
+
+**3.2 The Data Used for Tuning Is Not the Acceptance Data**
+
+The data used for tuning is not the acceptance data (from b5-09, from b7-09): the generalization test set never takes part in choosing a threshold, the definition of the test set is written on the convention in the file row and the 100 runs are written on the test condition row, and those 2 rows have no bar length (from b2-16). 1 run can hold several events, so 12 + 47 + 62 = 121 does not contradict the sample size of 100 runs (from b4-14). The average (1.00 + 12.00 + 47.00 + 62.00) / 4 = 122.00 / 4 = 30.5000, the intermediate is 30.5000 and the shown value is 30.5, is written on the average row with no bar length (from b2-12). The acceptance item is the 62.00 marks of the row of the judgements and not the average (from b4-17).
+
+**3.3 The Sample Size Must Be the Same When 2 Strategies Are Compared**
+
+The same 1 test set and the same 100 runs are needed before 2 strategies are compared (from b7-03): with different sample sizes the half width is different and the comparison is meaningless. The resolution of a criterion must be finer than the quantity being judged (from b2-06): the event counter gives 1 run and the quantity being judged is the 62 runs (62.00 marks), so if the spread of 1 run is coarser than 1 run this item cannot be judged.
+
+## 4. Figure and interaction
+
+<Figure name="evaluation-report-columns" />
+
+The figure draws 12 lines: Item ① is the resolution unit of event counter and the statement that the number in the file can only be written as a reconciliation line, 4 items are criteria (Item ② cannot be judged, Items ③④⑤ can be judged), Item ⑥ is the computed row so it has no bar length, Item ⑦ is the average row with no bar length, Item ⑧ is the attribution statement (the half width goes to the computed row, the definition of the test set goes to the convention in the file row, and the criterion goes to the instrument that reads it, the event counter), Item ⑨ is the discrete count and the test condition written on separate rows, Item ⑩ is the statement that this page must show 2 items at the same time, Item ⑪ is the scale written as prose and not as a count of pixels (and it states that the row order matches the item order of the caption and that the numbers within an item ascend in the order they appear in the text), Item ⑫ is that the figure carries no number that is not in the caption. 4 items have a bar length, Items ②③④⑤, drawn to scale with the numbers, so marks equal bar length, and the bar lengths are 12, 144, 564, 744. This chapter follows the unified order of this batch and writes the quantity read before the marks (carried from the convention of this batch), so the parentheses of Items ②③④⑤ contain the quantity read and the marks come after, because the marks of event counter are the same number as the quantity read.
+
+## 5. The hands-on test
+
+<HandsOn />
+
+Run 100 runs with a single-direction approach according to the record table: the criterion row writes 100 runs and the single-direction approach. Run 100 runs and record the 3 kinds of events, and write the row of the failures reading 12 runs, the row of the retries reading 47 runs and the row of the judgements reading 62 runs on the criterion row; write the 100 runs on the test condition row and the definition of the test set on the convention in the file row, and those rows have no bar length. Write the success rate of 88.00% and the half width of 6.37% on the computed row with no bar length. Run the 2nd strategy of the 100 runs on the same test set before comparing. If any 1 item does not match, attribute it to 1 chapter of this stage, written on the attribution row, not in an adjective. This page must show 「the row that can be judged」 and 「the row that cannot be judged」 at the same time - this contrast is the judgement of this chapter, and the direction of approach in the criterion cannot be omitted.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common pitfalls and troubleshooting
+
+- **Treating the success rate as a criterion**:  the success rate is a computed quantity and no instrument gives it marks, so the average row and the half width row have no bar length (from b2-12).
+
+- **Judging a reading of 1.00 marks as a pass**:  the row of the event counter reads 1 run, which is equal to 1 mark (from b2-06).
+
+- **Using the tuning data for acceptance**:  the seen and the unseen are kept apart, and the generalization test set never takes part in choosing a threshold (from b5-09, from b7-09).
+
+- **Comparing 2 strategies directly**:  different sample sizes make the comparison meaningless, only the same test set and the same 100 runs can be compared (from b7-03).
+
+- **Counting the retries inside the failures**:  these 2 categories are 2 components, are written on 2 rows and cannot be merged into 1 「failure rate」 (from b2-18).
+
+- **Writing the judge and the definition of success on the reading row**:  they are written on the convention in the file row, so they have no numbers and no bar length (from b2-16).
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figures and the test on this page are self-made under CC BY 4.0; an external link is only a jump and a summary, and the original text is not reproduced. The content date of that external file is 2023-12-06 and the first upload is 2023-12-06T16:56:11Z, and the licence per the file page is CC0; the file page shows a bilateral interval and a unilateral interval on the same standard normal curve.

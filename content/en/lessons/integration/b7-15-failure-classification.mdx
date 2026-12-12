@@ -1,0 +1,102 @@
+---
+id: b7-15-failure-classification
+title:
+  zh: "失败分类把 4 类各写 1 条计数线；事件计数器给 1 次（承 b4-14 口径），事件计数器那行读 1 次（1.00 个格）等于 1 个格不算判得出来，动作失败那行读 5 次（5.00 个格）判得出来、位置错那行读 11 次（11.00 个格）判得出来、超时那行读 19 次（19.00 个格）判得出来，判定顺序与分母只能写成对账线、安全触发写在归因行、没有条长，1 张图 12 行"
+  en: "The Failure Classification Writes Each of the 4 Classes with 1 Count Line: the Event Counter Gives 1 Run (Carried from b4-14), the Row of the Event Counter Reads 1 Run (1.00 Marks) and Is Equal to 1 Mark So It Is Not Judged, the Row of the Action Failures Reads 5 Runs (5.00 Marks) and Can Be Judged, the Row of the Position Errors Reads 11 Runs (11.00 Marks) and Can Be Judged, the Row of the Timeouts Reads 19 Runs (19.00 Marks) and Can Be Judged, and the Judgement Order and the Denominator Can Only Be Written as a Reconciliation Line and the Safety Trigger Is Written on the Attribution Row with No Bar Length, and the 1 Figure Draws 12 Lines"
+level: L4
+discipline: integration
+build: b7-learning-robot
+stage: s5-evaluation-and-acceptance
+prereqs: [b7-14-evaluation-report, b7-12-failsafe-and-override]
+media:
+  - name: failure-four-lines-and-attribution
+    type: svg
+    src: assets/svg/integration/failure-four-lines-and-attribution.svg
+    caption: "Item ①: the event counter gives 1 run (carried from the previous batch), the judgement order and the denominator are conventions in the file and can only be written as a reconciliation line, so those rows have no bar length。Item ②: the row of the event counter reads 1 run, it is 1.00 marks, and it is equal to 1 mark, so it cannot be judged。Item ③: the row of the action failures reads 5 runs, it is 5.00 marks, so it can be judged。Item ④: the row of the position errors reads 11 runs, it is 11.00 marks, so it can be judged。Item ⑤: the row of the timeouts reads 19 runs, it is 19.00 marks, so it can be judged。Item ⑥: the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page。Item ⑦: the average row has no bar length and cannot be a criterion, because it only changes the spread and not the width of a step。Item ⑧: the attribution row cannot be merged with the measurement row, the judgement order goes to the convention in the file row, the safety trigger goes to the convention in the document row, and the criterion goes to the instrument that reads it, the event counter, so that row has no bar length。Item ⑨: the discrete count and the test condition are written on separate rows, so they have no numbers and no bar length。Item ⑩: this page must show the row that can be judged and the row that cannot be judged at the same time。Item ⑪: the bar length is drawn to scale with the numbers, so marks equal bar length; the row order matches the item order of the caption, and the numbers within an item are written in ascending order。Item ⑫: the figure carries no number that is not in the caption and carries no chapter number。"
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/integration/b7-15-failure-classification.json
+hands_on:
+  materials:
+    - "the event counter gives 1 run (from b4-14, it governs the count rows), so 1 run is 1.00 marks and is written on the instrument row; the 3 counts of the action failures, the position errors and the timeouts are read from it item by item, so those 3 rows have a bar length"
+    - "the judgement order and the denominator are conventions in the file and no instrument gives them marks, so they are written on the convention in the file row with no bar length (from b2-08); the handling of the safety trigger is different from the other 3 classes, so it is written on the attribution row and cannot be merged with the count row (from b2-18)"
+    - "the judgement order is written into the document (from b4-04): the safety trigger first, then the timeout, then the position, then the action; if the order is not written into the document, 1 event is counted by 2 classes (from b2-18)"
+    - "the denominator is the 100 runs of independent samples, so it is written on the test condition row with no bar length (from b4-14, from b2-16); the segments of the same 1 run are not independent samples (from b6-10); the bags of the failure paths are archived per run and written on the test condition row with no bar length (from b6-03)"
+  steps:
+    - "Write the criterion first: a criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row on this page writes 100 runs and a single-direction approach (from b2-16)."
+    - "The row of the event counter reads 1 run, which is 1.00 marks, and it is equal to 1 mark, so it cannot be judged (from b2-06); the judgement order and the denominator are written on the convention in the file row with no bar length (from b2-08)."
+    - "Write the row of the action failures reading 5 runs as 5.00 marks, the row of the position errors reading 11 runs as 11.00 marks, and the row of the timeouts reading 19 runs as 19.00 marks, so they can be judged (from b2-10); these 3 counts belong to 3 components and are written on 3 rows (from b2-18)."
+    - "Judge item by item in the judgement order: the safety trigger first, then the timeout, then the position, then the action (from b4-04); the safety trigger is written on the attribution row and cannot be merged with the count row (from b2-18), so it has no bar length on the figure."
+    - "Write the 100 runs on the test condition row and the denominator on the convention in the file row: those 2 places have no bar length; the judgement order goes to the convention in the file row, the safety trigger goes to the convention in the document row and the criterion goes to the instrument that reads it, the event counter, so they are written on the attribution row and cannot be merged with the measurement row (from b2-15, from b2-16)."
+    - "Write out the computed item: the sum 5.00 + 11.00 + 19.00 + 1.00 = 36.00 and the average 36.00 / 4 = 9.0000, the intermediate is 9.0000 and the shown value is 9, is written on the average row with no bar length (from b2-12); the largest point is the 19.00 marks of the row of the timeouts (from b4-17), written on Item ⑤."
+  expected: "The row of the event counter reads 1 run, which is 1.00 marks (equal to 1 mark, so it cannot be judged); the row of the action failures reads 5 runs, which is 5.00 marks (can be judged); the row of the position errors reads 11 runs, which is 11.00 marks (can be judged); the row of the timeouts reads 19 runs, which is 19.00 marks (can be judged, and this item is the largest point, written on Item ⑤); the average 36.00 / 4 = 9 is written on the average row with no bar length (from b2-12). This page must show the row that can be judged and the row that cannot be judged at the same time. The 1 figure draws 12 lines, of which 4 rows have a bar length."
+pitfalls:
+  - "Treating 「a failure rate of 15%」 as a criterion: without a denominator and without classification it is not a criterion (from b4-14, from b5-10, from b6-17), so the average row and the denominator row have no bar length (from b2-12)."
+  - "Counting the safety trigger inside the ordinary failures: the handling is completely different, these 2 classes are 2 components, are written on 2 rows and cannot be merged into 1 「failure rate」 (from b2-18), so the row of the safety trigger has no bar length."
+  - "Not writing the judgement order into the document: the same event is counted by 2 classes and the sum of the 4 count lines exceeds the denominator (from b2-18, from b4-04)."
+  - "Retrying without a limit until success: the failure is erased and the count row reads nothing, so this page cannot show the row that can be judged (from b4-14)."
+  - "Using the segments of the same 1 run as the denominator: the denominator must be the 100 runs of independent samples (from b6-10), written on the test condition row with no bar length (from b2-16)."
+  - "Judging a reading of 1.00 marks as a pass: the row of the event counter reads 1 run, which is equal to 1 mark (from b2-06)."
+citations:
+  - title: "失效模式与影响分析的流程图（Wikimedia Commons 文件页 · Dieter vandeun · 文件页画出的是失效模式与影响分析的流程图，判据的格由事件计数器给、没有仪器给判定顺序格，所以那一行没有条长，读得的量写在判据行）"
+    url: https://commons.wikimedia.org/wiki/File:FMEA.png
+    license: Public domain
+status: published
+updated: 2026-12-11
+---
+
+## 1. One-sentence concept
+
+The failure classification writes for each of the 4 classes 1 count line: in the 100 runs, 5 action failures, 11 position errors and 19 timeouts, and the 3 counts are read item by item by the event counter (from b4-14). The marks of a criterion come only from the instrument that measures it, the event counter (from b2-10): the row of the action failures reads 5 runs (5.00 marks) and can be judged, the row of the position errors reads 11 runs (11.00 marks) and can be judged, the row of the timeouts reads 19 runs (19.00 marks) and can be judged, and the row of the event counter reads 1 run (1.00 marks, equal to 1 mark, so it cannot be judged). The judgement order and the denominator are conventions in the file, so they can only be written as a reconciliation line, on rows with no bar length; the handling of the safety trigger is different from the other 3 classes, so it is written on the attribution row with no bar length (from b2-18). This page must show 2 items at the same time: the row that can be judged and the row that cannot be judged. The 1 figure draws 12 lines.
+
+## 2. Why learn it
+
+Item b2-10 (the marks of a criterion come from the instrument that measures it) is used on the count rows: the event counter gives 1 run, so 5 runs is 5.00 marks, 11 runs is 11.00 marks and 19 runs is 19.00 marks. Item b2-06 (being equal to 1 mark is not judged) is used on the row of the event counter: it gives 1 run, so 1 run is 1.00 marks, so this item cannot be judged; this also shows that the judgement order has no marks per the convention in the file and no marks on the event counter, so it can only be written as a reconciliation line, not as a criterion (from b2-08). Item b2-12 is used on the average 9: it is computed from the 4 readings written on this page, so that row has no bar length. Item b2-15 is used on 「the judgement order goes to the convention in the file row, the safety trigger goes to the convention in the document row, and the criterion goes to the instrument that reads it, the event counter」. Item b2-16 is used on the 100 runs and the single-direction approach (from b4-14). Item b4-04 is used on the judgement order: the order is written into the document and not into the code (from b4-04), the safety trigger first, then the timeout, then the position, then the action. Item b6-10 is used on the denominator: the segments of the same 1 run are not independent samples. Item b6-03 is used on the bags of the failure paths: they are archived per run and written on the test condition row. Item b2-18 is used on 「the safety trigger and the other 3 classes are 2 components, are written on 2 rows and cannot be merged into 1 failure rate」. The order of rounding is unchanged (multiply first, then round, keep 4 decimal places for the intermediate quantity and show 3 places): 36.00 / 4 = 9.0000, the intermediate is 9.0000 and the shown value is 9. On the event counter the marks and the quantity read are the same number, and these 2 orders do not break the ascending order of the numbers within an item, so this chapter writes the quantity read before the marks in the house way of this batch (carried from the conventions of this batch).
+
+## 3. Core concepts
+
+**3.1 The 4 Classes Are 4 Components and Are Written on 4 Rows**
+
+The action failures go to the force budget of b4, the position errors go to the b5-15 budget of 3 mm, the timeouts go to the time budget of b7-08 and b7-06, and the safety trigger goes to b7-11 and b7-12 (from b4-14, from b5-10, from b6-17). These 4 classes are 4 components and are written on 4 rows, and they cannot be merged into 1 「failure rate」 (from b2-18); the figure draws the 4 rows that have a bar length (the instrument row and the 3 class rows), and the row of the safety trigger is written on the attribution row with no bar length. This page must show 2 items at the same time: the row that can be judged and the row that cannot be judged (from batch 13).
+
+**3.2 The Judgement Order Is Written Into the Document**
+
+Judge the safety trigger first, then the timeout, then the position, then the action (from b4-04); if the order is not written into the document, the same event is counted by 2 classes and the sum of the 4 count lines exceeds the denominator (from b2-18). The judgement order goes to the convention in the file row and has no bar length (from b2-08); the denominator is the 100 runs of independent samples, written on the test condition row with no bar length (from b4-14, from b6-10).
+
+**3.3 The Resolution of This Item Must Be Finer Than the Quantity Being Judged**
+
+The event counter gives 1 run and the quantity being judged is the 19 runs (19.00 marks), so if the spread of 1 run is coarser than 1 run this item cannot be judged (from b2-06). The class most easily mis-attributed is the action failure: it is often a position error - without an independent geometric criterion they cannot be told apart (from b5-15).
+
+## 4. Figure and interaction
+
+<Figure name="failure-four-lines-and-attribution" />
+
+The figure draws 12 lines: Item ① is the resolution unit of event counter and the statement that the number in the file can only be written as a reconciliation line, 4 items are criteria (Item ② cannot be judged, Items ③④⑤ can be judged), Item ⑥ is the computed row so it has no bar length, Item ⑦ is the average row with no bar length, Item ⑧ is the attribution statement (the judgement order goes to the convention in the file row, the safety trigger goes to the convention in the document row, and the criterion goes to the instrument that reads it, the event counter), Item ⑨ is the discrete count and the test condition written on separate rows, Item ⑩ is the statement that this page must show 2 items at the same time, Item ⑪ is the scale written as prose and not as a count of pixels (and it states that the row order matches the item order of the caption and that the numbers within an item ascend in the order they appear in the text), Item ⑫ is that the figure carries no number that is not in the caption. 4 items have a bar length, Items ②③④⑤, drawn to scale with the numbers, so marks equal bar length, and the bar lengths are 12, 60, 132, 228. This chapter follows the unified order of this batch and writes the quantity read before the marks (carried from the convention of this batch), so the parentheses of Items ②③④⑤ contain the quantity read and the marks come after, because the marks of event counter are the same number as the quantity read.
+
+## 5. The hands-on test
+
+<HandsOn />
+
+Run 100 runs with a single-direction approach according to the record table: the criterion row writes 100 runs and the single-direction approach. Run 100 runs and record the 4 kinds of events, and write the row of the action failures reading 5 runs, the row of the position errors reading 11 runs and the row of the timeouts reading 19 runs on the criterion row; write the 100 runs on the test condition row and the denominator on the convention in the file row, and those places have no bar length. Make 1 event of each class on purpose (a reflective object to trigger a position error, a time budget cut to 250 ms to trigger a timeout, a speed limit lowered to 30°/s to see whether a safety trigger is still there), and check that the 4 lines are independent - if any 1 line mixes into another 1 line it is a classification bug (from b2-18). Archive the bags of the failure paths per run (from b6-03). Write the judgement order in the document (from b4-04). If any 1 item does not match, attribute it to 1 chapter of this stage, written on the attribution row, not in an adjective. This page must show 「the row that can be judged」 and 「the row that cannot be judged」 at the same time - this contrast is the judgement of this chapter, and the direction of approach in the criterion cannot be omitted.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common pitfalls and troubleshooting
+
+- **Treating 「a failure rate of 15%」 as a criterion**:  without a denominator and without classification it is not a criterion (from b4-14, from b5-10, from b6-17), so the average row and the denominator row have no bar length (from b2-12).
+
+- **Counting the safety trigger inside the ordinary failures**:  the handling is completely different, these 2 classes are 2 components, are written on 2 rows and cannot be merged into 1 「failure rate」 (from b2-18), so the row of the safety trigger has no bar length.
+
+- **Not writing the judgement order into the document**:  the same event is counted by 2 classes and the sum of the 4 count lines exceeds the denominator (from b2-18, from b4-04).
+
+- **Retrying without a limit until success**:  the failure is erased and the count row reads nothing, so this page cannot show the row that can be judged (from b4-14).
+
+- **Using the segments of the same 1 run as the denominator**:  the denominator must be the 100 runs of independent samples (from b6-10), written on the test condition row with no bar length (from b2-16).
+
+- **Judging a reading of 1.00 marks as a pass**:  the row of the event counter reads 1 run, which is equal to 1 mark (from b2-06).
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figures and the test on this page are self-made under CC BY 4.0; an external link is only a jump and a summary, and the original text is not reproduced. The content date of that external file is 2009-03-23 and the first upload is 2009-03-24, and the licence per the file page is Public domain; the file page shows the flow chart of a failure mode and effects analysis.

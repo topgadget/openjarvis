@@ -1,0 +1,102 @@
+---
+id: b7-16-learning-robot-docs
+title:
+  zh: "文档 4 件套把复跑对账写成 3 条计数线；事件计数器给 1 次（承 b4-14 口径），事件计数器那行读 1 次（1.00 个格）等于 1 个格不算判得出来，数据集版本那行读 6 次（6.00 个格）判得出来、条件覆盖那行读 13 次（13.00 个格）判得出来、失败记录那行读 21 次（21.00 个格）判得出来，型号名与判定顺序只能写成对账线、写在归因行、没有条长，1 张图 12 行"
+  en: "The Document Set of 4 Parts Writes the Re-Run Check with 3 Count Lines: the Event Counter Gives 1 Run (Carried from b4-14), the Row of the Event Counter Reads 1 Run (1.00 Marks) and Is Equal to 1 Mark So It Is Not Judged, the Row of the Dataset Version Reads 6 Runs (6.00 Marks) and Can Be Judged, the Row of the Condition Coverage Reads 13 Runs (13.00 Marks) and Can Be Judged, the Row of the Failure Records Reads 21 Runs (21.00 Marks) and Can Be Judged, and the Model Names and the Judgement Order Can Only Be Written as a Reconciliation Line and Are Written on the Attribution Row with No Bar Length, and the 1 Figure Draws 12 Lines"
+level: L4
+discipline: integration
+build: b7-learning-robot
+stage: s5-evaluation-and-acceptance
+prereqs: [b7-14-evaluation-report, b7-15-failure-classification]
+media:
+  - name: b7-document-structure
+    type: svg
+    src: assets/svg/integration/b7-document-structure.svg
+    caption: "Item ①: the event counter gives 1 run (carried from the previous batch), the model names and the judgement order are conventions in the file and can only be written as a reconciliation line, so those rows have no bar length。Item ②: the row of the event counter reads 1 run, it is 1.00 marks, and it is equal to 1 mark, so it cannot be judged。Item ③: the row of the dataset version reads 6 runs, it is 6.00 marks, so it can be judged。Item ④: the row of the condition coverage reads 13 runs, it is 13.00 marks, so it can be judged。Item ⑤: the row of the failure records reads 21 runs, it is 21.00 marks, so it can be judged。Item ⑥: the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page。Item ⑦: the average row has no bar length and cannot be a criterion, because it only changes the spread and not the width of a step。Item ⑧: the attribution row cannot be merged with the measurement row, the model name registration goes to the convention in the file row, the condition coverage goes to the convention in the document row, and the criterion goes to the instrument that reads it, the event counter, so that row has no bar length。Item ⑨: the discrete count and the test condition are written on separate rows, so they have no numbers and no bar length。Item ⑩: this page must show the row that can be judged and the row that cannot be judged at the same time。Item ⑪: the bar length is drawn to scale with the numbers, so marks equal bar length; the row order matches the item order of the caption, and the numbers within an item are written in ascending order。Item ⑫: the figure carries no number that is not in the caption and carries no chapter number。"
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/integration/b7-16-learning-robot-docs.json
+hands_on:
+  materials:
+    - "the event counter gives 1 run (from b4-14, it governs the count rows), so 1 run is 1.00 marks and is written on the instrument row; the 3 kinds of events that do not match on the dataset version, the condition coverage and the failure records are read from it item by item, so those 3 rows have a bar length"
+    - "the model names and the judgement order are conventions in the file, so no instrument gives them marks and they are written on the convention in the file row with no bar length (from b2-08); the quantities that enter the calculation are parameters of a criterion, so changing 1 version is changing 1 criterion (from b5-18, from b6-20)"
+    - "the 3 items of reproducibility are written into the document (from b7-14, from b4-04): the dataset version, the strategy version with the random seed, and the condition coverage; the most often missed are the condition coverage and the seed, so the 3 count lines of the re-run check are written on 3 rows and cannot be merged into 1 「reproduction rate」 (from b2-18)"
+    - "the denominator is the 100 runs of independent samples, so it is written on the test condition row with no bar length (from b4-14, from b2-16); the random seed is written on the test condition row and on a separate row from the count of runs (from b2-16); the licence registration is written in docs/citations.csv with no bar length (from b2-08)"
+  steps:
+    - "Write the criterion first: a criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row on this page writes 100 runs and a single-direction approach (from b2-16)."
+    - "The row of the event counter reads 1 run, which is 1.00 marks, and it is equal to 1 mark, so it cannot be judged (from b2-06); the model names and the judgement order are written on the convention in the file row with no bar length (from b2-08)."
+    - "Write the row of the dataset version reading 6 runs as 6.00 marks, the row of the condition coverage reading 13 runs as 13.00 marks, and the row of the failure records reading 21 runs as 21.00 marks, so they can be judged (from b2-10); these 3 classes are written on 3 rows and cannot be merged into 1 「reproduction rate」 (from b2-18)."
+    - "Let a 2nd person run 100 runs according to the document: the same 1 dataset version, the same 1 seed and the same 1 condition coverage; count the events that do not match by the 3 classes item by item and write them on the criterion row, and they cannot be merged into 1 「reproduction rate」 (from b2-18, from b7-14)."
+    - "Write the 100 runs on the test condition row, the random seed on the test condition row and the model names on the convention in the file row: those 3 places have no bar length; the model name registration goes to the convention in the file row, the condition coverage goes to the convention in the document row and the criterion goes to the instrument that reads it, the event counter, so they are written on the attribution row and cannot be merged with the measurement row (from b2-15, from b2-16)."
+    - "Write out the computed item: the sum 6.00 + 13.00 + 21.00 + 1.00 = 41.00 and the average 41.00 / 4 = 10.2500, the intermediate is 10.2500 and the shown value is 10.25, is written on the average row with no bar length (from b2-12); the largest point is the 21.00 marks of the row of the failure records (from b4-17), written on Item ⑤."
+  expected: "The row of the event counter reads 1 run, which is 1.00 marks (equal to 1 mark, so it cannot be judged); the row of the dataset version reads 6 runs, which is 6.00 marks (can be judged); the row of the condition coverage reads 13 runs, which is 13.00 marks (can be judged); the row of the failure records reads 21 runs, which is 21.00 marks (can be judged, and this item is the largest point, written on Item ⑤); the average 41.00 / 4 = 10.25 is written on the average row with no bar length (from b2-12). This page must show the row that can be judged and the row that cannot be judged at the same time. The 1 figure draws 12 lines, of which 4 rows have a bar length."
+pitfalls:
+  - "Treating the dataset version as an attachment and not as a parameter of a criterion: it decides every number of the evaluation report, and changing 1 version is changing 1 criterion (from b5-18, from b6-20), so that row has no bar length (from b2-08)."
+  - "Recording only the successful paths: the row of the failure records reads no events, so the line of the 21 runs cannot be written (from b6-03, from b7-15)."
+  - "Not writing the column of the condition coverage: the numbers a 2nd person gets are not comparable with the report and the line of the 13 runs does not match (from b7-14, from b2-16)."
+  - "Not putting the random seed into the document: a single 1 run is not reproducible and the numbers cannot be reconciled (from b7-14, from b2-16), so the average 10.25 is written on the average row with no bar length (from b2-12)."
+  - "Registering a substitute model as a model name and not recomputing it: a new camera means recomputing pixels to millimetres, a new actuator means recomputing the delay line (from b7-13), and those 2 places are conventions in the file with no bar length (from b2-08)."
+  - "Judging a reading of 1.00 marks as a pass: the row of the event counter reads 1 run, which is equal to 1 mark (from b2-06)."
+citations:
+  - title: "版本与分支的登记图（Wikimedia Commons 文件页 · Autocracy · 文件页画出的是版本与分支的登记，判据的格由事件计数器给、没有仪器给型号名格，所以那一行没有条长，读得的量写在判据行）"
+    url: https://commons.wikimedia.org/wiki/File:Git_branches_example.png
+    license: Public domain
+status: published
+updated: 2026-12-11
+---
+
+## 1. One-sentence concept
+
+The document set of 4 parts writes the re-run check with 3 count lines: in the 100 runs the numbers a 2nd person gets do not match the report on the dataset version 6 times, the condition coverage 13 times and the failure records 21 times, and the 3 counts are read item by item by the event counter (from b4-14). The marks of a criterion come only from the instrument that measures it, the event counter (from b2-10): the row of the dataset version reads 6 runs (6.00 marks) and can be judged, the row of the condition coverage reads 13 runs (13.00 marks) and can be judged, the row of the failure records reads 21 runs (21.00 marks) and can be judged, and the row of the event counter reads 1 run (1.00 marks, equal to 1 mark, so it cannot be judged). The model names and the judgement order are conventions in the file, so they can only be written as a reconciliation line, on rows with no bar length; the condition coverage of the 3 items of reproducibility is written on the convention in the document row (from b2-18). This page must show 2 items at the same time: the row that can be judged and the row that cannot be judged. The 1 figure draws 12 lines.
+
+## 2. Why learn it
+
+Item b2-10 (the marks of a criterion come from the instrument that measures it) is used on the count rows: the event counter gives 1 run, so 6 runs is 6.00 marks, 13 runs is 13.00 marks and 21 runs is 21.00 marks. Item b2-06 (being equal to 1 mark is not judged) is used on the row of the event counter: it gives 1 run, so 1 run is 1.00 marks, so this item cannot be judged; this also shows that the model name has no marks per the convention in the file and no marks on the event counter, so it can only be written as a reconciliation line, not as a criterion (from b2-08). Item b2-12 is used on the average 10.25: it is computed from the 4 readings written on this page, so that row has no bar length. Item b2-15 is used on 「the model name goes to the convention in the file row, the condition coverage goes to the convention in the document row, and the criterion goes to the instrument that reads it, the event counter」. Item b2-16 is used on the 100 runs and the single-direction approach, and on the seed written on a separate row from the count of runs (from b4-14). Item b4-04 is used on writing the judgement order into the document (from b7-15). Items b5-18 and b6-20 are used on the quantities that enter the calculation: the dataset version, the model version, the seed, the chunk length T, the control frequency and the envelope parameters are parameters of a criterion, so changing 1 version is changing 1 criterion, and what is registered is the version and not the model name. Item b7-13 is used on the substitute model: a new camera means recomputing pixels to millimetres and a new actuator means recomputing the delay line. Item b2-18 is used on 「the 3 items of reproducibility are 3 components, are written on 3 rows and cannot be merged into 1 reproduction rate」. The order of rounding is unchanged (multiply first, then round, keep 4 decimal places for the intermediate quantity and show 3 places): 41.00 / 4 = 10.2500, the intermediate is 10.2500 and the shown value is 10.25. On the event counter the marks and the quantity read are the same number, and these 2 orders do not break the ascending order of the numbers within an item, so this chapter writes the quantity read before the marks in the house way of this batch (carried from the conventions of this batch).
+
+## 3. Core concepts
+
+**3.1 The Quantities That Enter the Calculation Are Registered as Versions and Not as Model Names**
+
+The dataset version, the model version, the seed, the chunk length T, the control frequency and the envelope parameters are parameters of a criterion (from b5-18, from b6-20): changing 1 version is changing 1 criterion, so every number of the evaluation report hangs on these versions. The model name is written on the convention in the file row and has no bar length (from b2-08); the check events that match a version are read by the event counter, so that row has a bar length (from b2-10).
+
+**3.2 The 3 Items of Reproducibility Are Written on 3 Rows**
+
+The 3 items of reproducibility are the dataset version, the strategy version with the random seed, and the condition coverage (from b7-14): these 3 places are 3 components, are written on 3 rows and cannot be merged into 1 「reproduction rate」 (from b2-18). The most often missed are the condition coverage and the seed: the column of the condition coverage writes the illuminance, the set of objects, the pose, the ground and the contact surface, and the temperature state of the actuator (from b6-17), and is written on the convention in the document row with no bar length (from b2-08).
+
+**3.3 The Resolution of This Item Must Be Finer Than the Quantity Being Judged**
+
+The event counter gives 1 run and the quantity being judged is the 21 runs (21.00 marks), so if the spread of 1 re-run is coarser than 1 run this item cannot be judged (from b2-06). The line most easily mis-attributed is the line of the dataset version: it is often the condition coverage not written - the same 1 version with a different condition coverage makes the numbers not match (from b7-14, from b2-16).
+
+## 4. Figure and interaction
+
+<Figure name="b7-document-structure" />
+
+The figure draws 12 lines: Item ① is the resolution unit of event counter and the statement that the number in the file can only be written as a reconciliation line, 4 items are criteria (Item ② cannot be judged, Items ③④⑤ can be judged), Item ⑥ is the computed row so it has no bar length, Item ⑦ is the average row with no bar length, Item ⑧ is the attribution statement (the model name registration goes to the convention in the file row, the condition coverage goes to the convention in the document row, and the criterion goes to the instrument that reads it, the event counter), Item ⑨ is the discrete count and the test condition written on separate rows, Item ⑩ is the statement that this page must show 2 items at the same time, Item ⑪ is the scale written as prose and not as a count of pixels (and it states that the row order matches the item order of the caption and that the numbers within an item ascend in the order they appear in the text), Item ⑫ is that the figure carries no number that is not in the caption. 4 items have a bar length, Items ②③④⑤, drawn to scale with the numbers, so marks equal bar length, and the bar lengths are 12, 72, 156, 252. This chapter follows the unified order of this batch and writes the quantity read before the marks (carried from the convention of this batch), so the parentheses of Items ②③④⑤ contain the quantity read and the marks come after, because the marks of event counter are the same number as the quantity read.
+
+## 5. The hands-on test
+
+<HandsOn />
+
+Run 100 runs with a single-direction approach according to the record table: the criterion row writes 100 runs and a single-direction approach. Hand the 100 runs to a 2nd person who runs them according to the document, and count the events that do not match by the 3 classes of the dataset version, the condition coverage and the failure records item by item, written on the criterion row; write the 100 runs on the test condition row, the random seed on a separate row from the count of runs on the test condition row, and the model names on the convention in the file row, and those places have no bar length. Change 1 set of objects on purpose and re-run (this is what the column of the condition coverage is for) to see whether the line of the 13 runs changes; change 1 dataset version on purpose and re-run with the same condition coverage to see whether the line of the 6 runs changes. If any 1 item does not match, attribute it to 1 chapter of this stage, written on the attribution row, not in an adjective (from b2-15). This page must show 「the row that can be judged」 and 「the row that cannot be judged」 at the same time - this contrast is the judgement of this chapter, and the direction of approach in the criterion cannot be omitted.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common pitfalls and troubleshooting
+
+- **Treating the dataset version as an attachment and not as a parameter of a criterion**:  it decides every number of the evaluation report, and changing 1 version is changing 1 criterion (from b5-18, from b6-20), so that row has no bar length (from b2-08).
+
+- **Recording only the successful paths**:  the row of the failure records reads no events, so the line of the 21 runs cannot be written (from b6-03, from b7-15).
+
+- **Not writing the column of the condition coverage**:  the numbers a 2nd person gets are not comparable with the report and the line of the 13 runs does not match (from b7-14, from b2-16).
+
+- **Not putting the random seed into the document**:  a single 1 run is not reproducible and the numbers cannot be reconciled (from b7-14, from b2-16), so the average 10.25 is written on the average row with no bar length (from b2-12).
+
+- **Registering a substitute model as a model name and not recomputing it**:  a new camera means recomputing pixels to millimetres, a new actuator means recomputing the delay line (from b7-13), and those 2 places are conventions in the file with no bar length (from b2-08).
+
+- **Judging a reading of 1.00 marks as a pass**:  the row of the event counter reads 1 run, which is equal to 1 mark (from b2-06).
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figures and the test on this page are self-made under CC BY 4.0; an external link is only a jump and a summary, and the original text is not reproduced. The first upload of that external file is 2009-05-25T14:27:49Z, and the licence per the file page is Public domain; the file page shows the registration of versions and branches.
