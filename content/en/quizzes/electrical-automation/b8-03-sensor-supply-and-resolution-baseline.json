@@ -1,0 +1,83 @@
+{
+  "lesson": "b8-03-sensor-supply-and-resolution-baseline",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Where do the marks of the row of the quantity judged reading 70 (70.00 marks) come from?",
+      "options": [
+        "the computed row has no bar length (from b2-12): the 16 mA span is written on the computed row (carried from the convention of this batch)",
+        "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the ADC and not from the division of the 12 bits by the 16 mA (carried from the convention of this batch)",
+        "the discrete count and the test condition are written on separate rows (from b2-16): the 1000 runs are written on the test condition row (carried from the convention of this batch)",
+        "the attribution row cannot be merged with the measurement row (from b2-15): the noise floor goes to the computed row (carried from the convention of this batch)"
+      ],
+      "answer": 1,
+      "explain": "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the ADC and the step is computed with no instrument giving it marks (from b2-12), so the row of the quantity judged reading 70 is 70.00 marks and can be judged.",
+      "focus": "the marks of a criterion come from the instrument that measures it"
+    },
+    {
+      "id": "q2",
+      "question": "Why cannot the row of the noise floor reading 1 code be judged?",
+      "options": [
+        "being equal to 1 mark is not judged (from b2-06): 1 code is 1.00 marks (carried from the convention of this batch)",
+        "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the ADC (carried from the convention of this batch)",
+        "the computed row has no bar length (from b2-12): the noise floor is written on the computed row (carried from the convention of this batch)",
+        "the discrete count and the test condition are written on separate rows (from b2-16): the 1000 runs are written on the test condition row (carried from the convention of this batch)"
+      ],
+      "answer": 0,
+      "explain": "being equal to 1 mark is not judged (from b2-06): 1 code is 1.00 marks, so it cannot be judged; the marks come from the ADC (from b2-10).",
+      "focus": "being equal to 1 mark is not judged"
+    },
+    {
+      "id": "q3",
+      "question": "Why cannot the bound of the noise floor be a criterion?",
+      "options": [
+        "the marks of a criterion come from the instrument that measures it (from b2-10): the row of the quantity judged reading 70 is 70.00 marks (carried from the convention of this batch)",
+        "being equal to 1 mark is not judged (from b2-06): the row of the noise floor reading 1 code is 1.00 marks (carried from the convention of this batch)",
+        "the computed row has no bar length (from b2-12): the bound of the noise floor is computed from the 16 mA and the 0.5% and no instrument gives it marks (from b2-08)",
+        "the attribution row cannot be merged with the measurement row (from b2-15): the noise floor goes to the attribution row (carried from the convention of this batch)"
+      ],
+      "answer": 2,
+      "explain": "the computed row has no bar length (from b2-12): the bound of the noise floor is computed from the 16 mA and the 0.5% and no instrument gives it marks, so that row has no bar length (from b2-08); the marks of a criterion come from the ADC (from b2-10).",
+      "focus": "the computed row has no bar length"
+    },
+    {
+      "id": "q4",
+      "question": "On which rows are the 1000 runs and the test condition written?",
+      "options": [
+        "the marks of a criterion come from the instrument that measures it (from b2-10): the 1000 runs are written on the reading row (carried from the convention of this batch)",
+        "the computed row has no bar length (from b2-12): the 1000 runs are written on the computed row (carried from the convention of this batch)",
+        "the attribution row cannot be merged with the measurement row (from b2-15): the 1000 runs are written on the attribution row (carried from the convention of this batch)",
+        "the discrete count and the test condition are written on separate rows (from b2-16): the 1000 runs are written on the test condition row, the test condition is written on the document convention row and the drift after warming is written on the test condition row (carried from the convention of this batch)"
+      ],
+      "answer": 3,
+      "explain": "the discrete count and the test condition are written on separate rows (from b2-16): the 1000 runs are written on the test condition row, the test condition is written on the document convention row and the drift after warming is written on the test condition row, and these 2 fields cannot be merged into 1 「the test condition」 (from b2-18, carried from the convention of this batch).",
+      "focus": "the discrete count and the test condition are written on separate rows"
+    },
+    {
+      "id": "q5",
+      "question": "Who do the sample size, the noise floor and the criterion go to?",
+      "options": [
+        "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the ADC (carried from the convention of this batch)",
+        "the attribution row cannot be merged with the measurement row (from b2-15): the sample size goes to the test condition row, the noise floor goes to the computed row and the criterion goes to the instrument that reads it, the ADC",
+        "the discrete count and the test condition are written on separate rows (from b2-16): the 1000 runs are written on the test condition row (carried from the convention of this batch)",
+        "the computed row has no bar length (from b2-12): the noise floor is written on the average row (carried from the convention of this batch)"
+      ],
+      "answer": 1,
+      "explain": "the attribution row cannot be merged with the measurement row (from b2-15): the sample size goes to the test condition row, the noise floor goes to the computed row, the criterion goes to the instrument that reads it, the ADC, and the average goes to the average row.",
+      "focus": "the attribution row cannot be merged with the measurement row"
+    },
+    {
+      "id": "q6",
+      "question": "What is the division on this page?",
+      "options": [
+        "the same page must show 2 items (from batch 13): the row of the noise floor reading 1 code cannot be judged and the row of the quantity judged reading 70 is 70.00 marks and can be judged (from b2-06)",
+        "the same page must show 2 items (from batch 13): the 20.00 marks of the row of the drift after warming are the item that can be judged (from b2-06)",
+        "the same page must show 2 items (from batch 13): the drift after warming is a test condition and is written on the test condition row (from b2-16)",
+        "the same page must show 2 items (from batch 13): the discrete count and the test condition are written on separate rows (carried from the convention of this batch)"
+      ],
+      "answer": 0,
+      "explain": "the same page must show 2 items: the row of the noise floor reading 1 code cannot be judged and the row of the quantity judged reading 70 is 70.00 marks and can (from batch 13), and the 2 items appear on Item ② and Item ⑤ of the 1 figure at the same time.",
+      "focus": "the same page must show 2 items"
+    }
+  ]
+}

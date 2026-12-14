@@ -1,0 +1,102 @@
+---
+id: b8-03-sensor-supply-and-resolution-baseline
+title:
+  zh: "量之前先看台阶有多宽——ADC 给 1 个码（承 b1-09、承本批口径），噪声底那行读 1（1.00 个格）等于 1 个格不算判得出来，噪声底那行读 9（9.00 个格）判得出来、加温后漂移那行读 20（20.00 个格）判得出来、判定量那行读 70（70.00 个格）判得出来，12 位与 16 mA 跨度只能写成对账线、没有条长，1 张图 12 行"
+  en: "Look at How Wide the Step Is Before Measuring: the ADC Gives 1 Code (Carried from b1-09 and from the Convention of This Batch), the Row of the Noise Floor Reads 1 (1.00 Marks) and Is Equal to 1 Mark So It Is Not Judged, the Row of the Noise Floor Reads 9 (9.00 Marks) and Can Be Judged, the Row of the Zero Drift after Warming Reads 20 (20.00 Marks) and Can Be Judged, the Row of the Quantity Judged Reads 70 (70.00 Marks) and Can Be Judged, and the 12 Bits and the 16 mA Span Can Only Be Written as a Reconciliation Line with No Bar Length, and the 1 Figure Draws 12 Lines"
+level: L2
+discipline: electrical-automation
+build: b8-industrial-cell
+stage: s1-electrical-design
+prereqs: [b8-01-power-budget-and-inrush, b8-02-grounding-and-shielding]
+media:
+  - name: loop-resolution-and-supply
+    type: svg
+    src: assets/svg/electrical-automation/loop-resolution-and-supply.svg
+    caption: "Item ①: the ADC gives 1 code (carried from the previous batch), the 12 bits and the 16 mA span are computed quantities and can only be written as a reconciliation line, so those rows have no bar length。Item ②: the row of the noise floor reads 1, it is 1.00 marks, and it is equal to 1 mark, so it cannot be judged。Item ③: the row of the noise floor reads 9, it is 9.00 marks, so it can be judged。Item ④: the row of the drift after warming reads 20, it is 20.00 marks, so it can be judged。Item ⑤: the row of the quantity judged reads 70, it is 70.00 marks, so it can be judged。Item ⑥: the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page。Item ⑦: the average row has no bar length and cannot be a criterion, because it only changes the spread and not the width of a step。Item ⑧: the attribution row cannot be merged with the measurement row, the sample size goes to the test condition row, the width of the step goes to the computed row, the bound of the noise floor goes to the document convention row, and the criterion goes to the instrument that reads it, the ADC, so that row has no bar length。Item ⑨: the discrete count and the test condition are written on separate rows, so they have no numbers and no bar length。Item ⑩: this page must show the row that can be judged and the row that cannot be judged at the same time。Item ⑪: the bar length is drawn to scale with the numbers, so marks equal bar length; the row order matches the item order of the caption, and the numbers within an item are written in ascending order。Item ⑫: the figure carries no number that is not in the caption and carries no chapter number。"
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/electrical-automation/b8-03-sensor-supply-and-resolution-baseline.json
+hands_on:
+  materials:
+    - "the ADC gives 1 code (carried from the convention of b1-09, it governs the reading rows), so 1 code is 1.00 marks and is written on the instrument row; the noise floor row with 1 code is the item that cannot be judged, and the 9 codes, the 20 codes and the 70 codes are the 3 items that can be judged"
+    - "the quantity judged is the 0.5% span, written as 70 (70.00 marks), on the criterion row with a bar length (from b1-09); the noise floor must be below half the quantity judged and the bound is the 40 µA, so this item is written on the document convention row, cannot be a criterion and has no bar length (from b2-08)"
+    - "the 12 bits and the 16 mA span are computed quantities and the 3.9 µA step is computed from them with no instrument giving it marks, so they are written on the computed row with no bar length (from b2-08, from b2-12)"
+    - "a criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row on this page writes 1000 runs and a single-direction approach (from b2-16); the record table has 5 fields (marks counted, instrument, the quantity read, the test condition, attribution) and 4 fields for the criterion (instrument, the quantity read, the marks, the number of runs)"
+  steps:
+    - "Write the criterion first: a criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row on this page writes 1000 runs and a single-direction approach (from b2-16)."
+    - "The row of the ADC reads 1 code, which is 1.00 marks, and it is equal to 1 mark, so it cannot be judged (from b2-06, from b1-09); the 12 bits and the 16 mA span are written on the computed row with no bar length (from b2-08, from b2-12)."
+    - "Write the row of the noise floor reading 9 as 9.00 marks, the row of the drift after warming reading 20 as 20.00 marks, and the row of the quantity judged reading 70 as 70.00 marks, so they can be judged (from b2-10); these 3 readings belong to 3 conditions and are written on 3 rows (from b2-18)."
+    - "Write the 1000 runs on the test condition row and the test condition on the document convention row: those 2 rows have no bar length; the drift after warming is a test condition, so it is written on the test condition row and cannot be a criterion (from b2-16)."
+    - "Write out the computed item: the 3.9 µA step is computed from the 16 mA and the 12 bits and no instrument gives it marks, so that row has no bar length (from b2-12, from b2-08); the 40 µA bound of the noise floor is a document convention, written on the document convention row, and it cannot be a criterion, so this chapter writes in the order of judging the width of the step first and then the quantity judged (carried from the convention of this batch)."
+    - "The 4 rows of marks in ascending order are 1.00, 9.00, 20.00 and 70.00, and the average 100.00 / 4 = 25.0000, the intermediate is 25.0000 and the shown value is 25, is written on the average row with no bar length (from b2-12); the largest point is the 70.00 marks of the row of the quantity judged and the acceptance reading is written on Item ⑤ (from b4-17)."
+  expected: "The row of the ADC reads 1 code, which is 1.00 marks (equal to 1 mark, so it cannot be judged); the row of the noise floor reads 9, which is 9.00 marks (can be judged); the row of the drift after warming reads 20, which is 20.00 marks (can be judged); the row of the quantity judged reads 70, which is 70.00 marks (can be judged, and this item is the largest point, written on Item ⑤); the average 100.00 / 4 = 25 is written on the average row with no bar length (from b2-12). This page must show the row that can be judged and the row that cannot be judged at the same time. The 1 figure draws 12 lines, of which 4 rows have a bar length."
+pitfalls:
+  - "Treating the bit resolution as a criterion: the 12 bits and the 16 mA span are computed quantities and no instrument gives them marks, so the average row and the row of the bit resolution have no bar length (from b2-12)."
+  - "Judging a reading of 1.00 marks as a pass: the row of the ADC reads 1 code, which is equal to 1 mark (from b2-06, from b1-09)."
+  - "Treating the bound of the noise floor as a criterion: it is written on the document convention row, cannot be a criterion and has no bar length (from b2-08)."
+  - "Writing the drift after warming as a criterion: it is a test condition, so it is written on the test condition row on a row separate from the criterion (from b2-16)."
+  - "Treating the 1000 runs as a criterion: they are written on the test condition row on a row separate from the criterion (from b2-16)."
+  - "Writing the sampling window as 1 criterion: the sampling window is a document convention and no instrument gives it marks, so that row has no bar length and cannot be a criterion (from b2-08)."
+citations:
+  - title: "干净量化的台阶与噪声底（Wikimedia Commons 文件页 · Jan Hcn · 文件页画出的是同一条干净量化的台阶与噪声底，判据的格由 ADC 给、台阶宽是算出来的量、没有仪器给它格，所以那一行没有条长，读得的量写在判据行）"
+    url: https://commons.wikimedia.org/wiki/File:Clean_quantization.svg
+    license: CC BY 4.0
+status: published
+updated: 2026-12-14
+---
+
+## 1. One-sentence concept
+
+A criterion must first look at how wide the step is: the 1000 runs write the codes read on the criterion row (from b2-16). The marks of a criterion come only from the instrument that measures it, the ADC (from b2-10): the row of the noise floor reads 1 (1.00 marks, equal to 1 mark, so it cannot be judged), the row of the noise floor reads 9 (9.00 marks) and can be judged, the row of the drift after warming reads 20 (20.00 marks) and can be judged, and the row of the quantity judged reads 70 (70.00 marks) and can be judged. The 12 bits and the 16 mA span are computed quantities, so they can only be written as a reconciliation line, on rows with no bar length; the bound of the noise floor is a document convention, written on the document convention row, and it cannot be a criterion (from b2-08). This page must show 2 items at the same time: the row that can be judged and the row that cannot be judged. The 1 figure draws 12 lines.
+
+## 2. Why learn it
+
+Item b2-10 (the marks of a criterion come from the instrument that measures it) is used on the reading rows of the ADC: it gives 1 code (from b1-09), so 9 codes are 9.00 marks, 20 codes are 20.00 marks and 70 codes are 70.00 marks. Item b2-06 (being equal to 1 mark is not judged) is used on the row of the noise floor: it gives 1 code, so 1 code is 1.00 marks, so this item cannot be judged; this also shows that the width of the step and the bit resolution have no marks per the convention in the file and no marks on the ADC, so they can only be written as a reconciliation line, not as a criterion (from b2-08). Item b2-12 is used on the average 25 and the width of the step: both of them are computed from the quantities written on this page, so those rows have no bar length. Item b2-15 is used on 「the sample size goes to the test condition row, the noise floor goes to the computed row, and the criterion goes to the instrument that reads it, the ADC」. Item b2-16 is used on the 1000 runs and the single-direction approach (carried from the convention of this batch), and the drift after warming is a test condition, written on the test condition row, and it cannot be a criterion. The convention of this batch about the ADC is used here: it gives 1 code and it governs the reading rows, so the 1000 runs are the sample size, written on the test condition row on a row separate from the criterion (from b2-18). The order of rounding is unchanged (multiply first, then round, keep 4 decimal places for the intermediate quantity and show 3 places): 100.00 / 4 = 25.0000, the intermediate is 25.0000 and the shown value is 25. On the ADC the marks and the quantity read are the same number, and these 2 orders do not break the ascending order of the numbers within an item, so this chapter writes the quantity read before the marks in the house way of this batch (carried from the conventions of this batch).
+
+## 3. Core concepts
+
+**3.1 The Width of the Step Is the Mark**
+
+The width of the step is the mark (from b1-09): the ADC gives 1 code, so 1 code is 1.00 marks and this item cannot be judged (from b2-06); of the 4 kinds of condition only the ADC gives marks, so only the ADC draws a bar. The row of the noise floor reads 9 (9.00 marks), the row of the drift after warming reads 20 (20.00 marks) and the row of the quantity judged reads 70 (70.00 marks), so they can be judged (from b2-10). This page must show 2 items at the same time: the row that can be judged and the row that cannot be judged (from batch 13).
+
+**3.2 The Bound of the Noise Floor Is Written on the Document Convention Row**
+
+The noise floor must be below half the quantity judged (from b1-09, carried from the convention of this batch): the quantity judged is the 0.5% span, which is 70 (70.00 marks), so this chapter writes the bound as the 40 µA on the document convention row, where it cannot be a criterion and has no bar length (from b2-08); the outline writes the bound as the 80 µA, and this 1 place does not match the convention of Item ⑧ of the house, so it is judged per the 3rd kind and needs confirmation (carried from the convention of this batch). The 3.9 µA step is computed from the 16 mA and the 12 bits and is written on the computed row with no bar length (from b2-12); the 65 Ω load and its 0.1 V drop are written on the computed row with no bar length (from b1-05, from b2-12).
+
+**3.3 The Resolution Must Be Finer than the Quantity Judged**
+
+The resolution of a criterion must be finer than the quantity being judged (from b2-06): the ADC gives 1 code (from b1-09) and the quantity being judged is the 70 codes (70.00 marks), so if the spread of 1 code is coarser than 1 code this item cannot be judged. The 1000 runs are the sample size, written on the test condition row with no bar length (from b2-16); the 1000 runs record the P95 and the largest point, written on the test condition row (from b1-09). The 2-point calibration absorbs the constant term and cannot absorb the quantity that changes with temperature (carried from b1-09, the 2-point difference), so the 2 points of the starting point and the full scale are written on the test condition row with no bar length (from b2-16).
+
+## 4. Figure and interaction
+
+<Figure name="loop-resolution-and-supply" />
+
+The figure draws 12 lines: Item ① is the resolution unit of ADC and the statement that the number in the file can only be written as a reconciliation line, 4 items are criteria (Item ② cannot be judged, Items ③④⑤ can be judged), Item ⑥ is the computed row so it has no bar length, Item ⑦ is the average row with no bar length, Item ⑧ is the attribution statement (the sample size goes to the test condition row, the width of the step goes to the computed row, the bound of the noise floor goes to the document convention row, and the criterion goes to the instrument that reads it, the ADC), Item ⑨ is the discrete count and the test condition written on separate rows, Item ⑩ is the statement that this page must show 2 items at the same time, Item ⑪ is the scale written as prose and not as a count of pixels (and it states that the row order matches the item order of the caption and that the numbers within an item ascend in the order they appear in the text), Item ⑫ is that the figure carries no number that is not in the caption. 4 items have a bar length, Items ②③④⑤, drawn to scale with the numbers, so marks equal bar length, and the bar lengths are 12, 108, 240, 840. This chapter follows the unified order of this batch and writes the quantity read before the marks (carried from the convention of this batch), so the parentheses of Items ②③④⑤ contain the quantity read and the marks come after, because the marks of ADC are the same number as the quantity read.
+
+## 5. The hands-on test
+
+<HandsOn />
+
+Run 1000 runs with a single-direction approach according to the record table: the criterion row writes 1000 runs and the single-direction approach. Run 1000 runs and record the P95 and the largest point, and write the row of the noise floor reading 1 code, the row of the noise floor reading 9, the row of the drift after warming reading 20 and the row of the quantity judged reading 70 on the criterion row; write the 1000 runs on the test condition row and the test condition and the bound of the noise floor on the document convention row, and those rows have no bar length. Write the average 100.00 / 4 = 25 and the 3.9 µA step on the computed row with no bar length. Run 1000 runs before comparing the 250 Ω load with the 100 Ω load. If any 1 item does not match, attribute it to 1 chapter of this stage, written on the attribution row, not in an adjective. This page must show 「the row that can be judged」 and 「the row that cannot be judged」 at the same time - this contrast is the judgement of this chapter, and the direction of approach in the criterion cannot be omitted.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common pitfalls and troubleshooting
+
+- **Treating the bit resolution as a criterion**:  the 12 bits and the 16 mA span are computed quantities and no instrument gives them marks, so the average row and the row of the bit resolution have no bar length (from b2-12).
+
+- **Judging a reading of 1.00 marks as a pass**:  the row of the ADC reads 1 code, which is equal to 1 mark (from b2-06, from b1-09).
+
+- **Treating the bound of the noise floor as a criterion**:  it is written on the document convention row, cannot be a criterion and has no bar length (from b2-08).
+
+- **Writing the drift after warming as a criterion**:  it is a test condition, so it is written on the test condition row on a row separate from the criterion (from b2-16).
+
+- **Treating the 1000 runs as a criterion**:  they are written on the test condition row on a row separate from the criterion (from b2-16).
+
+- **Writing the sampling window as 1 criterion**:  the sampling window is a document convention and no instrument gives it marks, so that row has no bar length and cannot be a criterion (from b2-08).
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figures and the test on this page are self-made under CC BY 4.0; an external link is only a jump and a summary, and the original text is not reproduced. The content date of that external file is 2026-10-31 and the first upload is 2026-10-31T17:35:45Z, and the licence per the file page is CC BY 4.0; the file page shows the step and the noise floor of the same clean quantization.

@@ -1,0 +1,102 @@
+---
+id: b8-02-grounding-and-shielding
+title:
+  zh: "参考点只能有一个——毫伏表给 1 mV（承本批口径），单端接地那行读 1 mV（1.00 个格）等于 1 个格不算判得出来，环路那行读 10 mV（10.00 个格）判得出来、环路那行读 50 mV（50.00 个格）判得出来、环路那行读 60 mV（60.00 个格）判得出来，跨接点数只能写成对账线、没有条长，1 张图 12 行"
+  en: "There Can Be Only One Reference Point: the Millivolt Meter Gives 1 mV (Carried from the Convention of This Batch), the Row of the Single End Ground Reads 1 mV (1.00 Marks) and Is Equal to 1 Mark So It Is Not Judged, the Row of the Loop Reads 10 mV (10.00 Marks) and Can Be Judged, the Row of the Loop Reads 50 mV (50.00 Marks) and Can Be Judged, the Row of the Loop Reads 60 mV (60.00 Marks) and Can Be Judged, and the Number of Ground Points Can Only Be Written as a Reconciliation Line with No Bar Length, and the 1 Figure Draws 12 Lines"
+level: L2
+discipline: electrical-automation
+build: b8-industrial-cell
+stage: s1-electrical-design
+prereqs: [b8-01-power-budget-and-inrush]
+media:
+  - name: single-end-ground-and-loop
+    type: svg
+    src: assets/svg/electrical-automation/single-end-ground-and-loop.svg
+    caption: "Item ①: the millivolt meter gives 1 mV (carried from the previous batch), the number of ground points and the continuity of the shield are computed quantities and can only be written as a reconciliation line, so those rows have no bar length。Item ②: the row of the single end ground reads 1 mV, it is 1.00 marks, and it is equal to 1 mark, so it cannot be judged。Item ③: the row of the loop reads 10 mV, it is 10.00 marks, so it can be judged。Item ④: the row of the loop reads 50 mV, it is 50.00 marks, so it can be judged。Item ⑤: the row of the loop reads 60 mV, it is 60.00 marks, so it can be judged。Item ⑥: the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page。Item ⑦: the average row has no bar length and cannot be a criterion, because it only changes the spread and not the width of a step。Item ⑧: the attribution row cannot be merged with the measurement row, the number of ground points goes to the computed row, the number of acquisitions goes to the test condition row, and the criterion goes to the instrument that reads it, the millivolt meter, so that row has no bar length。Item ⑨: the discrete count and the test condition are written on separate rows, so they have no numbers and no bar length。Item ⑩: this page must show the row that can be judged and the row that cannot be judged at the same time。Item ⑪: the bar length is drawn to scale with the numbers, so marks equal bar length; the row order matches the item order of the caption, and the numbers within an item are written in ascending order。Item ⑫: the figure carries no number that is not in the caption and carries no chapter number。"
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/electrical-automation/b8-02-grounding-and-shielding.json
+hands_on:
+  materials:
+    - "the millivolt meter gives 1 mV (carried from the convention of this batch, it governs the reading rows), so 1 mV is 1.00 marks and is written on the instrument row; the single end ground row with 1 mV is the item that cannot be judged, and the loop rows reading 10 mV, 50 mV and 60 mV are the 3 items that can be judged"
+    - "the number of ground points is a convention in the file, so it is written on the convention in the file row; there is only 1 reference point, written on the document convention row; those 2 rows have no bar length (from b2-08). The acquisition condition card is written on the document convention row and the 1000 runs on the test condition row, and those 2 rows have no bar length (from b2-16)"
+    - "a criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row on this page writes 1000 runs and a single-direction approach (from b2-16); the 100 runs and the 1000 runs are written on 2 rows and cannot be merged into 1 「the acquisition condition」 (carried from the convention of this batch)"
+    - "the record table has 5 fields (marks counted, instrument, the quantity read, the test condition, attribution) and 4 fields for the criterion (instrument, the quantity read, the marks, the number of runs); the marks of a criterion come from the instrument that measures it (from b2-10), so those 4 rows have a bar length"
+  steps:
+    - "Write the criterion first: a criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row on this page writes 1000 runs and a single-direction approach (from b2-16)."
+    - "The row of the millivolt meter reads 1 mV, which is 1.00 marks, and it is equal to 1 mark, so it cannot be judged (from b2-06); the number of ground points is written on the convention in the file row with no bar length (from b2-08)."
+    - "Write the row of the loop reading 10 mV as 10.00 marks, 50 mV as 50.00 marks and 60 mV as 60.00 marks, so they can be judged (from b2-10); these 3 readings belong to 3 conditions and are written on 3 rows (from b2-18)."
+    - "Write the 1000 runs on the test condition row and the acquisition condition card on the document convention row: those 2 rows have no bar length; the 100 runs are written on the test condition row on a row separate from the 1000 runs and cannot be merged into 1 「the acquisition condition」 (carried from the convention of this batch, from b2-16)."
+    - "Write out the computed item: the number of ground points is computed from the 3 numbers written on this page and no instrument gives it marks, so that row has no bar length (from b2-12, from b2-08); the criterion of the single end ground is that the number of ground points is equal to 1, and it is written on the convention in the file row, so it cannot be a criterion."
+    - "The 4 rows of marks in ascending order are 1.00, 10.00, 50.00 and 60.00, and the average 121.00 / 4 = 30.2500, the intermediate is 30.2500 and the shown value is 30.25, is written on the average row with no bar length (from b2-12); the largest point is the row of 60.00 marks and the acceptance reading is written on Item ⑤ (from b4-17)."
+  expected: "The row of the millivolt meter reads 1 mV, which is 1.00 marks (equal to 1 mark, so it cannot be judged); the row of the loop reads 10 mV, which is 10.00 marks (can be judged); the row of the loop reads 50 mV, which is 50.00 marks (can be judged); the row of the loop reads 60 mV, which is 60.00 marks (can be judged, and this item is the largest point, written on Item ⑤); the average 121.00 / 4 = 30.25 is written on the average row with no bar length (from b2-12). This page must show the row that can be judged and the row that cannot be judged at the same time. The 1 figure draws 12 lines, of which 4 rows have a bar length."
+pitfalls:
+  - "Treating the number of ground points as a criterion: the number of ground points is a convention in the file and no instrument gives it marks, so the average row and the row of the number of ground points have no bar length (from b2-12)."
+  - "Judging a reading of 1.00 marks as a pass: the row of the millivolt meter reads 1 mV, which is equal to 1 mark (from b2-06)."
+  - "Treating the 1000 runs as a criterion: they are written on the test condition row on a row separate from the criterion (from b2-16)."
+  - "Writing the continuity of the shield on the reading row: it is computed, it goes to the computed row and has no bar length (from b2-15, from b2-12)."
+  - "Writing the acquisition condition card and the 1000 runs on the same row: these 2 fields cannot be merged into 1 「the acquisition condition」 (from b2-18, carried from the convention of this batch)."
+  - "Writing 「1 reference point」 of the single end ground as a numeric criterion: the reference point is a document convention and no instrument gives it marks, so that row has no bar length and cannot be a criterion (from b2-08)."
+citations:
+  - title: "接地环路中的漏电流与跨接点（Wikimedia Commons 文件页 · Chetvorno · 文件页画出的是同一条接地环路上的漏电流与跨接点，判据的格由毫伏表给、跨接点数是算出来的量、没有仪器给它格，所以那一行没有条长，读得的量写在判据行）"
+    url: https://commons.wikimedia.org/wiki/File:Ground_loop.svg
+    license: Public domain
+status: published
+updated: 2026-12-14
+---
+
+## 1. One-sentence concept
+
+There can be only 1 reference point: the 1000 runs write the reading of the single end ground on the criterion row (from b2-16). The marks of a criterion come only from the instrument that measures it, the millivolt meter (from b2-10): the row of the single end ground reads 1 mV (1.00 marks, equal to 1 mark, so it cannot be judged), the row of the loop reads 10 mV (10.00 marks) and can be judged, the row of the loop reads 50 mV (50.00 marks) and can be judged, and the row of the loop reads 60 mV (60.00 marks) and can be judged. The number of ground points is computed, so it can only be written as a reconciliation line with no bar length; the acquisition condition card is written on the document convention row and the 1000 runs on the test condition row, and those 2 rows have no bar length (from b2-08). This page must show 2 items at the same time: the row that can be judged and the row that cannot be judged. The 1 figure draws 12 lines.
+
+## 2. Why learn it
+
+Item b2-10 (the marks of a criterion come from the instrument that measures it) is used on the reading rows of the millivolt meter: it gives 1 mV, so 10 mV is 10.00 marks, 50 mV is 50.00 marks and 60 mV is 60.00 marks. Item b2-06 (being equal to 1 mark is not judged) is used on the row of the single end ground: it gives 1 mV, so 1 mV is 1.00 marks, so this item cannot be judged; this also shows that the number of ground points has no marks per the convention in the file and no marks on the millivolt meter, so it can only be written as a reconciliation line, not as a criterion (from b2-08). Item b2-12 is used on the average 30.25 and the number of ground points: both of them are computed from the quantities written on this page, so those rows have no bar length. Item b2-15 is used on 「the number of ground points goes to the computed row, the number of acquisitions goes to the test condition row, and the criterion goes to the instrument that reads it, the millivolt meter」. Item b2-16 is used on the 1000 runs and the single-direction approach (carried from the convention of this batch). The convention of this batch about the millivolt meter is used here: it gives 1 mV and it governs the reading rows, so the 1000 runs are the sample size, written on the test condition row on a row separate from the number of ground points, and they cannot be merged into 1 「the acquisition condition」 (from b2-18). The order of rounding is unchanged (multiply first, then round, keep 4 decimal places for the intermediate quantity and show 3 places): 121.00 / 4 = 30.2500, the intermediate is 30.2500 and the shown value is 30.25. On the millivolt meter the marks and the quantity read are the same number, and these 2 orders do not break the ascending order of the numbers within an item, so this chapter writes the quantity read before the marks in the house way of this batch (carried from the conventions of this batch).
+
+## 3. Core concepts
+
+**3.1 The Single End Ground and the Loop Noise**
+
+The row of the single end ground reads 1 mV, which is 1.00 marks (it cannot be judged), and the row of the loop reads 10 mV (10.00 marks), 50 mV (50.00 marks) and 60 mV (60.00 marks), so they can be judged (from b2-10). Of these 4 rows 1 row is the instrument row and 3 rows are condition rows, so the 3 conditions cannot be merged into 1 「the condition holds」 (from b2-18). This page must show 2 items at the same time: the row that can be judged and the row that cannot be judged (from batch 13). The reference point is written between the 2 points and the reading must carry the measurement point (from b4-15).
+
+**3.2 The Number of Ground Points Is Written on the Computed Row**
+
+The number of ground points is computed from the 3 numbers written on this page and no instrument gives it marks, so that row has no bar length (from b2-12, from b2-08). That there is only 1 reference point is a document convention, written on the document convention row, and it cannot be a criterion. The 1000 runs are the sample size, written on the test condition row with no bar length (from b2-16). The average (1.00 + 10.00 + 50.00 + 60.00) / 4 = 121.00 / 4 = 30.2500, the intermediate is 30.2500 and the shown value is 30.25, is written on the average row with no bar length (from b2-12). The acceptance item is the row of 60.00 marks and not the average (from b4-17).
+
+**3.3 The Resolution Must Be Finer than the Quantity Judged**
+
+The resolution of a criterion must be finer than the quantity being judged (from b2-06): the millivolt meter gives 1 mV and the quantity being judged is the 50 mV (50.00 marks), so if the spread of 1 mV is coarser than 1 mV this item cannot be judged. Item b1-09 (the 7.3 mV noise floor and the 10 step criterion) is carried from the previous convention and cannot be moved directly onto the criterion of this chapter (carried from the convention of this batch); this chapter judges only on the rows whose marks come from the millivolt meter.
+
+## 4. Figure and interaction
+
+<Figure name="single-end-ground-and-loop" />
+
+The figure draws 12 lines: Item ① is the resolution unit of millivolt meter and the statement that the number in the file can only be written as a reconciliation line, 4 items are criteria (Item ② cannot be judged, Items ③④⑤ can be judged), Item ⑥ is the computed row so it has no bar length, Item ⑦ is the average row with no bar length, Item ⑧ is the attribution statement (the number of ground points goes to the computed row, the number of acquisitions goes to the test condition row, and the criterion goes to the instrument that reads it, the millivolt meter), Item ⑨ is the discrete count and the test condition written on separate rows, Item ⑩ is the statement that this page must show 2 items at the same time, Item ⑪ is the scale written as prose and not as a count of pixels (and it states that the row order matches the item order of the caption and that the numbers within an item ascend in the order they appear in the text), Item ⑫ is that the figure carries no number that is not in the caption. 4 items have a bar length, Items ②③④⑤, drawn to scale with the numbers, so marks equal bar length, and the bar lengths are 12, 120, 600, 720. This chapter follows the unified order of this batch and writes the quantity read before the marks (carried from the convention of this batch), so the parentheses of Items ②③④⑤ contain the quantity read and the marks come after, because the marks of millivolt meter are the same number as the quantity read.
+
+## 5. The hands-on test
+
+<HandsOn />
+
+Run 1000 runs with a single-direction approach according to the record table: the criterion row writes 1000 runs and the single-direction approach. Acquire point by point on the single end ground condition, and write the row of the single end ground reading 1 mV, and the rows of the loop reading 10 mV, 50 mV and 60 mV on the criterion row; write the 1000 runs on the test condition row, the acquisition condition card on the document convention row and the number of ground points on the computed row, and those rows have no bar length. Write the average 121.00 / 4 = 30.25 on the average row with no bar length. The run of the single end ground runs the 1000 runs, and the 100 runs are written only on the test condition row on a row separate from the 1000 runs, so those are 2 rows. Change the signal line from the 3 m parallel run to the 0.3 m separation, written on the test condition row with no bar length (from b2-16). If any 1 item does not match, attribute it to 1 chapter of this stage, written on the attribution row, not in an adjective. This page must show 「the row that can be judged」 and 「the row that cannot be judged」 at the same time - this contrast is the judgement of this chapter, and the direction of approach in the criterion cannot be omitted.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common pitfalls and troubleshooting
+
+- **Treating the number of ground points as a criterion**:  the number of ground points is a convention in the file and no instrument gives it marks, so the average row and the row of the number of ground points have no bar length (from b2-12).
+
+- **Judging a reading of 1.00 marks as a pass**:  the row of the millivolt meter reads 1 mV, which is equal to 1 mark (from b2-06).
+
+- **Treating the 1000 runs as a criterion**:  they are written on the test condition row on a row separate from the criterion (from b2-16).
+
+- **Writing the continuity of the shield on the reading row**:  it is computed, it goes to the computed row and has no bar length (from b2-15, from b2-12).
+
+- **Writing the acquisition condition card and the 1000 runs on the same row**:  these 2 fields cannot be merged into 1 「the acquisition condition」 (from b2-18, carried from the convention of this batch).
+
+- **Writing 「1 reference point」 of the single end ground as a numeric criterion**:  the reference point is a document convention and no instrument gives it marks, so that row has no bar length and cannot be a criterion (from b2-08).
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figures and the test on this page are self-made under CC BY 4.0; an external link is only a jump and a summary, and the original text is not reproduced. The content date of that external file is 2008-09-12 and the first upload is 2008-09-12T20:41:46Z, and the licence per the file page is Public domain; the file page shows the leakage currents and the ground points on the same ground loop.
