@@ -1,0 +1,103 @@
+---
+id: b8-06-motion-profile-and-position-error
+title:
+  zh: "运动轮廓看的是分项误差——千分尺给 1 µm（承本批口径），千分尺那行读 1 µm（1.00 个格）等于 1 个格不算判得出来，背隙那行读 20 µm（20.00 个格）判得出来、挠度那行读 30 µm（30.00 个格）判得出来、跟随误差那行读 45 µm（45.00 个格）判得出来，合计误差与背隙角只能写成对账线、没有条长，1 张图 12 行"
+  en: "The Motion Profile Looks at the Component Errors: the Micrometer Gives 1 µm (Carried from the Convention of This Batch), the Row of the Micrometer Reads 1 µm (1.00 Marks) and Is Equal to 1 Mark So It Is Not Judged, the Row of the Backlash Reads 20 µm (20.00 Marks) and Can Be Judged, the Row of the Deflection Reads 30 µm (30.00 Marks) and Can Be Judged, and the Row of the Following Error Reads 45 µm (45.00 Marks) and Can Be Judged, and the Total Error and the Backlash Angle Can Only Be Written as a Reconciliation Line with No Bar Length, and the 1 Figure Draws 12 Lines"
+level: L3
+discipline: mechanical-design
+build: b8-industrial-cell
+stage: s2-plc-and-motion-control
+prereqs: [b8-04-scan-cycle-and-resolvable-events]
+media:
+  - name: motion-profile-error-budget
+    type: svg
+    src: assets/svg/mechanical-design/motion-profile-error-budget.svg
+    caption: "Item ①: the micrometer gives 1 µm (carried from the previous batch), the backlash angle and the position resolution are an angle convention and a convention in the file and can only be written as a reconciliation line, so those rows have no bar length。Item ②: the row of the micrometer reads 1 µm, it is 1.00 marks, and it is equal to 1 mark, so it cannot be judged。Item ③: the row of the backlash reads 20 µm, it is 20.00 marks, so it can be judged。Item ④: the row of the deflection reads 30 µm, it is 30.00 marks, so it can be judged。Item ⑤: the row of the following error reads 45 µm, it is 45.00 marks, so it can be judged。Item ⑥: the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page。Item ⑦: the average row has no bar length and cannot be a criterion, because it only changes the spread and not the width of a step。Item ⑧: the attribution row cannot be merged with the measurement row, the total error goes to the computed row, the number of retests goes to the test condition row, and the criterion goes to the instrument that reads it, the micrometer, so that row has no bar length。Item ⑨: the discrete count and the test condition are written on separate rows, so they have no numbers and no bar length。Item ⑩: this page must show the row that can be judged and the row that cannot be judged at the same time。Item ⑪: the bar length is drawn to scale with the numbers, so marks equal bar length; the row order matches the item order of the caption, and the numbers within an item are written in ascending order。Item ⑫: the figure carries no number that is not in the caption and carries no chapter number。"
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/mechanical-design/b8-06-motion-profile-and-position-error.json
+hands_on:
+  materials:
+    - "the micrometer gives 1 µm (carried from the convention of this batch, it governs the reading row), so 1 µm is 1.00 marks and is written on the instrument row; the 3 readings of the backlash, the deflection and the following error are read from it item by item, so those 3 rows have a bar length"
+    - "the total error of 96 µm and the average of 24 µm are computed and no instrument gives them marks, so they are written on the computed row with no bar length (from b2-08, from b2-12)"
+    - "a criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row on this page writes 100 runs and a single-direction approach (from b2-16)"
+    - "the record table has 5 fields (marks counted, instrument, the quantity read, the test condition, attribution) and 4 fields for the criterion (instrument, the quantity read, the marks, the number of runs); the discrete count and the test condition are written on separate rows (from b2-16); the 100 runs are the sample size, so they are written on the test condition row with no bar length (carried from the convention of this batch); the reading is read by the instrument and written on the criterion row with a bar length (from b2-10)"
+    - "the backlash angle of 1 arcminute is a convention in the file and no instrument gives it marks, so that row has no bar length; the 17 codes of the position resolution are a discrete count and go to the discrete count row; the component errors are counted in 3 classes and written on 1 row each and cannot be merged into 1 「the position judgement」 (from b2-18, carried from the convention of this batch)"
+  steps:
+    - "Write the criterion first: a criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row on this page writes 100 runs and a single-direction approach (from b2-16)."
+    - "The row of the micrometer reads 1 µm, which is 1.00 marks, and it is equal to 1 mark, so it cannot be judged (from b2-06); the total error of 96 µm is written on the computed row with no bar length (from b2-08, from b2-12)."
+    - "Write the row of the backlash reading 20 µm as 20.00 marks, the row of the deflection reading 30 µm as 30.00 marks, and the row of the following error reading 45 µm as 45.00 marks, so they can be judged (from b2-10); these 3 readings belong to 3 components and are written on 3 rows (from b2-18)."
+    - "Write the 100 runs on the test condition row and the backlash angle on the convention in the file row: these 2 rows have no bar length; the total error goes to the computed row, the number of retests goes to the test condition row and the criterion goes to the instrument that reads it, the micrometer, so they are written on the attribution row and cannot be merged with the measurement row (from b2-15, from b2-16)."
+    - "Write out the computed item: the 4 rows of marks add up to 96.00, so this 1 segment is a prediction (from b2-12, carried from the convention of this batch); the item of adding 1 arcminute of backlash angle by hand is written on the convention in the file row, it changes the total error and cannot be a criterion (from b4-16, carried from the convention of this batch)."
+    - "The 4 rows of marks in ascending order are 1.00, 20.00, 30.00 and 45.00, and the average 96.00 / 4 = 24.0000, the intermediate is 24.0000 and the shown value is 24, is written on the average row with no bar length (from b2-12); the largest point is the 45.00 marks of the row of the following error, and the acceptance reading is written on Item ⑤ (from b4-17)."
+  expected: "The row of the micrometer reads 1 µm, which is 1.00 marks (equal to 1 mark, so it cannot be judged); the row of the backlash reads 20 µm, which is 20.00 marks (can be judged); the row of the deflection reads 30 µm, which is 30.00 marks (can be judged); the row of the following error reads 45 µm, which is 45.00 marks (can be judged, and this item is the largest point, written on Item ⑤); the average 96.00 / 4 = 24 is written on the average row with no bar length (from b2-12). This page must show the row that can be judged and the row that cannot be judged at the same time. The 1 figure draws 12 lines, of which 4 rows have a bar length."
+pitfalls:
+  - "Treating the total error as a criterion: it is a computed quantity and no instrument gives it marks, so the average row and the row of the total error have no bar length (from b2-12)."
+  - "Judging a reading of 1.00 marks as a pass: the row of the micrometer reads 1 µm, which is equal to 1 mark (from b2-06)."
+  - "Treating the backlash angle as a reading: 1 arcminute is a convention in the file, it goes to the convention in the file row and has no bar length (from b2-15, from b2-08), and it is only a conversion and cannot be merged with the reading of the row of the backlash."
+  - "Merging the 3 component errors into 1 「the position judgement」: the backlash is mechanical, the deflection is structural and the following error is control, so they are counted in 3 classes and written on 1 row each (from b4-14, from b2-18)."
+  - "Treating a single-direction approach as a double-direction approach: the direction of approach changes the reading of the row of the backlash, so the criterion row must write the single-direction approach (from b2-16, carried from the convention of this batch)."
+  - "Treating the average of 24 µm as a pass: the average does not remove a systematic offset (from the convention of batch 13), so the average row has no bar length and cannot be a criterion (from b2-12)."
+citations:
+  - title: "梯形速度轮廓的运动曲线（Wikimedia Commons 文件页 · Cdang · 文件页画出的是梯形轮廓在速度上的运动曲线、加速段、匀速段与减速段分段写，这一条与这一页的分界是同一件事；判据的格由千分尺给、合计误差是算出来的量、没有仪器给它格，所以那一行没有条长，读得的量写在判据行）"
+    url: https://commons.wikimedia.org/wiki/File:Jerk_loi_mouvement_vitesse_trapezoidale.svg
+    license: CC BY-SA 3.0
+status: published
+updated: 2026-12-14
+---
+
+## 1. One-sentence concept
+
+The motion profile looks at the component errors and not at the total: the 100 runs with a single-direction approach write the direction of approach on the criterion row (from b2-16). The marks of a criterion come only from the instrument that measures it, the micrometer (from b2-10): the row of the micrometer reads 1 µm (1.00 marks, equal to 1 mark, so it cannot be judged), the row of the backlash reads 20 µm (20.00 marks) and can be judged, the row of the deflection reads 30 µm (30.00 marks) and can be judged, and the row of the following error reads 45 µm (45.00 marks) and can be judged. The total error and the backlash angle are a computed quantity and an angle convention, so they can only be written as a reconciliation line, on rows with no bar length; the 100 runs are written on the test condition row with no bar length (from b2-08). This page must show 2 items at the same time: the row that can be judged and the row that cannot be judged. The 1 figure draws 12 lines.
+
+## 2. Why learn it
+
+Item b2-10 (the marks of a criterion come from the instrument that measures it) is used on the position reading rows: the micrometer gives 1 µm, so 20 µm is 20.00 marks, 30 µm is 30.00 marks and 45 µm is 45.00 marks. Item b2-06 (being equal to 1 mark is not judged) is used on the row of the micrometer: it gives 1 µm, so 1 µm is 1.00 marks, so this item cannot be judged; this also shows that the total error has no marks per the convention in the file and no marks on the micrometer, so it can only be written as a reconciliation line, not as a criterion (from b2-08). Item b2-12 is used on the average 24 and the total 96.00: both of them are computed from the quantities written on this page, so those rows have no bar length. Item b2-15 is used on 「the total error goes to the computed row, the number of retests goes to the test condition row, and the criterion goes to the instrument that reads it, the micrometer」. Item b2-16 is used on the 100 runs and the single-direction approach (carried from the convention of this batch). The convention of this batch about the micrometer is used here: it gives 1 µm and it governs the reading row, so the 100 runs are the sample size, written on the test condition row and on a row separate from the total error, and they cannot be merged into 1 「the position judgement」 (from b2-18). The order of rounding is unchanged (multiply first, then round, keep 4 decimal places for the intermediate quantity and show 3 places): 96.00 / 4 = 24.0000, the intermediate is 24.0000 and the shown value is 24. On the micrometer the marks and the quantity read are the same number, and these 2 orders do not break the ascending order of the numbers within an item, so this chapter writes the quantity read before the marks in the house way of this batch (carried from the conventions of this batch).
+
+## 3. Core concepts
+
+**3.1 Component Errors and the Total**
+
+The row of the backlash reads 20 µm, which is 20.00 marks, the row of the deflection reads 30 µm, which is 30.00 marks, and the row of the following error reads 45 µm, which is 45.00 marks (from b2-10); the total and the average are both computed from the quantities written on this page, so those rows have no bar length (from b2-12). These 3 readings belong to 3 components and are written on 3 rows, and they cannot be merged into 1 「the position holds」 (from b2-18). This page must show 2 items at the same time: the row that can be judged and the row that cannot be judged (from batch 13).
+
+**3.2 The Total Is Written on the Computed Row**
+
+Write out the computed item: the 4 rows of marks add up to 96.00 µm and the average is 24 µm, so this 1 segment is a prediction (from b2-12); converting the backlash angle of 1 arcminute into µm needs the radius of the flange, so it is a convention in the file, written on the convention in the file row with no bar length. The number of retests is read over 100 runs with a single-direction approach and written on the test condition row with no bar length (from b2-16). The average (1.00 + 20.00 + 30.00 + 45.00) / 4 = 96.00 / 4 = 24.0000, the intermediate is 24.0000 and the shown value is 24, is written on the average row with no bar length (from b2-12). The acceptance item is the 45.00 marks of the row of the following error and not the average (from b4-17).
+
+**3.3 The Resolution Must Be Finer than the Quantity Judged**
+
+The resolution of a criterion must be finer than the quantity being judged (from b2-06): the micrometer gives 1 µm and the quantity being judged is the 45 µm (45.00 marks), so if the spread of 1 µm is coarser than 1 µm this item cannot be judged. The acceptance reading of the position cannot be judged by the average, so it is written on the attribution row and kept separate from the reading row (from b2-15, carried from the convention of this batch); the 100 runs of the retest are written on the test condition row and on a row separate from the quantity read (from b2-16).
+
+## 4. Figure and interaction
+
+<Figure name="motion-profile-error-budget" />
+
+The figure draws 12 lines: Item ① is the resolution unit of micrometer and the statement that the number in the file can only be written as a reconciliation line, 4 items are criteria (Item ② cannot be judged, Items ③④⑤ can be judged), Item ⑥ is the computed row so it has no bar length, Item ⑦ is the average row with no bar length, Item ⑧ is the attribution statement (the total error goes to the computed row, the number of retests goes to the test condition row, and the criterion goes to the instrument that reads it, the micrometer), Item ⑨ is the discrete count and the test condition written on separate rows, Item ⑩ is the statement that this page must show 2 items at the same time, Item ⑪ is the scale written as prose and not as a count of pixels (and it states that the row order matches the item order of the caption and that the numbers within an item ascend in the order they appear in the text), Item ⑫ is that the figure carries no number that is not in the caption. 4 items have a bar length, Items ②③④⑤, drawn to scale with the numbers, so marks equal bar length, and the bar lengths are 12, 240, 360, 540. This chapter follows the unified order of this batch and writes the quantity read before the marks (carried from the convention of this batch), so the parentheses of Items ②③④⑤ contain the quantity read and the marks come after, because the marks of micrometer are the same number as the quantity read.
+
+## 5. The hands-on test
+
+<HandsOn />
+
+Run 100 runs with a single-direction approach according to the record table: the criterion row writes 100 runs and the single-direction approach. Write the row of the micrometer reading 1 µm, the row of the backlash reading 20 µm, the row of the deflection reading 30 µm and the row of the following error reading 45 µm on the criterion row; write the 100 runs on the test condition row and the backlash angle on the convention in the file row, and those rows have no bar length. Write the average 96.00 / 4 = 24 and the total of 96 µm on the computed row with no bar length. Run 100 runs with a single-direction approach and 100 runs with a reverse approach before comparing the change of the row of the backlash; count the 20 codes of the division and the 17 codes of the resolution on 2 rows. If any 1 item does not match, attribute it to 1 chapter of this stage, written on the attribution row, not in an adjective. This page must show 「the row that can be judged」 and 「the row that cannot be judged」 at the same time - this contrast is the judgement of this chapter, and the direction of approach in the criterion cannot be omitted.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common pitfalls and troubleshooting
+
+- **Treating the total error as a criterion**:  it is a computed quantity and no instrument gives it marks, so the average row and the row of the total error have no bar length (from b2-12).
+
+- **Judging a reading of 1.00 marks as a pass**:  the row of the micrometer reads 1 µm, which is equal to 1 mark (from b2-06).
+
+- **Treating the backlash angle as a reading**:  1 arcminute is a convention in the file, it goes to the convention in the file row and has no bar length (from b2-15, from b2-08), and it is only a conversion and cannot be merged with the reading of the row of the backlash.
+
+- **Merging the 3 component errors into 1 「the position judgement」**:  the backlash is mechanical, the deflection is structural and the following error is control, so they are counted in 3 classes and written on 1 row each (from b4-14, from b2-18).
+
+- **Treating a single-direction approach as a double-direction approach**:  the direction of approach changes the reading of the row of the backlash, so the criterion row must write the single-direction approach (from b2-16, carried from the convention of this batch).
+
+- **Treating the average of 24 µm as a pass**:  the average does not remove a systematic offset (from the convention of batch 13), so the average row has no bar length and cannot be a criterion (from b2-12).
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figures and the test on this page are self-made under CC BY 4.0; an external link is only a jump and a summary, and the original text is not reproduced. The content date of that external file is 2014-02-06 and the first upload is 2014-02-06T14:56:09Z, and the licence per the file page is CC BY-SA 3.0; the file page shows the motion curve of a trapezoidal profile on the speed, with the acceleration part, the constant part and the deceleration part written on separate parts, and this item is the same thing as the division on this page that the component errors cannot be merged into the same criterion.

@@ -1,0 +1,103 @@
+---
+id: b8-07-torque-budget-industrial
+title:
+  zh: "齿轮传动看的是效率分配——扭力计给 1 N·m（承本批口径），扭力计那行读 1 N·m（1.00 个格）等于 1 个格不算判得出来，打印齿轮那行读 2 N·m（2.00 个格）判得出来、加载那行读 25 N·m（25.00 个格）判得出来、传动链那行读 58 N·m（58.00 个格）判得出来，预测转矩与效率只能写成对账线、没有条长，1 张图 12 行"
+  en: "The Gear Train Looks at the Allocation of Efficiency: the Torque Meter Gives 1 N·m (Carried from the Convention of This Batch), the Row of the Torque Meter Reads 1 N·m (1.00 Marks) and Is Equal to 1 Mark So It Is Not Judged, the Row of the Printed Gear Reads 2 N·m (2.00 Marks) and Can Be Judged, the Row of the Load Reads 25 N·m (25.00 Marks) and Can Be Judged, and the Row of the Gear Train Reads 58 N·m (58.00 Marks) and Can Be Judged, and the Predicted Torque and the Efficiency Can Only Be Written as a Reconciliation Line with No Bar Length, and the 1 Figure Draws 12 Lines"
+level: L2
+discipline: mechanical-design
+build: b8-industrial-cell
+stage: s2-plc-and-motion-control
+prereqs: [b8-06-motion-profile-and-position-error, b8-01-power-budget-and-inrush]
+media:
+  - name: gear-efficiency-torque-budget
+    type: svg
+    src: assets/svg/mechanical-design/gear-efficiency-torque-budget.svg
+    caption: "Item ①: the torque meter gives 1 N·m (carried from the previous batch), the gear ratio and the efficiency are conventions in the file and computed quantities and can only be written as a reconciliation line, so those rows have no bar length。Item ②: the row of the torque meter reads 1 N·m, it is 1.00 marks, and it is equal to 1 mark, so it cannot be judged。Item ③: the row of the printed gear reads 2 N·m, it is 2.00 marks, so it can be judged。Item ④: the row of the load reads 25 N·m, it is 25.00 marks, so it can be judged。Item ⑤: the row of the gear train reads 58 N·m, it is 58.00 marks, so it can be judged。Item ⑥: the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page。Item ⑦: the average row has no bar length and cannot be a criterion, because it only changes the spread and not the width of a step。Item ⑧: the attribution row cannot be merged with the measurement row, the predicted torque goes to the computed row, the temperature rise time goes to the test condition row, and the criterion goes to the instrument that reads it, the torque meter, so that row has no bar length。Item ⑨: the discrete count and the test condition are written on separate rows, so they have no numbers and no bar length。Item ⑩: this page must show the row that can be judged and the row that cannot be judged at the same time。Item ⑪: the bar length is drawn to scale with the numbers, so marks equal bar length; the row order matches the item order of the caption, and the numbers within an item are written in ascending order。Item ⑫: the figure carries no number that is not in the caption and carries no chapter number。"
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/mechanical-design/b8-07-torque-budget-industrial.json
+hands_on:
+  materials:
+    - "the torque meter gives 1 N·m (carried from the convention of this batch, it governs the reading row), so 1 N·m is 1.00 marks and is written on the instrument row; the 3 readings of the printed gear, the load and the gear train are read from it item by item, so those 3 rows have a bar length"
+    - "the predicted torque of 58.2 N·m and the average of 21.5 N·m are computed and no instrument gives them marks, so they are written on the computed row with no bar length (from b2-08, from b2-12)"
+    - "a criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row on this page writes 100 runs and a single-direction load (from b2-16)"
+    - "the record table has 5 fields (marks counted, instrument, the quantity read, the test condition, attribution) and 4 fields for the criterion (instrument, the quantity read, the marks, the number of runs); the discrete count and the test condition are written on separate rows (from b2-16); the 100 runs are the sample size, so they are written on the test condition row with no bar length (carried from the convention of this batch); the reading is read by the instrument and written on the criterion row with a bar length (from b2-10)"
+    - "the gear ratio of 30:1 is a convention in the file and no instrument gives it marks, so that row has no bar length; the efficiency is counted in 2 classes (the gear train and the printed gear) and written on 1 row each and cannot be merged into 1 「the drive judgement」 (from b2-18, carried from the convention of this batch)"
+  steps:
+    - "Write the criterion first: a criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row on this page writes 100 runs and a single-direction load (from b2-16)."
+    - "The row of the torque meter reads 1 N·m, which is 1.00 marks, and it is equal to 1 mark, so it cannot be judged (from b2-06); the predicted torque of 58.2 N·m is written on the computed row with no bar length (from b2-08, from b2-12)."
+    - "Write the row of the printed gear reading 2 N·m as 2.00 marks, the row of the load reading 25 N·m as 25.00 marks, and the row of the gear train reading 58 N·m as 58.00 marks, so they can be judged (from b2-10); these 3 readings belong to 3 components and are written on 3 rows (from b2-18)."
+    - "Write the 100 runs on the test condition row and the gear ratio on the convention in the file row: these 2 rows have no bar length; the predicted torque goes to the computed row, the temperature rise time goes to the test condition row and the criterion goes to the instrument that reads it, the torque meter, so they are written on the attribution row and cannot be merged with the measurement row (from b2-15, from b2-16)."
+    - "Write out the computed item: the gear train of the 100 runs is 58.2 N·m and the demand is 25 N·m, so this 1 segment is a prediction (from b2-12, carried from the convention of this batch); the item of counting the printed gear at 0.95 by hand is written on the computed row, it changes the margin and cannot be a criterion (from b4-16, carried from the convention of this batch)."
+    - "The 4 rows of marks in ascending order are 1.00, 2.00, 25.00 and 58.00, and the average 86.00 / 4 = 21.5000, the intermediate is 21.5000 and the shown value is 21.5, is written on the average row with no bar length (from b2-12); the largest point is the 58.00 marks of the row of the gear train, and the acceptance reading is written on Item ⑤ (from b4-17)."
+  expected: "The row of the torque meter reads 1 N·m, which is 1.00 marks (equal to 1 mark, so it cannot be judged); the row of the printed gear reads 2 N·m, which is 2.00 marks (can be judged); the row of the load reads 25 N·m, which is 25.00 marks (can be judged); the row of the gear train reads 58 N·m, which is 58.00 marks (can be judged, and this item is the largest point, written on Item ⑤); the average 86.00 / 4 = 21.5 is written on the average row with no bar length (from b2-12). This page must show the row that can be judged and the row that cannot be judged at the same time. The 1 figure draws 12 lines, of which 4 rows have a bar length."
+pitfalls:
+  - "Treating the efficiency as a criterion: it is a computed quantity and no instrument gives it marks, so the average row and the row of the efficiency have no bar length (from b2-12)."
+  - "Judging a reading of 1.00 marks as a pass: the row of the torque meter reads 1 N·m, which is equal to 1 mark (from b2-06)."
+  - "Treating the predicted torque as a reading: the 58.2 N·m is computed over the 100 runs, it goes to the computed row and has no bar length (from b2-15, from b2-12), and it is only a prediction and cannot be merged with the reading of the row of the gear train."
+  - "Merging the tooth face and the tooth root failures into 1 「the drive judgement」: the tooth face slips and the tooth root breaks, so they are counted in 2 classes and written on 1 row each (from b4-14, from b2-18)."
+  - "Treating the 30 minutes of temperature rise as a criterion: the temperature rise time goes to the test condition row and has no bar length, it changes the efficiency and cannot be merged with the quantity read by the torque meter (from b2-16, carried from the convention of this batch)."
+  - "Treating the average of 21.5 N·m as a pass: the average does not remove a systematic offset (from the convention of batch 13), so the average row has no bar length and cannot be a criterion (from b2-12)."
+citations:
+  - title: "锥齿轮的形状（Wikimedia Commons 文件页 · Myriam Thyes · 文件页画出的是同一只锥齿轮的形状、齿面与齿根分开画、公称段没有数字；判据的格由扭力计给、效率分配是算出来的量、没有仪器给它格，所以那一行没有条长，读得的量写在判据行）"
+    url: https://commons.wikimedia.org/wiki/File:Gear-kegelzahnrad.svg
+    license: Public domain
+status: published
+updated: 2026-12-14
+---
+
+## 1. One-sentence concept
+
+The gear train looks at the allocation of efficiency and not at the average: the 100 runs with a single-direction load write the temperature rise time on the test condition row (from b2-16). The marks of a criterion come only from the instrument that measures it, the torque meter (from b2-10): the row of the torque meter reads 1 N·m (1.00 marks, equal to 1 mark, so it cannot be judged), the row of the printed gear reads 2 N·m (2.00 marks) and can be judged, the row of the load reads 25 N·m (25.00 marks) and can be judged, and the row of the gear train reads 58 N·m (58.00 marks) and can be judged. The predicted torque and the efficiency are computed quantities and conventions in the file, so they can only be written as a reconciliation line, on rows with no bar length; the 100 runs are written on the test condition row with no bar length (from b2-08). This page must show 2 items at the same time: the row that can be judged and the row that cannot be judged. The 1 figure draws 12 lines.
+
+## 2. Why learn it
+
+Item b2-10 (the marks of a criterion come from the instrument that measures it) is used on the torque reading rows: the torque meter gives 1 N·m, so 2 N·m is 2.00 marks, 25 N·m is 25.00 marks and 58 N·m is 58.00 marks. Item b2-06 (being equal to 1 mark is not judged) is used on the row of the torque meter: it gives 1 N·m, so 1 N·m is 1.00 marks, so this item cannot be judged; this also shows that the predicted torque has no marks per the convention in the file and no marks on the torque meter, so it can only be written as a reconciliation line, not as a criterion (from b2-08). Item b2-12 is used on the average 21.5 and the predicted 58.2: both of them are computed from the quantities written on this page, so those rows have no bar length. Item b2-15 is used on 「the predicted torque goes to the computed row, the temperature rise time goes to the test condition row, and the criterion goes to the instrument that reads it, the torque meter」. Item b2-16 is used on the 100 runs and the single-direction load (carried from the convention of this batch). The convention of this batch about the torque meter is used here: it gives 1 N·m and it governs the reading row, so the 100 runs are the sample size, written on the test condition row and on a row separate from the predicted torque, and they cannot be merged into 1 「the drive judgement」 (from b2-18). The order of rounding is unchanged (multiply first, then round, keep 4 decimal places for the intermediate quantity and show 3 places): 86.00 / 4 = 21.5000, the intermediate is 21.5000 and the shown value is 21.5. On the torque meter the marks and the quantity read are the same number, and these 2 orders do not break the ascending order of the numbers within an item, so this chapter writes the quantity read before the marks in the house way of this batch (carried from the conventions of this batch).
+
+## 3. Core concepts
+
+**3.1 Efficiency and the Worst Point**
+
+The row of the printed gear reads 2 N·m, which is 2.00 marks, the row of the load reads 25 N·m, which is 25.00 marks, and the row of the gear train reads 58 N·m, which is 58.00 marks (from b2-10); the average and the prediction are both computed from the quantities written on this page, so those rows have no bar length (from b2-12). These 3 readings belong to 3 components and are written on 3 rows, and they cannot be merged into 1 「the drive holds」 (from b2-18). This page must show 2 items at the same time: the row that can be judged and the row that cannot be judged (from batch 13).
+
+**3.2 The Prediction Is Written on the Computed Row**
+
+Write out the computed item: the gear train of the 100 runs is 58.2 N·m and the average is 21.5 N·m, so this 1 segment is a prediction (from b2-12); when the printed gear is counted at 0.95 the margin gets thinner, but the 0.95 is a convention in the file, written on the computed row with no bar length. The temperature rise time is read over 30 minutes and written on the test condition row with no bar length (from b2-16). The average (1.00 + 2.00 + 25.00 + 58.00) / 4 = 86.00 / 4 = 21.5000, the intermediate is 21.5000 and the shown value is 21.5, is written on the average row with no bar length (from b2-12). The acceptance item is the 58.00 marks of the row of the gear train and not the average (from b4-17).
+
+**3.3 The Resolution Must Be Finer than the Quantity Judged**
+
+The resolution of a criterion must be finer than the quantity being judged (from b2-06): the torque meter gives 1 N·m and the quantity being judged is the 58 N·m (58.00 marks), so if the spread of 1 N·m is coarser than 1 N·m this item cannot be judged. The time of the overload protection cannot be judged by the average, so it is written on the attribution row and kept separate from the reading row (from b2-15, carried from the convention of this batch); the 100 runs of the retest are written on the test condition row and on a row separate from the quantity read (from b2-16).
+
+## 4. Figure and interaction
+
+<Figure name="gear-efficiency-torque-budget" />
+
+The figure draws 12 lines: Item ① is the resolution unit of torque meter and the statement that the number in the file can only be written as a reconciliation line, 4 items are criteria (Item ② cannot be judged, Items ③④⑤ can be judged), Item ⑥ is the computed row so it has no bar length, Item ⑦ is the average row with no bar length, Item ⑧ is the attribution statement (the predicted torque goes to the computed row, the temperature rise time goes to the test condition row, and the criterion goes to the instrument that reads it, the torque meter), Item ⑨ is the discrete count and the test condition written on separate rows, Item ⑩ is the statement that this page must show 2 items at the same time, Item ⑪ is the scale written as prose and not as a count of pixels (and it states that the row order matches the item order of the caption and that the numbers within an item ascend in the order they appear in the text), Item ⑫ is that the figure carries no number that is not in the caption. 4 items have a bar length, Items ②③④⑤, drawn to scale with the numbers, so marks equal bar length, and the bar lengths are 12, 24, 300, 696. This chapter follows the unified order of this batch and writes the quantity read before the marks (carried from the convention of this batch), so the parentheses of Items ②③④⑤ contain the quantity read and the marks come after, because the marks of torque meter are the same number as the quantity read.
+
+## 5. The hands-on test
+
+<HandsOn />
+
+Run 100 runs with a single-direction load according to the record table: the criterion row writes 100 runs and the single-direction load. Write the row of the torque meter reading 1 N·m, the row of the printed gear reading 2 N·m, the row of the load reading 25 N·m and the row of the gear train reading 58 N·m on the criterion row; write the 100 runs on the test condition row and the gear ratio on the convention in the file row, and those rows have no bar length. Write the average 86.00 / 4 = 21.5 and the predicted 58.2 N·m on the computed row with no bar length. Run 100 runs in the cold state and, after 30 minutes of temperature rise, run 100 runs before comparing the change of the row of the gear train; count the tooth face slip and the tooth root break on 2 rows. If any 1 item does not match, attribute it to 1 chapter of this stage, written on the attribution row, not in an adjective. This page must show 「the row that can be judged」 and 「the row that cannot be judged」 at the same time - this contrast is the judgement of this chapter, and the direction of approach in the criterion cannot be omitted.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common pitfalls and troubleshooting
+
+- **Treating the efficiency as a criterion**:  it is a computed quantity and no instrument gives it marks, so the average row and the row of the efficiency have no bar length (from b2-12).
+
+- **Judging a reading of 1.00 marks as a pass**:  the row of the torque meter reads 1 N·m, which is equal to 1 mark (from b2-06).
+
+- **Treating the predicted torque as a reading**:  the 58.2 N·m is computed over the 100 runs, it goes to the computed row and has no bar length (from b2-15, from b2-12), and it is only a prediction and cannot be merged with the reading of the row of the gear train.
+
+- **Merging the tooth face and the tooth root failures into 1 「the drive judgement」**:  the tooth face slips and the tooth root breaks, so they are counted in 2 classes and written on 1 row each (from b4-14, from b2-18).
+
+- **Treating the 30 minutes of temperature rise as a criterion**:  the temperature rise time goes to the test condition row and has no bar length, it changes the efficiency and cannot be merged with the quantity read by the torque meter (from b2-16, carried from the convention of this batch).
+
+- **Treating the average of 21.5 N·m as a pass**:  the average does not remove a systematic offset (from the convention of batch 13), so the average row has no bar length and cannot be a criterion (from b2-12).
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figures and the test on this page are self-made under CC BY 4.0; an external link is only a jump and a summary, and the original text is not reproduced. The content date of that external file is 2007 and the first upload is 2019-01-23T23:21:19Z, and the licence per the file page is Public domain; the file page shows the shape of the same bevel gear with the tooth face and the tooth root drawn separately, and this item is the same thing as the division on this page that the allocation of efficiency cannot be a criterion.

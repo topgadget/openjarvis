@@ -1,0 +1,83 @@
+{
+  "lesson": "b8-07-torque-budget-industrial",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Where do the marks of the row of the gear train reading 58 N·m (58.00 marks) come from?",
+      "options": [
+        "the discrete count and the test condition are written on separate rows (from b2-16): the 100 runs are written on the test condition row (carried from the convention of this batch)",
+        "the attribution row cannot be merged with the measurement row (from b2-15): the predicted torque goes to the computed row (carried from the convention of this batch)",
+        "the computed row has no bar length (from b2-12): the efficiency is written on the computed row (carried from the convention of this batch)",
+        "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the torque meter and not from the efficiency (carried from the convention of this batch)"
+      ],
+      "answer": 3,
+      "explain": "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the torque meter and the efficiency is computed with no instrument giving it marks (from b2-12), so the row of the gear train reading 58 N·m is 58.00 marks and can be judged.",
+      "focus": "the marks of a criterion come from the instrument that measures it"
+    },
+    {
+      "id": "q2",
+      "question": "Why cannot the row of the torque meter reading 1 N·m be judged?",
+      "options": [
+        "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the torque meter (carried from the convention of this batch)",
+        "the discrete count and the test condition are written on separate rows (from b2-16): the 100 runs are written on the test condition row (carried from the convention of this batch)",
+        "being equal to 1 mark is not judged (from b2-06): 1 N·m is 1.00 marks (carried from the convention of this batch)",
+        "the attribution row cannot be merged with the measurement row (from b2-15): the criterion goes to the instrument that reads it, the torque meter (carried from the convention of this batch)"
+      ],
+      "answer": 2,
+      "explain": "being equal to 1 mark is not judged (from b2-06): 1 N·m is 1.00 marks, so it cannot be judged; the marks come from the torque meter (from b2-10).",
+      "focus": "being equal to 1 mark is not judged"
+    },
+    {
+      "id": "q3",
+      "question": "Why cannot the average of 21.5 N·m be a criterion?",
+      "options": [
+        "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the torque meter (carried from the convention of this batch)",
+        "the computed row has no bar length (from b2-12): the average of 21.5 N·m is written on the computed row, it is computed from the 86.00 and the 4 written on this page (carried from the convention of this batch)",
+        "the discrete count and the test condition are written on separate rows (from b2-16): the 100 runs are written on the test condition row (carried from the convention of this batch)",
+        "the attribution row cannot be merged with the measurement row (from b2-15): the predicted torque goes to the computed row (carried from the convention of this batch)"
+      ],
+      "answer": 1,
+      "explain": "the computed row has no bar length (from b2-12): the average of 21.5 N·m is computed from the 86.00 and the 4 and no instrument gives it marks, so that row has no bar length (from b2-08); the marks of a criterion come from the torque meter (from b2-10).",
+      "focus": "the computed row has no bar length"
+    },
+    {
+      "id": "q4",
+      "question": "On which rows are the 100 runs and the gear ratio written?",
+      "options": [
+        "the discrete count and the test condition are written on separate rows (from b2-16): the 100 runs are written on the test condition row, the gear ratio is written on the convention in the file row and the criterion is written on the criterion row (carried from the convention of this batch)",
+        "the marks of a criterion come from the instrument that measures it (from b2-10): the 100 runs are written on the reading row (carried from the convention of this batch)",
+        "the computed row has no bar length (from b2-12): the 100 runs are written on the computed row (carried from the convention of this batch)",
+        "the attribution row cannot be merged with the measurement row (from b2-15): the gear ratio is written on the attribution row (carried from the convention of this batch)"
+      ],
+      "answer": 0,
+      "explain": "the discrete count and the test condition are written on separate rows (from b2-16): the 100 runs are written on the test condition row, the gear ratio is written on the convention in the file row and the criterion is written on the criterion row, and those 2 rows have no numbers so they have no bar length (carried from the convention of this batch).",
+      "focus": "the discrete count and the test condition are written on separate rows"
+    },
+    {
+      "id": "q5",
+      "question": "Who do the predicted torque, the temperature rise time and the criterion go to?",
+      "options": [
+        "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the torque meter (carried from the convention of this batch)",
+        "the discrete count and the test condition are written on separate rows (from b2-16): the 100 runs are written on the test condition row (carried from the convention of this batch)",
+        "the computed row has no bar length (from b2-12): the predicted torque is written on the computed row (carried from the convention of this batch)",
+        "the attribution row cannot be merged with the measurement row (from b2-15): the predicted torque goes to the computed row, the temperature rise time goes to the test condition row and the criterion goes to the instrument that reads it, the torque meter"
+      ],
+      "answer": 3,
+      "explain": "the attribution row cannot be merged with the measurement row (from b2-15): the predicted torque goes to the computed row, the temperature rise time goes to the test condition row, the criterion goes to the instrument that reads it, the torque meter, and the average goes to the average row.",
+      "focus": "the attribution row cannot be merged with the measurement row"
+    },
+    {
+      "id": "q6",
+      "question": "What is the division on this page?",
+      "options": [
+        "the same page must show 2 items (from batch 13): the row of the torque meter reading 1 N·m cannot be judged and the row of the gear train reading 58 N·m is 58.00 marks and can be judged (from b2-06)",
+        "the same page must show 2 items (from batch 13): the computed row has no bar length (carried from the convention of this batch)",
+        "the same page must show 2 items (from batch 13): the attribution row cannot be merged with the measurement row (carried from the convention of this batch)",
+        "the same page must show 2 items (from batch 13): the discrete count and the test condition are written on separate rows (carried from the convention of this batch)"
+      ],
+      "answer": 0,
+      "explain": "the same page must show 2 items: the row of the torque meter cannot be judged and the row of the gear train with 58.00 marks can (from batch 13), and the 2 items appear on Item ② and Item ⑤ of the 1 figure at the same time.",
+      "focus": "the same page must show 2 items"
+    }
+  ]
+}
