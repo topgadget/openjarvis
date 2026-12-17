@@ -1,0 +1,83 @@
+{
+  "lesson": "b8-10-pneumatic-vs-hydraulic-by-criterion",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Where do the marks of the row of the worst hold reading 0.70 MPa (70.00 marks) come from?",
+      "options": [
+        "the computed row has no bar length (from b2-12): the computed force is written on the computed row (carried from the convention of this batch)",
+        "the discrete count and the test condition are written on separate rows (from b2-16): the 100 runs are written on the test condition row (carried from the convention of this batch)",
+        "the attribution row cannot be merged with the measurement row (from b2-15): the cost goes to the convention in the file row (carried from the convention of this batch)",
+        "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the pressure sensor and not from the computed force (carried from the convention of this batch)"
+      ],
+      "answer": 3,
+      "explain": "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the pressure sensor and the computed force is computed with no instrument giving it marks (from b2-12), so the row of the worst hold reading 0.70 MPa is 70.00 marks and can be judged.",
+      "focus": "the marks of a criterion come from the instrument that measures it"
+    },
+    {
+      "id": "q2",
+      "question": "Why cannot the row of the pressure sensor reading 0.01 MPa be judged?",
+      "options": [
+        "being equal to 1 mark is not judged (from b2-06): 0.01 MPa is 1.00 marks (carried from the convention of this batch)",
+        "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the pressure sensor (carried from the convention of this batch)",
+        "the computed row has no bar length (from b2-12): the computed force is written on the computed row (carried from the convention of this batch)",
+        "the discrete count and the test condition are written on separate rows (from b2-16): the 100 runs are written on the test condition row (carried from the convention of this batch)"
+      ],
+      "answer": 0,
+      "explain": "being equal to 1 mark is not judged (from b2-06): 0.01 MPa is 1.00 marks, so it cannot be judged; the marks come from the pressure sensor (from b2-10).",
+      "focus": "being equal to 1 mark is not judged"
+    },
+    {
+      "id": "q3",
+      "question": "Why cannot the computed force of 19600 N be a criterion?",
+      "options": [
+        "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the pressure sensor (carried from the convention of this batch)",
+        "the discrete count and the test condition are written on separate rows (from b2-16): the 100 runs are written on the test condition row (carried from the convention of this batch)",
+        "the computed row has no bar length (from b2-12): the 19600 N is computed from the 10 MPa and the 1963 mm² written on this page and no instrument gives it marks (from b2-08)",
+        "the attribution row cannot be merged with the measurement row (from b2-15): the cost goes to the convention in the file row (carried from the convention of this batch)"
+      ],
+      "answer": 2,
+      "explain": "the computed row has no bar length (from b2-12): the 19600 N is computed from the 10 MPa and the 1963 mm² written on this page and no instrument gives it marks, so that row has no bar length (from b2-08); the marks of a criterion come from the pressure sensor (from b2-10).",
+      "focus": "the computed row has no bar length"
+    },
+    {
+      "id": "q4",
+      "question": "On which rows are the 100 runs and the cost written?",
+      "options": [
+        "the marks of a criterion come from the instrument that measures it (from b2-10): the 100 runs are written on the reading row (carried from the convention of this batch)",
+        "the discrete count and the test condition are written on separate rows (from b2-16): the 100 runs are written on the test condition row, the cost is written on the convention in the file row and the criterion is written on the criterion row (carried from the convention of this batch)",
+        "the computed row has no bar length (from b2-12): the 100 runs are written on the computed row (carried from the convention of this batch)",
+        "the attribution row cannot be merged with the measurement row (from b2-15): the cost is written on the attribution row (carried from the convention of this batch)"
+      ],
+      "answer": 1,
+      "explain": "the discrete count and the test condition are written on separate rows (from b2-16): the 100 runs are written on the test condition row, the cost is written on the convention in the file row and the criterion is written on the criterion row, and those 2 rows have no numbers so they have no bar length (carried from the convention of this batch).",
+      "focus": "the discrete count and the test condition are written on separate rows"
+    },
+    {
+      "id": "q5",
+      "question": "Who do the computed force, the cost and the criterion go to?",
+      "options": [
+        "the marks of a criterion come from the instrument that measures it (from b2-10): the marks come from the pressure sensor (carried from the convention of this batch)",
+        "the computed row has no bar length (from b2-12): the computed force is written on the computed row (carried from the convention of this batch)",
+        "the discrete count and the test condition are written on separate rows (from b2-16): the 100 runs are written on the test condition row (carried from the convention of this batch)",
+        "the attribution row cannot be merged with the measurement row (from b2-15): the computed force goes to the computed row, the cost goes to the convention in the file row and the criterion goes to the instrument that reads it, the pressure sensor"
+      ],
+      "answer": 3,
+      "explain": "the attribution row cannot be merged with the measurement row (from b2-15): the computed force goes to the computed row, the cost goes to the convention in the file row, the criterion goes to the instrument that reads it, the pressure sensor, and the average goes to the average row.",
+      "focus": "the attribution row cannot be merged with the measurement row"
+    },
+    {
+      "id": "q6",
+      "question": "What is the division on this page?",
+      "options": [
+        "the same page must show 2 items (from batch 13): the row of the pressure sensor reading 0.01 MPa cannot be judged and the row of the worst hold reading 0.70 MPa is 70.00 marks and can be judged (from b2-06)",
+        "the same page must show 2 items (from batch 13): the computed row has no bar length (carried from the convention of this batch)",
+        "the same page must show 2 items (from batch 13): the attribution row cannot be merged with the measurement row (carried from the convention of this batch)",
+        "the same page must show 2 items (from batch 13): the discrete count and the test condition are written on separate rows (carried from the convention of this batch)"
+      ],
+      "answer": 0,
+      "explain": "the same page must show 2 items: the row of the pressure sensor cannot be judged and the row of the worst hold with 70.00 marks can (from batch 13), and the 2 items appear on Item ② and Item ⑤ of the 1 figure at the same time.",
+      "focus": "the same page must show 2 items"
+    }
+  ]
+}

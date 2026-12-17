@@ -1,0 +1,103 @@
+---
+id: b8-09-fill-time-and-response
+title:
+  zh: "响应时间看的是从信号到到位——数据采集卡给 1 ms（承本批口径），数据采集卡那行读 1 ms（1.00 个格）等于 1 个格不算判得出来，阀响应那行读 20 ms（20.00 个格）判得出来、腔填充那行读 45 ms（45.00 个格）判得出来、最慢段那行读 68 ms（68.00 个格）判得出来，腔容积与名义流量只能写成对账线、没有条长，1 张图 12 行"
+  en: "The Response Time Looks at From Signal to In-Position: the Data Acquisition Card Gives 1 ms (Carried from the Convention of This Batch), the Row of the Data Acquisition Card Reads 1 ms (1.00 Marks) and Is Equal to 1 Mark So It Is Not Judged, the Row of the Valve Response Reads 20 ms (20.00 Marks) and Can Be Judged, the Row of the Chamber Fill Reads 45 ms (45.00 Marks) and Can Be Judged, the Row of the Slowest Segment Reads 68 ms (68.00 Marks) and Can Be Judged, and the Chamber Volume and the Nominal Flow Rate Can Only Be Written as a Reconciliation Line with No Bar Length, and the 1 Figure Draws 12 Lines"
+level: L3
+discipline: mechanical-design
+build: b8-industrial-cell
+stage: s3-pneumatics-and-hydraulics
+prereqs: [b8-08-cylinder-force-and-measurement]
+media:
+  - name: fill-time-four-segments
+    type: svg
+    src: assets/svg/mechanical-design/fill-time-four-segments.svg
+    caption: "Item ①: the data acquisition card gives 1 ms (carried from the previous batch), the chamber volume and the nominal flow rate are computed quantities and conventions in the file and can only be written as a reconciliation line, so those rows have no bar length。Item ②: the row of the data acquisition card reads 1 ms, it is 1.00 marks, and it is equal to 1 mark, so it cannot be judged。Item ③: the row of the valve response reads 20 ms, it is 20.00 marks, so it can be judged。Item ④: the row of the chamber fill reads 45 ms, it is 45.00 marks, so it can be judged。Item ⑤: the row of the slowest segment reads 68 ms, it is 68.00 marks, so it can be judged。Item ⑥: the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page。Item ⑦: the average row has no bar length and cannot be a criterion, because it only changes the spread and not the width of a step。Item ⑧: the attribution row cannot be merged with the measurement row, the chamber volume goes to the computed row, the nominal flow rate goes to the test condition row, and the criterion goes to the instrument that reads it, the data acquisition card, so that row has no bar length。Item ⑨: the discrete count and the test condition are written on separate rows, so they have no numbers and no bar length。Item ⑩: this page must show the row that can be judged and the row that cannot be judged at the same time。Item ⑪: the bar length is drawn to scale with the numbers, so marks equal bar length; the row order matches the item order of the caption, and the numbers within an item are written in ascending order。Item ⑫: the figure carries no number that is not in the caption and carries no chapter number。"
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/mechanical-design/b8-09-fill-time-and-response.json
+hands_on:
+  materials:
+    - "the data acquisition card gives 1 ms (carried from the convention of this batch, it governs the reading row), so 1 ms is 1.00 marks and is written on the instrument row; the 3 readings of the valve response, the chamber fill and the slowest segment are read from it item by item, so those 3 rows have a bar length"
+    - "the chamber volume of 196 cm³ and the fill time of 120 ms are computed and no instrument gives them marks, so they are written on the computed row with no bar length (from b2-08, from b2-12)"
+    - "a criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row on this page writes 100 runs and a single-direction approach (from b2-16)"
+    - "the record table has 5 fields (marks counted, instrument, the quantity read, the test condition, attribution) and 4 fields for the criterion (instrument, the quantity read, the marks, the number of runs); the discrete count and the test condition are written on separate rows (from b2-16); the 100 runs are the sample size, so they are written on the test condition row with no bar length (carried from the convention of this batch); the reading is read by the instrument and written on the criterion row with a bar length (from b2-10)"
+    - "the nominal flow rate of 100 L/min is a test condition and no instrument gives it marks, so that row has no bar length; the in-position confirmation is a reading (the sensor position plus the time window plus the count), so it is written on the criterion row and cannot be merged with the fill time into 1 「the response time judgement」 (from b2-18, carried from the convention of this batch)"
+  steps:
+    - "Write the criterion first: a criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row on this page writes 100 runs and a single-direction approach (from b2-16)."
+    - "The row of the data acquisition card reads 1 ms, which is 1.00 marks, and it is equal to 1 mark, so it cannot be judged (from b2-06); the chamber volume of 196 cm³ is written on the computed row with no bar length (from b2-08, from b2-12)."
+    - "Write the row of the valve response reading 20 ms as 20.00 marks, the row of the chamber fill reading 45 ms as 45.00 marks, and the row of the slowest segment reading 68 ms as 68.00 marks, so they can be judged (from b2-10); these 3 readings belong to 3 segments and are written on 3 rows (from b2-18)."
+    - "Write the 100 runs on the test condition row and the nominal flow rate on the convention in the file row: these 2 rows have no bar length; the chamber volume goes to the computed row, the nominal flow rate goes to the test condition row and the criterion goes to the instrument that reads it, the data acquisition card, so they are written on the attribution row and cannot be merged with the measurement row (from b2-15, from b2-16)."
+    - "Write out the computed item: the chamber volume of 196 cm³ at 100 L/min takes about 120 ms to fill, and adding the 20-30 ms of valve response the total from signal to in-position is about 150 ms (from b2-12, carried from the convention of this batch), written on the computed row with no bar length; the largest point read over the 100 runs is the 68.00 marks of the row of the slowest segment, written on the criterion row with a bar length (from b2-10)."
+    - "The 4 rows of marks in ascending order are 1.00, 20.00, 45.00 and 68.00, and the average 134.00 / 4 = 33.5000, the intermediate is 33.5000 and the shown value is 33.5, is written on the average row with no bar length (from b2-12); the largest point is the 68.00 marks of the row of the slowest segment, and the acceptance reading is written on Item ⑤ (from b4-17)."
+  expected: "The row of the data acquisition card reads 1 ms, which is 1.00 marks (equal to 1 mark, so it cannot be judged); the row of the valve response reads 20 ms, which is 20.00 marks (can be judged); the row of the chamber fill reads 45 ms, which is 45.00 marks (can be judged); the row of the slowest segment reads 68 ms, which is 68.00 marks (can be judged, and this item is the largest point, written on Item ⑤); the average 134.00 / 4 = 33.5 is written on the average row with no bar length (from b2-12). This page must show the row that can be judged and the row that cannot be judged at the same time. The 1 figure draws 12 lines, of which 4 rows have a bar length."
+pitfalls:
+  - "Treating the nominal flow rate as a criterion: it is a test condition and no instrument gives it marks, so the average row and the row of the nominal flow rate have no bar length (from b2-12)."
+  - "Judging a reading of 1.00 marks as a pass: the row of the data acquisition card reads 1 ms, which is equal to 1 mark (from b2-06)."
+  - "Treating the fill time as the whole response time: the valve response and the in-position confirmation are on separate rows, the 4 segments on 4 rows, and they cannot be merged into 1 「the response time judgement」 (from b2-18, carried from the convention of this batch)."
+  - "Treating the computed 150 ms as a reading: the 150 ms is computed from the 196 cm³ and the 100 L/min, it goes to the computed row and has no bar length (from b2-15, from b2-12)."
+  - "Ignoring the asymmetry of the quick exhaust: the exhaust is faster than the fill, the 2 directions hold 2 readings and are written on 2 rows (from b4-05, from b2-18)."
+  - "Writing the 6 mm deformation of the air spring on the reading row: it is computed from k = γpA²/V, it goes to the computed row and has no bar length (from b2-12)."
+citations:
+  - title: "电磁阀示例图（Wikimedia Commons 文件页 · Qscgy256 · 文件页画出的是同一条电磁阀示例图，判据的格由数据采集卡给、腔容积是算出来的量、没有仪器给它格，所以那一行没有条长，读得的量写在判据行）"
+    url: https://commons.wikimedia.org/wiki/File:5_2_solenoid_valve_example.svg
+    license: CC BY-SA 4.0
+status: published
+updated: 2026-12-17
+---
+
+## 1. One-sentence concept
+
+The response time looks at from signal to in-position and not at 「the bore is large enough」: the 100 runs write the nominal flow rate on the test condition row (from b2-16). The marks of a criterion come only from the instrument that measures it, the data acquisition card (from b2-10): the row of the data acquisition card reads 1 ms (1.00 marks, equal to 1 mark, so it cannot be judged), the row of the valve response reads 20 ms (20.00 marks) and can be judged, the row of the chamber fill reads 45 ms (45.00 marks) and can be judged, and the row of the slowest segment reads 68 ms (68.00 marks) and can be judged. The chamber volume is a computed quantity and the nominal flow rate is a test condition, so they can only be written as a reconciliation line, on rows with no bar length; the 100 runs are written on the test condition row with no bar length (from b2-08). This page must show 2 items at the same time: the row that can be judged and the row that cannot be judged. The 1 figure draws 12 lines.
+
+## 2. Why learn it
+
+Item b2-10 (the marks of a criterion come from the instrument that measures it) is used on the fill reading rows: the data acquisition card gives 1 ms, so 20 ms is 20.00 marks, 45 ms is 45.00 marks and 68 ms is 68.00 marks. Item b2-06 (being equal to 1 mark is not judged) is used on the row of the data acquisition card: it gives 1 ms, so 1 ms is 1.00 marks, so this item cannot be judged; this also shows that the chamber volume has no marks per the convention in the file and no marks on the data acquisition card, so it can only be written as a reconciliation line, not as a criterion (from b2-08). Item b2-12 is used on the average 33.5 and the chamber volume: both of them are computed from the quantities written on this page, so those rows have no bar length. Item b2-15 is used on 「the chamber volume goes to the computed row, the nominal flow rate goes to the test condition row, and the criterion goes to the instrument that reads it, the data acquisition card」. Item b2-16 is used on the 100 runs and the single-direction approach (carried from the convention of this batch). The air spring stiffness is another computed quantity: k = γpA²/V ≈ 16.5 kN/m, the deformation under the 100 N load is 6 mm, it is written on the computed row with no bar length (from b2-12). The order of rounding is unchanged (multiply first, then round, keep 4 decimal places for the intermediate quantity and show 3 places): 134.00 / 4 = 33.5000, the intermediate is 33.5000 and the shown value is 33.5. On the data acquisition card the marks and the quantity read are the same number, so this chapter writes the quantity read before the marks in the house way of this batch (carried from the conventions of this batch).
+
+## 3. Core concepts
+
+**3.1 The Response Time Looks at From Signal to In-Position**
+
+The row of the valve response reads 20 ms, which is 20.00 marks, the row of the chamber fill reads 45 ms, which is 45.00 marks, and the row of the slowest segment reads 68 ms, which is 68.00 marks (from b2-10); the average and the chamber volume are both computed from the quantities written on this page, so those rows have no bar length (from b2-12). These 3 readings belong to 3 segments and are written on 3 rows, and they cannot be merged into 1 「the response time judgement」 (from b2-18). This page must show 2 items at the same time: the row that can be judged and the row that cannot be judged (from batch 13).
+
+**3.2 The Chamber Volume Is Written on the Computed Row**
+
+Write out the computed item: the chamber volume of 196 cm³ (1963 mm² × 100 mm of stroke) at 100 L/min takes about 120 ms to fill, and adding the 20-30 ms of valve response the total from signal to in-position is about 150 ms, so this segment is a prediction (from b2-12). The number of runs is read over 100 runs and written on the test condition row with no bar length (from b2-16). The average (1.00 + 20.00 + 45.00 + 68.00) / 4 = 134.00 / 4 = 33.5000, the intermediate is 33.5000 and the shown value is 33.5, is written on the average row with no bar length (from b2-12). The acceptance item is the 68.00 marks of the row of the slowest segment and not the average (from b4-17).
+
+**3.3 The Resolution Must Be Finer than the Quantity Judged**
+
+The resolution of a criterion must be finer than the quantity being judged (from b2-06): the data acquisition card gives 1 ms and the quantity being judged is the 68 ms (68.00 marks), so if the spread of 1 ms is coarser than 1 ms this item cannot be judged. The in-position confirmation cannot be judged by the fill time, so it is written on the attribution row and kept separate from the reading row (from b2-15, carried from the convention of this batch); the 100 runs of the new measurement are written on the test condition row and on a row separate from the quantity read (from b2-16).
+
+## 4. Figure and interaction
+
+<Figure name="fill-time-four-segments" />
+
+The figure draws 12 lines: Item ① is the resolution unit of data acquisition card and the statement that the number in the file can only be written as a reconciliation line, 4 items are criteria (Item ② cannot be judged, Items ③④⑤ can be judged), Item ⑥ is the computed row so it has no bar length, Item ⑦ is the average row with no bar length, Item ⑧ is the attribution statement (the chamber volume goes to the computed row, the nominal flow rate goes to the test condition row, and the criterion goes to the instrument that reads it, the data acquisition card), Item ⑨ is the discrete count and the test condition written on separate rows, Item ⑩ is the statement that this page must show 2 items at the same time, Item ⑪ is the scale written as prose and not as a count of pixels (and it states that the row order matches the item order of the caption and that the numbers within an item ascend in the order they appear in the text), Item ⑫ is that the figure carries no number that is not in the caption. 4 items have a bar length, Items ②③④⑤, drawn to scale with the numbers, so marks equal bar length, and the bar lengths are 12, 240, 540, 816. This chapter follows the unified order of this batch and writes the quantity read before the marks (carried from the convention of this batch), so the parentheses of Items ②③④⑤ contain the quantity read and the marks come after, because the marks of data acquisition card are the same number as the quantity read.
+
+## 5. The hands-on test
+
+<HandsOn />
+
+Run 100 runs with a single-direction approach according to the record table: the criterion row writes 100 runs and the single-direction approach. Run 100 runs and record the 4 segments and the in-position judgement, and write the row of the data acquisition card reading 1 ms, the row of the valve response reading 20 ms, the row of the chamber fill reading 45 ms and the row of the slowest segment reading 68 ms on the criterion row; write the 100 runs on the test condition row and the nominal flow rate on the convention in the file row, and those rows have no bar length. Write the average 134.00 / 4 = 33.5 and the computed 150 ms on the computed row with no bar length. Change the valve from 100 L/min to 200 L/min and re-run 100 runs (to verify the attribution of the nominal flow rate), and run 100 runs with the quick exhaust closed and with it open and compare the 2 directions. If any 1 item does not match, attribute it to 1 chapter of this stage, written on the attribution row, not in an adjective. This page must show 「the row that can be judged」 and 「the row that cannot be judged」 at the same time - this contrast is the judgement of this chapter, and the direction word in the criterion cannot be omitted.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common pitfalls and troubleshooting
+
+- **Treating the nominal flow rate as a criterion**:  it is a test condition and no instrument gives it marks, so the average row and the row of the nominal flow rate have no bar length (from b2-12).
+
+- **Judging a reading of 1.00 marks as a pass**:  the row of the data acquisition card reads 1 ms, which is equal to 1 mark (from b2-06).
+
+- **Treating the fill time as the whole response time**:  the valve response and the in-position confirmation are on separate rows, the 4 segments on 4 rows, and they cannot be merged into 1 「the response time judgement」 (from b2-18, carried from the convention of this batch).
+
+- **Treating the computed 150 ms as a reading**:  the 150 ms is computed from the 196 cm³ and the 100 L/min, it goes to the computed row and has no bar length (from b2-15, from b2-12).
+
+- **Ignoring the asymmetry of the quick exhaust**:  the exhaust is faster than the fill, the 2 directions hold 2 readings and are written on 2 rows (from b4-05, from b2-18).
+
+- **Writing the 6 mm deformation of the air spring on the reading row**:  it is computed from k = γpA²/V, it goes to the computed row and has no bar length (from b2-12).
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figures and the test on this page are self-made under CC BY 4.0; an external link is only a jump and a summary, and the original text is not reproduced. The content date of that external file is 2016-08-04 and the first upload is 2016-08-04T16:08:21Z, and the licence per the file page is CC BY-SA 4.0; the file page shows the same solenoid valve example.

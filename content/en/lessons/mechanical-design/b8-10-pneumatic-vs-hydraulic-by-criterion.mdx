@@ -1,0 +1,103 @@
+---
+id: b8-10-pneumatic-vs-hydraulic-by-criterion
+title:
+  zh: "方法由判据选——压力传感器给 0.01 MPa（承本批口径），压力传感器那行读 0.01 MPa（1.00 个格）等于 1 个格不算判得出来，气动外泄那行读 0.05 MPa（5.00 个格）判得出来、液压内泄那行读 0.20 MPa（20.00 个格）判得出来、最坏保持那行读 0.70 MPa（70.00 个格）判得出来，算出来的力与成本只能写成对账线、没有条长，1 张图 12 行"
+  en: "The Method Is Chosen by the Criterion: the Pressure Sensor Gives 0.01 MPa (Carried from the Convention of This Batch), the Row of the Pressure Sensor Reads 0.01 MPa (1.00 Marks) and Is Equal to 1 Mark So It Is Not Judged, the Row of the Pneumatic External Leak Reads 0.05 MPa (5.00 Marks) and Can Be Judged, the Row of the Hydraulic Internal Leak Reads 0.20 MPa (20.00 Marks) and Can Be Judged, the Row of the Worst Hold Reads 0.70 MPa (70.00 Marks) and Can Be Judged, and the Computed Force and the Cost Can Only Be Written as a Reconciliation Line with No Bar Length, and the 1 Figure Draws 12 Lines"
+level: L3
+discipline: mechanical-design
+build: b8-industrial-cell
+stage: s3-pneumatics-and-hydraulics
+prereqs: [b8-08-cylinder-force-and-measurement, b8-09-fill-time-and-response]
+media:
+  - name: pneumatic-vs-hydraulic-criterion-table
+    type: svg
+    src: assets/svg/mechanical-design/pneumatic-vs-hydraulic-criterion-table.svg
+    caption: "Item ①: the pressure sensor gives 0.01 MPa (carried from the previous batch), the computed force and the cost are computed quantities and a selection condition and can only be written as a reconciliation line, so those rows have no bar length。Item ②: the row of the pressure sensor reads 0.01 MPa, it is 1.00 marks, and it is equal to 1 mark, so it cannot be judged。Item ③: the row of the pneumatic external leak reads 0.05 MPa, it is 5.00 marks, so it can be judged。Item ④: the row of the hydraulic internal leak reads 0.20 MPa, it is 20.00 marks, so it can be judged。Item ⑤: the row of the worst hold reads 0.70 MPa, it is 70.00 marks, so it can be judged。Item ⑥: the computed row has no bar length and cannot be a criterion, because it is computed from the quantities written on this page。Item ⑦: the average row has no bar length and cannot be a criterion, because it only changes the spread and not the width of a step。Item ⑧: the attribution row cannot be merged with the measurement row, the computed force goes to the computed row, the cost goes to the convention in the file row, and the criterion goes to the instrument that reads it, the pressure sensor, so that row has no bar length。Item ⑨: the discrete count and the test condition are written on separate rows, so they have no numbers and no bar length。Item ⑩: this page must show the row that can be judged and the row that cannot be judged at the same time。Item ⑪: the bar length is drawn to scale with the numbers, so marks equal bar length; the row order matches the item order of the caption, and the numbers within an item are written in ascending order。Item ⑫: the figure carries no number that is not in the caption and carries no chapter number。"
+    source: self-made
+    license: CC BY 4.0
+quiz: en/quizzes/mechanical-design/b8-10-pneumatic-vs-hydraulic-by-criterion.json
+hands_on:
+  materials:
+    - "the pressure sensor gives 0.01 MPa (carried from the convention of this batch, it governs the reading row), so 0.01 MPa is 1.00 marks and is written on the instrument row; the 3 readings of the pneumatic external leak, the hydraulic internal leak and the worst hold are read from it item by item, so those 3 rows have a bar length"
+    - "the computed force of 19600 N is computed and no instrument gives it marks, so it is written on the computed row with no bar length (from b2-08, from b2-12)"
+    - "a criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row on this page writes 100 runs and a single-direction load (from b2-16)"
+    - "the record table has 5 fields (marks counted, instrument, the quantity read, the test condition, attribution) and 4 fields for the criterion (instrument, the quantity read, the marks, the number of runs); the discrete count and the test condition are written on separate rows (from b2-16); the 100 runs are the sample size, so they are written on the test condition row with no bar length (carried from the convention of this batch); the reading is read by the instrument and written on the criterion row with a bar length (from b2-10)"
+    - "the cost is a selection condition and does not enter the criterion, no instrument gives it marks, so that row has no bar length; the pneumatic external leak and the hydraulic internal leak are 2 classes of leaks, they are counted separately and written on 2 rows, and they cannot be merged into 1 「the leak judgement」 (from b4-14, from b2-18)"
+  steps:
+    - "Write the criterion first: a criterion is a number plus the method of measuring plus the number of runs plus the direction of approach, so the criterion row on this page writes 100 runs and a single-direction load (from b2-16)."
+    - "The row of the pressure sensor reads 0.01 MPa, which is 1.00 marks, and it is equal to 1 mark, so it cannot be judged (from b2-06); the computed force of 19600 N is written on the computed row with no bar length (from b2-08, from b2-12)."
+    - "Write the row of the pneumatic external leak reading 0.05 MPa as 5.00 marks, the row of the hydraulic internal leak reading 0.20 MPa as 20.00 marks, and the row of the worst hold reading 0.70 MPa as 70.00 marks, so they can be judged (from b2-10); the 2 classes of leaks are counted separately and written on 2 rows (from b4-14)."
+    - "Write the 100 runs on the test condition row and the cost on the convention in the file row: these 2 rows have no bar length; the computed force goes to the computed row, the cost goes to the convention in the file row and the criterion goes to the instrument that reads it, the pressure sensor, so they are written on the attribution row and cannot be merged with the measurement row (from b2-15, from b2-16)."
+    - "Write out the computed item: 10 MPa at the same bore gives about 19600 N (×16.7), this is a prediction and is written on the computed row with no bar length (from b2-12, carried from the convention of this batch); the largest point read over the 100 runs is the 70.00 marks of the row of the worst hold, written on the criterion row with a bar length (from b2-10)."
+    - "The 4 rows of marks in ascending order are 1.00, 5.00, 20.00 and 70.00, and the average 96.00 / 4 = 24.0000, the intermediate is 24.0000 and the shown value is 24, is written on the average row with no bar length (from b2-12); the largest point is the 70.00 marks of the row of the worst hold, and the acceptance reading is written on Item ⑤ (from b4-17)."
+  expected: "The row of the pressure sensor reads 0.01 MPa, which is 1.00 marks (equal to 1 mark, so it cannot be judged); the row of the pneumatic external leak reads 0.05 MPa, which is 5.00 marks (can be judged); the row of the hydraulic internal leak reads 0.20 MPa, which is 20.00 marks (can be judged); the row of the worst hold reads 0.70 MPa, which is 70.00 marks (can be judged, and this item is the largest point, written on Item ⑤); the average 96.00 / 4 = 24 is written on the average row with no bar length (from b2-12). This page must show the row that can be judged and the row that cannot be judged at the same time. The 1 figure draws 12 lines, of which 4 rows have a bar length."
+pitfalls:
+  - "Choosing the hydraulic because it 「looks more professional」: the method is chosen by the criterion, the force and the response are written on the criterion row and the cost is written on the convention in the file row with no bar length (from b2-12)."
+  - "Judging a reading of 1.00 marks as a pass: the row of the pressure sensor reads 0.01 MPa, which is equal to 1 mark (from b2-06)."
+  - "Treating the internal leak as noise: the drop of the 5-minute hold is a systematic offset, it is written on the convention in the file row and the average does not remove it (from b2-18, carried from the convention of this batch)."
+  - "Treating the computed 19600 N as a reading: it is computed from the 10 MPa and the 1963 mm², it goes to the computed row and has no bar length (from b2-15, from b2-12)."
+  - "Merging the 2 classes of leaks into 1 「the leak judgement」: the external leak is a visible reading and the internal leak is the drop of the hold, they are counted separately (from b4-14, from b2-18)."
+  - "Writing the 6 mm deformation of the air spring and the 0.1 mm position class on the same row: the 2 of them are computed quantities, they are written on the computed row with no bar length (from b2-12)."
+citations:
+  - title: "液压缸示例图（Wikimedia Commons 文件页 · 电工石火 · 文件页画出的是同一条液压缸示例图，判据的格由压力传感器给、算出来的力是算出来的量、没有仪器给它格，所以那一行没有条长，读得的量写在判据行）"
+    url: https://commons.wikimedia.org/wiki/File:Hydraulic_Cylinder.svg
+    license: CC BY-SA 4.0
+status: published
+updated: 2026-12-17
+---
+
+## 1. One-sentence concept
+
+The method is chosen by the criterion and not by the cost: the 100 runs write the cost on the convention in the file row and the sample size is written on the test condition row (from b2-16). The marks of a criterion come only from the instrument that measures it, the pressure sensor (from b2-10): the row of the pressure sensor reads 0.01 MPa (1.00 marks, equal to 1 mark, so it cannot be judged), the row of the pneumatic external leak reads 0.05 MPa (5.00 marks) and can be judged, the row of the hydraulic internal leak reads 0.20 MPa (20.00 marks) and can be judged, and the row of the worst hold reads 0.70 MPa (70.00 marks) and can be judged. The computed force is a computed quantity and the cost is a selection condition, so they can only be written as a reconciliation line, on rows with no bar length; the 100 runs are written on the test condition row with no bar length (from b2-08). This page must show 2 items at the same time: the row that can be judged and the row that cannot be judged. The 1 figure draws 12 lines.
+
+## 2. Why learn it
+
+Item b2-10 (the marks of a criterion come from the instrument that measures it) is used on the hold reading rows: the pressure sensor gives 0.01 MPa, so 0.05 MPa is 5.00 marks, 0.20 MPa is 20.00 marks and 0.70 MPa is 70.00 marks. Item b2-06 (being equal to 1 mark is not judged) is used on the row of the pressure sensor: it gives 0.01 MPa, so 0.01 MPa is 1.00 marks, so this item cannot be judged; this also shows that the computed force has no marks per the convention in the file and no marks on the pressure sensor, so it can only be written as a reconciliation line, not as a criterion (from b2-08). Item b2-12 is used on the average 24 and the computed force: both of them are computed from the quantities written on this page, so those rows have no bar length. Item b2-15 is used on 「the computed force goes to the computed row, the cost goes to the convention in the file row, and the criterion goes to the instrument that reads it, the pressure sensor」. Item b2-16 is used on the 100 runs and the single-direction load (carried from the convention of this batch). The drop of the 5-minute hold is a systematic offset and not noise (carried from the convention of batch 13), it is written on the convention in the file row and the average does not remove it. The cost does not enter the criterion (the cost is a selection condition and cannot replace the criterion, consistent with the convention of the whole site). The order of rounding is unchanged (multiply first, then round, keep 4 decimal places for the intermediate quantity and show 3 places): 96.00 / 4 = 24.0000, the intermediate is 24.0000 and the shown value is 24. On the pressure sensor the marks and the quantity read are not the same number (0.05 MPa is 5.00 marks), so this chapter writes the quantity read before the marks and the numbers within an item still ascend in the order they appear in the text (carried from the conventions of this batch).
+
+## 3. Core concepts
+
+**3.1 The Criterion Is Written First and Then the Method Is Chosen**
+
+The row of the pneumatic external leak reads 0.05 MPa, which is 5.00 marks, the row of the hydraulic internal leak reads 0.20 MPa, which is 20.00 marks, and the row of the worst hold reads 0.70 MPa, which is 70.00 marks (from b2-10); the average and the computed force are both computed from the quantities written on this page, so those rows have no bar length (from b2-12). The 2 classes of leaks are counted separately and written on 2 rows, and they cannot be merged into 1 「the leak judgement」 (from b2-18). This page must show 2 items at the same time: the row that can be judged and the row that cannot be judged (from batch 13).
+
+**3.2 The Computed Force Is Written on the Computed Row**
+
+Write out the computed item: 10 MPa at the same bore gives about 19600 N (×16.7), this is a prediction and is written on the computed row with no bar length (from b2-12); the 0.1 mm position class is also a computed quantity and is written on the computed row with no bar length. The number of runs is read over 100 runs and written on the test condition row with no bar length (from b2-16). The average (1.00 + 5.00 + 20.00 + 70.00) / 4 = 96.00 / 4 = 24.0000, the intermediate is 24.0000 and the shown value is 24, is written on the average row with no bar length (from b2-12). The acceptance item is the 70.00 marks of the row of the worst hold and not the average (from b4-17).
+
+**3.3 The Resolution Must Be Finer than the Quantity Judged**
+
+The resolution of a criterion must be finer than the quantity being judged (from b2-06): the pressure sensor gives 0.01 MPa and the quantity being judged is the 0.70 MPa (70.00 marks), so if the spread of 0.01 MPa is coarser than 0.01 MPa this item cannot be judged. The cost cannot be a criterion, so it is written on the convention in the file row and kept separate from the reading row (from b2-15, carried from the convention of this batch); the 100 runs of the new measurement are written on the test condition row and on a row separate from the quantity read (from b2-16).
+
+## 4. Figure and interaction
+
+<Figure name="pneumatic-vs-hydraulic-criterion-table" />
+
+The figure draws 12 lines: Item ① is the resolution unit of pressure sensor and the statement that the number in the file can only be written as a reconciliation line, 4 items are criteria (Item ② cannot be judged, Items ③④⑤ can be judged), Item ⑥ is the computed row so it has no bar length, Item ⑦ is the average row with no bar length, Item ⑧ is the attribution statement (the computed force goes to the computed row, the cost goes to the convention in the file row, and the criterion goes to the instrument that reads it, the pressure sensor), Item ⑨ is the discrete count and the test condition written on separate rows, Item ⑩ is the statement that this page must show 2 items at the same time, Item ⑪ is the scale written as prose and not as a count of pixels (and it states that the row order matches the item order of the caption and that the numbers within an item ascend in the order they appear in the text), Item ⑫ is that the figure carries no number that is not in the caption. 4 items have a bar length, Items ②③④⑤, drawn to scale with the numbers, so marks equal bar length, and the bar lengths are 12, 60, 240, 840. This chapter follows the unified order of this batch and writes the quantity read before the marks (carried from the convention of this batch), so the parentheses of Items ②③④⑤ contain the quantity read and the marks come after, because the marks of pressure sensor are not the same number as the quantity read, so only this order keeps the numbers within an item ascending.
+
+## 5. The hands-on test
+
+<HandsOn />
+
+Run 100 runs with a single-direction load according to the record table: the criterion row writes 100 runs and the single-direction load. The pneumatic and the hydraulic (or comparison data) run 100 runs under the same criterion, and write the row of the pressure sensor reading 0.01 MPa, the row of the pneumatic external leak reading 0.05 MPa, the row of the hydraulic internal leak reading 0.20 MPa and the row of the worst hold reading 0.70 MPa on the criterion row; write the 100 runs on the test condition row and the cost on the convention in the file row, and those rows have no bar length. Write the average 96.00 / 4 = 24 and the computed force of 19600 N on the computed row with no bar length. Contaminate the hydraulic oil artificially (or read the samples before and after the filtration) and observe the reading change before the seal failure, and count the 2 classes of leaks separately and verify their independence. If any 1 item does not match, attribute it to 1 chapter of this stage, written on the attribution row, not in an adjective. This page must show 「the row that can be judged」 and 「the row that cannot be judged」 at the same time - this contrast is the judgement of this chapter, and the direction word in the criterion cannot be omitted.
+
+## 6. Self-test
+
+<Quiz />
+
+## 7. Common pitfalls and troubleshooting
+
+- **Choosing the hydraulic because it 「looks more professional」**:  the method is chosen by the criterion, the force and the response are written on the criterion row and the cost is written on the convention in the file row with no bar length (from b2-12).
+
+- **Judging a reading of 1.00 marks as a pass**:  the row of the pressure sensor reads 0.01 MPa, which is equal to 1 mark (from b2-06).
+
+- **Treating the internal leak as noise**:  the drop of the 5-minute hold is a systematic offset, it is written on the convention in the file row and the average does not remove it (from b2-18, carried from the convention of this batch).
+
+- **Treating the computed 19600 N as a reading**:  it is computed from the 10 MPa and the 1963 mm², it goes to the computed row and has no bar length (from b2-15, from b2-12).
+
+- **Merging the 2 classes of leaks into 1 「the leak judgement」**:  the external leak is a visible reading and the internal leak is the drop of the hold, they are counted separately (from b4-14, from b2-18).
+
+- **Writing the 6 mm deformation of the air spring and the 0.1 mm position class on the same row**:  the 2 of them are computed quantities, they are written on the computed row with no bar length (from b2-12).
+
+## 8. Sources and licence
+
+See `citations` in the frontmatter. The figures and the test on this page are self-made under CC BY 4.0; an external link is only a jump and a summary, and the original text is not reproduced. The content date of that external file is 2021-03-01 and the first upload is 2021-03-27T04:46:57Z, and the licence per the file page is CC BY-SA 4.0; the file page shows the same hydraulic cylinder example.
